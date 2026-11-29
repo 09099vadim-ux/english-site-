@@ -42,3 +42,39 @@
 @media(max-width:600px){[data-section="lexicon"] .nx-history-grid,[data-section="lexicon"] ol.lx-cmp{grid-template-columns:minmax(0,1fr)}[data-section="lexicon"] .nx-history-grid>.nx-history:nth-child(odd){border-right:0}[data-section="lexicon"] #lv-small-groups .lv-group-choice{padding:10px;font-size:13px}}
 [data-section="lexicon"] #lv-small-groups[hidden]{display:none!important}
 @media(min-width:1100px){main.shell:has(>[data-section="lexicon"].active){max-width:1200px}}
+/* Roomier lexical cards, with one aligned row per compared expression. */
+@media(min-width:1100px){main.shell:has(>[data-section="lexicon"].active){max-width:1340px}}
+[data-section="lexicon"] .lx-comparison-table .lx-native-pair>td{vertical-align:top;padding-top:14px}
+[data-section="lexicon"] .lx-comparison-table :is(.lx-compared-word,.lx-native-en .lx-sen,.lx-native-ru .lx-tr){margin:0;line-height:1.65}
+[data-section="lexicon"] .lx-comparison-table .lx-compared-gloss{font-size:.85em;font-weight:400}
+[data-section="lexicon"] .lx-comparison-table .lx-tag{display:table;margin-top:10px}
+[data-section="lexicon"] .lx-literal-label{display:block;margin-top:10px;font-size:11px;line-height:1.5;color:var(--color-text-muted,#64748b)}
+[data-section="lexicon"] .lx-sense-table .lx-gov-example-row>td{border-top:0;border-bottom:0}
+[data-section="lexicon"] .lx-sense-table .lx-sense-start>.lx-example-cell{border-top:1px solid #acbac8}
+[data-section="lexicon"] .lx-sense-table .lx-word-start>td{border-top:1px solid #acbac8}
+[data-section="lexicon"] .lx-sense-table :is(.lx-shared-word,.lx-shared-pos,.lx-shared-meaning){vertical-align:top;text-align:left}
+[data-section="lexicon"] .lx-meaning{display:flex;align-items:flex-start;gap:7px}
+[data-section="lexicon"] .lx-meaning-number{flex:none;line-height:inherit}
+[data-section="lexicon"] .lx-meaning>div{min-width:0}
+[data-section="lexicon"] .lx-meaning .lx-field-list{margin-top:0;padding-top:0}
+[data-section="lexicon"] .nx-history-prose>p+p{margin-top:26px}
+[data-section="lexicon"] .lx-origin-key,[data-section="lexicon"] .nx-history>.nx-gloss{color:hsl(var(--lx-hue,215) 48% 35%);font-weight:600}
+[data-section="lexicon"] .lx-story>.lx-usage-guide{text-align:justify;text-justify:inter-word;width:100%;max-width:none}
+[data-section="lexicon"] .lx-story>.lx-usage-guide h6{text-align:center}
+[data-section="lexicon"] .lx-cmp .lx-cw{display:block;text-align:left}
+[data-section="lexicon"] :is(.lx-prep-heading,.lx-prep-pattern,.lx-prep-why,.lx-study-card h6,.nx-prep-grid h6,.nx-prep-grid .nx-pattern,.nx-prep-grid .nx-gloss){text-align:center}
+[data-section="lexicon"] .lx-prep-panel .lx-study-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0;border:1px solid #acbac8}
+[data-section="lexicon"] .lx-prep-panel .lx-study-card{margin:0;border:0;border-radius:0;border-bottom:1px solid #acbac8;padding:20px;text-align:center}
+[data-section="lexicon"] .lx-prep-panel .lx-study-card:nth-child(odd){border-right:1px solid #acbac8}
+[data-section="lexicon"] .nx-prep-grid{gap:0;border:1px solid #acbac8}
+[data-section="lexicon"] .nx-prep-grid>section{margin:0;border:1px solid #acbac8;border-radius:0;padding:16px;text-align:center;min-width:0}
+[data-section="lexicon"] .nx-prep-grid>section>article{border-top:1px solid #acbac8;margin-top:16px;padding-top:16px;text-align:center}
+@media(max-width:600px){[data-section="lexicon"] .lx-prep-panel .lx-study-list{grid-template-columns:minmax(0,1fr)}[data-section="lexicon"] .lx-prep-panel .lx-study-card:nth-child(odd){border-right:0}}
+#lv-word-dialog .nx-history-prose>p+p{margin-top:26px}
+#lv-word-dialog .lx-origin-key{color:hsl(var(--lv-hue,215) 48% 35%);font-weight:600}
+#lv-word-dialog .lv-prep-section{border:1px solid #acbac8;padding:18px;text-align:center}
+#lv-word-dialog .lv-prep-section :is(h5,p){text-align:center}
+#lv-word-dialog .lv-prep-section>article+article{border-top:1px solid #acbac8;padding-top:16px;margin-top:16px}
+[data-section="lexicon"] .lx-pos-detail{display:block;margin-bottom:6px;font-size:.85em}
+[data-section="lexicon"] .lx-sense-table td:is(.lx-shared-word,.lx-shared-pos,.lx-shared-meaning){vertical-align:top!important;text-align:left!important}
+[data-section="lexicon"] .lx-sense-table td:is(.lx-shared-word,.lx-shared-pos,.lx-shared-meaning)>.lx-cell-content{justify-content:flex-start;align-items:flex-start;text-align:left}
