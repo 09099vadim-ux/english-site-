@@ -60,3 +60,13 @@
 @media(max-width:620px){#tv-dictionary #afx-root .afx-card,#tv-dictionary #afx-root .afx-card:has(.afx-overlay){height:650px;min-height:650px}#tv-dictionary #afx-root .afx-overlay .afx-compare-grid{grid-template-columns:repeat(2,minmax(0,1fr))}#tv-dictionary #afx-root .afx-overlay .afx-compare-grid[style*="--afx-cols:3"]>section:last-child{grid-column:1/-1}#tv-dictionary #afx-root .afx-overlay .afx-diagram{height:72px;width:115px}#tv-dictionary #afx-root .afx-card-face{padding:20px}}
 @media(max-width:620px){#tv-dictionary #afx-root .afx-card,#tv-dictionary #afx-root .afx-card:has(.afx-overlay){height:730px;min-height:730px}}
 @media(max-width:360px){#tv-dictionary #afx-root .afx-card,#tv-dictionary #afx-root .afx-card:has(.afx-overlay){height:820px;min-height:820px}}
+/* Align each translation directly under its English word. */
+#tv-dictionary #afx-root .afx-word-pair>section{display:flex;flex-direction:column;align-items:stretch;text-align:center}
+#tv-dictionary #afx-root .afx-word-pair>section p{width:100%;margin:5px 0;text-align:center}
+#tv-dictionary #afx-root .afx-face-bottom{display:grid;grid-template-columns:minmax(0,1fr) 145px;gap:18px;align-items:center;margin:18px 0}
+#tv-dictionary #afx-root .afx-face-use{text-align:left;min-width:0}
+#tv-dictionary #afx-root .afx-face-use h6{margin:0 0 6px;text-align:left}
+#tv-dictionary #afx-root .afx-face-use p{margin:0;text-align:left}
+#tv-dictionary #afx-root .afx-face-visual{margin:0;display:flex;align-items:center;justify-content:center}
+#tv-dictionary #afx-root .afx-face-visual .afx-diagram{width:145px;height:100px;margin:0}
+@media(max-width:450px){#tv-dictionary #afx-root .afx-face-bottom{grid-template-columns:minmax(0,1fr) 100px;gap:10px}#tv-dictionary #afx-root .afx-face-visual .afx-diagram{width:100px;height:85px}}

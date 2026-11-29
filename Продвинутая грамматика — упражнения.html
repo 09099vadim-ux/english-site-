@@ -2912,7 +2912,7 @@ section.section[data-section="lexicon"]{width:min(110%,calc(100vw - 32px));max-w
 @media(max-width:580px){#ct7-root .ct7-tabs button{font-size:.8rem;padding:8px}#ct7-root table{min-width:740px}}
 </style>
 <link rel="stylesheet" href="assets/polite/style.css?v=2">
-<link rel="stylesheet" href="assets/lexicon/groups.css?v=2">
+<link rel="stylesheet" href="assets/lexicon/groups.css?v=3">
 </head><link rel="stylesheet" asset="eduser.css" href="chrome-extension://mjdbhokoopacimoekfgkcoogikbfgngb/assets/eduser.css"><body data-intersub-modeplugin="2001" class="intersub-plugin-allowed">
 <header class="site">
   <div class="shell header-inner">
@@ -12035,14 +12035,22 @@ function fieldList(text,c,forms){
   return '<ul class="lx-field-list">'+parts.map(function(part){return '<li>'+lexProse(part,c)+'</li>';}).join('')+'</ul>';
 }
 function groupButton(card){return document.getElementById('lx-tg-'+pad(+card.dataset.cat));}
-function senseRow(c,s){
- var un=units[s.u],examples=s.govExamples||[{form:s.gov||'—',en:s.en,ru:s.tr}],count=examples.length,senseId=c.n+'-'+c.senses.indexOf(s);var meaningKeys=[];c.senses.filter(function(x){return x.u===s.u;}).forEach(function(x){var k=x.pos+'|'+x.ru;if(meaningKeys.indexOf(k)<0)meaningKeys.push(k);});var meaningNumber=meaningKeys.indexOf(s.pos+'|'+s.ru)+1;
- var shared='<td rowspan="'+count+'" class="lx-w" data-label="Единица"'+semanticStyle(c,s.u)+'><span class="lx-sense-word">'+lvWordButton(s.u,un.w,c)+'</span><div class="lx-wtr">'+fieldList(un.tr||'',c,false)+'</div>'+xrefs(s.u,c.n)+'</td>'+
- '<td rowspan="'+count+'" data-label="Часть речи"><span class="lx-pos">'+esc(s.pos)+'</span></td>'+
- '<td rowspan="'+count+'" data-label="Значение"><div class="lx-meaning"><b>'+meaningNumber+'.</b> '+fieldList(s.ru,c,false)+'</div><span class="lx-note2">'+lexProse(s.note,c)+'</span></td>';
- return examples.map(function(example,i){return '<tr class="lx-gov-example-row'+(i===0?' lx-sense-start':'')+'" data-lx-sense="'+senseId+'" data-lx-gov-number="'+(i+1)+'">'+(i===0?shared:'')+
- '<td data-label="Управление"><div class="lx-gov-model">'+(count>1?'<span class="lx-gov-model-index" aria-label="Конструкция '+(i+1)+'">'+(i+1)+'.</span>':'')+'<span>'+lexProse(example.form,c)+'</span></div></td>'+
- '<td data-label="Пример" lang="en">'+lexExample(c,example.en,example.ru,'en')+'</td><td data-label="Перевод примера" lang="ru">'+lexExample(c,example.en,example.ru,'ru')+'</td></tr>';
+function senseRows(c,senses){
+ var ordered=[];senses.forEach(function(s){if(!ordered.some(function(x){return x.u===s.u;}))senses.filter(function(x){return x.u===s.u;}).forEach(function(x){ordered.push(x);});});
+ var result=[];ordered.forEach(function(s){if(!result.some(function(x){return x===s;}))ordered.filter(function(x){return x.u===s.u&&x.pos===s.pos;}).forEach(function(x){result.push(x);});});
+ function count(rows){return rows.reduce(function(n,x){return n+(x.govExamples||[x]).length;},0);}
+ return result.map(function(s,i){var sameWord=result.filter(function(x){return x.u===s.u;}),samePos=sameWord.filter(function(x){return x.pos===s.pos;});return senseRow(c,s,{wordFirst:i===0||result[i-1].u!==s.u,wordSpan:count(sameWord),posFirst:i===0||result[i-1].u!==s.u||result[i-1].pos!==s.pos,posSpan:count(samePos)});});
+}
+function senseRow(c,s,meta){
+ var un=units[s.u],examples=s.govExamples||[{form:s.gov||'—',en:s.en,ru:s.tr}],count=examples.length,senseId=c.n+'-'+c.senses.indexOf(s),meaningKeys=[];
+ c.senses.filter(function(x){return x.u===s.u;}).forEach(function(x){var k=x.pos+'|'+x.ru;if(meaningKeys.indexOf(k)<0)meaningKeys.push(k);});var meaningNumber=meaningKeys.indexOf(s.pos+'|'+s.ru)+1;
+ meta=meta||{wordFirst:true,wordSpan:count,posFirst:true,posSpan:count};
+ var shared=(meta.wordFirst?'<td rowspan="'+meta.wordSpan+'" class="lx-w lx-shared-word" data-label="Единица"'+semanticStyle(c,s.u)+'><span class="lx-sense-word">'+lvWordButton(s.u,un.w,c)+'</span><div class="lx-wtr">'+fieldList(un.tr||'',c,false)+'</div>'+xrefs(s.u,c.n)+'</td>':'')+
+ (meta.posFirst?'<td rowspan="'+meta.posSpan+'" class="lx-shared-pos" data-label="Часть речи"><span class="lx-pos">'+esc(s.pos)+'</span></td>':'')+
+ '<td rowspan="'+count+'" class="lx-shared-meaning" data-label="Значение"><div class="lx-meaning"><b>'+meaningNumber+'.</b> '+fieldList(s.ru,c,false)+'</div><span class="lx-note2">'+lexProse(s.note,c)+'</span></td>';
+ return examples.map(function(example,i){return '<tr class="lx-gov-example-row'+(i===0?' lx-sense-start':'')+(i===0&&meta.wordFirst?' lx-word-start':'')+'" data-lx-sense="'+senseId+'" data-lx-gov-number="'+(i+1)+'">'+(i===0?shared:'')+
+ '<td class="lx-example-cell" data-label="Управление"><div class="lx-gov-model">'+(count>1?'<span class="lx-gov-model-index">'+(i+1)+'.</span>':'')+'<span>'+lexProse(example.form,c)+'</span></div></td>'+
+ '<td class="lx-example-cell" data-label="Пример" lang="en">'+lexExample(c,example.en,example.ru,'en')+'</td><td class="lx-example-cell" data-label="Перевод примера" lang="ru">'+lexExample(c,example.en,example.ru,'ru')+'</td></tr>';
  }).join('');
 }
 function table(head,rows,cap,options){
@@ -12158,8 +12166,8 @@ function nxBasePanel(c){
   var h1=['Единица','Часть речи','Значение','Управление','Пример','Перевод примера'];
   h+=innerPanelStart(nn,1)+'<h5 class="lx-bh">'+INNER_TABS[0]+'</h5>';
   h+='<p class="lx-bsub">Показаны основные современные значения, важные для этой темы. Редкие и побочные значения вынесены в раскрываемую часть; это не исчерпывающий список всех значений слова.</p>';
-  h+=table(h1,main.map(function(s){return senseRow(c,s);}),'Значения и примеры, категория '+c.n);
-  h+=moreBlock(extra.map(function(s){return senseRow(c,s);}),h1,'Дополнительные значения, категория '+c.n).replace('Дополнительные сравнения','Дополнительные значения');
+  h+=table(h1,senseRows(c,main),'Значения и примеры, категория '+c.n);
+  h+=moreBlock(senseRows(c,extra),h1,'Дополнительные значения, категория '+c.n).replace('Дополнительные сравнения','Дополнительные значения');
   /* блок 2 */
   var ih=['Контекст','Сравниваемые формы','Предложения','Переводы','Условия замены и различия'];
   var im=c.inter.filter(function(r){return !r.x;}),ix=c.inter.filter(function(r){return r.x;});
@@ -12269,7 +12277,7 @@ function nxPairDetails(c,chosen){var links=(WORD_COMPARE.relations[c.n]||[]).fil
 function comparisonBody(c,chosen,mode){if(chosen.length<2)return '';var base=nxBaseComparison(c,chosen,mode),marker='<section class="lx-choice-summary">';return base.replace(marker,nxConditions(c,chosen)+nxPairDetails(c,chosen)+marker);}
 function wordComparisonHtml(c){var base=nxBasePicker(c),seen={},pairs=[],active=comparisonSelection(c);(WORD_COMPARE.relations[c.n]||[]).forEach(function(l){if(l.units.length<2)return;for(var i=0;i<l.units.length;i++)for(var j=i+1;j<l.units.length;j++){var ids=[l.units[i],l.units[j]].filter(function(u){return c.units.indexOf(u)>-1;}),key=ids.slice().sort().join('|');if(ids.length===2&&!seen[key]){seen[key]=1;pairs.push(ids);}}});return '<div class="nx-pair-tabs" role="group" aria-label="Готовые пары сравнения">'+pairs.map(function(ids){return '<button type="button" data-nx-pair="'+ids.join('|')+'" aria-pressed="'+(active.length===2&&ids.every(function(u){return active.indexOf(u)>-1;}))+'">'+ids.map(function(u){return esc(units[u].w);}).join(' vs ')+'</button>';}).join('')+'</div>'+base;}
 function nxOriginData(uid,c){var o=SUPPLEMENT.origins[uid],s=lvSenses(uid,c),extra=NX_HISTORY[uid]||{};return {o:o,s:s,extra:extra};}
-function nxOrigin(uid,c,isCard){var x=nxOriginData(uid,c),o=x.o,extra=x.extra,s=x.s[0];return '<article class="nx-history" data-nx-history="'+uid+'">'+(isCard?'':'<h5>'+lvWordButton(uid,units[uid].w,c)+'</h5><p class="nx-gloss">'+esc(units[uid].tr)+'</p>')+'<dl><dt>Происхождение и ранний смысл</dt><dd>'+esc(extra.history||o.history)+'</dd><dt>Форма и путь в английский</dt><dd>'+esc(extra.path)+'</dd><dt>Развитие значения</dt><dd>'+esc(extra.development)+'</dd><dt>Современная смысловая логика</dt><dd>'+esc(o.logic)+'</dd><dt>Как использовать сегодня</dt><dd>'+(s.note===o.logic?'':esc(s.note))+'<p class="nx-pattern">'+esc(s.gov)+'</p></dd></dl>'+lvExample(o.en,o.ru)+(x.s.length>1?'<details><summary>Другие современные значения</summary>'+x.s.slice(1).map(function(v){return '<p><b>'+esc(v.ru)+'</b></p><p>'+esc(v.note)+'</p>'+lvExample(v.en,v.tr);}).join('')+'</details>':'')+(o.source?'<p class="lx-study-source"><a href="'+esc(o.source)+'" target="_blank" rel="noopener noreferrer">Проверить словарную статью</a></p>':'')+'</article>';}
+function nxOrigin(uid,c,isCard){var x=nxOriginData(uid,c),o=x.o,extra=x.extra;var first=nxSentences(extra.history||o.history,2),path=extra.path||'';if(path&&first.indexOf(path)<0)first+=' '+nxSentences(path,1);var modern=nxSentences(extra.development||o.logic,2);return '<article class="nx-history" data-nx-history="'+uid+'">'+(isCard?'':'<h5>'+lvWordButton(uid,units[uid].w,c)+'</h5><p class="nx-gloss">'+esc(units[uid].tr)+'</p>')+'<div class="nx-history-prose"><p>'+esc(first)+'</p><p>'+esc(modern)+' <span lang="en">'+esc(o.en)+'</span> — <span lang="ru">'+esc(o.ru)+'</span></p></div>'+(o.source?'<p class="lx-study-source"><a href="'+esc(o.source)+'" target="_blank" rel="noopener noreferrer">Словарная справка</a></p>':'')+'</article>';}
 function originHtml(c){return '<p class="lx-bsub">История объясняет развитие слова, но не заменяет современные правила. Для выражения важен смысл целого, а не буквальная сумма частей. Неустановленные ранние формы и даты не восстанавливаются по догадке.</p><div class="nx-history-grid">'+c.units.map(function(u){return nxOrigin(u,c);}).join('')+'</div>';}
 function lvHistory(uid){var c=catByN[lvCardState.cat],x=nxOriginData(uid,c),o=x.o,history=x.extra.history||o.history,development=x.extra.development||'',generic='В современном употреблении '+units[uid].w+' означает';var modern=development&&development.indexOf(generic)!==0?development:o.logic,formMarker='Историческая форма или основа: ',formPath=x.extra.path||'',formAt=formPath.indexOf(formMarker);if(formAt>=0){var earlyForm=formPath.slice(formAt+formMarker.length).replace(/\.$/,'');if(history.toLowerCase().indexOf(earlyForm.split(':')[0].toLowerCase())<0)history+=' Историческая форма — '+earlyForm+'.';}return '<article class="nx-history-prose"><p>'+esc(history)+'</p><p>'+esc(modern)+'</p><p class="nx-history-inline-example">Например: <span lang="en">'+esc(o.en)+'</span> — <span lang="ru">'+esc(o.ru)+'</span></p>'+(o.source?'<p class="lx-study-source"><a href="'+esc(o.source)+'" target="_blank" rel="noopener noreferrer">Словарная справка</a></p>':'')+'</article>';}
 
