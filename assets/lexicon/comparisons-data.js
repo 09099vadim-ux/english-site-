@@ -1274,7 +1274,7 @@ window.LexiconComparisonData=[
       {
         "word": "rent",
         "meaning": "арендовать, снимать (квартиру, машину, оборудование); сдавать в аренду",
-        "en": "We rent a flat near the station.",
+        "en": "We rent an apartment near the station.",
         "ru": "Мы снимаем квартиру рядом с вокзалом.",
         "enRanges": [
           [
@@ -1319,9 +1319,9 @@ window.LexiconComparisonData=[
       },
       {
         "word": "hire",
-        "meaning": "взять напрокат на короткий срок (машину, оборудование)",
-        "en": "We hired a car for the weekend.",
-        "ru": "Мы взяли машину напрокат на выходные.",
+        "meaning": "нанимать на работу",
+        "en": "We hired a new assistant last week.",
+        "ru": "На прошлой неделе мы наняли нового помощника.",
         "enRanges": [
           [
             3,
@@ -1330,15 +1330,11 @@ window.LexiconComparisonData=[
         ],
         "ruRanges": [
           [
-            3,
-            8
-          ],
-          [
-            16,
-            24
+            21,
+            27
           ]
         ],
-        "feature": "В AmE hire особенно естественно для работников и услуг, rent — для машин и жилья. Это тенденция употребления, а не запрет понимать британское hire a car.",
+        "feature": "В американском английском hire особенно естественно при найме человека. Для аренды машины обычно говорят rent a car.",
         "tags": [
           "нанять человека",
           "Аренда и прокат"
