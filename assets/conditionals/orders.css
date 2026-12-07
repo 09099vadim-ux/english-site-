@@ -4,3 +4,12 @@
 #cns-root .cno-switch button:focus-visible{outline:2px solid var(--cns-accent,#2788e5);outline-offset:3px}
 #cns-root .cno-order-note{font-size:11px;line-height:1.6;margin:10px 0 0;color:var(--color-text-muted,#526174)}
 #cns-root .cns-example>div{min-width:0}
+#cns-root .cno-switch{justify-content:center;align-items:stretch;gap:9px;margin:12px 0 16px}
+#cns-root .cno-switch button{font-size:13px;font-weight:500;min-height:42px;padding:10px 13px;text-align:center}
+#cns-root .cno-scope-switch{margin:15px auto;max-width:760px}
+#cns-root #cni-writing-panel .cns-example .cno-switch{display:none}
+#cns-root .cno-comparison-comment{margin:20px 0;padding:16px 20px;border:1px solid var(--color-border,#bac7d0);border-left:3px solid var(--cns-accent,#2788e5);border-radius:8px;background:color-mix(in srgb,var(--cns-accent,#2788e5) 5%,var(--color-surface,#fff))}
+#cns-root .cno-comparison-comment h6{margin:0 0 9px;font-size:.95rem}
+#cns-root .cno-comparison-comment p{margin:0;width:100%;max-width:none;line-height:1.75;text-align:left}
+#cns-root .cno-between-comparison{margin-top:30px;padding-top:20px;border-top:1px solid var(--color-border,#bac7d0)}
+@media(max-width:500px){#cns-root .cno-switch button{font-size:12px;padding:9px 10px}}

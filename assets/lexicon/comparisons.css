@@ -74,3 +74,14 @@
 @media(max-width:1100px){#lxCompareView .lxc-picker.lxc-all-topics{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:760px){#lxCompareView .lxc-picker.lxc-all-topics,#lxCompareView .lxc-theme-buttons{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:450px){#lxCompareView .lxc-picker.lxc-all-topics{grid-template-columns:minmax(0,1fr)}}
+/* Compact wrapping comparison buttons instead of single vertical lists. */
+#lxCompareView .lxc-picker.lxc-all-topics{grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;align-items:start}
+#lxCompareView .lxc-topic{padding:10px}
+#lxCompareView .lxc-topic h5{min-height:0;margin-bottom:9px;font-size:.85rem}
+#lxCompareView .lxc-topic-buttons,#lxCompareView .lxc-one-topic .lxc-topic-buttons{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;align-content:flex-start}
+#lxCompareView .lxc-topic-buttons button{width:auto;flex:0 1 auto;min-height:34px;padding:7px 9px;font-size:.75rem}
+#lxCompareView .lxc-theme-buttons button{padding:8px;min-height:36px}
+#lxCompareView .lxc-features p+p{margin-top:12px}
+#lxCompareView .lxc-summary p+p{margin-top:15px}
+@media(max-width:1100px){#lxCompareView .lxc-picker.lxc-all-topics{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:650px){#lxCompareView .lxc-picker.lxc-all-topics{grid-template-columns:minmax(0,1fr)}}
