@@ -2117,7 +2117,7 @@ window.QuantifierCards=[
     ],
     "isNew": false,
     "group": "other",
-    "count": "b",
+    "count": "c",
     "number": "s",
     "meaning": "целый, весь",
     "example": {
