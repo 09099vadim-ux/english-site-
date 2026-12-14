@@ -1,4 +1,4 @@
-/* Bilingual comparisons and selectable source-group words. */
+/* Bilingual comparisons by topic. */
 window.LexiconComparisonThemes=[
   {
     "id": "actions",
@@ -21,7 +21,9 @@ window.LexiconComparisonThemes=[
       "waste-roles",
       "win-victory",
       "cure-heal-treat-remedy",
-      "support-aid-help"
+      "support-aid-help",
+      "locate-place-spot",
+      "forward-ahead"
     ]
   },
   {
@@ -82,7 +84,9 @@ window.LexiconComparisonThemes=[
       "group-37",
       "expansion",
       "entire-whole-full-all",
-      "level-stage-floor"
+      "level-stage-floor",
+      "level-floor-story",
+      "ground-soil-land"
     ]
   },
   {
@@ -100,7 +104,11 @@ window.LexiconComparisonThemes=[
       "punctuality",
       "as-like",
       "demonstratives",
-      "period-dot-point"
+      "period-dot-point",
+      "modals-obligation-possibility",
+      "used-to-habits",
+      "at-on-in",
+      "on-onto-upon"
     ]
   }
 ];
@@ -418,7 +426,11 @@ window.LexiconComparisonData=[
         "context": "Временный ремонт и качество результата",
         "text": "Patch up подчёркивает временность и неидеальность; repair не говорит о временности."
       }
-    ]
+    ],
+    "passage": {
+      "en": "I can fix the lamp, but a mechanic should repair the motor. While we wait, I’ll mend the torn cover.",
+      "ru": "Я могу починить лампу, но двигатель лучше отдать в ремонт механику. Пока ждём, я зашью порванный чехол."
+    }
   },
   {
     "id": "group-2",
@@ -718,7 +730,11 @@ window.LexiconComparisonData=[
         "context": "Поломка и переходность",
         "text": "Break down в значении «сломаться» не принимает прямое дополнение: break down my car вместо «сломать мою машину» меняет смысл или невозможно."
       }
-    ]
+    ],
+    "passage": {
+      "en": "A fall can damage your phone or break the screen. A hammer could smash it completely.",
+      "ru": "Падение может повредить телефон или разбить экран. Молоток может разбить его вдребезги."
+    }
   },
   {
     "id": "group-3",
@@ -1150,7 +1166,11 @@ window.LexiconComparisonData=[
         "context": "Официальное решение и упоминание",
         "text": "Declare the bridge safe — объявить статус; mention the bridge — лишь назвать тему. Подмена не сохраняет речевое действие."
       }
-    ]
+    ],
+    "passage": {
+      "en": "You can say what you saw, state the facts in writing, or claim that someone acted deliberately if you have evidence.",
+      "ru": "Можно сказать, что вы видели, изложить факты письменно или заявить, что кто-то действовал намеренно, если есть доказательства."
+    }
   },
   {
     "id": "group-4",
@@ -1432,7 +1452,11 @@ window.LexiconComparisonData=[
         "context": "Drop out и мероприятие",
         "text": "Drop out не означает «отменить» мероприятие: так говорит только об участнике."
       }
-    ]
+    ],
+    "passage": {
+      "en": "We had to stop the match. The organizers decided to postpone it until Sunday rather than cancel it altogether.",
+      "ru": "Пришлось остановить матч. Организаторы решили перенести его на воскресенье, а не отменять совсем."
+    }
   },
   {
     "id": "group-5",
@@ -1702,7 +1726,11 @@ window.LexiconComparisonData=[
         "context": "Тон suspect",
         "text": "Suspect часто несёт негативный оттенок. Для приятной ситуации suppose нейтральнее."
       }
-    ]
+    ],
+    "passage": {
+      "en": "I’d guess the shop closes at nine. I suppose we could call, though I suspect nobody will answer.",
+      "ru": "Я бы предположил, что магазин закрывается в девять. Думаю, можно позвонить, хотя подозреваю, что никто не ответит."
+    }
   },
   {
     "id": "group-6",
@@ -2002,7 +2030,11 @@ window.LexiconComparisonData=[
         "context": "Expect с that-предложением",
         "text": "Expect может ввести ожидаемый факт предложением с that. Count on обычно называет опору через on + существительное, местоимение или -ing, поэтому требует другого построения."
       }
-    ]
+    ],
+    "passage": {
+      "en": "Don’t assume the train is late. I presume the schedule is current, and I expect it to arrive on time.",
+      "ru": "Не считай без проверки, что поезд опаздывает. Полагаю, расписание актуально, и ожидаю, что поезд прибудет вовремя."
+    }
   },
   {
     "id": "group-7",
@@ -2316,7 +2348,11 @@ window.LexiconComparisonData=[
         "context": "Разговорная идея",
         "text": "Propose звучит слишком официально для бытовой фразы об идее."
       }
-    ]
+    ],
+    "passage": {
+      "en": "I’ll suggest a quick fix and offer to test it. If that fails, we can propose a formal redesign.",
+      "ru": "Я предложу быстрый способ исправления и вызовусь его проверить. Если не выйдет, официально предложим переработку."
+    }
   },
   {
     "id": "group-8",
@@ -2635,7 +2671,11 @@ window.LexiconComparisonData=[
         "context": "Catch on и объект",
         "text": "Figure out принимает прямое дополнение без предлога, а catch on без to — нет."
       }
-    ]
+    ],
+    "passage": {
+      "en": "I understand the instructions, but I didn’t realize the door was locked. Now I need to figure out how to get in.",
+      "ru": "Я понимаю инструкции, но не догадался, что дверь заперта. Теперь надо разобраться, как войти."
+    }
   },
   {
     "id": "group-9",
@@ -3182,7 +3222,11 @@ window.LexiconComparisonData=[
         "context": "Часть речи и субъект",
         "text": "Sight как существительное называет зрение или зрелище, а не само действие see. Glaze over обычно описывает состояние глаз — они теряют живость; это не намеренное рассматривание предмета."
       }
-    ]
+    ],
+    "passage": {
+      "en": "Look at the sign for directions. You only need to glance at it, and there’s no need to stare at the people beside it.",
+      "ru": "Посмотри на указатель. Достаточно бросить на него взгляд, а на людей рядом незачем пялиться."
+    }
   },
   {
     "id": "group-10",
@@ -3683,7 +3727,11 @@ window.LexiconComparisonData=[
         "context": "Слышимость и разборчивость",
         "text": "Whisper может быть отчётливым, но тихим; mumble неразборчив; shout громок, но не обязательно зол. Shout to — докричаться, shout at — часто отчитать."
       }
-    ]
+    ],
+    "passage": {
+      "en": "Let’s discuss the budget first. Then we can talk about the schedule and chat over coffee.",
+      "ru": "Сначала обсудим бюджет. Потом поговорим о графике и поболтаем за кофе."
+    }
   },
   {
     "id": "group-11",
@@ -3965,7 +4013,11 @@ window.LexiconComparisonData=[
         "context": "Тема текста",
         "text": "Cope нельзя использовать для темы книги; deal with — можно."
       }
-    ]
+    ],
+    "passage": {
+      "en": "I can handle the calls while you deal with the faulty printer. That will help us cope with the rush.",
+      "ru": "Я возьму на себя звонки, пока ты разбираешься с принтером. Так нам будет легче справиться с наплывом."
+    }
   },
   {
     "id": "group-12",
@@ -4243,7 +4295,11 @@ window.LexiconComparisonData=[
         "context": "Run и медленное движение",
         "text": "Run означает быстрое движение; для медленного нужен walk."
       }
-    ]
+    ],
+    "passage": {
+      "en": "We can go to the park after lunch. Let’s walk there and then run a lap.",
+      "ru": "После обеда можем пойти в парк. Дойдём пешком, а потом пробежим круг."
+    }
   },
   {
     "id": "group-13",
@@ -4525,12 +4581,16 @@ window.LexiconComparisonData=[
         "context": "Scared и предлог",
         "text": "В сравниваемых моделях используют be scared of something и be shocked at/by something. При замене прилагательного нельзя автоматически оставить прежний предлог; он связывает чувство с его причиной по другой схеме."
       }
-    ]
+    ],
+    "passage": {
+      "en": "The news may surprise you. The cost could shock you, but the result might amaze you.",
+      "ru": "Новость может удивить. Цена может шокировать, а результат — восхитить."
+    }
   },
   {
     "id": "group-14",
     "group": 14,
-    "title": "wait / expect / hope",
+    "title": "wait / expect / hope / await",
     "sourceTitle": "Ожидание и надежда",
     "hue": 16,
     "columns": [
@@ -4605,14 +4665,24 @@ window.LexiconComparisonData=[
           "Ожидание и надежда",
           "глагол"
         ]
+      },
+      {
+        "word": "await",
+        "meaning": "ожидать",
+        "en": "We await the final decision.",
+        "ru": "Мы ожидаем окончательного решения.",
+        "feature": "Более формальное, чем wait for. После await сразу ставится объект: await a reply.",
+        "tags": [],
+        "enRanges": [],
+        "ruRanges": []
       }
     ],
     "summary": "Wait описывает ожидание во времени, expect — прогноз или уверенное ожидание события, hope — желание благоприятного результата. Можно ждать событие, не надеясь на него, и надеяться на то, чего не ожидаешь. Wait for и expect иногда относятся к одному событию, но первое описывает ожидание во времени, второе — прогноз. Hope допускает желаемый, но маловероятный исход, поэтому замена на expect может завысить уверенность.",
     "theme": "mind",
     "sourceGroup": 14,
-    "overview": "Wait описывает ожидание во времени, expect — прогноз или уверенное ожидание события, hope — желание благоприятного результата. Можно ждать событие, не надеясь на него, и надеяться на то, чего не ожидаешь.",
-    "interchangeable": "Wait for и expect иногда относятся к одному событию, но первое описывает ожидание во времени, второе — прогноз.",
-    "notInterchangeable": "Hope допускает желаемый, но маловероятный исход. Замена на expect может завысить уверенность.",
+    "overview": "Wait описывает ожидание во времени, expect — прогноз или уверенное ожидание события, hope — желание благоприятного результата. Можно ждать событие, не надеясь на него, и надеяться на то, чего не ожидаешь. Await — формально ожидать конкретного события или результата.",
+    "interchangeable": "Wait for и expect иногда относятся к одному событию, но первое описывает ожидание во времени, второе — прогноз. Wait for the results и await the results близки по смыслу, но отличаются стилем и управлением.",
+    "notInterchangeable": "Hope допускает желаемый, но маловероятный исход. Замена на expect может завысить уверенность. Await требует прямого дополнения. Для надежды используйте hope.",
     "choices": [
       {
         "word": "wait",
@@ -4737,6 +4807,16 @@ window.LexiconComparisonData=[
           ]
         ],
         "ruRanges": []
+      },
+      {
+        "word": "await",
+        "meaning": "ожидать",
+        "en": "We await the final decision.",
+        "ru": "Мы ожидаем окончательного решения.",
+        "feature": "Более формальное, чем wait for. После await сразу ставится объект: await a reply.",
+        "tags": [],
+        "enRanges": [],
+        "ruRanges": []
       }
     ],
     "selectionRules": [
@@ -4821,7 +4901,11 @@ window.LexiconComparisonData=[
         "context": "Watch out и объект",
         "text": "Watch out for something предупреждает о названной опасности или просит её заметить. Без for возможны самостоятельное Watch out! и другие употребления, но это не та же связь с последующим предметом."
       }
-    ]
+    ],
+    "passage": {
+      "en": "We’ll wait for the results here. I expect them by noon, but I hope they come earlier. The officials will await the final report before making an announcement.",
+      "ru": "Мы подождём результатов здесь. Я ожидаю их к полудню, но надеюсь, что они придут раньше. Представители дождутся итогового отчёта, прежде чем сделать заявление."
+    }
   },
   {
     "id": "group-15",
@@ -5089,7 +5173,11 @@ window.LexiconComparisonData=[
         "context": "Win и работа",
         "text": "Win a living нельзя, нужно earn a living."
       }
-    ]
+    ],
+    "passage": {
+      "en": "You can earn money by working, win it in a contest, or get it as a gift.",
+      "ru": "Деньги можно заработать, выиграть в конкурсе или получить в подарок."
+    }
   },
   {
     "id": "group-16",
@@ -5371,7 +5459,11 @@ window.LexiconComparisonData=[
         "context": "Give up и объект",
         "text": "Give up не используется для «отказа от предложения»: для этого нужен turn down."
       }
-    ]
+    ],
+    "passage": {
+      "en": "I had to turn down the invitation. I didn’t deny getting it, but I did refuse to speak at the event.",
+      "ru": "Мне пришлось отклонить приглашение. Я не отрицал, что получил его, но отказался выступать на мероприятии."
+    }
   },
   {
     "id": "group-17",
@@ -5662,7 +5754,11 @@ window.LexiconComparisonData=[
         "context": "Hire и долгая аренда жилья",
         "text": "Hire обычно означает короткий срок, поэтому для квартиры на год говорят rent."
       }
-    ]
+    ],
+    "passage": {
+      "en": "We can rent a van, borrow some tools from Maya, and hire a driver if necessary.",
+      "ru": "Мы можем арендовать фургон, одолжить инструменты у Майи и при необходимости нанять водителя."
+    }
   },
   {
     "id": "group-18",
@@ -5944,7 +6040,11 @@ window.LexiconComparisonData=[
         "context": "Miss и miss out on",
         "text": "Обе фразы корректны, но miss — скучать, а miss out on — упустить."
       }
-    ]
+    ],
+    "passage": {
+      "en": "Don’t waste time looking for a shortcut. We might miss the train or lose our seats.",
+      "ru": "Не трать время на поиск короткого пути. Мы можем опоздать на поезд или лишиться мест."
+    }
   },
   {
     "id": "group-19",
@@ -6272,7 +6372,11 @@ window.LexiconComparisonData=[
         "context": "Beg и вежливый тон",
         "text": "Обе фразы корректны, но beg сильнее: ask — обычная просьба."
       }
-    ]
+    ],
+    "passage": {
+      "en": "I’ll ask about the deadline and request an extension in writing. I shouldn’t have to beg for one.",
+      "ru": "Я спрошу о сроке и письменно попрошу отсрочку. Умолять об этом я не должен."
+    }
   },
   {
     "id": "group-20",
@@ -6604,7 +6708,11 @@ window.LexiconComparisonData=[
         "context": "Error и личное решение",
         "text": "Error в разговоре о личном решении звучит книжно: естественнее mistake."
       }
-    ]
+    ],
+    "passage": {
+      "en": "I made a mistake when copying the file, but the software error wasn’t my fault.",
+      "ru": "Я ошибся при копировании файла, но программный сбой произошёл не по моей вине."
+    }
   },
   {
     "id": "group-21",
@@ -6970,7 +7078,11 @@ window.LexiconComparisonData=[
         "context": "Время, настойчивость, удерживание",
         "text": "Last three hours — длительность; persist in doing — настойчивость; hold the rope — удерживать объект. Нельзя last the rope в смысле «держать»."
       }
-    ]
+    ],
+    "passage": {
+      "en": "You can stay overnight, but please remain quiet and don’t stand in the hall.",
+      "ru": "Можешь остаться на ночь, но соблюдай тишину и не стой в коридоре."
+    }
   },
   {
     "id": "group-22",
@@ -7284,7 +7396,11 @@ window.LexiconComparisonData=[
         "context": "Конечная оговорка",
         "text": "В It was expensive, though though — наречие-связка. Although так в конце обычно не употребляется; используйте Although it was expensive, … . Хотя итоговая уступка может совпадать, конечное though — уже самостоятельная оговорка. Although обычно требует придаточного каркаса и не ставится одиноко в эту конечную позицию."
       }
-    ]
+    ],
+    "passage": {
+      "en": "Despite the rain, we kept walking. In spite of the cold, we enjoyed it. We’ll go again regardless of the weather.",
+      "ru": "Несмотря на дождь, мы шли дальше. Несмотря на холод, нам понравилось. Мы пойдём снова при любой погоде."
+    }
   },
   {
     "id": "group-23",
@@ -7508,7 +7624,11 @@ window.LexiconComparisonData=[
         "context": "Новый факт и усиление характеристики",
         "text": "On top of that связывает добавочный факт; one at that замещает уже названное исчисляемое существительное и усиливает признак. Не используйте one без понятного референта. One нужно понятное исчисляемое существительное, поэтому нельзя без перестройки применять эту модель к любой информации. A huge one и an expensive one выбирают артикль по следующему звуку."
       }
-    ]
+    ],
+    "passage": {
+      "en": "The room has a desk plus a closet. Besides the low rent, the location is good. On top of that, utilities are included.",
+      "ru": "В комнате есть стол и ещё шкаф. Помимо низкой платы, радует расположение. Вдобавок включены коммунальные услуги."
+    }
   },
   {
     "id": "group-24",
@@ -7778,7 +7898,11 @@ window.LexiconComparisonData=[
         "context": "Предлог и пассивное сказуемое",
         "text": "Because of не может само быть личным глаголом. Caused by после существительного — причастный оборот; в полном пассивном сказуемом нужен be. Неверно: The flooding caused by rain без основного сказуемого; исправьте was caused by. Причастие может определять существительное без собственного be, если в предложении уже есть другое сказуемое: We repaired damage caused by rain. Это отличается от самостоятельного The damage was caused by rain."
       }
-    ]
+    ],
+    "passage": {
+      "en": "We left early because of the heat. The delay was due to a power outage caused by the storm.",
+      "ru": "Мы уехали рано из-за жары. Задержка возникла из-за отключения электричества, вызванного бурей."
+    }
   },
   {
     "id": "group-25",
@@ -7978,7 +8102,11 @@ window.LexiconComparisonData=[
         "context": "Граница значения и контекста",
         "text": "Issue в значении выпуска не заменяется на problem. В сочетаниях a problem / an issue счётность не переносится на неисчисляемое trouble."
       }
-    ]
+    ],
+    "passage": {
+      "en": "The main problem is a broken lock. There’s also an issue with the spare key, so we may have trouble getting in.",
+      "ru": "Главная проблема — сломанный замок. Есть ещё вопрос с запасным ключом, поэтому попасть внутрь может быть трудно."
+    }
   },
   {
     "id": "group-26",
@@ -8209,7 +8337,11 @@ window.LexiconComparisonData=[
         "context": "Граница значения и контекста",
         "text": "Полномочия — power; with all his might — устойчивое выражение физического усилия. Модальное might имеет другую функцию."
       }
-    ]
+    ],
+    "passage": {
+      "en": "The motor supplies power, but the frame needs strength to withstand the force of the impact. A worker pulled the lever with all his might.",
+      "ru": "Двигатель даёт мощность, но раме нужна прочность, чтобы выдержать силу удара. Рабочий потянул рычаг изо всех сил."
+    }
   },
   {
     "id": "group-27",
@@ -8390,7 +8522,11 @@ window.LexiconComparisonData=[
         "context": "Граница значения и контекста",
         "text": "Для запуска двигателя естественно start, а не commence. Commence — не обязательное улучшение обычного start."
       }
-    ]
+    ],
+    "passage": {
+      "en": "We’ll start the engine before we begin the test. The official trial will commence at noon.",
+      "ru": "Мы запустим двигатель прежде, чем начнём тест. Официальное испытание начнётся в полдень."
+    }
   },
   {
     "id": "group-28",
@@ -8628,7 +8764,11 @@ window.LexiconComparisonData=[
         "context": "Граница значения и контекста",
         "text": "Fulfill a promise и achieve a goal — разные типичные объекты. Нельзя объявлять шесть глаголов прямыми синонимами."
       }
-    ]
+    ],
+    "passage": {
+      "en": "I’ll finish the draft tonight and complete the form tomorrow. The application period will end on Friday.",
+      "ru": "Я закончу черновик вечером и заполню форму завтра. Приём заявок завершится в пятницу."
+    }
   },
   {
     "id": "group-29",
@@ -8828,7 +8968,11 @@ window.LexiconComparisonData=[
         "context": "Граница значения и контекста",
         "text": "Value бывает глаголом с прямым объектом; worth в этой модели требует V-ing. Нельзя переносить конструкции между ними."
       }
-    ]
+    ],
+    "passage": {
+      "en": "The price is low, but the cost of repairs could be high. Think about the value you’ll get over time.",
+      "ru": "Цена низкая, но расходы на ремонт могут быть высокими. Подумай, какую пользу покупка принесёт со временем."
+    }
   },
   {
     "id": "group-30",
@@ -8961,7 +9105,11 @@ window.LexiconComparisonData=[
         "context": "Граница значения и контекста",
         "text": "Для высокого уровня цен нужен high; для роста человека обычно tall."
       }
-    ]
+    ],
+    "passage": {
+      "en": "A tall tree grew beside a high wall, and its branches reached above the roof.",
+      "ru": "У высокой стены росло высокое дерево, и его ветви поднимались над крышей."
+    }
   },
   {
     "id": "group-31",
@@ -9180,7 +9328,11 @@ window.LexiconComparisonData=[
         "context": "Граница значения и контекста",
         "text": "Fast — нормативное наречие. Speedy — прилагательное; нельзя сказать runs speedy в нейтральном смысле runs fast."
       }
-    ]
+    ],
+    "passage": {
+      "en": "A fast train took us downtown for a quick meeting about the city’s rapid growth.",
+      "ru": "Скоростной поезд довёз нас до центра на короткую встречу о стремительном росте города."
+    }
   },
   {
     "id": "group-32",
@@ -9361,7 +9513,11 @@ window.LexiconComparisonData=[
         "context": "Граница значения и контекста",
         "text": "Task исчисляемо и ограничено; work как объём деятельности обычно без a и без окончания множественного числа."
       }
-    ]
+    ],
+    "passage": {
+      "en": "Her job involves creative work, but her first task today is to check the invoices.",
+      "ru": "Её должность предполагает творческую работу, но первое задание сегодня — проверить счета."
+    }
   },
   {
     "id": "group-33",
@@ -9494,7 +9650,11 @@ window.LexiconComparisonData=[
         "context": "Граница значения и контекста",
         "text": "Вкусовые предпочтения в музыке — taste; flavor не подставляется в good taste in music."
       }
-    ]
+    ],
+    "passage": {
+      "en": "Take a taste of the soup and see if you notice the smoky flavor.",
+      "ru": "Попробуй суп и скажи, чувствуешь ли копчёный привкус."
+    }
   },
   {
     "id": "group-34",
@@ -9694,7 +9854,11 @@ window.LexiconComparisonData=[
         "context": "Граница значения и контекста",
         "text": "Целевой результат обычно achieve; требования — fulfill или meet. Эти типичные объекты нельзя механически менять."
       }
-    ]
+    ],
+    "passage": {
+      "en": "Once we complete the survey, we can accomplish our main task and achieve the annual target.",
+      "ru": "Когда закончим опрос, сможем выполнить главную задачу и достичь годовой цели."
+    }
   },
   {
     "id": "group-35",
@@ -9913,7 +10077,11 @@ window.LexiconComparisonData=[
         "context": "Граница значения и контекста",
         "text": "Big mistake — значительность, massive damage — масштаб. Нельзя выводить взаимозаменяемость из общего перевода «большой»."
       }
-    ]
+    ],
+    "passage": {
+      "en": "A big crowd gathered in a large hall to see the huge model of the city.",
+      "ru": "Большая толпа собралась в просторном зале, чтобы увидеть огромный макет города."
+    }
   },
   {
     "id": "group-36",
@@ -10113,7 +10281,11 @@ window.LexiconComparisonData=[
         "context": "Граница значения и контекста",
         "text": "Little с неисчисляемым временем не заменяется прилагательным tiny без изменения смысла. A little отличается от little."
       }
-    ]
+    ],
+    "passage": {
+      "en": "We rented a small office with a tiny kitchen and a little room for storage.",
+      "ru": "Мы сняли небольшой офис с крошечной кухней и маленькой кладовой."
+    }
   },
   {
     "id": "group-37",
@@ -10313,7 +10485,11 @@ window.LexiconComparisonData=[
         "context": "Граница значения и контекста",
         "text": "Spacious оценивает доступное внутреннее пространство, wide — ширину. Просторная квартира не обязательно необычно широкая."
       }
-    ]
+    ],
+    "passage": {
+      "en": "A wide road led to a broad plaza with a spacious lobby on one side.",
+      "ru": "Широкая дорога вела к обширной площади, с одной стороны которой находился просторный вестибюль."
+    }
   },
   {
     "id": "group-38",
@@ -10513,7 +10689,11 @@ window.LexiconComparisonData=[
         "context": "Граница значения и контекста",
         "text": "Недовольство услугой не равно депрессии. Нельзя выводить медицинский диагноз из обычного upset или sad."
       }
-    ]
+    ],
+    "passage": {
+      "en": "She felt sad after the goodbye and upset by the argument. Weeks later, she told her doctor she felt depressed.",
+      "ru": "Ей было грустно после расставания, а ссора её расстроила. Спустя недели она сказала врачу, что чувствует себя подавленной."
+    }
   },
   {
     "id": "group-39",
@@ -10713,7 +10893,11 @@ window.LexiconComparisonData=[
         "context": "Граница значения и контекста",
         "text": "Общее состояние человека и удовлетворение конкретным результатом требуют разного контекста."
       }
-    ]
+    ],
+    "passage": {
+      "en": "I’m happy with my new job, glad you can visit, and pleased with how the project turned out.",
+      "ru": "Я доволен новой работой, рад, что ты сможешь приехать, и доволен результатом проекта."
+    }
   },
   {
     "id": "group-40",
@@ -10913,7 +11097,11 @@ window.LexiconComparisonData=[
         "context": "Граница значения и контекста",
         "text": "Must not — запрет; don’t have to — отсутствие обязанности. Should have done относится к оценке прошлого, must have done часто к выводу."
       }
-    ]
+    ],
+    "passage": {
+      "en": "We have to show ID at the entrance. You must keep your badge visible, and you should arrive early.",
+      "ru": "На входе мы обязаны показать удостоверение. Пропуск обязательно должен быть на виду, а прийти лучше пораньше."
+    }
   },
   {
     "id": "group-41",
@@ -11205,7 +11393,11 @@ window.LexiconComparisonData=[
         "context": "Граница значения и контекста",
         "text": "Upward в upward trend — прилагательное без -s; toward — предлог с дополнением. Формы нельзя механически унифицировать."
       }
-    ]
+    ],
+    "passage": {
+      "en": "The boat drifted toward the shore as the swimmers moved towards it.",
+      "ru": "Лодку несло к берегу, а пловцы двигались к ней."
+    }
   },
   {
     "id": "group-42",
@@ -11386,7 +11578,11 @@ window.LexiconComparisonData=[
         "context": "Граница значения и контекста",
         "text": "Opportunity не обозначает вероятность дождя. Possibility обычно требует of + V-ing или that, а не автоматически to + V1."
       }
-    ]
+    ],
+    "passage": {
+      "en": "There’s a chance of rain, but the festival is still an opportunity to meet people. Moving it indoors is a possibility.",
+      "ru": "Есть вероятность дождя, но фестиваль всё равно даёт возможность познакомиться с людьми. Перенести его в помещение — один из вариантов."
+    }
   },
   {
     "id": "group-43",
@@ -11586,7 +11782,11 @@ window.LexiconComparisonData=[
         "context": "Граница значения и контекста",
         "text": "Природную одарённость человека нельзя автоматически переносить на функциональную возможность устройства."
       }
-    ]
+    ],
+    "passage": {
+      "en": "Her ability to learn quickly helped her develop the skill, and she showed a real talent for design.",
+      "ru": "Способность быстро учиться помогла ей развить навык, и у неё обнаружился настоящий талант к дизайну."
+    }
   },
   {
     "id": "group-44",
@@ -11786,7 +11986,11 @@ window.LexiconComparisonData=[
         "context": "Граница значения и контекста",
         "text": "Duration измеряет длину события и не подставляется в просьбу wait a moment."
       }
-    ]
+    ],
+    "passage": {
+      "en": "We don’t have much time. Take a moment to check the duration of the video.",
+      "ru": "У нас мало времени. Удели минуту и проверь продолжительность видео."
+    }
   },
   {
     "id": "group-45",
@@ -11986,7 +12190,11 @@ window.LexiconComparisonData=[
         "context": "Граница значения и контекста",
         "text": "Possibly допускает вариант; probably делает его ожидаемым. Maybe и may be также отличаются частью речи и написанием."
       }
-    ]
+    ],
+    "passage": {
+      "en": "Maybe we should leave now. Perhaps there’s a quieter route, but the main road is probably faster.",
+      "ru": "Может, нам пора выйти. Возможно, есть более спокойный маршрут, но главная дорога, скорее всего, быстрее."
+    }
   },
   {
     "id": "group-46",
@@ -12242,7 +12450,11 @@ window.LexiconComparisonData=[
         "context": "Смысл и грамматическая роль",
         "text": "Horror стремится вызывать ужас, thriller — напряжение. Жанры пересекаются, но не равны."
       }
-    ]
+    ],
+    "passage": {
+      "en": "The film starts like a thriller, then turns into horror. The final scene is terrifying.",
+      "ru": "Фильм начинается как триллер, а потом превращается в ужастик. Финальная сцена по-настоящему пугает."
+    }
   },
   {
     "id": "group-47",
@@ -12479,7 +12691,11 @@ window.LexiconComparisonData=[
         "context": "Смысл и грамматическая роль",
         "text": "В AmE staff обычно коллективное единственное число, personnel — множественное. При замене нужно менять согласование."
       }
-    ]
+    ],
+    "passage": {
+      "en": "The crew repaired the aircraft, the rescue team helped the passengers, and the airport staff arranged new flights.",
+      "ru": "Экипаж отремонтировал самолёт, спасательная команда помогла пассажирам, а персонал аэропорта организовал новые рейсы."
+    }
   },
   {
     "id": "quantity",
@@ -12566,7 +12782,11 @@ window.LexiconComparisonData=[
     "sourceGroup": null,
     "overview": "Much — неисчисляемое количество, many — исчисляемые предметы во множественном числе. A lot of подходит обоим типам и особенно удобно в повседневных утверждениях. В отрицании not much часто естественно переводится как «мало», а how many — «сколько».",
     "interchangeable": "Many и a lot of могут заменяться с исчисляемым множественным числом; much и a lot of — с неисчисляемым количеством, с учётом типа предложения.",
-    "notInterchangeable": "Many нельзя подставить перед time в значении ресурса. В обычном утверждении much нередко требует другого стиля или конструкции."
+    "notInterchangeable": "Many нельзя подставить перед time в значении ресурса. В обычном утверждении much нередко требует другого стиля или конструкции.",
+    "passage": {
+      "en": "We don’t have much time or many chairs, but we have a lot of volunteers.",
+      "ru": "У нас мало времени и стульев, зато много волонтёров."
+    }
   },
   {
     "id": "waste-spend",
@@ -12848,7 +13068,11 @@ window.LexiconComparisonData=[
         "context": "Miss и miss out on",
         "text": "Обе фразы корректны, но miss — скучать, а miss out on — упустить."
       }
-    ]
+    ],
+    "passage": {
+      "en": "Spend your time on the tasks that matter. Don’t waste an hour arguing about the font.",
+      "ru": "Трать время на важные задачи. Не трать час впустую на спор о шрифте."
+    }
   },
   {
     "id": "waste-roles",
@@ -13138,7 +13362,11 @@ window.LexiconComparisonData=[
         "context": "Miss и miss out on",
         "text": "Обе фразы корректны, но miss — скучать, а miss out on — упустить."
       }
-    ]
+    ],
+    "passage": {
+      "en": "Don’t waste food. Put the unavoidable food waste in the compost bin.",
+      "ru": "Не выбрасывай еду зря. Неизбежные пищевые отходы отправляй в компост."
+    }
   },
   {
     "id": "punctuality",
@@ -13201,7 +13429,11 @@ window.LexiconComparisonData=[
     "sourceGroup": null,
     "overview": "On time — без опоздания к назначенному времени. In time — до того, как стало слишком поздно для нужного действия. Поезд может отправиться on time, а вы можете успеть на него in time.",
     "interchangeable": "Оба выражения могут описывать один приезд, если человек и пунктуален, и успел к нужному действию.",
-    "notInterchangeable": "On time сравнивает с назначенным временем, in time — с предельным моментом для результата. Если важен только один критерий, замена меняет акцент."
+    "notInterchangeable": "On time сравнивает с назначенным временем, in time — с предельным моментом для результата. Если важен только один критерий, замена меняет акцент.",
+    "passage": {
+      "en": "The train left on time, and we got to the station just in time to catch it.",
+      "ru": "Поезд отправился точно по расписанию, а мы добрались до станции как раз вовремя, чтобы на него успеть."
+    }
   },
   {
     "id": "as-like",
@@ -13264,7 +13496,11 @@ window.LexiconComparisonData=[
     "sourceGroup": null,
     "overview": "As a designer называет роль, like a designer — сходство с дизайнером. Это сравнение относится к as/like перед именной группой. As перед придаточным имеет другие функции; разговорное like перед придаточным тоже существует.",
     "interchangeable": "В показанных значениях роли и сходства общей нейтральной подстановки нет. Другие модели as и like нужно рассматривать отдельно.",
-    "notInterchangeable": "As a doctor утверждает роль врача, like a doctor лишь сравнивает с ним. После замены может измениться сам сообщаемый факт."
+    "notInterchangeable": "As a doctor утверждает роль врача, like a doctor лишь сравнивает с ним. После замены может измениться сам сообщаемый факт.",
+    "passage": {
+      "en": "She works as a designer, but she thinks like an engineer.",
+      "ru": "Она работает дизайнером, но мыслит как инженер."
+    }
   },
   {
     "id": "chaos",
@@ -13351,7 +13587,11 @@ window.LexiconComparisonData=[
     "sourceGroup": null,
     "overview": "Chaos — разрушенная организация, disorder — отсутствие порядка, confusion — непонимание или путаница. Они могут описывать одну ситуацию с разных сторон, но не становятся полными синонимами. Беспорядок в комнате не обязательно означает чьё-то замешательство.",
     "interchangeable": "Chaos и disorder иногда близки для общего беспорядка; chaos обычно сильнее.",
-    "notInterchangeable": "Confusion возможно при сохранённом физическом порядке, когда люди не понимают объяснение. Замена на chaos может преувеличить масштаб."
+    "notInterchangeable": "Confusion возможно при сохранённом физическом порядке, когда люди не понимают объяснение. Замена на chaos может преувеличить масштаб.",
+    "passage": {
+      "en": "The sudden evacuation caused chaos. The scattered supplies added to the disorder, and conflicting messages created confusion.",
+      "ru": "Внезапная эвакуация вызвала хаос. Разбросанные припасы усугубили беспорядок, а противоречивые сообщения вызвали путаницу."
+    }
   },
   {
     "id": "expansion",
@@ -13599,7 +13839,11 @@ window.LexiconComparisonData=[
         "context": "Граница значения и контекста",
         "text": "Spacious оценивает доступное внутреннее пространство, wide — ширину. Просторная квартира не обязательно необычно широкая."
       }
-    ]
+    ],
+    "passage": {
+      "en": "The city plans to expand the park and widen the path so it’s wide enough for cyclists.",
+      "ru": "Город планирует расширить парк и сделать дорожку шире, чтобы она была достаточно широкой для велосипедистов."
+    }
   },
   {
     "id": "attention",
@@ -13686,7 +13930,11 @@ window.LexiconComparisonData=[
     "sourceGroup": null,
     "overview": "Bother — мешать или беспокоить, annoy — вызывать раздражение, distract — отвлекать внимание. Шум может делать всё это одновременно, но каждое слово выбирает свой акцент. Для distract назовите, от чего отвлекают, с помощью from.",
     "interchangeable": "Bother и annoy иногда близки, если неудобство вызывает раздражение; annoy сильнее выделяет эмоцию.",
-    "notInterchangeable": "Distract возможно и без раздражения. Подстановка может изменить то, что именно делает шум: мешает, раздражает или переключает внимание."
+    "notInterchangeable": "Distract возможно и без раздражения. Подстановка может изменить то, что именно делает шум: мешает, раздражает или переключает внимание.",
+    "passage": {
+      "en": "The notifications distract me, the loud music can annoy my neighbors, and I don’t want to bother them again.",
+      "ru": "Уведомления отвлекают меня, громкая музыка может раздражать соседей, и я не хочу снова их беспокоить."
+    }
   },
   {
     "id": "demonstratives",
@@ -13753,7 +14001,11 @@ window.LexiconComparisonData=[
     "sourceGroup": null,
     "overview": "This и that выбирают точку зрения на предмет: близкий или текущий против более далёкого или уже обозначенного. Речь может идти и о психологической близости, а не только о расстоянии. Оба слова здесь стоят перед существительным в единственном числе.",
     "interchangeable": "This и that могут указать на один предмет, если меняется точка зрения говорящего.",
-    "notInterchangeable": "Замена обычно меняет дистанцию или отношение к предмету. This и that не являются полностью нейтральными вариантами одной формы."
+    "notInterchangeable": "Замена обычно меняет дистанцию или отношение к предмету. This и that не являются полностью нейтральными вариантами одной формы.",
+    "passage": {
+      "en": "This key opens the door next to us, and that key opens the gate across the yard.",
+      "ru": "Этот ключ открывает дверь рядом с нами, а тот — ворота через двор."
+    }
   },
   {
     "id": "board-staff",
@@ -14014,7 +14266,11 @@ window.LexiconComparisonData=[
         "context": "Смысл и грамматическая роль",
         "text": "В AmE staff обычно коллективное единственное число, personnel — множественное. При замене нужно менять согласование."
       }
-    ]
+    ],
+    "passage": {
+      "en": "The board approved the plan, the design team prepared it, and the staff carried it out.",
+      "ru": "Совет утвердил план, команда дизайнеров его подготовила, а сотрудники выполнили."
+    }
   },
   {
     "id": "employment",
@@ -14219,7 +14475,11 @@ window.LexiconComparisonData=[
         "context": "Граница значения и контекста",
         "text": "Task исчисляемо и ограничено; work как объём деятельности обычно без a и без окончания множественного числа."
       }
-    ]
+    ],
+    "passage": {
+      "en": "Learning a trade helped him find a job, and now he has steady work.",
+      "ru": "Освоив ремесло, он нашёл работу, и теперь у него стабильная занятость."
+    }
   },
   {
     "id": "win-victory",
@@ -14282,7 +14542,11 @@ window.LexiconComparisonData=[
     "sourceGroup": null,
     "overview": "Win бывает глаголом «выигрывать» и существительным «победа». Victory называет победу как результат и часто звучит торжественнее.",
     "interchangeable": "Как существительные a win и a victory часто взаимозаменяемы в спорте; victory обычно торжественнее.",
-    "notInterchangeable": "Win в первом примере — глагол, victory во втором — существительное. В этих позициях прямой подстановки нет: нужны win a game или achieve a victory."
+    "notInterchangeable": "Win в первом примере — глагол, victory во втором — существительное. В этих позициях прямой подстановки нет: нужны win a game или achieve a victory.",
+    "passage": {
+      "en": "If we win tonight, it will be our first victory of the season.",
+      "ru": "Если сегодня победим, это будет наша первая победа в сезоне."
+    }
   },
   {
     "id": "entire-whole-full-all",
@@ -14393,7 +14657,11 @@ window.LexiconComparisonData=[
     "sourceGroup": null,
     "overview": "Entire выделяет охват без исключений, whole — единый целый объект. Full описывает заполненность или полноту содержания, all — весь объём или все предметы.",
     "interchangeable": "В the entire report и the whole report замена обычно возможна: entire выделяет отсутствие исключений, whole — целостность объекта.",
-    "notInterchangeable": "Full меняет акцент на заполненность или полноту содержания. All the reports охватывает несколько отчётов; замена на the whole report изменила бы число объектов."
+    "notInterchangeable": "Full меняет акцент на заполненность или полноту содержания. All the reports охватывает несколько отчётов; замена на the whole report изменила бы число объектов.",
+    "passage": {
+      "en": "I read the entire report, spent the whole afternoon on it, took a full page of notes, and shared them with all my colleagues.",
+      "ru": "Я прочитал весь отчёт, потратил на него целый день после обеда, исписал полную страницу заметок и поделился ими со всеми коллегами."
+    }
   },
   {
     "id": "belief-faith",
@@ -14481,7 +14749,11 @@ window.LexiconComparisonData=[
     "overview": "Believe — глагол «верить», belief — содержание убеждения, faith — вера или глубокое доверие. Сначала различайте часть речи, затем смысл.",
     "interchangeable": "Belief и faith могут пересекаться в religious belief / religious faith; faith сильнее выделяет доверие и преданность. I believe in you и I have faith in you близки, но требуют разной конструкции.",
     "notInterchangeable": "Believe нельзя поставить на место существительного: a belief, не a believe. A belief about a fact не всегда передаёт личное доверие, выраженное faith in someone.",
-    "summary": "Believe — глагол «верить», belief — содержание убеждения, faith — вера или глубокое доверие. Сначала различайте часть речи, затем смысл. Belief и faith могут пересекаться в religious belief / religious faith; faith сильнее выделяет доверие и преданность. I believe in you и I have faith in you близки, но требуют разной конструкции. Believe нельзя поставить на место существительного: a belief, не a believe. A belief about a fact не всегда передаёт личное доверие, выраженное faith in someone."
+    "summary": "Believe — глагол «верить», belief — содержание убеждения, faith — вера или глубокое доверие. Сначала различайте часть речи, затем смысл. Belief и faith могут пересекаться в religious belief / religious faith; faith сильнее выделяет доверие и преданность. I believe in you и I have faith in you близки, но требуют разной конструкции. Believe нельзя поставить на место существительного: a belief, не a believe. A belief about a fact не всегда передаёт личное доверие, выраженное faith in someone.",
+    "passage": {
+      "en": "I believe her account, but my belief in the project comes from the evidence. I also have faith in her judgment.",
+      "ru": "Я верю её рассказу, но моя вера в проект основана на данных. Я также доверяю её суждению."
+    }
   },
   {
     "id": "period-dot-point",
@@ -14569,7 +14841,11 @@ window.LexiconComparisonData=[
     "overview": "Period описывает функцию знака в конце предложения, dot — круглую отметку или знак в адресе, point — десятичную точку или положение.",
     "interchangeable": "Period и dot могут обозначать один видимый знак, если обсуждается его форма, а не стандартное чтение. В адресах и числах придерживайтесь устойчивых названий.",
     "notInterchangeable": "В example.com говорят dot, а в 3.5 — point. Point не заменяет period в инструкции закончить предложение точкой; period в другом контексте означает отрезок времени.",
-    "summary": "Period описывает функцию знака в конце предложения, dot — круглую отметку или знак в адресе, point — десятичную точку или положение. Period и dot могут обозначать один видимый знак, если обсуждается его форма, а не стандартное чтение. В адресах и числах придерживайтесь устойчивых названий. В example.com говорят dot, а в 3.5 — point. Point не заменяет period в инструкции закончить предложение точкой; period в другом контексте означает отрезок времени."
+    "summary": "Period описывает функцию знака в конце предложения, dot — круглую отметку или знак в адресе, point — десятичную точку или положение. Period и dot могут обозначать один видимый знак, если обсуждается его форма, а не стандартное чтение. В адресах и числах придерживайтесь устойчивых названий. В example.com говорят dot, а в 3.5 — point. Point не заменяет period в инструкции закончить предложение точкой; period в другом контексте означает отрезок времени.",
+    "passage": {
+      "en": "In the web address, say dot. In 3.5, say point. At the end of the sentence, write a period.",
+      "ru": "В веб-адресе произнеси «точка». В числе 3,5 это десятичная точка. В конце предложения поставь точку."
+    }
   },
   {
     "id": "jail-prison",
@@ -14632,7 +14908,11 @@ window.LexiconComparisonData=[
     "overview": "В американской системе jail обычно связано с местным содержанием под стражей, prison — с более длительным отбыванием наказания после приговора.",
     "interchangeable": "В бытовой речи go to jail иногда широко означает «попасть за решётку», поэтому jail и prison могут описывать общий факт заключения. Это не делает учреждения одинаковыми.",
     "notInterchangeable": "В юридическом описании не меняйте название учреждения: предварительное заключение в county jail не следует автоматически называть prison. Различие зависит от системы и конкретной юрисдикции.",
-    "summary": "В американской системе jail обычно связано с местным содержанием под стражей, prison — с более длительным отбыванием наказания после приговора. В бытовой речи go to jail иногда широко означает «попасть за решётку», поэтому jail и prison могут описывать общий факт заключения. Это не делает учреждения одинаковыми. В юридическом описании не меняйте название учреждения: предварительное заключение в county jail не следует автоматически называть prison. Различие зависит от системы и конкретной юрисдикции."
+    "summary": "В американской системе jail обычно связано с местным содержанием под стражей, prison — с более длительным отбыванием наказания после приговора. В бытовой речи go to jail иногда широко означает «попасть за решётку», поэтому jail и prison могут описывать общий факт заключения. Это не делает учреждения одинаковыми. В юридическом описании не меняйте название учреждения: предварительное заключение в county jail не следует автоматически называть prison. Различие зависит от системы и конкретной юрисдикции.",
+    "passage": {
+      "en": "He spent a night in jail before his hearing. After sentencing, he served two years in prison.",
+      "ru": "Перед слушанием он провёл ночь в местной тюрьме. После приговора он отбыл два года в тюрьме."
+    }
   },
   {
     "id": "cure-heal-treat-remedy",
@@ -14745,7 +15025,11 @@ window.LexiconComparisonData=[
     "overview": "Treat — проводить лечение; cure — избавить от болезни; heal — восстановить ткани или целостность; a remedy — средство против недомогания. Health означает «здоровье», rescue — «спасать»: это другие понятия.",
     "interchangeable": "Treat и cure могут относиться к одной болезни, но замена меняет утверждение о результате. Heal и cure иногда пересекаются в широком или переносном употреблении; выбирайте слово по объекту и результату.",
     "notInterchangeable": "Treat не гарантирует cure. Wounds обычно heal, а не cure. A remedy — существительное в приведённом примере, поэтому его нельзя просто подставить вместо глагола treat.",
-    "summary": "Treat — проводить лечение; cure — избавить от болезни; heal — восстановить ткани или целостность; a remedy — средство против недомогания. Health означает «здоровье», rescue — «спасать»: это другие понятия. Treat и cure могут относиться к одной болезни, но замена меняет утверждение о результате. Heal и cure иногда пересекаются в широком или переносном употреблении; выбирайте слово по объекту и результату. Treat не гарантирует cure. Wounds обычно heal, а не cure. A remedy — существительное в приведённом примере, поэтому его нельзя просто подставить вместо глагола treat."
+    "summary": "Treat — проводить лечение; cure — избавить от болезни; heal — восстановить ткани или целостность; a remedy — средство против недомогания. Health означает «здоровье», rescue — «спасать»: это другие понятия. Treat и cure могут относиться к одной болезни, но замена меняет утверждение о результате. Heal и cure иногда пересекаются в широком или переносном употреблении; выбирайте слово по объекту и результату. Treat не гарантирует cure. Wounds обычно heal, а не cure. A remedy — существительное в приведённом примере, поэтому его нельзя просто подставить вместо глагола treat.",
+    "passage": {
+      "en": "The doctor can treat the infection, and the right antibiotic may cure it. A home remedy can ease discomfort while the wound starts to heal.",
+      "ru": "Врач может лечить инфекцию, а подходящий антибиотик — излечить её. Домашнее средство может облегчить дискомфорт, пока рана начинает заживать."
+    }
   },
   {
     "id": "level-stage-floor",
@@ -14833,7 +15117,11 @@ window.LexiconComparisonData=[
     "overview": "Floor — этаж или пол, level — более общий уровень или ярус, stage — этап процесса либо сцена. Stage не является обычным переводом слова «этаж».",
     "interchangeable": "Floor и level иногда взаимозаменяемы при указании яруса здания: on the second floor / level. Level также подходит для уровней парковки, где деление на этажи может быть условным.",
     "notInterchangeable": "An early stage нельзя заменить на floor. A high level of skill — уровень умения, не этаж; floor не передаёт это значение. При нумерации этажей учитывайте AmE first floor.",
-    "summary": "Floor — этаж или пол, level — более общий уровень или ярус, stage — этап процесса либо сцена. Stage не является обычным переводом слова «этаж». Floor и level иногда взаимозаменяемы при указании яруса здания: on the second floor / level. Level также подходит для уровней парковки, где деление на этажи может быть условным. An early stage нельзя заменить на floor. A high level of skill — уровень умения, не этаж; floor не передаёт это значение. При нумерации этажей учитывайте AmE first floor."
+    "summary": "Floor — этаж или пол, level — более общий уровень или ярус, stage — этап процесса либо сцена. Stage не является обычным переводом слова «этаж». Floor и level иногда взаимозаменяемы при указании яруса здания: on the second floor / level. Level также подходит для уровней парковки, где деление на этажи может быть условным. An early stage нельзя заменить на floor. A high level of skill — уровень умения, не этаж; floor не передаёт это значение. При нумерации этажей учитывайте AmE first floor.",
+    "passage": {
+      "en": "At this stage of the tour, we’re on the second floor. Parking is on the lower level.",
+      "ru": "На этом этапе экскурсии мы на втором этаже. Парковка на нижнем уровне."
+    }
   },
   {
     "id": "mystery-secret-enigma",
@@ -14921,7 +15209,11 @@ window.LexiconComparisonData=[
     "overview": "Mystery — неразгаданное, secret — намеренно скрываемое, enigma — особенно труднообъяснимый человек или явление.",
     "interchangeable": "Mystery и enigma могут заменять друг друга, когда нечто непонятно; enigma обычно книжнее и сильнее подчёркивает непостижимость. A secret может быть частью mystery для тех, кому он неизвестен.",
     "notInterchangeable": "Keep a secret не заменяется на keep an enigma с тем же смыслом. Если никто не знает объяснения, mystery точнее secret: скрываемый ответ не обязательно существует.",
-    "summary": "Mystery — неразгаданное, secret — намеренно скрываемое, enigma — особенно труднообъяснимый человек или явление. Mystery и enigma могут заменять друг друга, когда нечто непонятно; enigma обычно книжнее и сильнее подчёркивает непостижимость. A secret может быть частью mystery для тех, кому он неизвестен. Keep a secret не заменяется на keep an enigma с тем же смыслом. Если никто не знает объяснения, mystery точнее secret: скрываемый ответ не обязательно существует."
+    "summary": "Mystery — неразгаданное, secret — намеренно скрываемое, enigma — особенно труднообъяснимый человек или явление. Mystery и enigma могут заменять друг друга, когда нечто непонятно; enigma обычно книжнее и сильнее подчёркивает непостижимость. A secret может быть частью mystery для тех, кому он неизвестен. Keep a secret не заменяется на keep an enigma с тем же смыслом. Если никто не знает объяснения, mystery точнее secret: скрываемый ответ не обязательно существует.",
+    "passage": {
+      "en": "The missing keys are a mystery, the code is a secret, and the person who left the note remains an enigma.",
+      "ru": "Пропавшие ключи — тайна, код — секрет, а человек, оставивший записку, остаётся загадкой."
+    }
   },
   {
     "id": "beg-pray",
@@ -14984,7 +15276,11 @@ window.LexiconComparisonData=[
     "overview": "Beg — умолять или настойчиво просить, pray — молиться либо горячо надеяться. Различаются адресат и грамматическая конструкция.",
     "interchangeable": "Оба могут передавать сильное желание, а в старом или литературном употреблении pray бывает вежливой просьбой. В современном обычном AmE это не универсальные синонимы.",
     "notInterchangeable": "I beg you to stay — просьба к человеку; I pray that you stay — молитва или горячая надежда. Прямая замена без перестройки конструкции не сохраняет обычный смысл и стиль.",
-    "summary": "Beg — умолять или настойчиво просить, pray — молиться либо горячо надеяться. Различаются адресат и грамматическая конструкция. Оба могут передавать сильное желание, а в старом или литературном употреблении pray бывает вежливой просьбой. В современном обычном AmE это не универсальные синонимы. I beg you to stay — просьба к человеку; I pray that you stay — молитва или горячая надежда. Прямая замена без перестройки конструкции не сохраняет обычный смысл и стиль."
+    "summary": "Beg — умолять или настойчиво просить, pray — молиться либо горячо надеяться. Различаются адресат и грамматическая конструкция. Оба могут передавать сильное желание, а в старом или литературном употреблении pray бывает вежливой просьбой. В современном обычном AmE это не универсальные синонимы. I beg you to stay — просьба к человеку; I pray that you stay — молитва или горячая надежда. Прямая замена без перестройки конструкции не сохраняет обычный смысл и стиль.",
+    "passage": {
+      "en": "I won’t beg him to stay, but I’ll pray that he gets home safely.",
+      "ru": "Я не буду умолять его остаться, но буду молиться, чтобы он благополучно добрался домой."
+    }
   },
   {
     "id": "support-aid-help",
@@ -15072,6 +15368,386 @@ window.LexiconComparisonData=[
     "overview": "Help — общее содействие, aid — часто более формальное, support — опора, ресурсы или одобрение. Все три могут быть и существительными, но здесь сопоставлены глагольные употребления.",
     "interchangeable": "Help и aid близки при содействии человеку или работе; aid формальнее и может требовать другой конструкции. Support и help пересекаются, когда помощь обеспечивает ресурсы или эмоциональную опору.",
     "notInterchangeable": "Support an idea означает одобрять идею, а help an idea само по себе этого не передаёт. Help me carry нельзя механически заменить на support me carry. Сочетаемость важнее общего перевода «помогать».",
-    "summary": "Help — общее содействие, aid — часто более формальное, support — опора, ресурсы или одобрение. Все три могут быть и существительными, но здесь сопоставлены глагольные употребления. Help и aid близки при содействии человеку или работе; aid формальнее и может требовать другой конструкции. Support и help пересекаются, когда помощь обеспечивает ресурсы или эмоциональную опору. Support an idea означает одобрять идею, а help an idea само по себе этого не передаёт. Help me carry нельзя механически заменить на support me carry. Сочетаемость важнее общего перевода «помогать»."
+    "summary": "Help — общее содействие, aid — часто более формальное, support — опора, ресурсы или одобрение. Все три могут быть и существительными, но здесь сопоставлены глагольные употребления. Help и aid близки при содействии человеку или работе; aid формальнее и может требовать другой конструкции. Support и help пересекаются, когда помощь обеспечивает ресурсы или эмоциональную опору. Support an idea означает одобрять идею, а help an idea само по себе этого не передаёт. Help me carry нельзя механически заменить на support me carry. Сочетаемость важнее общего перевода «помогать».",
+    "passage": {
+      "en": "Volunteers help families with meals, donations support the program, and grants aid the recovery effort.",
+      "ru": "Волонтёры помогают семьям с питанием, пожертвования поддерживают программу, а гранты содействуют восстановлению."
+    }
+  },
+  {
+    "id": "modals-obligation-possibility",
+    "theme": "grammar",
+    "sourceTitle": "Обязанность и возможность",
+    "sourceGroup": 40,
+    "title": "have to / must / may / might",
+    "columns": [
+      {
+        "word": "have to",
+        "meaning": "приходится, нужно",
+        "en": "We have to show ID.",
+        "ru": "Нам нужно предъявить удостоверение.",
+        "feature": "Часто обозначает требование обстоятельств. Изменяется: has to, had to.",
+        "tags": [],
+        "enRanges": [],
+        "ruRanges": []
+      },
+      {
+        "word": "must",
+        "meaning": "обязательно нужно, должно быть",
+        "en": "You must wear a helmet.",
+        "ru": "Вы обязательно должны носить шлем.",
+        "feature": "Сильное требование либо уверенный вывод: She must be home.",
+        "tags": [],
+        "enRanges": [],
+        "ruRanges": []
+      },
+      {
+        "word": "may",
+        "meaning": "возможно, можно",
+        "en": "It may rain tonight.",
+        "ru": "Вечером возможен дождь.",
+        "feature": "Выражает возможность или разрешение: You may leave.",
+        "tags": [],
+        "enRanges": [],
+        "ruRanges": []
+      },
+      {
+        "word": "might",
+        "meaning": "возможно, может быть",
+        "en": "We might stay home.",
+        "ru": "Возможно, мы останемся дома.",
+        "feature": "Выражает возможность, нередко более осторожно. У may и might нет фиксированной шкалы вероятности.",
+        "tags": [],
+        "enRanges": [],
+        "ruRanges": []
+      }
+    ],
+    "overview": "Have to и must выражают необходимость. May и might здесь выражают возможность.",
+    "interchangeable": "Have to и must часто близки при обязанности. May и might во многих прогнозах взаимозаменяемы с небольшим сдвигом тона.",
+    "notInterchangeable": "You must not go запрещает уходить, а you don’t have to go означает отсутствие обязанности. May для разрешения обычно не заменяют на might.",
+    "summary": "Have to и must выражают необходимость. May и might здесь выражают возможность. Have to и must часто близки при обязанности. May и might во многих прогнозах взаимозаменяемы с небольшим сдвигом тона. You must not go запрещает уходить, а you don’t have to go означает отсутствие обязанности. May для разрешения обычно не заменяют на might.",
+    "passage": {
+      "en": "We have to check the forecast. Riders must wear helmets. It may rain, so we might stay home.",
+      "ru": "Нам нужно проверить прогноз. Велосипедисты обязаны носить шлемы. Возможен дождь, поэтому мы, может быть, останемся дома."
+    }
+  },
+  {
+    "id": "used-to-habits",
+    "theme": "grammar",
+    "sourceTitle": "Привычки и привыкание",
+    "sourceGroup": null,
+    "title": "used to / be used to / get used to",
+    "columns": [
+      {
+        "word": "used to",
+        "meaning": "раньше бывало",
+        "en": "I used to take the bus.",
+        "ru": "Раньше я ездил на автобусе.",
+        "feature": "Used to + начальная форма описывает прежнее действие или состояние.",
+        "tags": [],
+        "enRanges": [],
+        "ruRanges": []
+      },
+      {
+        "word": "be used to",
+        "meaning": "быть привыкшим",
+        "en": "I’m used to biking in traffic.",
+        "ru": "Я привык ездить на велосипеде в потоке машин.",
+        "feature": "После to идёт существительное или форма на -ing. Это состояние привычности.",
+        "tags": [],
+        "enRanges": [],
+        "ruRanges": []
+      },
+      {
+        "word": "get used to",
+        "meaning": "привыкать",
+        "en": "I’m getting used to leaving early.",
+        "ru": "Я привыкаю выходить рано.",
+        "feature": "После to идёт существительное или форма на -ing. Это процесс привыкания.",
+        "tags": [],
+        "enRanges": [],
+        "ruRanges": []
+      }
+    ],
+    "overview": "Used to описывает прошлую привычку, be used to — привычное состояние, get used to — переход к нему.",
+    "interchangeable": "Формы могут описывать этапы одной ситуации.",
+    "notInterchangeable": "Used to drive и be used to driving требуют разных форм и передают разные смыслы.",
+    "summary": "Used to описывает прошлую привычку, be used to — привычное состояние, get used to — переход к нему. Формы могут описывать этапы одной ситуации. Used to drive и be used to driving требуют разных форм и передают разные смыслы.",
+    "passage": {
+      "en": "I used to drive to work. It took a month to get used to biking, but now I’m used to it.",
+      "ru": "Раньше я ездил на работу за рулём. Потребовался месяц, чтобы привыкнуть к велосипеду, но теперь я привык."
+    }
+  },
+  {
+    "id": "level-floor-story",
+    "theme": "properties",
+    "sourceTitle": "Этаж, ярус и этажность",
+    "sourceGroup": null,
+    "title": "level / floor / story",
+    "columns": [
+      {
+        "word": "level",
+        "meaning": "уровень, ярус",
+        "en": "Parking is on the lower level.",
+        "ru": "Парковка на нижнем уровне.",
+        "feature": "Подходит для уровней парковки, здания и других поверхностей разной высоты.",
+        "tags": [],
+        "enRanges": [],
+        "ruRanges": []
+      },
+      {
+        "word": "floor",
+        "meaning": "этаж, пол",
+        "en": "The office is on the third floor.",
+        "ru": "Офис на третьем этаже.",
+        "feature": "Типичный выбор для адреса внутри здания. В AmE first floor обычно на уровне входа.",
+        "tags": [],
+        "enRanges": [],
+        "ruRanges": []
+      },
+      {
+        "word": "story",
+        "meaning": "этаж",
+        "en": "The building is ten stories tall.",
+        "ru": "В здании десять этажей.",
+        "feature": "В AmE обычно для числа этажей: a ten-story building. BrE storey.",
+        "tags": [],
+        "enRanges": [],
+        "ruRanges": []
+      }
+    ],
+    "overview": "Level подчёркивает ярус, floor — этаж как место, story — этаж как часть высоты здания.",
+    "interchangeable": "Floor и level иногда взаимозаменяемы при указании яруса.",
+    "notInterchangeable": "Для номера кабинета естественно on the third floor. Для этажности удобно three stories tall.",
+    "summary": "Level подчёркивает ярус, floor — этаж как место, story — этаж как часть высоты здания. Floor и level иногда взаимозаменяемы при указании яруса. Для номера кабинета естественно on the third floor. Для этажности удобно three stories tall.",
+    "passage": {
+      "en": "The building has a glass top story. Our office is on the floor below it, and we park on the lowest level.",
+      "ru": "У здания стеклянный верхний этаж. Наш офис этажом ниже, а паркуемся мы на самом нижнем уровне."
+    }
+  },
+  {
+    "id": "at-on-in",
+    "theme": "grammar",
+    "sourceTitle": "Предлоги времени и места",
+    "sourceGroup": null,
+    "title": "at / on / in",
+    "columns": [
+      {
+        "word": "at",
+        "meaning": "в, у",
+        "en": "Meet me at the station at six.",
+        "ru": "Встретимся у станции в шесть.",
+        "feature": "Точка во времени или место как ориентир.",
+        "tags": [],
+        "enRanges": [],
+        "ruRanges": []
+      },
+      {
+        "word": "on",
+        "meaning": "на, в",
+        "en": "We leave on Monday.",
+        "ru": "Мы уезжаем в понедельник.",
+        "feature": "Поверхность, день или дата.",
+        "tags": [],
+        "enRanges": [],
+        "ruRanges": []
+      },
+      {
+        "word": "in",
+        "meaning": "в, внутри",
+        "en": "The keys are in the drawer.",
+        "ru": "Ключи в ящике.",
+        "feature": "Внутри пространства либо в пределах периода: in July.",
+        "tags": [],
+        "enRanges": [],
+        "ruRanges": []
+      }
+    ],
+    "overview": "At выделяет точку, on — поверхность или календарный день, in — пространство или период.",
+    "interchangeable": "At the station и in the station могут описывать одну встречу с разной точностью.",
+    "notInterchangeable": "At six, on Monday и in July представляют разные способы назвать время.",
+    "summary": "At выделяет точку, on — поверхность или календарный день, in — пространство или период. At the station и in the station могут описывать одну встречу с разной точностью. At six, on Monday и in July представляют разные способы назвать время.",
+    "passage": {
+      "en": "Meet me at six on Monday in the main lobby.",
+      "ru": "Встретимся в шесть в понедельник в главном вестибюле."
+    }
+  },
+  {
+    "id": "on-onto-upon",
+    "theme": "grammar",
+    "sourceTitle": "Поверхность, движение и формальные обороты",
+    "sourceGroup": null,
+    "title": "on / onto / upon",
+    "columns": [
+      {
+        "word": "on",
+        "meaning": "на",
+        "en": "The cat is on the table.",
+        "ru": "Кот на столе.",
+        "feature": "Обычно положение на поверхности. После глагола движения иногда также передаёт направление.",
+        "tags": [],
+        "enRanges": [],
+        "ruRanges": []
+      },
+      {
+        "word": "onto",
+        "meaning": "на, с движением",
+        "en": "The cat jumped onto the table.",
+        "ru": "Кот запрыгнул на стол.",
+        "feature": "Подчёркивает перемещение на поверхность.",
+        "tags": [],
+        "enRanges": [],
+        "ruRanges": []
+      },
+      {
+        "word": "upon",
+        "meaning": "на, по",
+        "en": "Call me upon arrival.",
+        "ru": "Позвони мне по прибытии.",
+        "feature": "Формальный вариант on в отдельных моделях, например upon arrival.",
+        "tags": [],
+        "enRanges": [],
+        "ruRanges": []
+      }
+    ],
+    "overview": "On обычно описывает положение, onto подчёркивает направление, upon часто встречается в формальных оборотах.",
+    "interchangeable": "Jump on и jump onto могут обозначать прыжок на поверхность, но onto яснее показывает переход. On arrival и upon arrival близки.",
+    "notInterchangeable": "The cat is onto the desk не подходит для простого указания места.",
+    "summary": "On обычно описывает положение, onto подчёркивает направление, upon часто встречается в формальных оборотах. Jump on и jump onto могут обозначать прыжок на поверхность, но onto яснее показывает переход. On arrival и upon arrival близки. The cat is onto the desk не подходит для простого указания места.",
+    "passage": {
+      "en": "The cat jumped onto the desk and sat on my notebook. Upon arrival, the owner lifted it down.",
+      "ru": "Кот запрыгнул на стол и уселся на мою тетрадь. По прибытии хозяин снял кота со стола."
+    }
+  },
+  {
+    "id": "locate-place-spot",
+    "theme": "actions",
+    "sourceTitle": "Найти, разместить, заметить",
+    "sourceGroup": null,
+    "title": "locate / place / spot",
+    "columns": [
+      {
+        "word": "locate",
+        "meaning": "найти местоположение",
+        "en": "We located the leak.",
+        "ru": "Мы нашли место утечки.",
+        "feature": "Подчёркивает установление точного места.",
+        "tags": [],
+        "enRanges": [],
+        "ruRanges": []
+      },
+      {
+        "word": "place",
+        "meaning": "поместить, поставить",
+        "en": "Place the bucket under the pipe.",
+        "ru": "Поставьте ведро под трубу.",
+        "feature": "Описывает намеренное размещение предмета.",
+        "tags": [],
+        "enRanges": [],
+        "ruRanges": []
+      },
+      {
+        "word": "spot",
+        "meaning": "заметить",
+        "en": "I spotted a crack.",
+        "ru": "Я заметил трещину.",
+        "feature": "Выделяет момент, когда что-то обнаруживают взглядом.",
+        "tags": [],
+        "enRanges": [],
+        "ruRanges": []
+      }
+    ],
+    "overview": "Spot — заметить, locate — определить где, place — поместить.",
+    "interchangeable": "Spot и locate иногда относятся к одному обнаружению, но акцент у них разный.",
+    "notInterchangeable": "Place a bucket обозначает действие с ведром, а locate a bucket — поиск его местоположения.",
+    "summary": "Spot — заметить, locate — определить где, place — поместить. Spot и locate иногда относятся к одному обнаружению, но акцент у них разный. Place a bucket обозначает действие с ведром, а locate a bucket — поиск его местоположения.",
+    "passage": {
+      "en": "If you spot a wet patch, locate the leak and place a bucket underneath.",
+      "ru": "Если заметишь мокрое пятно, найди место утечки и поставь под ним ведро."
+    }
+  },
+  {
+    "id": "ground-soil-land",
+    "theme": "properties",
+    "sourceTitle": "Земля, почва и территория",
+    "sourceGroup": null,
+    "title": "ground / soil / land",
+    "columns": [
+      {
+        "word": "ground",
+        "meaning": "земля, поверхность",
+        "en": "Put the bag on the ground.",
+        "ru": "Поставь сумку на землю.",
+        "feature": "Поверхность под ногами.",
+        "tags": [],
+        "enRanges": [],
+        "ruRanges": []
+      },
+      {
+        "word": "soil",
+        "meaning": "почва, грунт",
+        "en": "The soil is rich in nutrients.",
+        "ru": "Почва богата питательными веществами.",
+        "feature": "Материал, в котором растут растения.",
+        "tags": [],
+        "enRanges": [],
+        "ruRanges": []
+      },
+      {
+        "word": "land",
+        "meaning": "земля, участок, суша",
+        "en": "They bought some land.",
+        "ru": "Они купили участок земли.",
+        "feature": "Территория, недвижимость или суша в противопоставлении воде.",
+        "tags": [],
+        "enRanges": [],
+        "ruRanges": []
+      }
+    ],
+    "overview": "Ground — поверхность, soil — почва как материал, land — территория.",
+    "interchangeable": "Ground и soil иногда относятся к одной земле, если речь о копании, но выделяют разные свойства.",
+    "notInterchangeable": "Buy land — купить участок. Buy soil — купить грунт.",
+    "summary": "Ground — поверхность, soil — почва как материал, land — территория. Ground и soil иногда относятся к одной земле, если речь о копании, но выделяют разные свойства. Buy land — купить участок. Buy soil — купить грунт.",
+    "passage": {
+      "en": "We bought land for a garden. The ground was uneven, but the soil was good for vegetables.",
+      "ru": "Мы купили участок под огород. Земля была неровной, но почва подходила для овощей."
+    }
+  },
+  {
+    "id": "forward-ahead",
+    "theme": "actions",
+    "sourceTitle": "Движение вперёд и положение впереди",
+    "sourceGroup": null,
+    "title": "forward / ahead",
+    "columns": [
+      {
+        "word": "forward",
+        "meaning": "вперёд",
+        "en": "Move forward a step.",
+        "ru": "Сделай шаг вперёд.",
+        "feature": "Показывает направление движения или развития.",
+        "tags": [],
+        "enRanges": [],
+        "ruRanges": []
+      },
+      {
+        "word": "ahead",
+        "meaning": "впереди, вперёд",
+        "en": "There’s a bridge ahead.",
+        "ru": "Впереди мост.",
+        "feature": "Показывает положение впереди или продолжение: go ahead.",
+        "tags": [],
+        "enRanges": [],
+        "ruRanges": []
+      }
+    ],
+    "overview": "Forward выделяет направление, ahead — положение впереди или дальнейшее действие.",
+    "interchangeable": "Go forward и go ahead близки в некоторых указаниях двигаться вперёд.",
+    "notInterchangeable": "Go ahead часто означает разрешение начать. Go forward обычно звучит как указание направления или продвижения.",
+    "summary": "Forward выделяет направление, ahead — положение впереди или дальнейшее действие. Go forward и go ahead близки в некоторых указаниях двигаться вперёд. Go ahead часто означает разрешение начать. Go forward обычно звучит как указание направления или продвижения.",
+    "passage": {
+      "en": "Move forward slowly. There’s a turn ahead, so watch the road.",
+      "ru": "Двигайся медленно вперёд. Впереди поворот, так что следи за дорогой."
+    }
   }
 ];
