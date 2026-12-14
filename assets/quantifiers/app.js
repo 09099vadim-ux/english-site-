@@ -6,11 +6,75 @@ root.innerHTML='<nav class="qn-tabs" role="tablist" aria-label="Группы к�
 const grid=root.querySelector('.qn-grid');
 function markers(c,full=true){return '<div class="qn-markers">'+(full?'<span class="qn-marker qn-g-'+c.group+'">'+labels.group[c.group]+'</span>':'')+'<button type="button" class="qn-marker qn-c-'+c.count+'" data-qn-help="'+c.count+'" aria-label="Справка: '+labels.count[c.count]+'">'+labels.count[c.count]+' ⓘ</button><span class="qn-marker qn-n-'+c.number+'">'+labels.number[c.number]+'</span></div>';}
 function example(c){return '<div class="qn-example"><p lang="en">'+esc(c.example.en)+'</p><p lang="ru">'+esc(c.example.ru)+'</p></div>';}
-function render(){const q=query.toLowerCase().replace(/ё/g,'е').trim();const items=D.filter(c=>(tab==='all'||c.group===tab)&&(!group||tab!=='all'||c.group===group)&&(!count||c.count===count||(count!=='b'&&c.count==='b'))&&(!number||c.number===number||(number!=='a'&&c.number==='a'))&&!(count==='u'&&number==='p')&&!(count==='c'&&number==='s'&&c.count==='b'&&!['all','allof','any','anyof','no','some','someof','none','noneof','more'].includes(c.id))&&[c.form,c.meaning,c.feature,c.example.en,c.example.ru].join(' ').toLowerCase().replace(/ё/g,'е').includes(q));root.querySelector('[data-qn-category]').hidden=tab!=='all';root.querySelectorAll('[data-qn-tab]').forEach(b=>{const on=b.dataset.qnTab===tab;b.setAttribute('aria-selected',on);b.tabIndex=on?0:-1;});grid.setAttribute('aria-labelledby','qn-tab-'+tab);root.querySelector('.qn-status').textContent='Показано '+items.length+' из '+D.filter(c=>tab==='all'||c.group===tab).length;grid.innerHTML=items.map(c=>'<article class="qn-card" data-qn-id="'+c.id+'"><div class="qn-face"><header><h4 lang="en">'+esc(c.form)+'</h4><p>'+esc(c.meaning)+'</p></header>'+markers(c,tab==='all')+example(c)+'<button type="button" class="qn-compare" data-qn-open aria-expanded="false">⇄ Сравнение</button></div><div class="qn-overlay" hidden></div></article>').join('')||'<p class="qn-empty">Нет совпадений. Измените поиск или фильтры.</p>';}
+function nuance(card) {
+  if (card.id === 'enough') return 'Показывает, что количества хватает для цели. Подходит к исчисляемым во множественном числе и к неисчисляемым.';
+  if (card.id === 'plenty') return 'Показывает, что чего-то хватает с запасом. Подходит к исчисляемым во множественном числе и к неисчисляемым.';
+  if (card.id === 'any') return 'В вопросах и отрицаниях указывает на любое количество. В утверждениях может обозначать свободный выбор.';
+  return card.m.split(/(?<=[.!?])\s+(?=[А-ЯЁ«])/u).slice(0, 2).join(' ');
+}
+function render(){const q=query.toLowerCase().replace(/ё/g,'е').trim();const items=D.filter(c=>(tab==='all'||c.group===tab)&&(!group||tab!=='all'||c.group===group)&&(!count||c.count===count||(count!=='b'&&c.count==='b'))&&(!number||c.number===number||(number!=='a'&&c.number==='a'))&&!(count==='u'&&number==='p')&&!(count==='c'&&number==='s'&&c.count==='b'&&!['all','allof','any','anyof','no','some','someof','none','noneof','more'].includes(c.id))&&[c.form,c.meaning,c.feature,c.example.en,c.example.ru].join(' ').toLowerCase().replace(/ё/g,'е').includes(q));root.querySelector('[data-qn-category]').hidden=tab!=='all';root.querySelectorAll('[data-qn-tab]').forEach(b=>{const on=b.dataset.qnTab===tab;b.setAttribute('aria-selected',on);b.tabIndex=on?0:-1;});grid.setAttribute('aria-labelledby','qn-tab-'+tab);root.querySelector('.qn-status').textContent='Показано '+items.length+' из '+D.filter(c=>tab==='all'||c.group===tab).length;grid.innerHTML=items.map(c=>'<article class="qn-card" data-qn-id="'+c.id+'"><div class="qn-face"><header><h4 lang="en">'+esc(c.form)+'</h4><p>'+esc(c.meaning)+'</p></header>'+markers(c,tab==='all')+example(c)+'<p class="qn-nuance">'+esc(nuance(c))+'</p><button type="button" class="qn-compare" data-qn-open aria-expanded="false">⇄ Сравнение</button></div><div class="qn-overlay" hidden></div></article>').join('')||'<p class="qn-empty">Нет совпадений. Измените поиск или фильтры.</p>';}
 function helpBody(key){const h=help[key];return '<h5>'+h.title+'</h5><p>'+esc(h.text)+'</p><p lang="en">'+esc(h.en)+'</p><p lang="ru">'+esc(h.ru)+'</p>';}
 function close(card){card.querySelector('.qn-overlay').hidden=true;card.querySelector('.qn-face').hidden=false;card.querySelector('[data-qn-open]').setAttribute('aria-expanded','false');card.querySelector('[data-qn-open]').focus({preventScroll:true});delete card.dataset.qnPane;}
-function open(card,mode){const c=byId.get(card.dataset.qnId);if(!mode)mode=c.visual.length?'visual':'semantic';card.dataset.qnPane=mode;const ids=c[mode],words=ids.map(id=>byId.get(id));const notes=c.comparisonNotes.filter(n=>n.ids.length>=2&&n.ids.every(id=>ids.includes(id)));const overlay=card.querySelector('.qn-overlay');overlay.innerHTML='<header class="qn-overlay-head"><h4>'+esc(c.form)+'</h4><button type="button" data-qn-close aria-label="Закрыть сравнение">×</button></header><nav class="qn-inner-tabs" role="tablist" aria-label="Вид сравнения">'+(c.visual.length?'<button type="button" role="tab" data-qn-mode="visual" aria-selected="'+(mode==='visual')+'">Похожие по форме</button>':'')+'<button type="button" role="tab" data-qn-mode="semantic" aria-selected="'+(mode==='semantic')+'">Близкие по смыслу</button></nav><div class="qn-overlay-body"><div class="qn-comparison qn-comparison-'+words.length+'">'+words.map(w=>'<section><h5 lang="en">'+esc(w.form)+'</h5><p class="qn-reading">'+esc(w.meaning)+'</p>'+markers(w,tab==='all')+example(w)+'<p class="qn-detail-text">'+esc(w.feature)+'</p><p class="qn-structure">'+esc(w.structure)+'</p></section>').join('')+'</div><div class="qn-conclusion"><h5>В чём разница</h5>'+(notes.length?notes.map(n=>'<p>'+esc(n.text)+'</p>').join(''):'<p>'+words.map(w=>esc(w.form)+' — '+esc(w.m)).join(' ')+'</p>')+(ids.includes('alot')||ids.includes('lots')?'<p>Правильно: a lot of или lots of. Форма a lots of неверна.</p>':'')+'</div></div>';card.querySelector('.qn-face').hidden=true;card.querySelector('[data-qn-open]').setAttribute('aria-expanded','true');overlay.hidden=false;overlay.querySelector('[data-qn-close]').focus({preventScroll:true});}
-root.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const card=b.closest('.qn-card');if(b.dataset.qnTab){tab=b.dataset.qnTab;render();}else if(b.hasAttribute('data-qn-open'))open(card);else if(b.dataset.qnMode)open(card,b.dataset.qnMode);else if(b.hasAttribute('data-qn-close'))close(card);else if(b.dataset.qnHelp){const key=b.dataset.qnHelp;if(card){const overlay=card.querySelector('.qn-overlay'),back=card.dataset.qnPane;card.dataset.qnHelpBack=back||'';overlay.innerHTML='<header class="qn-overlay-head"><h4>Справка</h4><button type="button" data-qn-help-close aria-label="Закрыть справку">×</button></header><div class="qn-overlay-body">'+helpBody(key)+'</div>';card.querySelector('.qn-face').hidden=true;overlay.hidden=false;overlay.querySelector('button').focus({preventScroll:true});}else{const h=root.querySelector('.qn-global-help');h.hidden=false;h.innerHTML='<button type="button" data-qn-global-close aria-label="Закрыть справку">×</button>'+helpBody(key);h.querySelector('button').focus({preventScroll:true});}}else if(b.hasAttribute('data-qn-help-close')){const back=card.dataset.qnHelpBack;delete card.dataset.qnHelpBack;if(back)open(card,back);else close(card);}else if(b.hasAttribute('data-qn-global-close')){root.querySelector('.qn-global-help').hidden=true;root.querySelector('[data-qn-help="c"]').focus({preventScroll:true});}});
+const comparison = document.createElement('dialog');
+comparison.className = 'qn-dialog';
+comparison.setAttribute('aria-labelledby', 'qn-comparison-title');
+root.append(comparison);
+let comparisonCard;
+let comparisonMode;
+
+function open(card, mode) {
+  comparisonCard = card;
+  const c = byId.get(card.dataset.qnId);
+  comparisonMode = mode || (c.visual.length ? 'visual' : 'semantic');
+  const ids = c[comparisonMode];
+  const notes = c.comparisonNotes.filter(n => n.ids.length >= 2 && n.ids.every(id => ids.includes(id)));
+  const tabs = [['visual', 'Похожие по форме'], ['semantic', 'Близкие по смыслу']];
+  comparison.innerHTML = `
+    <header class="qn-overlay-head">
+      <h4 id="qn-comparison-title">Сравнение · ${esc(c.form)}</h4>
+      <button type="button" data-qn-dialog-close aria-label="Закрыть сравнение" autofocus>×</button>
+    </header>
+    <div class="qn-inner-tabs" role="group" aria-label="Вид сравнения">
+      ${tabs.filter(([key]) => c[key].length).map(([key, title]) =>
+        `<button type="button" data-qn-dialog-mode="${key}" aria-pressed="${key === comparisonMode}">${title}</button>`).join('')}
+    </div>
+    <div class="qn-dialog-body">
+      <div class="qn-comparison qn-comparison-${ids.length}">
+        ${ids.map(id => {
+          const word = byId.get(id);
+          return `<section><h5 lang="en">${esc(word.form)}</h5>
+            <p class="qn-reading">${esc(word.meaning)}</p>
+            ${example(word)}<p class="qn-detail-text">${esc(nuance(word))}</p></section>`;
+        }).join('')}
+      </div>
+      ${notes.length ? `<div class="qn-conclusion"><h5>В чём разница</h5><p>${esc(notes[0].text)}</p></div>` : ''}
+      ${ids.includes('alot') || ids.includes('lots') ? '<p class="qn-usage-tip">Правильные формы — a lot of и lots of.</p>' : ''}
+    </div>`;
+  if (!comparison.open) {
+    comparison.showModal();
+    card.querySelector('[data-qn-open]').setAttribute('aria-expanded', 'true');
+  } else {
+    comparison.querySelector('[aria-pressed="true"]').focus();
+  }
+}
+
+comparison.addEventListener('click', event => {
+  const button = event.target.closest('button');
+  if (button?.hasAttribute('data-qn-dialog-close')) comparison.close();
+  if (button?.dataset.qnDialogMode) open(comparisonCard, button.dataset.qnDialogMode);
+});
+comparison.addEventListener('pointerdown', event => {
+  comparison.dataset.onBackdrop = String(event.target === comparison);
+});
+comparison.addEventListener('click', event => {
+  if (event.target === comparison && comparison.dataset.onBackdrop === 'true') comparison.close();
+});
+comparison.addEventListener('close', () => {
+  const trigger = comparisonCard?.querySelector('[data-qn-open]');
+  trigger?.setAttribute('aria-expanded', 'false');
+  trigger?.focus({preventScroll: true});
+});
+root.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const card=b.closest('.qn-card');if(b.dataset.qnTab){tab=b.dataset.qnTab;render();}else if(b.hasAttribute('data-qn-open'))open(card);else if(b.dataset.qnHelp){const key=b.dataset.qnHelp;if(card){const overlay=card.querySelector('.qn-overlay');overlay.innerHTML='<header class="qn-overlay-head"><h4>Справка</h4><button type="button" data-qn-help-close aria-label="Закрыть справку">×</button></header><div class="qn-overlay-body">'+helpBody(key)+'</div>';card.querySelector('.qn-face').hidden=true;overlay.hidden=false;overlay.querySelector('button').focus({preventScroll:true});}else{const h=root.querySelector('.qn-global-help');h.hidden=false;h.innerHTML='<button type="button" data-qn-global-close aria-label="Закрыть справку">×</button>'+helpBody(key);h.querySelector('button').focus({preventScroll:true});}}else if(b.hasAttribute('data-qn-help-close')){close(card);}else if(b.hasAttribute('data-qn-global-close')){root.querySelector('.qn-global-help').hidden=true;root.querySelector('[data-qn-help="c"]').focus({preventScroll:true});}});
 root.addEventListener('input',e=>{if(e.target.matches('[data-qn-search]')){query=e.target.value;render();}});root.addEventListener('change',e=>{const f=e.target.dataset.qnFilter;if(!f)return;if(f==='count')count=e.target.value;if(f==='number')number=e.target.value;if(f==='group')group=e.target.value;render();});root.addEventListener('keydown',e=>{if(e.key==='Escape'){const card=e.target.closest('.qn-card');if(card&&!card.querySelector('.qn-overlay').hidden){e.preventDefault();const helpClose=card.querySelector('[data-qn-help-close]');if(helpClose)helpClose.click();else close(card);}else if(!root.querySelector('.qn-global-help').hidden)root.querySelector('[data-qn-global-close]').click();}if(['ArrowLeft','ArrowRight','Home','End'].includes(e.key)&&e.target.getAttribute('role')==='tab'){e.preventDefault();const bs=[...e.target.parentElement.querySelectorAll('[role="tab"]')],i=bs.indexOf(e.target),next=e.key==='Home'?0:e.key==='End'?bs.length-1:(i+(e.key==='ArrowRight'?1:-1)+bs.length)%bs.length;bs[next].click();bs[next].focus({preventScroll:true});}});
 function deep(){if(!location.hash.startsWith('#quantifiers'))return;document.querySelector('[data-tab="quantifiers"]')?.click();const id=location.hash.split('/')[1];if(['all','big','small','other'].includes(id)){tab=id;render();}root.scrollIntoView({block:'start'});}render();deep();window.addEventListener('hashchange',deep);
 }if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();})();
