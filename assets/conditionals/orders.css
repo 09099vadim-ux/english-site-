@@ -19,3 +19,15 @@
 #cns-root .cnu-overview th:nth-child(1){width:11%}#cns-root .cnu-overview th:nth-child(2){width:17%}#cns-root .cnu-overview th:nth-child(3){width:26%}#cns-root .cnu-overview th:nth-child(4){width:46%}
 #cns-root .cnu-overview .cno-switch{flex-wrap:nowrap;gap:8px}
 #cns-root .cnu-overview .cno-switch button{white-space:nowrap;font-size:12px;padding:10px 11px}
+
+#cns-root .cnu-overview :is(th,td):last-child { border-inline-start:1px solid var(--color-border,#bac7d0); text-align:center; }
+#cns-root .cnu-overview .cnu-table-example + .cnu-table-example { border-top:1px solid var(--color-border,#bac7d0); padding-top:10px; }
+#cns-root .cnu-overview :is(.cno-en,.cno-ru,.cnu-row-note) { text-align:center; width:100%; max-width:none; }
+#cns-root .cnu-overview .cnu-row-note { font-weight:400; color:var(--color-text-muted,#526174); background:transparent; }
+#cns-root .cnu-overview .cno-switch { justify-content:center; }
+#cns-root .cno-comparison-comment { text-align:center; }
+#cns-root .cno-comparison-comment p { width:100%; max-width:none; }
+#cns-root .cno-writing-choice { display:grid; justify-items:center; align-content:start; gap:6px; }
+#cns-root .cno-writing-choice .cno-switch { justify-content:center; }
+#cns-root .cnu-overview .cns-example { grid-template-columns:1fr; }
+#cns-root .cnu-overview .cns-example-number { justify-self:center; }

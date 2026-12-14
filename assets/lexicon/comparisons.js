@@ -34,45 +34,106 @@ const indexes=new Map(data.map(c=>[c.id,norm([c.title,c.sourceTitle,c.summary,..
 function matching(){const phrase=norm(query),tokens=phrase.split(/\s+/).filter(Boolean);const score=c=>norm(c.title).includes(phrase)?0:c.columns.some(w=>norm(w.meaning).includes(phrase))?1:indexes.get(c.id).includes(phrase)?2:3;return data.filter(c=>tokens.every(t=>indexes.get(c.id).includes(t))).sort((a,b)=>score(a)-score(b));}
 function marked(text,ranges){let out='',at=0;for(const [start,end] of [...ranges].sort((a,b)=>a[0]-b[0])){if(start<at||start<0||end>text.length||end<=start)continue;out+=esc(text.slice(at,start))+'<span class="lxc-highlight">'+esc(text.slice(start,end))+'</span>';at=end;}return out+esc(text.slice(at));}
 function summary(c,text=c.summary){const terms=c.columns.map((w,i)=>({text:w.word,color:colors[i][0]})).filter((w,i,all)=>all.findIndex(v=>norm(v.text)===norm(w.text))===i).sort((a,b)=>b.text.length-a.text.length);let out='',at=0;const pattern=new RegExp('(?<![A-Za-z])('+terms.map(w=>w.text.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')).join('|')+')(?![A-Za-z])','gi');for(const m of text.matchAll(pattern)){const word=terms.find(w=>norm(w.text)===norm(m[0]));out+=esc(text.slice(at,m.index))+'<span class="lxc-summary-word" style="color:'+word.color+'">'+esc(m[0])+'</span>';at=m.index+m[0].length;}return out+esc(text.slice(at));}
-function passage(base, current) {
-  if (!base.passage) return '';
-  const terms = base.columns.map((word, i) => {
-    const currentIndex = current.columns.findIndex(column => norm(column.word) === norm(word.word));
-    const literal = word.word.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
-    const variants = {
-      story: 'story|stories',
-      'be used to': "(?:be|am|is|are|was|were|’m|'m) used to"
-    };
-    return {pattern: variants[word.word] || literal, color: colors[currentIndex < 0 ? i : currentIndex][0]};
-  }).sort((a,b) => b.pattern.length - a.pattern.length);
-  const pattern = new RegExp('(?<![A-Za-z])(?:' + terms.map(term => '(' + term.pattern + ')').join('|') + ')(?![A-Za-z])', 'gi');
-  let en = '', last = 0;
-  for (const match of base.passage.en.matchAll(pattern)) {
-    const color = terms[match.slice(1).findIndex(Boolean)].color;
-    en += esc(base.passage.en.slice(last, match.index)) + '<strong style="color:'+color+'">'+esc(match[0])+'</strong>';
-    last = match.index + match[0].length;
+const sourceUnits = JSON.parse(document.getElementById('lx-data').textContent).units;
+const passageColors = [...colors.map(([ink]) => ink), '#85541c', '#376470', '#804563', '#4b6024', '#69482b'];
+const escapeRegex = value => value.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+function paint(text, terms) {
+  const valid = terms.filter(term => term.pattern).sort((a,b) => b.pattern.length-a.pattern.length);
+  if (!valid.length) return esc(text);
+  const pattern = new RegExp('(?<![\\p{L}])(?:'+valid.map(term => '('+term.pattern+')').join('|')+')(?![\\p{L}])','giu');
+  let result = '', last = 0;
+  for (const match of text.matchAll(pattern)) {
+    const term = valid[match.slice(1).findIndex(Boolean)];
+    result += esc(text.slice(last,match.index))+'<strong style="color:'+term.color+'">'+esc(match[0])+'</strong>';
+    last = match.index+match[0].length;
   }
-  en += esc(base.passage.en.slice(last));
-  return '<details class="lxc-passage"><summary>Общий текст</summary><div><p lang="en">'+en+'</p><p lang="ru">'+esc(base.passage.ru)+'</p></div></details>';
+  return result+esc(text.slice(last));
 }
-
+function russianTerms(word) {
+  if (word.ruRanges?.length) return word.ruRanges.map(([start,end]) => word.ru.slice(start,end));
+  return word.meaning.split(/[;,(/]/).map(part => part.trim()).filter(Boolean);
+}
+function russianPattern(terms) {
+  return terms.map(term => term.split(/\s+/).map(token => {
+    const stem = token.length >= 5 ? token.replace(/(?:ыми|ими|ого|ому|ая|ое|ый|ий|ить|ать|ять|еть|ей|ом|ов|ам|ую|а|я|ы|и|у|е|о)$/u,'') : token;
+    return escapeRegex(stem)+(stem.length >= 4 ? '[а-яё]*' : '');
+  }).join('\\s+')).join('|');
+}
+const russianHighlights = {
+  'group-33':['попробуй','копчёный привкус'],
+  punctuality:['точно по расписанию','как раз вовремя'],
+  demonstratives:['этот','тот'],
+  'beg-pray':['умолять','молиться'],
+  'group-37':['широкая','широкая панорама','просторного','обширные'],
+  'history-story-tale':['историей города','историю о реальном моряке','народной сказкой'],
+  'hard-solid-rigid':['твёрдая','цельной','жёсткая']
+};
+function passage(base,current) {
+  const group = sourceGroups.get(base.sourceGroup);
+  const words = [...base.columns];
+  for (const id of group?.units || []) {
+    const unit = sourceUnits[id];
+    if (unit && !words.some(word => norm(word.word) === norm(unit.w))) words.push({word:unit.w,meaning:unit.tr});
+  }
+  const terms = words.map((word,i) => {
+    const index = current.columns.findIndex(column => norm(column.word) === norm(word.word));
+    return {
+      key:norm(word.word), color: passageColors[(index < 0 ? i : index)%passageColors.length],
+      pattern: ({story:'story|stories','be used to':"(?:be|am|is|are|was|were|’m|'m) used to"})[word.word] || escapeRegex(word.word)+'(?:s|es|ed|ing)?',
+      ru:russianHighlights[base.id]?.[i] ? escapeRegex(russianHighlights[base.id][i]) : russianPattern(russianTerms(word))
+    };
+  });
+  const scene = base.sourceGroup === 37 && base.id === 'group-37'
+    ? {en:'A wide road crossed the valley. The hotel gave us a broad view of the region from a spacious lounge, and its terrace offered expansive views of the hills.',
+       ru:'Широкая дорога пересекала долину. Из просторного холла гостиницы открывалась широкая панорама края, а с террасы — обширные виды на холмы.'}
+    : base.passage;
+  const lines = [scene];
+  const covered = new Set(terms.filter(term => new RegExp('(?<![A-Za-z])(?:'+term.pattern+')(?![A-Za-z])','i').test(scene.en)).map(term=>term.key));
+  for (const id of group?.units || []) {
+    const unit = sourceUnits[id], item = group.items.find(example => example.u===id);
+    if (!unit || !item || covered.has(norm(unit.w))) continue;
+    lines.push({en:item.en,ru:item.ru,key:norm(unit.w)});
+  }
+  const render = (line,language) => {
+    const options = language==='en' ? terms : terms.map(term => ({...term,pattern:term.ru}));
+    const text = paint(line[language],options);
+    const color = terms.find(term=>term.key===line.key)?.color;
+    return '<p>'+(color && !text.includes('<strong') ? '<strong style="color:'+color+'">'+text+'</strong>' : text)+'</p>';
+  };
+  return '<button type="button" class="lxc-back" data-lxc-text>Общий текст</button>'+
+    '<section class="lxc-passage-panel" hidden aria-label="Общий текст" tabindex="-1">'+
+    '<button type="button" class="lxc-text-close" data-lxc-text-close aria-label="Закрыть общий текст">×</button>'+
+    '<div class="lxc-passage-grid"><div lang="en">'+lines.map(line=>render(line,'en')).join('')+
+    '</div><div lang="ru">'+lines.map(line=>render(line,'ru')).join('')+'</div></section>';
+}
 function pronunciation(word) {
   if (!('speechSynthesis' in window)) return '';
-  return '<button class="lxc-speak" type="button" data-lxc-speak="'+esc(word)+'" aria-label="Озвучить '+esc(word)+'" title="Озвучить">🔊</button>';
+  return [['female','Ж','женский'],['male','М','мужской']].map(([key,label,description]) =>
+    '<button class="lxc-speak" type="button" data-lxc-voice="'+key+'" data-lxc-speak="'+esc(word)+'" aria-label="Озвучить '+esc(word)+', '+description+' голос">'+label+'</button>'
+  ).join('');
 }
 
-function speak(word) {
+function speak(word, voiceType) {
   const synth = window.speechSynthesis;
+  const voices = synth.getVoices().filter(voice => /^en(?:-|_)/i.test(voice.lang));
+  const names = voiceType === 'female' ? /\bfemale\b|samantha|jenny|aria|zira|ava|emma|allison|susan|victoria/i : /\bmale\b|alex|guy|davis|david|mark|tom|fred|brian|daniel|andrew/i;
+  const matched = voices.filter(voice => names.test(voice.name));
+  const voice = matched.find(voice => /^en-US$/i.test(voice.lang)) || matched[0];
+  const status = detail.querySelector('.lxc-voice-status');
+  if (!voice) {
+    status.textContent = 'Голос этого типа недоступен в браузере или ещё загружается.';
+    return;
+  }
+  status.textContent = '';
   const utterance = new SpeechSynthesisUtterance(word);
-  utterance.lang = 'en-US';
-  const voices = synth.getVoices().filter(voice => voice.lang.toLowerCase() === 'en-us');
-  utterance.voice = voices.find(voice => /natural|premium|neural/i.test(voice.name)) || voices[0] || null;
+  utterance.lang = voice.lang;
+  utterance.voice = voice;
   synth.cancel();
   synth.speak(utterance);
 }
 
-function renderDetail(){const base=data.find(c=>c.id===selected),c=base?selectedComparison(base):null;if(!c){detail.innerHTML='<p class="lxc-empty">Совпадений нет. Измените запрос или очистите поиск.</p>';return;}
-detail.innerHTML='<button type="button" class="lxc-back" data-lxc-back>↑ К списку сравнений</button><header class="lxc-detail-header">'+sourceLink(c)+'<p class="lxc-source">'+esc(c.sourceTitle)+'</p><h4 id="lxc-title" tabindex="-1">'+esc(c.title)+'</h4></header>'+selector(base,c)+passage(base,c)+'<div class="lxc-columns" style="--lxc-columns:'+c.columns.length+'">'+c.columns.map((w,i)=>'<article class="lxc-word" style="--lxc-ink:'+colors[i][0]+';--lxc-tint:'+colors[i][1]+'"><header><h5 lang="en">'+esc(w.word)+pronunciation(w.word)+'</h5>'+'<small class="lxc-pos"'+(!w.pos?' aria-hidden="true"':'')+'>'+esc(w.pos||'')+'</small>'+'<p class="lxc-meaning">'+esc(w.meaning)+'</p></header><div class="lxc-example"><p lang="en">'+marked(w.en,w.enRanges)+'</p><p lang="ru">'+marked(w.ru,w.ruRanges)+'</p></div><section class="lxc-features"><h6>Особенности</h6>'+w.feature.split(/\s+(?=(?:Выберите|Выбирайте)(?:\s|$))/u).map(text=>'<p>'+esc(text)+'</p>').join('')+'</section><ul class="lxc-tags" aria-label="Акценты и контекст">'+w.tags.map(t=>'<li>#'+esc(t.replace(/\s+/g,'_'))+'</li>').join('')+'</ul></article>').join('')+'</div><section class="lxc-summary"><h5>Итог сравнения</h5><p>'+summary(c,c.overview)+'</p><p><b>Взаимозаменяемость.</b> '+summary(c,c.interchangeable)+'</p><p><b>Невзаимозаменяемость.</b> '+summary(c,c.notInterchangeable)+'</p></section>';
+function renderDetail(){detail.classList.remove('lxc-reading');const base=data.find(c=>c.id===selected),c=base?selectedComparison(base):null;if(!c){detail.innerHTML='<p class="lxc-empty">Совпадений нет. Измените запрос или очистите поиск.</p>';return;}
+detail.innerHTML='<button type="button" class="lxc-back" data-lxc-back>↑ К списку сравнений</button><header class="lxc-detail-header">'+sourceLink(c)+'<p class="lxc-source">'+esc(c.sourceTitle)+'</p><h4 id="lxc-title" tabindex="-1">'+esc(c.title)+'</h4></header>'+'<p class="lxc-voice-status" role="status"></p>'+selector(base,c)+passage(base,c)+'<div class="lxc-columns" style="--lxc-columns:'+c.columns.length+'">'+c.columns.map((w,i)=>'<article class="lxc-word" style="--lxc-ink:'+colors[i][0]+';--lxc-tint:'+colors[i][1]+'"><header><h5 lang="en">'+esc(w.word)+pronunciation(w.word)+'</h5>'+'<small class="lxc-pos"'+(!w.pos?' aria-hidden="true"':'')+'>'+esc(w.pos||'')+'</small>'+'<p class="lxc-meaning">'+esc(w.meaning)+'</p></header><div class="lxc-example"><p lang="en">'+marked(w.en,w.enRanges)+'</p><p lang="ru">'+marked(w.ru,w.ruRanges)+'</p></div><section class="lxc-features"><h6>Особенности</h6>'+w.feature.split(/\s+(?=(?:Выберите|Выбирайте)(?:\s|$))/u).map(text=>'<p>'+esc(text)+'</p>').join('')+'</section><ul class="lxc-tags" aria-label="Акценты и контекст">'+w.tags.map(t=>'<li>#'+esc(t.replace(/\s+/g,'_'))+'</li>').join('')+'</ul></article>').join('')+'</div><section class="lxc-summary"><h5>Итог сравнения</h5><p>'+summary(c,c.overview)+'</p><p><b>Взаимозаменяемость.</b> '+summary(c,c.interchangeable)+'</p><p><b>Невзаимозаменяемость.</b> '+summary(c,c.notInterchangeable)+'</p></section>';
 }
 function sourceLink(c){const group=sourceGroups.get(c.sourceGroup);if(!group)return '';return '<button type="button" class="lxc-source-link" data-lxc-source="'+group.n+'" style="--lxc-button-hue:'+group.hue+'" aria-label="'+esc('Открыть группу: '+group.title)+'" title="'+esc('Открыть группу: '+group.title)+'"><span aria-hidden="true">'+esc(group.icon||'↗')+'</span></button>';}
 function renderPicker(){const matches=matching(),available=themes.filter(t=>matches.some(c=>c.theme===t.id));if(layout==='theme'&&!matches.some(c=>c.theme===theme)&&available.length)theme=available[0].id;const visible=layout==='theme'?matches.filter(c=>c.theme===theme):matches;if(!visible.some(c=>c.id===selected))selected=visible[0]?.id||null;
@@ -86,7 +147,17 @@ nav.addEventListener('click',event=>{const b=event.target.closest('button');if(b
 picker.addEventListener('click',event=>{const b=event.target.closest('[data-lxc-id]');if(!b)return;selected=b.dataset.lxcId;for(const item of picker.querySelectorAll('button'))item.setAttribute('aria-pressed',String(item===b));renderDetail();updateHash();const box=detail.getBoundingClientRect();if(box.top>innerHeight-100||box.bottom<0){detail.scrollIntoView({block:'start',behavior:'smooth'});detail.querySelector('#lxc-title').focus({preventScroll:true});}});
 picker.addEventListener('keydown',event=>{if(!['ArrowLeft','ArrowRight','Home','End'].includes(event.key))return;const buttons=[...picker.querySelectorAll('button')],at=buttons.indexOf(event.target);if(at<0)return;event.preventDefault();const next=event.key==='Home'?0:event.key==='End'?buttons.length-1:(at+(event.key==='ArrowRight'?1:-1)+buttons.length)%buttons.length;buttons[next].focus();buttons[next].click();});
 panel.querySelector('#lxc-search').addEventListener('input',event=>{query=event.target.value;selected=null;renderPicker();updateHash();});
-detail.addEventListener('click',event=>{const audio=event.target.closest('[data-lxc-speak]');if(audio){speak(audio.dataset.lxcSpeak);return;}const choice=event.target.closest('[data-lxc-word]');if(choice){const base=data.find(c=>c.id===selected),keys=selectedComparison(base).columns.map(wordKey),key=choice.dataset.lxcWord,at=keys.indexOf(key),status=detail.querySelector('.lxc-selection-status');if(at>=0&&keys.length===2){status.textContent='Оставьте минимум два слова для сравнения.';return;}if(at<0&&keys.length===4){status.textContent='Можно сравнить максимум четыре слова. Сначала уберите одно из выбранных.';return;}if(at>=0)keys.splice(at,1);else keys.push(key);selections.set(base.id,keys);renderDetail();[...detail.querySelectorAll('[data-lxc-word]')].find(b=>b.dataset.lxcWord===key)?.focus({preventScroll:true});return;}const source=event.target.closest('[data-lxc-source]');if(source){const n=+source.dataset.lxcSource,modern=JSON.parse(document.getElementById('lv-modern-data').textContent),t=modern.themes.find(t=>t.groups.includes(n));root.querySelector('#lxViewCards').click();if(t)root.querySelector('[data-lv-theme="'+t.id+'"]')?.click();root.querySelector('[data-lv-group="'+n+'"]')?.click();const card=root.querySelector('#lx-cat-'+String(n).padStart(2,'0'));card?.scrollIntoView({block:'start',behavior:'smooth'});card?.querySelector('.lx-toggle')?.focus({preventScroll:true});return;}if(!event.target.closest('[data-lxc-back]'))return;picker.scrollIntoView({block:'start',behavior:'smooth'});picker.querySelector('[aria-pressed="true"]')?.focus({preventScroll:true});});
+detail.addEventListener('click',event=>{
+ const openText = event.target.closest('[data-lxc-text]');
+ const closeText = event.target.closest('[data-lxc-text-close]');
+ if (openText || closeText) {
+   const reading = detail.querySelector('.lxc-passage-panel');
+   reading.hidden = !openText;
+   detail.classList.toggle('lxc-reading',Boolean(openText));
+   if(openText) reading.focus(); else detail.querySelector('[data-lxc-text]').focus();
+   return;
+ }
+const audio=event.target.closest('[data-lxc-speak]');if(audio){speak(audio.dataset.lxcSpeak,audio.dataset.lxcVoice);return;}const choice=event.target.closest('[data-lxc-word]');if(choice){const base=data.find(c=>c.id===selected),keys=selectedComparison(base).columns.map(wordKey),key=choice.dataset.lxcWord,at=keys.indexOf(key),status=detail.querySelector('.lxc-selection-status');if(at>=0&&keys.length===2){status.textContent='Оставьте минимум два слова для сравнения.';return;}if(at<0&&keys.length===4){status.textContent='Можно сравнить максимум четыре слова. Сначала уберите одно из выбранных.';return;}if(at>=0)keys.splice(at,1);else keys.push(key);selections.set(base.id,keys);renderDetail();[...detail.querySelectorAll('[data-lxc-word]')].find(b=>b.dataset.lxcWord===key)?.focus({preventScroll:true});return;}const source=event.target.closest('[data-lxc-source]');if(source){const n=+source.dataset.lxcSource,modern=JSON.parse(document.getElementById('lv-modern-data').textContent),t=modern.themes.find(t=>t.groups.includes(n));root.querySelector('#lxViewCards').click();if(t)root.querySelector('[data-lv-theme="'+t.id+'"]')?.click();root.querySelector('[data-lv-group="'+n+'"]')?.click();const card=root.querySelector('#lx-cat-'+String(n).padStart(2,'0'));card?.scrollIntoView({block:'start',behavior:'smooth'});card?.querySelector('.lx-toggle')?.focus({preventScroll:true});return;}if(!event.target.closest('[data-lxc-back]'))return;picker.scrollIntoView({block:'start',behavior:'smooth'});picker.querySelector('[aria-pressed="true"]')?.focus({preventScroll:true});});
 panel.addEventListener('click',event=>{const view=event.target.closest('[data-lxc-layout]'),topic=event.target.closest('[data-lxc-theme]');if(view){layout=view.dataset.lxcLayout;if(layout==='theme'&&selected)theme=data.find(c=>c.id===selected).theme;renderPicker();view.focus({preventScroll:true});}else if(topic){theme=topic.dataset.lxcTheme;selected=null;renderPicker();panel.querySelector('[data-lxc-theme="'+theme+'"]').focus({preventScroll:true});}});
 panel.addEventListener('keydown',event=>{if(!['ArrowLeft','ArrowRight','Home','End'].includes(event.key))return;const b=event.target.closest('[data-lxc-layout]');if(!b)return;event.preventDefault();const buttons=[...panel.querySelectorAll('[data-lxc-layout]')],at=buttons.indexOf(b),next=event.key==='Home'?0:event.key==='End'?buttons.length-1:(at+(event.key==='ArrowRight'?1:-1)+buttons.length)%buttons.length;buttons[next].click();});
 function deepLink(){if(!location.hash.startsWith('#lexicon-comparison'))return;const id=decodeURIComponent(location.hash.split('/')[1]||'');if(data.some(c=>c.id===id)){selected=id;theme=data.find(c=>c.id===id).theme;query='';panel.querySelector('#lxc-search').value='';renderPicker();}document.querySelector('nav.tabs [data-tab="lexicon"]')?.click();activate();requestAnimationFrame(()=>{(id?detail:root).scrollIntoView({block:'start',behavior:'instant'});});}

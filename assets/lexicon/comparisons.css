@@ -160,3 +160,13 @@
 @media(max-width:600px) {
   #lxCompareView .lxc-passage > div { grid-template-columns: minmax(0,1fr); }
 }
+
+#lxCompareView .lxc-reading > :is(.lxc-columns,.lxc-summary,[data-lxc-text],.lxc-word-selector,.lxc-voice-status) { display:none; }
+#lxCompareView .lxc-passage-panel { position:relative; border:1px solid var(--color-border,#bac7d0); border-radius:12px; padding:44px 16px 16px; }
+#lxCompareView .lxc-passage-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:20px; }
+#lxCompareView .lxc-passage-grid p { width:100%; max-width:none; }
+#lxCompareView .lxc-text-close { position:absolute; top:7px; right:12px; border:1px solid var(--color-border,#bac7d0); border-radius:8px; background:var(--color-surface,#fff); min-width:34px; }
+#lxCompareView [data-lxc-text] { margin-bottom:12px; }
+#lxCompareView .lxc-voice-status:empty { display:none; }
+.lxc-group-links { justify-content:flex-end; }
+@media(max-width:600px){#lxCompareView .lxc-passage-grid{grid-template-columns:1fr}}

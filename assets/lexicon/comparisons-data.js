@@ -48,7 +48,8 @@ window.LexiconComparisonThemes=[
       "chaos",
       "belief-faith",
       "mystery-secret-enigma",
-      "beg-pray"
+      "beg-pray",
+      "history-story-tale"
     ]
   },
   {
@@ -86,7 +87,8 @@ window.LexiconComparisonThemes=[
       "entire-whole-full-all",
       "level-stage-floor",
       "level-floor-story",
-      "ground-soil-land"
+      "ground-soil-land",
+      "hard-solid-rigid"
     ]
   },
   {
@@ -15749,5 +15751,99 @@ window.LexiconComparisonData=[
       "en": "Move forward slowly. There’s a turn ahead, so watch the road.",
       "ru": "Двигайся медленно вперёд. Впереди поворот, так что следи за дорогой."
     }
+  },
+  {
+    "id": "history-story-tale",
+    "theme": "mind",
+    "sourceTitle": "История, рассказ и сказание",
+    "sourceGroup": null,
+    "title": "history / story / tale",
+    "columns": [
+      {
+        "word": "history",
+        "meaning": "история, прошлое",
+        "en": "She studies the history of the city.",
+        "ru": "Она изучает историю города.",
+        "feature": "History описывает реальные события прошлого или их изучение. A history of accidents — сведения о прошлых происшествиях.",
+        "tags": [],
+        "enRanges": [],
+        "ruRanges": []
+      },
+      {
+        "word": "story",
+        "meaning": "рассказ, история",
+        "en": "He told me a story about his first job.",
+        "ru": "Он рассказал мне историю о своей первой работе.",
+        "feature": "Story — рассказ о событиях, реальных или вымышленных. Это также обычное слово для газетного материала.",
+        "tags": [],
+        "enRanges": [],
+        "ruRanges": []
+      },
+      {
+        "word": "tale",
+        "meaning": "сказка, сказание",
+        "en": "The film is based on a folk tale.",
+        "ru": "Фильм снят по народной сказке.",
+        "feature": "Tale часто подчёркивает вымысел, легендарность или литературный тон. Реальный рассказ тоже может быть a tale, особенно если он необычен.",
+        "tags": [],
+        "enRanges": [],
+        "ruRanges": []
+      }
+    ],
+    "passage": {
+      "en": "The museum explains the city’s history. A guide tells a story about a real sailor and ends with a folk tale about a sea monster.",
+      "ru": "Музей знакомит с историей города. Гид рассказывает историю о реальном моряке и завершает народной сказкой о морском чудовище."
+    },
+    "overview": "History говорит о прошлом, story передаёт события как рассказ, tale часто придаёт рассказу литературный или легендарный оттенок.",
+    "interchangeable": "Story и tale могут назвать один и тот же рассказ. Tale звучит стилизованнее.",
+    "notInterchangeable": "Study history — изучать прошлое. Tell a story — рассказывать историю. Для сказки естественно a fairy tale.",
+    "summary": "History говорит о прошлом, story передаёт события как рассказ, tale часто придаёт рассказу литературный или легендарный оттенок. Story и tale могут назвать один и тот же рассказ. Tale звучит стилизованнее. Study history — изучать прошлое. Tell a story — рассказывать историю. Для сказки естественно a fairy tale."
+  },
+  {
+    "id": "hard-solid-rigid",
+    "theme": "properties",
+    "sourceTitle": "Твёрдость, цельность и жёсткость",
+    "sourceGroup": null,
+    "title": "hard / solid / rigid",
+    "columns": [
+      {
+        "word": "hard",
+        "meaning": "твёрдый",
+        "en": "The surface is hard to scratch.",
+        "ru": "Твёрдую поверхность трудно поцарапать.",
+        "feature": "Hard о материале означает устойчивый к вдавливанию или царапанию. Hard также значит «трудный» и не всегда описывает материал.",
+        "tags": [],
+        "enRanges": [],
+        "ruRanges": []
+      },
+      {
+        "word": "solid",
+        "meaning": "цельный, твёрдый",
+        "en": "The door is made of solid wood.",
+        "ru": "Дверь сделана из цельной древесины.",
+        "feature": "Solid может обозначать твёрдое состояние, цельную конструкцию без полостей или надёжность.",
+        "tags": [],
+        "enRanges": [],
+        "ruRanges": []
+      },
+      {
+        "word": "rigid",
+        "meaning": "жёсткий, негнущийся",
+        "en": "The rigid frame keeps its shape.",
+        "ru": "Жёсткая рама сохраняет форму.",
+        "feature": "Rigid описывает сопротивление изгибу. В переносном смысле rigid rules — негибкие правила.",
+        "tags": [],
+        "enRanges": [],
+        "ruRanges": []
+      }
+    ],
+    "passage": {
+      "en": "The bench has a hard surface, a solid wood seat, and a rigid frame that doesn’t bend.",
+      "ru": "У скамьи твёрдая поверхность, сиденье из цельной древесины и жёсткая рама, которая не гнётся."
+    },
+    "overview": "Hard относится к поверхности, solid — к состоянию или цельности, rigid — к сопротивлению изгибу.",
+    "interchangeable": "Один предмет может быть и hard, и solid, и rigid, если обладает всеми тремя свойствами.",
+    "notInterchangeable": "Губка в физическом смысле solid, хотя она не hard и легко изгибается. Rigid frame не сообщает, полая рама или цельная.",
+    "summary": "Hard относится к поверхности, solid — к состоянию или цельности, rigid — к сопротивлению изгибу. Один предмет может быть и hard, и solid, и rigid, если обладает всеми тремя свойствами. Губка в физическом смысле solid, хотя она не hard и легко изгибается. Rigid frame не сообщает, полая рама или цельная."
   }
 ];
