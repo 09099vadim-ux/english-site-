@@ -4905,8 +4905,8 @@ window.LexiconComparisonData=[
       }
     ],
     "passage": {
-      "en": "We’ll wait for the results here. I expect them by noon, but I hope they come earlier. The officials will await the final report before making an announcement.",
-      "ru": "Мы подождём результатов здесь. Я ожидаю их к полудню, но надеюсь, что они придут раньше. Представители дождутся итогового отчёта, прежде чем сделать заявление."
+      "en": "We’ll wait for the results here. I expect them by noon, but I hope they come earlier. The officials will await the final report before making an announcement. If the report arrives after lunch, we’ll move the briefing to the afternoon.",
+      "ru": "Мы подождём результатов здесь. Я ожидаю их к полудню, но надеюсь, что они придут раньше. Представители дождутся итогового отчёта, прежде чем сделать заявление. Если отчёт придёт после обеда, перенесём брифинг на вторую половину дня."
     }
   },
   {
@@ -14845,8 +14845,8 @@ window.LexiconComparisonData=[
     "notInterchangeable": "В example.com говорят dot, а в 3.5 — point. Point не заменяет period в инструкции закончить предложение точкой; period в другом контексте означает отрезок времени.",
     "summary": "Period описывает функцию знака в конце предложения, dot — круглую отметку или знак в адресе, point — десятичную точку или положение. Period и dot могут обозначать один видимый знак, если обсуждается его форма, а не стандартное чтение. В адресах и числах придерживайтесь устойчивых названий. В example.com говорят dot, а в 3.5 — point. Point не заменяет period в инструкции закончить предложение точкой; period в другом контексте означает отрезок времени.",
     "passage": {
-      "en": "In the web address, say dot. In 3.5, say point. At the end of the sentence, write a period.",
-      "ru": "В веб-адресе произнеси «точка». В числе 3,5 это десятичная точка. В конце предложения поставь точку."
+      "en": "In the web address, say dot. In 3.5, say point. At the end of the sentence, write a period. We’re dictating a web address and a number to someone who can’t see the screen.",
+      "ru": "В веб-адресе произнеси «точка». В числе 3,5 это десятичная точка. В конце предложения поставь точку. Мы диктуем адрес сайта и число человеку, который не видит экрана."
     }
   },
   {
@@ -14912,8 +14912,8 @@ window.LexiconComparisonData=[
     "notInterchangeable": "В юридическом описании не меняйте название учреждения: предварительное заключение в county jail не следует автоматически называть prison. Различие зависит от системы и конкретной юрисдикции.",
     "summary": "В американской системе jail обычно связано с местным содержанием под стражей, prison — с более длительным отбыванием наказания после приговора. В бытовой речи go to jail иногда широко означает «попасть за решётку», поэтому jail и prison могут описывать общий факт заключения. Это не делает учреждения одинаковыми. В юридическом описании не меняйте название учреждения: предварительное заключение в county jail не следует автоматически называть prison. Различие зависит от системы и конкретной юрисдикции.",
     "passage": {
-      "en": "He spent a night in jail before his hearing. After sentencing, he served two years in prison.",
-      "ru": "Перед слушанием он провёл ночь в местной тюрьме. После приговора он отбыл два года в тюрьме."
+      "en": "He spent a night in jail before his hearing. After sentencing, he served two years in prison. His lawyer visited him the morning of the hearing, when no sentence had been handed down.",
+      "ru": "Перед слушанием он провёл ночь в местной тюрьме. После приговора он отбыл два года в тюрьме. Адвокат посетил его утром в день слушания, когда приговор ещё не вынесли."
     }
   },
   {
@@ -15213,8 +15213,8 @@ window.LexiconComparisonData=[
     "notInterchangeable": "Keep a secret не заменяется на keep an enigma с тем же смыслом. Если никто не знает объяснения, mystery точнее secret: скрываемый ответ не обязательно существует.",
     "summary": "Mystery — неразгаданное, secret — намеренно скрываемое, enigma — особенно труднообъяснимый человек или явление. Mystery и enigma могут заменять друг друга, когда нечто непонятно; enigma обычно книжнее и сильнее подчёркивает непостижимость. A secret может быть частью mystery для тех, кому он неизвестен. Keep a secret не заменяется на keep an enigma с тем же смыслом. Если никто не знает объяснения, mystery точнее secret: скрываемый ответ не обязательно существует.",
     "passage": {
-      "en": "The missing keys are a mystery, the code is a secret, and the person who left the note remains an enigma.",
-      "ru": "Пропавшие ключи — тайна, код — секрет, а человек, оставивший записку, остаётся загадкой."
+      "en": "The missing keys are a mystery, the code is a secret, and the person who left the note remains an enigma. We found the note on the desk just before closing.",
+      "ru": "Пропавшие ключи — тайна, код — секрет, а человек, оставивший записку, остаётся загадкой. Мы нашли записку на столе прямо перед закрытием."
     }
   },
   {
@@ -15372,8 +15372,8 @@ window.LexiconComparisonData=[
     "notInterchangeable": "Support an idea означает одобрять идею, а help an idea само по себе этого не передаёт. Help me carry нельзя механически заменить на support me carry. Сочетаемость важнее общего перевода «помогать».",
     "summary": "Help — общее содействие, aid — часто более формальное, support — опора, ресурсы или одобрение. Все три могут быть и существительными, но здесь сопоставлены глагольные употребления. Help и aid близки при содействии человеку или работе; aid формальнее и может требовать другой конструкции. Support и help пересекаются, когда помощь обеспечивает ресурсы или эмоциональную опору. Support an idea означает одобрять идею, а help an idea само по себе этого не передаёт. Help me carry нельзя механически заменить на support me carry. Сочетаемость важнее общего перевода «помогать».",
     "passage": {
-      "en": "Volunteers help families with meals, donations support the program, and grants aid the recovery effort.",
-      "ru": "Волонтёры помогают семьям с питанием, пожертвования поддерживают программу, а гранты содействуют восстановлению."
+      "en": "Volunteers help families with meals, donations support the program, and grants aid the recovery effort. The local school lets volunteers use its kitchen on Saturdays.",
+      "ru": "Волонтёры помогают семьям с питанием, пожертвования поддерживают программу, а гранты содействуют восстановлению. По субботам местная школа разрешает волонтёрам пользоваться своей кухней."
     }
   },
   {
@@ -15476,8 +15476,8 @@ window.LexiconComparisonData=[
     "notInterchangeable": "Used to drive и be used to driving требуют разных форм и передают разные смыслы.",
     "summary": "Used to описывает прошлую привычку, be used to — привычное состояние, get used to — переход к нему. Формы могут описывать этапы одной ситуации. Used to drive и be used to driving требуют разных форм и передают разные смыслы.",
     "passage": {
-      "en": "I used to drive to work. It took a month to get used to biking, but now I’m used to it.",
-      "ru": "Раньше я ездил на работу за рулём. Потребовался месяц, чтобы привыкнуть к велосипеду, но теперь я привык."
+      "en": "I used to drive to work. It took a month to get used to biking, but now I’m used to it. The first week was the hardest, especially at the busy intersection near work.",
+      "ru": "Раньше я ездил на работу за рулём. Потребовался месяц, чтобы привыкнуть к велосипеду, но теперь я привык. Первая неделя была самой трудной, особенно на оживлённом перекрёстке возле работы."
     }
   },
   {
@@ -15523,8 +15523,8 @@ window.LexiconComparisonData=[
     "notInterchangeable": "Для номера кабинета естественно on the third floor. Для этажности удобно three stories tall.",
     "summary": "Level подчёркивает ярус, floor — этаж как место, story — этаж как часть высоты здания. Floor и level иногда взаимозаменяемы при указании яруса. Для номера кабинета естественно on the third floor. Для этажности удобно three stories tall.",
     "passage": {
-      "en": "The building has a glass top story. Our office is on the floor below it, and we park on the lowest level.",
-      "ru": "У здания стеклянный верхний этаж. Наш офис этажом ниже, а паркуемся мы на самом нижнем уровне."
+      "en": "The building has a glass top story. Our office is on the floor below it, and we park on the lowest level. From our office, we can see the roof garden, but the elevator doesn’t go all the way up.",
+      "ru": "У здания стеклянный верхний этаж. Наш офис этажом ниже, а паркуемся мы на самом нижнем уровне. Из офиса виден сад на крыше, но лифт до самого верха не доходит."
     }
   },
   {
@@ -15617,8 +15617,8 @@ window.LexiconComparisonData=[
     "notInterchangeable": "The cat is onto the desk не подходит для простого указания места.",
     "summary": "On обычно описывает положение, onto подчёркивает направление, upon часто встречается в формальных оборотах. Jump on и jump onto могут обозначать прыжок на поверхность, но onto яснее показывает переход. On arrival и upon arrival близки. The cat is onto the desk не подходит для простого указания места.",
     "passage": {
-      "en": "The cat jumped onto the desk and sat on my notebook. Upon arrival, the owner lifted it down.",
-      "ru": "Кот запрыгнул на стол и уселся на мою тетрадь. По прибытии хозяин снял кота со стола."
+      "en": "The cat jumped onto the desk and sat on my notebook. Upon arrival, the owner lifted it down. Luckily, the notebook was closed, so there were no paw prints on the pages.",
+      "ru": "Кот запрыгнул на стол и уселся на мою тетрадь. По прибытии хозяин снял кота со стола. К счастью, тетрадь была закрыта, поэтому на страницах не осталось следов лап."
     }
   },
   {
@@ -15664,8 +15664,8 @@ window.LexiconComparisonData=[
     "notInterchangeable": "Place a bucket обозначает действие с ведром, а locate a bucket — поиск его местоположения.",
     "summary": "Spot — заметить, locate — определить где, place — поместить. Spot и locate иногда относятся к одному обнаружению, но акцент у них разный. Place a bucket обозначает действие с ведром, а locate a bucket — поиск его местоположения.",
     "passage": {
-      "en": "If you spot a wet patch, locate the leak and place a bucket underneath.",
-      "ru": "Если заметишь мокрое пятно, найди место утечки и поставь под ним ведро."
+      "en": "If you spot a wet patch, locate the leak and place a bucket underneath. Check the cabinet first. Water from that pipe tends to collect under the sink.",
+      "ru": "Если заметишь мокрое пятно, найди место утечки и поставь под ним ведро. Сначала проверь шкафчик. Вода из этой трубы обычно скапливается под раковиной."
     }
   },
   {
@@ -15711,8 +15711,8 @@ window.LexiconComparisonData=[
     "notInterchangeable": "Buy land — купить участок. Buy soil — купить грунт.",
     "summary": "Ground — поверхность, soil — почва как материал, land — территория. Ground и soil иногда относятся к одной земле, если речь о копании, но выделяют разные свойства. Buy land — купить участок. Buy soil — купить грунт.",
     "passage": {
-      "en": "We bought land for a garden. The ground was uneven, but the soil was good for vegetables.",
-      "ru": "Мы купили участок под огород. Земля была неровной, но почва подходила для овощей."
+      "en": "We bought land for a garden. The ground was uneven, but the soil was good for vegetables. Before planting, we’ll flatten a path so we can get a wheelbarrow through.",
+      "ru": "Мы купили участок под огород. Земля была неровной, но почва подходила для овощей. Перед посадкой выровняем дорожку, чтобы по ней можно было провезти тачку."
     }
   },
   {
@@ -15748,8 +15748,8 @@ window.LexiconComparisonData=[
     "notInterchangeable": "Go ahead часто означает разрешение начать. Go forward обычно звучит как указание направления или продвижения.",
     "summary": "Forward выделяет направление, ahead — положение впереди или дальнейшее действие. Go forward и go ahead близки в некоторых указаниях двигаться вперёд. Go ahead часто означает разрешение начать. Go forward обычно звучит как указание направления или продвижения.",
     "passage": {
-      "en": "Move forward slowly. There’s a turn ahead, so watch the road.",
-      "ru": "Двигайся медленно вперёд. Впереди поворот, так что следи за дорогой."
+      "en": "Move forward slowly. There’s a turn ahead, so watch the road. The bend is hard to see from here because of the trees.",
+      "ru": "Двигайся медленно вперёд. Впереди поворот, так что следи за дорогой. Отсюда поворот плохо видно из-за деревьев."
     }
   },
   {
@@ -15791,8 +15791,8 @@ window.LexiconComparisonData=[
       }
     ],
     "passage": {
-      "en": "The museum explains the city’s history. A guide tells a story about a real sailor and ends with a folk tale about a sea monster.",
-      "ru": "Музей знакомит с историей города. Гид рассказывает историю о реальном моряке и завершает народной сказкой о морском чудовище."
+      "en": "The museum explains the city’s history. A guide tells a story about a real sailor and ends with a folk tale about a sea monster. Our guide says the ship’s log survived, but the monster only appears in later versions of the legend.",
+      "ru": "Музей знакомит с историей города. Гид рассказывает историю о реальном моряке и завершает народной сказкой о морском чудовище. Гид говорит, что судовой журнал сохранился, а чудовище появилось лишь в более поздних версиях легенды."
     },
     "overview": "History говорит о прошлом, story передаёт события как рассказ, tale часто придаёт рассказу литературный или легендарный оттенок.",
     "interchangeable": "Story и tale могут назвать один и тот же рассказ. Tale звучит стилизованнее.",
@@ -15838,8 +15838,8 @@ window.LexiconComparisonData=[
       }
     ],
     "passage": {
-      "en": "The bench has a hard surface, a solid wood seat, and a rigid frame that doesn’t bend.",
-      "ru": "У скамьи твёрдая поверхность, сиденье из цельной древесины и жёсткая рама, которая не гнётся."
+      "en": "The bench has a hard surface, a solid wood seat, and a rigid frame that doesn’t bend. The seat can still get scratched, but the legs don’t wobble when two people sit down.",
+      "ru": "У скамьи твёрдая поверхность, сиденье из цельной древесины и жёсткая рама, которая не гнётся. На сиденье всё равно могут остаться царапины, зато ножки не шатаются, когда садятся двое."
     },
     "overview": "Hard относится к поверхности, solid — к состоянию или цельности, rigid — к сопротивлению изгибу.",
     "interchangeable": "Один предмет может быть и hard, и solid, и rigid, если обладает всеми тремя свойствами.",

@@ -20,3 +20,26 @@ section.section[data-section="markers"]{width:min(140%,calc(100vw - 32px));max-w
 .im-dialog .im-inner-tabs button { font-size: 13px; }
 .im-dialog .im-peers { grid-template-columns: repeat(auto-fit, minmax(min(210px,100%),1fr)); }
 .im-dialog .im-peers > section:last-child:nth-child(odd) { grid-column: auto; }
+
+.im-face > header { display:block; min-height:66px; text-align:center; }
+.im-app .im-face > header h4 { max-width:none; margin:0 auto 5px; font-size:clamp(20px,1.9vw,28px); }
+.im-app .im-face > header p { max-width:none; text-align:center; margin:0 auto; font-size:clamp(16px,1.45vw,22px); }
+.im-app :is(.im-current,.im-peers>section,.im-dynamic-word) h5 { color:hsl(var(--im-hue,210) 40% 34%); }
+.im-app .im-current { background:var(--im-tint,#edf4f9); }
+.im-app :is(.im-current,.im-dynamic-word) :is(.im-example,.im-nuance) { text-align:center; }
+.im-app :is(.im-current,.im-dynamic-word) :is(.im-markers,.im-positions) { justify-content:center; }
+.im-app .im-example p { text-align:inherit; }
+.im-dialog .im-peers { grid-template-columns:repeat(2,minmax(0,1fr)); }
+.im-dialog .im-peers > section:last-child:nth-child(odd) { grid-column:auto; }
+.im-dialog .im-peers h5 { font-size:clamp(18px,2.4vw,27px); }
+.im-app .im-inner-tabs [aria-selected=true] { border-color:#245a70; background:#d6e8f1; font-weight:700; box-shadow:inset 0 -3px #245a70; }
+.im-app .im-word-link { border:0; background:transparent; color:inherit; padding:0; font:inherit; text-decoration:none; }
+.im-app .im-word-link:hover { color:#245a70; }
+.im-app .im-speak { border:1px solid #c5d3d9; background:transparent; border-radius:6px; padding:2px 4px; font-size:.55em; margin-inline-start:5px; vertical-align:middle; }
+.im-app > .im-search { display:grid; gap:5px; font-size:13px; max-width:640px; margin:14px auto; }
+.im-app > .im-search input { padding:10px 14px; border:1px solid #bacbd4; border-radius:8px; background:var(--color-surface,#fff); }
+.im-toolbar select { min-height:45px; font-size:14px; }
+.im-toolbar select[data-im-filter=level] { background:#e9f1fb; }
+.im-toolbar select[data-im-filter=register] { background:#f7ecdf; }
+.im-toolbar select[data-im-filter=func] { background:#eaf4ed; }
+@media(max-width:480px){.im-dialog .im-peers{gap:5px}.im-dialog .im-peers>section{padding:5px}}

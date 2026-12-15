@@ -52,3 +52,10 @@
 @media(max-width:1100px){.adc-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:850px){.adc-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:510px){.adc-grid{grid-template-columns:1fr}}
+
+#adverb-catalog > .adc-search { display:grid; gap:5px; max-width:640px; margin:12px auto; font-size:.9rem; }
+#adverb-catalog > .adc-search input { min-width:0; padding:10px 13px; border:1px solid var(--color-border,#bacbd4); border-radius:8px; background:var(--color-surface,#fff); }
+#adverb-catalog .adc-filters { justify-content:center; }
+#adverb-catalog .adc-filters select { min-height:42px; font-size:.88rem; background:color-mix(in srgb,hsl(var(--adc-marker,210) 50% 86%) 32%,var(--color-surface,#fff)); }
+#adverb-catalog .adc-position { margin:0 0 12px; font-size:.8rem; }
+#adverb-catalog .adc-example mark { background:transparent; color:hsl(var(--adc-hue) 50% 35%); font-weight:700; }

@@ -94,18 +94,15 @@ function passage(base,current) {
     if (!unit || !item || covered.has(norm(unit.w))) continue;
     lines.push({en:item.en,ru:item.ru,key:norm(unit.w)});
   }
-  const render = (line,language) => {
+  const render = (line, language) => {
     const options = language==='en' ? terms : terms.map(term => ({...term,pattern:term.ru}));
-    const text = paint(line[language],options);
-    const color = terms.find(term=>term.key===line.key)?.color;
-    return '<p>'+(color && !text.includes('<strong') ? '<strong style="color:'+color+'">'+text+'</strong>' : text)+'</p>';
+    return '<p lang="'+language+'">'+paint(line[language],options)+'</p>';
   };
-  return '<button type="button" class="lxc-back" data-lxc-text>Общий текст</button>'+
-    '<section class="lxc-passage-panel" hidden aria-label="Общий текст" tabindex="-1">'+
-    '<button type="button" class="lxc-text-close" data-lxc-text-close aria-label="Закрыть общий текст">×</button>'+
-    '<div class="lxc-passage-grid"><div lang="en">'+lines.map(line=>render(line,'en')).join('')+
-    '</div><div lang="ru">'+lines.map(line=>render(line,'ru')).join('')+'</div></section>';
+  return '<section class="lxc-passage-panel" hidden aria-label="Общий текст" tabindex="-1">'+
+    '<div class="lxc-passage-grid">'+lines.map(line=>'<div class="lxc-passage-pair">'+render(line,'en')+render(line,'ru')+'</div>').join('')+
+    '</div></section>';
 }
+
 function pronunciation(word) {
   if (!('speechSynthesis' in window)) return '';
   return [['female','Ж','женский'],['male','М','мужской']].map(([key,label,description]) =>
@@ -118,7 +115,13 @@ function speak(word, voiceType) {
   const voices = synth.getVoices().filter(voice => /^en(?:-|_)/i.test(voice.lang));
   const names = voiceType === 'female' ? /\bfemale\b|samantha|jenny|aria|zira|ava|emma|allison|susan|victoria/i : /\bmale\b|alex|guy|davis|david|mark|tom|fred|brian|daniel|andrew/i;
   const matched = voices.filter(voice => names.test(voice.name));
-  const voice = matched.find(voice => /^en-US$/i.test(voice.lang)) || matched[0];
+  const ranked = matched.map(voice => ({
+    voice,
+    score: (/^en-US$/i.test(voice.lang)?10:0) +
+      (/natural|neural|premium|enhanced/i.test(voice.name)?20:0) +
+      ((voiceType==='female'?/jenny|aria|ava|emma/i:/guy|andrew|davis|brian/i).test(voice.name)?4:0)
+  })).sort((a,b)=>b.score-a.score);
+  const voice = ranked[0]?.voice;
   const status = detail.querySelector('.lxc-voice-status');
   if (!voice) {
     status.textContent = 'Голос этого типа недоступен в браузере или ещё загружается.';
@@ -127,13 +130,14 @@ function speak(word, voiceType) {
   status.textContent = '';
   const utterance = new SpeechSynthesisUtterance(word);
   utterance.lang = voice.lang;
+  utterance.rate = 0.94;
   utterance.voice = voice;
   synth.cancel();
   synth.speak(utterance);
 }
 
 function renderDetail(){detail.classList.remove('lxc-reading');const base=data.find(c=>c.id===selected),c=base?selectedComparison(base):null;if(!c){detail.innerHTML='<p class="lxc-empty">Совпадений нет. Измените запрос или очистите поиск.</p>';return;}
-detail.innerHTML='<button type="button" class="lxc-back" data-lxc-back>↑ К списку сравнений</button><header class="lxc-detail-header">'+sourceLink(c)+'<p class="lxc-source">'+esc(c.sourceTitle)+'</p><h4 id="lxc-title" tabindex="-1">'+esc(c.title)+'</h4></header>'+'<p class="lxc-voice-status" role="status"></p>'+selector(base,c)+passage(base,c)+'<div class="lxc-columns" style="--lxc-columns:'+c.columns.length+'">'+c.columns.map((w,i)=>'<article class="lxc-word" style="--lxc-ink:'+colors[i][0]+';--lxc-tint:'+colors[i][1]+'"><header><h5 lang="en">'+esc(w.word)+pronunciation(w.word)+'</h5>'+'<small class="lxc-pos"'+(!w.pos?' aria-hidden="true"':'')+'>'+esc(w.pos||'')+'</small>'+'<p class="lxc-meaning">'+esc(w.meaning)+'</p></header><div class="lxc-example"><p lang="en">'+marked(w.en,w.enRanges)+'</p><p lang="ru">'+marked(w.ru,w.ruRanges)+'</p></div><section class="lxc-features"><h6>Особенности</h6>'+w.feature.split(/\s+(?=(?:Выберите|Выбирайте)(?:\s|$))/u).map(text=>'<p>'+esc(text)+'</p>').join('')+'</section><ul class="lxc-tags" aria-label="Акценты и контекст">'+w.tags.map(t=>'<li>#'+esc(t.replace(/\s+/g,'_'))+'</li>').join('')+'</ul></article>').join('')+'</div><section class="lxc-summary"><h5>Итог сравнения</h5><p>'+summary(c,c.overview)+'</p><p><b>Взаимозаменяемость.</b> '+summary(c,c.interchangeable)+'</p><p><b>Невзаимозаменяемость.</b> '+summary(c,c.notInterchangeable)+'</p></section>';
+detail.innerHTML='<button type="button" class="lxc-back" data-lxc-back>↑ К списку сравнений</button><header class="lxc-detail-header">'+sourceLink(c)+'<p class="lxc-source">'+esc(c.sourceTitle)+'</p><h4 id="lxc-title" tabindex="-1">'+esc(c.title)+'</h4><div class="lxc-text-actions"><button type="button" data-lxc-text>Общий текст</button><button type="button" data-lxc-text-close hidden aria-label="Закрыть общий текст">×</button></div></header>'+'<p class="lxc-voice-status" role="status"></p>'+selector(base,c)+passage(base,c)+'<div class="lxc-columns" style="--lxc-columns:'+c.columns.length+'">'+c.columns.map((w,i)=>'<article class="lxc-word" style="--lxc-ink:'+colors[i][0]+';--lxc-tint:'+colors[i][1]+'"><header><h5 lang="en">'+esc(w.word)+pronunciation(w.word)+'</h5>'+'<small class="lxc-pos"'+(!w.pos?' aria-hidden="true"':'')+'>'+esc(w.pos||'')+'</small>'+'<p class="lxc-meaning">'+esc(w.meaning)+'</p></header><div class="lxc-example"><p lang="en">'+marked(w.en,w.enRanges)+'</p><p lang="ru">'+marked(w.ru,w.ruRanges)+'</p></div><section class="lxc-features"><h6>Особенности</h6>'+w.feature.split(/\s+(?=(?:Выберите|Выбирайте)(?:\s|$))/u).map(text=>'<p>'+esc(text)+'</p>').join('')+'</section><ul class="lxc-tags" aria-label="Акценты и контекст">'+w.tags.map(t=>'<li>#'+esc(t.replace(/\s+/g,'_'))+'</li>').join('')+'</ul></article>').join('')+'</div><section class="lxc-summary"><h5>Итог сравнения</h5><p>'+summary(c,c.overview)+'</p><p><b>Взаимозаменяемость.</b> '+summary(c,c.interchangeable)+'</p><p><b>Невзаимозаменяемость.</b> '+summary(c,c.notInterchangeable)+'</p></section>';
 }
 function sourceLink(c){const group=sourceGroups.get(c.sourceGroup);if(!group)return '';return '<button type="button" class="lxc-source-link" data-lxc-source="'+group.n+'" style="--lxc-button-hue:'+group.hue+'" aria-label="'+esc('Открыть группу: '+group.title)+'" title="'+esc('Открыть группу: '+group.title)+'"><span aria-hidden="true">'+esc(group.icon||'↗')+'</span></button>';}
 function renderPicker(){const matches=matching(),available=themes.filter(t=>matches.some(c=>c.theme===t.id));if(layout==='theme'&&!matches.some(c=>c.theme===theme)&&available.length)theme=available[0].id;const visible=layout==='theme'?matches.filter(c=>c.theme===theme):matches;if(!visible.some(c=>c.id===selected))selected=visible[0]?.id||null;
@@ -153,6 +157,8 @@ detail.addEventListener('click',event=>{
  if (openText || closeText) {
    const reading = detail.querySelector('.lxc-passage-panel');
    reading.hidden = !openText;
+   detail.querySelector('[data-lxc-text]').hidden = Boolean(openText);
+   detail.querySelector('[data-lxc-text-close]').hidden = !openText;
    detail.classList.toggle('lxc-reading',Boolean(openText));
    if(openText) reading.focus(); else detail.querySelector('[data-lxc-text]').focus();
    return;

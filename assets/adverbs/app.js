@@ -51,11 +51,11 @@
   app.innerHTML = tabs('group', [['all','Общий список · '+records.length], ...data.groups.map(g=>
     [g.id,g.label+' · '+records.filter(card=>card.group===g.id).length])], 'all', 'Группы наречий')+
     '<div class="adc-mode" hidden>'+tabs('mode',Object.entries(views),'list','Вид тематической группы')+'</div>'+
-    '<div class="adc-filters"><label class="adc-search">Поиск<input type="search" placeholder="Наречие, перевод или пример"></label>'+
+    '<label class="adc-search">Поиск<input type="search" placeholder="Наречие, перевод или пример"></label><div class="adc-filters">'+
     Object.entries(dimensions).map(([key,f])=>dropdown(key,f.label,Object.entries(f.values))).join('')+
     dropdown('groupFilter','Тематическая группа',data.groups.map(g=>[g.id,g.label]))+
     '<button type="button" data-adv-reset>Сбросить</button></div>'+
-    '<p class="adc-guide">Уровень CEFR приблизительный. Позиции относятся к показанному значению наречия.</p>'+
+
     '<p class="adc-count" role="status"></p><div class="adc-content"></div>'+
     '<dialog class="adc-dialog" aria-labelledby="adc-dialog-title"></dialog>';
   const main = app.querySelector('.adc-content');
@@ -69,14 +69,34 @@
     });
   }
 
+  function markerHue(key,value) {
+    const index = Math.max(0,Object.keys(dimensions[key].values).indexOf(value));
+    return {level:210,formation:121,register:31,position:172,target:300}[key]+index*12;
+  }
+
+  function colorFilters() {
+    for(const select of app.querySelectorAll('select[data-adv-filter]')){
+      const key=select.dataset.advFilter;
+      const hue=value=>key==='groupFilter'?(groups.get(value)?.hue||210):markerHue(key,value);
+      select.style.setProperty('--adc-marker',hue(select.value));
+      for(const option of select.options)option.style.backgroundColor='hsl('+hue(option.value)+' 35% 93%)';
+    }
+  }
+
   function markers(card) {
     if (card.adjective) return '<div class="adc-markers"><span class="adc-badge">Прилагательное</span></div>';
     return '<div class="adc-markers">'+Object.entries(dimensions).map(([key,dimension])=>{
       const text = key==='position'?card.positionLabel:dimension.values[card[key]];
-      const index = Object.keys(dimension.values).indexOf(card[key]);
-      const hue = {level:210,formation:121,register:31,position:172,target:300}[key]+index*12;
+      const hue = markerHue(key,card[key]);
       return '<span class="adc-badge" title="'+dimension.label+'" style="--adc-marker:'+hue+'">'+esc(text)+'</span>';
     }).join('')+'</div>';
+  }
+
+  function markedExample(card) {
+    const index = card.en.toLowerCase().indexOf(card.word.toLowerCase());
+    if (index < 0) return esc(card.en);
+    const end = index+card.word.length;
+    return esc(card.en.slice(0,index))+'<mark>'+esc(card.en.slice(index,end))+'</mark>'+esc(card.en.slice(end));
   }
 
   function face(card, comparison = false) {
@@ -84,8 +104,8 @@
     const icon = group?.icon || '◇';
     return '<article class="adc-card" style="--adc-hue:'+(group?.hue||210)+'"><header>'+
       '<h4 lang="en">'+esc(card.word)+'</h4><p lang="ru">'+esc(card.meaning)+'</p></header>'+
-      '<div class="adc-example"><p lang="en">'+esc(card.en)+'</p><p lang="ru">'+esc(card.ru)+'</p></div>'+
-      markers(card)+
+      '<div class="adc-example"><p lang="en">'+markedExample(card)+'</p><p lang="ru">'+esc(card.ru)+'</p></div>'+
+      markers(card)+'<p class="adc-position"><b>Расположение</b> · '+esc(card.positionLabel || 'В примере')+'</p>'+
       (comparison?'<p class="adc-note">'+esc(card.note)+'</p>':
         '<footer><button type="button" data-adv-open="'+card.id+'">Сравнение и тонкости</button>'+
         '<span class="adc-icon" aria-hidden="true">'+icon+'</span></footer>')+'</article>';
@@ -100,12 +120,13 @@
   }
 
   function render() {
+    colorFilters();
     updateTabs('group',state.group);
     updateTabs('mode',state.mode);
     app.querySelector('.adc-mode').hidden = state.group==='all';
     app.querySelector('[data-adv-group-filter]').hidden = state.group!=='all';
     const items = records.filter(matches);
-    app.querySelector('.adc-count').textContent = 'Найдено '+items.length+' из '+records.length;
+    app.querySelector('.adc-count').textContent = 'Найдено: '+items.length+' из '+records.length;
     if (state.group==='all'||state.mode==='list') {
       main.innerHTML = items.length?'<div class="adc-grid">'+items.map(card=>face(card)).join('')+'</div>':
         '<p>По этим фильтрам ничего не найдено.</p>';
