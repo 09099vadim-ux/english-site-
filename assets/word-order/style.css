@@ -1,0 +1,24 @@
+.wox { --wox-border:var(--color-border,#bac7d0); --wox-surface:var(--color-surface,#fff); }
+.wox-tabs { display:flex; flex-wrap:wrap; justify-content:center; gap:7px; margin:18px 0; scroll-margin-top:85px; }
+.wox button {
+  font:inherit; font-size:.86rem; padding:7px 11px; border:1px solid var(--wox-border);
+  border-radius:8px; background:var(--wox-surface); color:inherit; cursor:pointer;
+}
+.wox button:focus-visible { outline:3px solid #347ba4; outline-offset:3px; }
+.wox button:is([aria-selected=true],[aria-pressed=true]) {
+  background:color-mix(in srgb,#6ca7bd 20%,var(--wox-surface)); border-color:#4a7990;
+}
+.wox :is(.wox-lesson,.wox-answer) { padding:clamp(12px,2vw,24px); border:1px solid var(--wox-border); border-radius:12px; }
+.wox :is(.wox-lesson,.wox-answer)>h4 { text-align:center; font:400 1.65rem "Times New Roman",serif; }
+.wox-formula { text-align:center; margin:10px 0 16px; }
+.wox .wox-formula p,.wox .wox-example p,.wox .wox-lesson>p,.wox .wox-answer>p { max-width:none; width:100%; margin:5px 0; }
+.wox-examples,.wox-contexts { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px; }
+.wox-example,.wox-contexts>section { min-width:0; border:1px solid var(--wox-border); padding:9px 12px; border-radius:8px; overflow-wrap:anywhere; }
+.wox-example [lang=ru] { color:var(--color-text-muted,#526174); }
+.wox-contexts h4 { margin:2px 0 10px; }
+.wox-contexts button { display:flex; align-items:center; gap:8px; width:100%; text-align:left; margin:5px 0; }
+.wox-dot { border:1px solid #52828e; border-radius:50%; flex:0 0 11px; height:11px; }
+[aria-pressed=true]>.wox-dot { background:#327182; }
+.wox-answer,.wox-corrections { margin-top:14px; }
+.wox h5 { margin:14px 0 6px; }
+@media(max-width:540px){.wox-examples,.wox-contexts{grid-template-columns:1fr}}

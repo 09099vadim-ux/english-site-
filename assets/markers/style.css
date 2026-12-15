@@ -43,3 +43,16 @@ section.section[data-section="markers"]{width:min(140%,calc(100vw - 32px));max-w
 .im-toolbar select[data-im-filter=register] { background:#f7ecdf; }
 .im-toolbar select[data-im-filter=func] { background:#eaf4ed; }
 @media(max-width:480px){.im-dialog .im-peers{gap:5px}.im-dialog .im-peers>section{padding:5px}}
+
+.im-app .im-face .im-markers { justify-content:center; }
+.im-app .im-spoken-word { position:relative; display:inline-block; max-width:calc(100% - 58px); }
+.im-app .im-spoken-word .im-speak {
+  position:absolute; top:50%; left:100%; transform:translateY(-50%);
+  margin-inline-start:5px; width:24px;
+}
+.im-dialog { width:min(1400px,calc(100vw - 28px)); max-height:92vh; }
+.im-app .im-dialog .im-overlay-head h4 { font-size:clamp(25px,2.4vw,36px); }
+.im-app .im-dialog .im-inner-tabs button { font-size:clamp(13px,1.3vw,17px); padding:8px 12px; }
+.im-app .im-dialog .im-overlay-body p { font-size:clamp(14px,1.35vw,19px); }
+.im-app .im-dialog .im-overlay-body h5 { font-size:clamp(20px,2vw,30px); }
+.im-app .im-dialog .im-badge,.im-app .im-dialog .im-positions { font-size:clamp(10px,1vw,14px); }

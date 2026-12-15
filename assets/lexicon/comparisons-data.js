@@ -4905,8 +4905,8 @@ window.LexiconComparisonData=[
       }
     ],
     "passage": {
-      "en": "We’ll wait for the results here. I expect them by noon, but I hope they come earlier. The officials will await the final report before making an announcement. If the report arrives after lunch, we’ll move the briefing to the afternoon.",
-      "ru": "Мы подождём результатов здесь. Я ожидаю их к полудню, но надеюсь, что они придут раньше. Представители дождутся итогового отчёта, прежде чем сделать заявление. Если отчёт придёт после обеда, перенесём брифинг на вторую половину дня."
+      "en": "We’ll wait for the results here. I expect them by noon, but I hope they come earlier. The officials will await the final report before making an announcement. If the report arrives after lunch, we’ll move the briefing to the afternoon. If the report arrives after lunch, we can move the briefing to three.",
+      "ru": "Мы подождём результатов здесь. Я ожидаю их к полудню, но надеюсь, что они придут раньше. Представители дождутся итогового отчёта, прежде чем сделать заявление. Если отчёт придёт после обеда, перенесём брифинг на вторую половину дня. Если отчёт придёт после обеда, перенесём брифинг на три."
     }
   },
   {
@@ -14845,8 +14845,8 @@ window.LexiconComparisonData=[
     "notInterchangeable": "В example.com говорят dot, а в 3.5 — point. Point не заменяет period в инструкции закончить предложение точкой; period в другом контексте означает отрезок времени.",
     "summary": "Period описывает функцию знака в конце предложения, dot — круглую отметку или знак в адресе, point — десятичную точку или положение. Period и dot могут обозначать один видимый знак, если обсуждается его форма, а не стандартное чтение. В адресах и числах придерживайтесь устойчивых названий. В example.com говорят dot, а в 3.5 — point. Point не заменяет period в инструкции закончить предложение точкой; period в другом контексте означает отрезок времени.",
     "passage": {
-      "en": "In the web address, say dot. In 3.5, say point. At the end of the sentence, write a period. We’re dictating a web address and a number to someone who can’t see the screen.",
-      "ru": "В веб-адресе произнеси «точка». В числе 3,5 это десятичная точка. В конце предложения поставь точку. Мы диктуем адрес сайта и число человеку, который не видит экрана."
+      "en": "In the web address, say dot. In 3.5, say point. At the end of the sentence, write a period. We’re dictating a web address and a number to someone who can’t see the screen. I’m reading out a web address and a measurement over the phone, so she can’t see either one.",
+      "ru": "В веб-адресе произнеси «точка». В числе 3,5 это десятичная точка. В конце предложения поставь точку. Мы диктуем адрес сайта и число человеку, который не видит экрана. Я диктую адрес сайта и показание прибора по телефону, поэтому собеседница не видит ни того ни другого."
     }
   },
   {
@@ -15791,8 +15791,8 @@ window.LexiconComparisonData=[
       }
     ],
     "passage": {
-      "en": "The museum explains the city’s history. A guide tells a story about a real sailor and ends with a folk tale about a sea monster. Our guide says the ship’s log survived, but the monster only appears in later versions of the legend.",
-      "ru": "Музей знакомит с историей города. Гид рассказывает историю о реальном моряке и завершает народной сказкой о морском чудовище. Гид говорит, что судовой журнал сохранился, а чудовище появилось лишь в более поздних версиях легенды."
+      "en": "The museum explains the city’s history. A guide tells a story about a real sailor and ends with a folk tale about a sea monster. Our guide says the ship’s log survived, but the monster only appears in later versions of the legend. The guide shows us a page from the sailor’s log. The monster appears only in later retellings.",
+      "ru": "Музей знакомит с историей города. Гид рассказывает историю о реальном моряке и завершает народной сказкой о морском чудовище. Гид говорит, что судовой журнал сохранился, а чудовище появилось лишь в более поздних версиях легенды. Гид показывает страницу из судового журнала. Чудовище появляется только в поздних пересказах."
     },
     "overview": "History говорит о прошлом, story передаёт события как рассказ, tale часто придаёт рассказу литературный или легендарный оттенок.",
     "interchangeable": "Story и tale могут назвать один и тот же рассказ. Tale звучит стилизованнее.",
