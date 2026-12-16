@@ -3,12 +3,12 @@
   const root = document.getElementById('pwRoot');
   const catalog = window.SimilarCatalog;
   if (!root || !catalog) return;
-  const {words, escape:esc, example, brief} = catalog;
+  const {words, escape:esc, example, brief, style, heading, senses} = catalog;
   function comparePane(group,pane) {
     const list=words.filter(word=>word.series===group);
     const chosen=new Set();
     pane.innerHTML='<div class="pwr-choices" role="group" aria-label="Слова для сравнения">'+list.map(word=>
-      '<button type="button" class="pw-btn" data-pwr-choice="'+esc(word.id)+'" aria-pressed="false">'+esc(word.word)+'</button>').join('')+
+      '<button style="'+style(word.id)+'" type="button" class="pw-btn" data-pwr-choice="'+esc(word.id)+'" aria-pressed="false">'+esc(word.word)+'</button>').join('')+
       '</div><p role="status">Выберите от двух до четырёх слов.</p><div class="pwr-results"></div>';
     pane.addEventListener('click',event=>{
       const b=event.target.closest('[data-pwr-choice]');
@@ -20,9 +20,9 @@
       status.textContent=chosen.size<2?'Выберите от двух до четырёх слов.':'Выбрано '+chosen.size+' из 4';
       const entries=list.filter(word=>chosen.has(word.id));
       pane.querySelector('.pwr-results').innerHTML=entries.length<2?'':'<div class="pwr-result-grid" style="--pwr-cols:'+entries.length+'">'+entries.map(word=>
-        '<article><h5>'+esc(word.word)+'</h5><p>'+esc(word.shortMeaning)+'</p>'+example(word.id,word.cardExample.en,word.cardExample.ru)+
+        '<article style="'+style(word.id)+'"><header class="pwr-word-head">'+heading(word)+'</header><ol class="pwr-comparison-senses">'+senses(word).map(sense=>{ const sample=sense.examples[0]; return '<li><strong>'+esc(sense.title)+'</strong>'+(sample?example(word.id,sample.en,sample.ru):'')+'</li>'; }).join('')+'</ol>'+
         (word.nuances?.[0]?.text?'<p>'+esc(brief(word.nuances[0].text,1))+'</p>':'')+'</article>').join('')+
-        '</div><p><strong>Краткий ориентир.</strong> '+entries.map(word=>esc(word.word)+' — '+esc(word.shortMeaning)).join(' · ')+'</p>';
+        '</div><p class="pwr-orient"><strong>Краткий ориентир.</strong> '+entries.map(word=>esc(word.word)+' — '+esc(word.shortMeaning)).join(' · ')+'</p>';
     });
   }
   for(const host of root.querySelectorAll('[data-pw-group]')){
@@ -103,9 +103,10 @@
     }
   });
   function openQuireLink() {
-    if(location.hash!=='#similar-words-quire')return;
+    const match=/^#similar-words-(quire|sense|cept)$/.exec(location.hash);
+    if(!match)return;
     document.querySelector('nav.tabs [data-tab="similar"]')?.click();
-    root.querySelector('[data-filter=series][data-value=quire]')?.click();
+    root.querySelector('[data-filter=series][data-value='+match[1]+']')?.click();
   }
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',openQuireLink);
   else openQuireLink();

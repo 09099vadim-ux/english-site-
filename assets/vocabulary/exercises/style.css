@@ -16,3 +16,23 @@ body:has(#tv-exercises.active) xt-control-center{display:none!important}
 .vx-answer-mark{font-size:.84rem;margin:.5rem 0 0;text-align:center}
 .vx-answer-mark[data-correct=true]{color:inherit;text-decoration:underline #64a17d 2px}
 .vx-answer-mark[data-correct=false]{color:inherit;text-decoration:underline #cc766f 2px}
+.vx-input-row{display:flex;align-items:center;gap:.4rem}
+.vx-input-row input{min-width:0;flex:1}
+.vx-mic,.vx-choice-bank button,.vx-matching button,.vx-clarify button,.vx-item>[data-vx-reveal],.vx-image-hint{font:inherit;color:inherit;background:var(--color-surface,#fff);border:1px solid var(--color-border,#bac8d0);border-radius:.5rem;padding:.45rem .65rem;cursor:pointer}
+.vx-choice-bank{display:flex;flex-wrap:wrap;justify-content:center;gap:.45rem;margin:.75rem 0}
+.vx-choice-bank [aria-pressed=true],.vx-matching [aria-pressed=true]{background:var(--color-primary-light,#e5edf1);outline:2px solid #6487a0;outline-offset:1px}
+.vx-choice-bank [data-vx-picture]{touch-action:none;user-select:none;cursor:grab}
+.vx-matching{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.9rem;max-width:680px;margin:auto}
+.vx-matching h4{text-align:center;margin:0 0 .45rem}
+.vx-matching button{display:block;width:100%;margin-bottom:.4rem;min-height:44px}
+.vx-matching small{display:block}
+.vx-hints>button{margin:.25rem}
+.vx-clue,.vx-clarify{text-align:center;margin:.45rem auto}
+.vx-image-hint{display:inline-grid;justify-items:center;vertical-align:middle;overflow:hidden}
+.vx-image-hint img{width:128px;height:128px;object-fit:contain;clip-path:inset(0 round 5px)}
+.vx-image-hint[aria-pressed=false] img{filter:blur(22px)}
+.vx-feedback-item{padding:.5rem;border-radius:.45rem}
+.vx-feedback-item[data-correct=true]{background:color-mix(in srgb,#75be91 16%,var(--color-surface,#fff))}
+.vx-feedback-item[data-correct=false]{background:color-mix(in srgb,#e58d83 16%,var(--color-surface,#fff))}
+.vx-send{font:inherit;font-size:1.2rem;color:inherit;background:var(--color-primary-light,#e5edf1);border:1px solid var(--color-border,#bac8d0);border-radius:.5rem;padding:.38rem .72rem;cursor:pointer}
+.vx-submit:has(.vx-draft-status:empty):not(:has(button)){margin:0}

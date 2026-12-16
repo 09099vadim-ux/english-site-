@@ -55,3 +55,27 @@
 
 /* The saved translation widget has no controls on this page and can cover the comparison buttons. */
 body:has([data-section="similar"].active) > xt-control-center#trancy-card { display:none!important; }
+#pwRoot {--tint-mint-fg:color-mix(in srgb,#0891a1 65%,var(--color-text));--tint-indigo-fg:color-mix(in srgb,#4963dc 65%,var(--color-text))}
+#pwRoot [data-value=quire]{color:var(--tint-pink-fg)}
+#pwRoot :is([data-value=sense],[data-pw-group=sense] .pw-group-title){color:var(--tint-mint-fg)}
+#pwRoot :is([data-value=cept],[data-pw-group=cept] .pw-group-title){color:var(--tint-indigo-fg)}
+#pwRoot [data-pw-group=quire] .pw-group-title{color:var(--tint-pink-fg)}
+#pwRoot .pw-card, #pwRoot .pwr-result-grid article{border:1px solid var(--pw-edge,var(--color-border));background:var(--pw-wash,var(--color-surface))}
+#pwRoot .pwr-word-head{display:flex;align-items:flex-start;justify-content:space-between;gap:.45rem;flex-wrap:wrap;margin-bottom:.6rem;text-align:start}
+#pwRoot .pwr-word-label{display:flex;align-items:center;gap:.35rem;min-width:0}
+#pwRoot .pwr-word-head .pw-word{margin:0;color:var(--pw-ink);font:500 clamp(1.45rem,2.1vw,2.15rem)/1.1 "Times New Roman",serif}
+#pwRoot .pwr-word-head .pwr-meaning{font:500 1.12rem/1.2 "Times New Roman",serif;text-align:right;margin:0 0 0 auto;max-width:22ch}
+#pwRoot .pwr-audio{display:inline-grid;place-items:center;flex:none;width:29px;height:29px;padding:0;vertical-align:middle}
+#pwRoot .pwr-choices{justify-content:center;gap:.55rem}
+#pwRoot .pwr-choices button{min-height:44px;padding:.5rem 1rem;font-size:1.04rem;color:var(--pw-ink);border-color:var(--pw-edge)}
+#pwRoot .pwr-choices [aria-pressed=true]{background:var(--pw-wash);box-shadow:inset 0 0 0 1px var(--pw-ink)}
+#pwRoot .pwr-orient,#pwRoot [data-pwr-pane=compare]>[role=status]{max-width:none;text-align:center;margin:1rem auto}
+#pwRoot .pwr-comparison-senses{margin:.5rem 0;padding-inline-start:1.2rem}
+#pwRoot .pwr-comparison-senses li+li{margin-top:.65rem}
+#pwRoot :is(.pwr-face,.pwr-inner,.pwr-result-grid) .pw-paired-example{text-align:justify;hyphens:auto}
+#pwRoot :is(.pwr-face,.pwr-inner,.pwr-result-grid) :is(.pw-paired-en,.pw-paired-ru){text-align:inherit;margin:0;line-height:1.44}
+[data-section="similar"]:has(#pwRoot){width:min(150%,calc(100vw - 28px));max-width:1540px}
+#pwRoot .pw-chip[data-value=quire][aria-pressed=true]{background:color-mix(in srgb,var(--tint-pink-fg) 12%,var(--color-surface))}
+#pwRoot .pw-chip[data-value=sense][aria-pressed=true]{background:color-mix(in srgb,var(--tint-mint-fg) 12%,var(--color-surface))}
+#pwRoot .pw-chip[data-value=cept][aria-pressed=true]{background:color-mix(in srgb,var(--tint-indigo-fg) 12%,var(--color-surface))}
+#pwRoot .pwr-comparison-senses strong{color:var(--pw-ink)}
