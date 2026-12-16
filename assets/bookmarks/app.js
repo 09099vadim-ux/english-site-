@@ -103,7 +103,9 @@
           moved.set(record,{card,marker});
         } else {
           const template = document.createElement('template');
-          template.innerHTML = html;
+          const kind = 'irr-card:';
+          const current = record.startsWith(kind) && window.renderIrregularBookmark?.(record.slice(kind.length));
+          template.innerHTML = current || html;
           card = template.content.firstElementChild;
           if (!card || !card.matches(selector)) continue;
         }
