@@ -20,8 +20,14 @@
   const panel = root.querySelector('#wox-panel');
   let selectedContext;
 
+  function treatment(index) {
+    return ' style="--wox-hue:'+([206,165,190,228,278,320,36,55,247,18,153,132,309,83][index])+'"';
+  }
+  function titleBlock(icon,title){
+    return '<header class="wox-title"><h4>'+escape(title)+'</h4><span class="wox-symbol" aria-hidden="true">'+escape(icon)+'</span></header>';
+  }
   function lesson(index) {
-    const [,title,en,ru,logic,russian] = lessons[index];
+    const [icon,title,en,ru,logic,russian] = lessons[index];
     const original = WORD_ORDER[index];
     const examples = original.examples.map(item=>[item.en,item.ru]);
     for (const context of contexts.filter(item=>item[1]===index)) {
@@ -29,11 +35,11 @@
         if(!examples.some(item=>item[0]===context[4][i]))examples.push(context[4].slice(i,i+2));
       }
     }
-    return '<article class="wox-lesson"><h4>'+escape(title)+'</h4><div class="wox-formula"><b lang="en">'+escape(en)+
+    return '<article class="wox-lesson"'+treatment(index)+'>'+titleBlock(icon,title)+'<div class="wox-formula"><b lang="en">'+escape(en)+
       '</b><p lang="ru">'+escape(ru)+'</p></div><div class="wox-examples">'+examples.map(([sentence,translation])=>example(sentence,translation)).join('')+
       '</div><h5>Why English uses this order</h5><p lang="en">'+escape(logic)+'</p>'+
-      '<h5>Пояснение</h5><p>'+escape(index===0?'В обычном утверждении сначала стоит подлежащее, затем глагол. Прямое дополнение идёт после переходного глагола.':original.rule)+'</p>'+
-      (russian?'<h5>Сравнение с русским</h5><p>'+escape(russian)+'</p>':'<p class="wox-note">'+escape(original.nuance)+'</p>')+'</article>';
+      '<h5>Пояснение</h5><p>'+escape(window.WordOrderLogic[index])+'</p>'+
+      (russian?'<h5>Сравнение с русским</h5><p>'+escape(russian)+'</p>':'')+'</article>';
   }
 
   function algorithm() {
@@ -47,13 +53,14 @@
   function showContext(index, scroll) {
     selectedContext=index;
     const [,lessonIndex,title,logic,examples,wrong,correction] = contexts[index];
-    const [,name,formula,translation] = lessons[lessonIndex];
+    const [icon,name,formula,translation] = lessons[lessonIndex];
     for(const button of root.querySelectorAll('[data-wox-context]'))button.setAttribute('aria-pressed',String(Number(button.dataset.woxContext)===index));
     const answer = root.querySelector('#wox-answer');
     const pairs = [];
     for(let i=0;i<examples.length;i+=2) pairs.push(example(examples[i],examples[i+1]));
-    answer.innerHTML = '<h4>'+escape(name)+'</h4><div class="wox-formula"><b lang="en">'+escape(formula)+'</b><p>'+escape(translation)+'</p></div>'+
-      '<p><b>'+escape(title)+'.</b> '+escape(logic)+'</p><div class="wox-examples">'+pairs.join('')+'</div>'+
+    answer.style.setProperty('--wox-hue', [206,165,190,228,278,320,36,55,247,18,153,132,309,83][lessonIndex]);
+    answer.innerHTML = titleBlock(icon,name)+'<div class="wox-formula"><b lang="en">'+escape(formula)+'</b><p>'+escape(translation)+'</p></div>'+
+      '<p><b>'+escape(title)+'.</b> '+escape(logic)+'</p><p>'+escape(window.WordOrderLogic[lessonIndex])+'</p><div class="wox-examples">'+pairs.join('')+'</div>'+
       (wrong?'<div class="wox-examples wox-corrections"><section><h5>✗ Неверный порядок</h5>'+example(wrong[0],'Буквально: '+wrong[1])+
         '</section><section><h5>✓ Правильный вариант</h5>'+example(...(correction||examples.slice(0,2)))+'</section></div>':'');
     if(scroll)answer.scrollIntoView({block:'nearest'});

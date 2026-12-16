@@ -22,3 +22,29 @@
 .wox-answer,.wox-corrections { margin-top:14px; }
 .wox h5 { margin:14px 0 6px; }
 @media(max-width:540px){.wox-examples,.wox-contexts{grid-template-columns:1fr}}
+
+.wox :is(.wox-lesson,.wox-answer) {
+  border-top:3px solid hsl(var(--wox-hue,206) 42% 52%);
+  background:color-mix(in srgb,hsl(var(--wox-hue,206) 52% 84%) 15%,var(--wox-surface));
+}
+.wox-title { position:relative; padding-inline:44px; }
+.wox-title h4 { text-align:center; font:400 1.65rem "Times New Roman",serif; }
+.wox-symbol {
+  position:absolute; inset-inline-end:0; top:0; display:grid; place-items:center;
+  width:38px; height:38px; border-radius:9px; color:hsl(var(--wox-hue,206) 54% 36%);
+  background:hsl(var(--wox-hue,206) 52% 91%); font-size:1.35rem;
+}
+
+.error-guide { scroll-margin-top:85px; }
+.error-guide [data-error-tab], .error-guide [data-error-tab][aria-selected=true] {
+  border-color:hsl(var(--error-hue) 34% 55%);
+  background:color-mix(in srgb,hsl(var(--error-hue) 50% 82%) 20%,var(--wox-surface));
+}
+.error-guide [data-error-tab][aria-selected=true] { box-shadow:inset 0 -3px hsl(var(--error-hue) 42% 46%); }
+.error-entry {
+  border:1px solid var(--wox-border); border-inline-start:4px solid hsl(var(--error-hue) 42% 50%);
+  border-radius:10px; padding:16px; margin-bottom:12px;
+}
+.error-guide .error-entry>p { max-width:none; width:100%; overflow-wrap:anywhere; }
+.error-guide .error-examples { grid-template-columns:repeat(3,minmax(0,1fr)); }
+@media(max-width:680px){.error-guide .error-examples{grid-template-columns:1fr}}
