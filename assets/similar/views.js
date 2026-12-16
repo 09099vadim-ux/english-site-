@@ -27,6 +27,13 @@
   }
   for(const host of root.querySelectorAll('[data-pw-group]')){
     const group=host.dataset.pwGroup;
+    const representative=words.find(word=>word.series===group);
+    if(representative){
+      const tint=style(representative.id);
+      host.style.cssText+=';'+tint;
+      const chip=root.querySelector('[data-filter=series][data-value="'+CSS.escape(group)+'"]');
+      if(chip)chip.style.cssText+=';'+tint;
+    }
     const table=document.getElementById(group==='ough'?'pwTableBlockough':'pwQFSummaryBlock'+group);
     const cards=document.getElementById('pwGroupCardsBlock'+group);
     if(!table||!cards)continue;

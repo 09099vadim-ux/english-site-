@@ -11,14 +11,16 @@
   })[char]);
   const example = (en,ru) => '<div class="wox-example"><p lang="en">'+escape(en)+'</p><p lang="ru">'+escape(ru)+'</p></div>';
   const id = 'word-order-catalog';
-  const hues = [206,165,190,228,278,320,36,55,247,18,153,132,309,83];
+  const hues = [210,152,188,253,7,320,36,64,277,19,166,116,302,86];
   const contextGroups = [
-    ['Базовая фраза и дополнения',[0,20,21,1,2,23]],
-    ['Место, время и описание',[3,22,13,18,32,4,24]],
-    ['Вопросы',[5,6,25,26,29,7,27]],
-    ['Акцент и инверсия',[10,11,30,12,31,14,33,34]],
-    ['Связь частей предложения',[15,16,35,36,17,37]],
-    ['Реакция и краткий ответ',[8,9,28,19,38,39]]
+    ['Базовая фраза',[0,20,21,4,24],204],
+    ['Дополнения, место и время',[1,2,23,3,22],167],
+    ['Прямые и косвенные вопросы',[5,6,25,26,29],255],
+    ['Уточнение и реакция',[7,27,28,8,9],327],
+    ['Инверсия и усиление',[10,11,30,12,31],18],
+    ['Порядок с акцентом',[13,32,14,18,33],282],
+    ['Связь частей предложения',[15,16,35,36,17],137],
+    ['Продолжение и краткий ответ',[37,34,19,38,39],44]
   ];
   root.classList.add('wox');
   root.innerHTML = '<div id="'+id+'" class="wox-tabs" role="tablist" aria-label="Порядок слов">'+
@@ -46,18 +48,17 @@
     }
     return '<article class="wox-lesson"'+treatment(index)+'>'+titleBlock(icon,title)+'<div class="wox-formula"><b lang="en">'+escape(en)+
       '</b><p lang="ru">'+escape(ru)+'</p></div><div class="wox-examples">'+examples.map(([sentence,translation])=>example(sentence,translation)).join('')+
-      '</div>'+(index===7?
-        '<h5>Если указано происхождение</h5><p>Происхождение обычно указывают после цвета, перед материалом и назначением. Например, в <span lang="en">a red Italian leather bag</span> («красная итальянская кожаная сумка») <span lang="en">red</span> — цвет, <span lang="en">Italian</span> — происхождение, а <span lang="en">leather</span> — материал. Такой порядок помогает сначала описать внешний вид вещи, а затем назвать признаки, теснее связанные с самим предметом.</p>':
-        '<h5>Why English uses this order</h5><p lang="en">'+escape(logic)+'</p>')+
+      '</div><h5>Почему в английском используется такой порядок</h5><p lang="ru">'+escape(logic)+'</p>'+
+      (index===7?'<h5>Если указано происхождение</h5><p>Происхождение обычно указывают после цвета, перед материалом и назначением. Например, в <span lang="en">a red Italian leather bag</span> («красная итальянская кожаная сумка») <span lang="en">red</span> — цвет, <span lang="en">Italian</span> — происхождение, а <span lang="en">leather</span> — материал.</p>':'')+
       '<h5>Пояснение</h5><p>'+escape(window.WordOrderLogic[index])+'</p>'+
       (russian?'<h5>Сравнение с русским</h5><p>'+escape(russian)+'</p>':'')+'</article>';
   }
 
   function algorithm() {
-    return '<p class="wox-count">'+contexts.length+' ситуаций · '+contextGroups.length+' групп</p><div class="wox-contexts">'+contextGroups.map(([name,indices])=>
-      '<section><h4>'+escape(name)+'</h4>'+indices.map(i=>{
-        const [,lessonIndex,title]=contexts[i];
-        return '<button type="button"'+treatment(lessonIndex)+' data-wox-context="'+i+'" aria-controls="wox-answer" aria-pressed="false">'+
+    return '<p class="wox-count">'+contexts.length+' ситуаций · '+contextGroups.length+' групп</p><div class="wox-contexts">'+contextGroups.map(([name,indices,hue])=>
+      '<section style="--wox-group-hue:'+hue+'"><h4>'+escape(name)+'</h4>'+indices.map(i=>{
+        const [,,title]=contexts[i];
+        return '<button type="button" data-wox-context="'+i+'" aria-controls="wox-answer" aria-pressed="false">'+
           '<span class="wox-dot" aria-hidden="true"></span>'+escape(title)+'</button>';
       }).join('')+'</section>').join('')+
       '</div><div id="wox-answer" class="wox-answer" tabindex="-1" aria-live="polite">Выберите ситуацию.</div>';

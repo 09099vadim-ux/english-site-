@@ -96,3 +96,19 @@ body:has([data-section="similar"].active) > xt-control-center#trancy-card { disp
 @media(max-width:1180px){#pwRoot .pw-subsection .pw-group-cards{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:820px){#pwRoot .pw-subsection .pw-group-cards{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:530px){#pwRoot .pw-subsection .pw-group-cards{grid-template-columns:minmax(0,1fr)}}
+#pwRoot .pwr-word-head{grid-template-columns:minmax(0,1fr);justify-items:center;gap:.45rem;min-height:4.7rem;text-align:center}
+#pwRoot .pwr-word-head .pwr-meaning{max-width:none;margin:0;text-align:center}
+#pwRoot .pwr-word-label{position:relative;display:block;max-width:calc(100% - 68px)}
+#pwRoot .pwr-word-label .pwr-audio{position:absolute;inset:auto auto 50% calc(100% + 5px);transform:translateY(50%)}
+#pwRoot .pw-subsection .pw-main-table tr.pw-word-start:not(:first-child)>:is(th,td){border-top:2px solid var(--pw-edge,var(--color-border))}
+#pwRoot .pw-group-switches .pw-chip[style],#pwRoot .pwr-views button,#pwRoot .pw-card .pw-actions button{
+  color:var(--pw-ink,var(--color-text));border-color:var(--pw-edge,var(--color-border));
+}
+#pwRoot .pw-group-switches .pw-chip[style][aria-pressed=true],
+#pwRoot .pwr-views [aria-selected=true],#pwRoot .pw-card .pw-actions button:hover{
+  background:var(--pw-wash,var(--color-surface));box-shadow:inset 0 -2px var(--pw-edge,var(--color-border));
+}
+@media(max-width:700px){
+  #pwRoot .pw-subsection .pw-main-table tr.pw-word-start:not(:first-child){border-top:2px solid var(--pw-edge,var(--color-border))}
+  #pwRoot .pw-subsection .pw-main-table tr.pw-word-start:not(:first-child)>:is(th,td){border-top:0}
+}

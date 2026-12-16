@@ -53,3 +53,12 @@
 
 #vf-root .vf-base-form-tabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px}
 #vf-root .vf-base-form-tabs button{padding:7px 3px;white-space:nowrap}
+#vf-root .vf-family-top > .vf-prefix{border-right:3px solid var(--vf-color)}
+#vf-root .vf-family-top > .vf-phrasal{border-left:3px solid var(--vf-color)}
+#vf-root .vf-bottom{border-top:3px solid var(--vf-color)}
+#vf-root .vf-grammar{border-top:1px solid var(--color-border);padding-top:14px;margin-top:14px}
+@media(max-width:760px){
+  #vf-root .vf-family-top > .vf-prefix{border-right-width:1px}
+  #vf-root .vf-family-top > .vf-phrasal{border-left-width:1px}
+  #vf-root .vf-family-top > :is(.vf-prefix,.vf-phrasal){border-top-color:var(--vf-color)}
+}

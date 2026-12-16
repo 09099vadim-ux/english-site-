@@ -61,3 +61,24 @@
 }
 @media(max-width:890px){.wox-contexts{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:560px){.wox-contexts{grid-template-columns:minmax(0,1fr)}}
+.wox-contexts>section{
+  background:color-mix(in srgb,hsl(var(--wox-group-hue) 65% 58%) 11%,var(--color-surface));
+  border-color:color-mix(in srgb,hsl(var(--wox-group-hue) 55% 48%) 70%,var(--wox-border));
+  border-top-width:3px;
+}
+.wox .wox-contexts button,.wox .wox-contexts button[aria-pressed=true]{
+  background:var(--color-surface,#fff);border-color:var(--wox-border);min-height:44px;padding:8px 10px;
+}
+.wox .wox-contexts button[aria-pressed=true]{
+  box-shadow:inset 0 0 0 2px hsl(var(--wox-group-hue) 48% 45%);
+}
+.wox .wox-contexts button[aria-pressed=true] .wox-dot{background:hsl(var(--wox-group-hue) 48% 45%)}
+.wox .wox-tabs button[style]{background:color-mix(in srgb,hsl(var(--wox-hue) 75% 58%) 21%,var(--color-surface))}
+.error-example-head{display:grid;grid-template-columns:1fr minmax(0,.7fr);align-items:baseline;gap:12px}
+.error-example-head :is(h4,p){max-width:none;margin:0;padding:0}
+.error-example-head h4{text-align:end}
+.error-indicator{color:#c14e58;font-weight:700;margin-inline-end:.4rem}
+.error-literal{margin:.45rem 0 1rem}
+.error-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.error-subgroups button{border-color:hsl(var(--error-hue) 40% 56%)}
+@media(max-width:540px){.error-example-head{grid-template-columns:1fr;gap:5px}.error-example-head h4{text-align:start}}
