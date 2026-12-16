@@ -48,3 +48,16 @@
 .error-guide .error-entry>p { max-width:none; width:100%; overflow-wrap:anywhere; }
 .error-guide .error-examples { grid-template-columns:repeat(3,minmax(0,1fr)); }
 @media(max-width:680px){.error-guide .error-examples{grid-template-columns:1fr}}
+.wox-contexts{grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.wox-count{text-align:center;margin:15px auto 10px}
+.wox :is(.wox-tabs,.wox-contexts) button[style]{
+  background:color-mix(in srgb,hsl(var(--wox-hue) 65% 58%) 12%,var(--color-surface));
+  border-color:color-mix(in srgb,hsl(var(--wox-hue) 55% 48%) 66%,var(--color-border));
+  min-height:46px;padding:9px 12px;font-size:1rem;
+}
+.wox :is(.wox-tabs,.wox-contexts) button:is([aria-selected=true],[aria-pressed=true]){
+  background:color-mix(in srgb,hsl(var(--wox-hue,218) 65% 58%) 27%,var(--color-surface));
+  box-shadow:inset 0 0 0 1px hsl(var(--wox-hue,218) 49% 45%);
+}
+@media(max-width:890px){.wox-contexts{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.wox-contexts{grid-template-columns:minmax(0,1fr)}}

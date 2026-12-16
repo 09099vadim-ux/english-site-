@@ -36,3 +36,25 @@ body:has(#tv-exercises.active) xt-control-center{display:none!important}
 .vx-feedback-item[data-correct=false]{background:color-mix(in srgb,#e58d83 16%,var(--color-surface,#fff))}
 .vx-send{font:inherit;font-size:1.2rem;color:inherit;background:var(--color-primary-light,#e5edf1);border:1px solid var(--color-border,#bac8d0);border-radius:.5rem;padding:.38rem .72rem;cursor:pointer}
 .vx-submit:has(.vx-draft-status:empty):not(:has(button)){margin:0}
+.vx-options-toggle,.vx-hint-column>button{font:inherit;color:inherit;background:var(--color-surface,#fff);border:1px solid var(--color-border,#bac8d0);border-radius:.5rem;padding:.45rem .65rem;cursor:pointer}
+.vx-options-toggle{display:inline-grid;place-items:center;min-height:40px;padding:.45rem}
+.vx-options-toggle[aria-expanded=true]{background:var(--color-primary-light,#e5edf1)}
+.vx-hints{display:flex;flex-wrap:wrap;justify-content:center;align-items:flex-start;gap:.75rem}
+.vx-hint-column{min-width:0;max-width:22rem;flex:1 1 11rem;text-align:center;padding:.3rem}
+.vx-hint-column:only-child{max-width:100%}
+.vx-hint-illustration{flex:0 1 11rem;align-self:start;margin-inline:auto}
+.vx-hint-column .vx-clue{margin:.65rem auto 0}
+.vx-matching{position:relative;max-width:850px;gap:clamp(38px,11vw,155px)}
+.vx-pair-lines{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible}
+.vx-pair-lines path{fill:none;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}
+.vx-pair-curve{stroke-dasharray:1;animation:vx-link .3s ease-out both}
+@keyframes vx-link{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+.vx-pair-status{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.vx-matching button[style],.vx-choice-bank [data-vx-picture]{border-color:var(--vx-pair);background:color-mix(in srgb,var(--vx-pair) 12%,var(--color-surface,#fff))}
+.vx-choice-bank [data-vx-picture][aria-pressed=true]{outline-color:var(--vx-pair)}
+.vx-drag-ghost{position:fixed;top:0;left:0;z-index:2147483640;padding:.5rem .75rem;border-radius:.5rem;border:1px solid var(--vx-pair);background:color-mix(in srgb,var(--vx-pair) 16%,var(--color-surface,#fff));color:var(--color-text,#233044);box-shadow:0 6px 16px #0003;pointer-events:none;white-space:nowrap}
+.vx-drop-ready{outline:2px solid #6c93b0;outline-offset:3px;border-radius:.45rem}
+@media(max-width:520px){.vx-hint-column{flex-basis:100%}}
+@media(prefers-reduced-motion:reduce){.vx-pair-curve{animation:none}}
+
+.vx-matching button[style],.vx-choice-bank [data-vx-picture]{color:color-mix(in srgb,var(--vx-pair) 68%,var(--color-text,#233044))}

@@ -3,7 +3,7 @@
   const root = document.getElementById('pwRoot');
   const catalog = window.SimilarCatalog;
   if (!root || !catalog) return;
-  const {words, escape:esc, example, brief, style, heading, senses} = catalog;
+  const {words, escape:esc, example, brief, style, heading, meaningTabs} = catalog;
   function comparePane(group,pane) {
     const list=words.filter(word=>word.series===group);
     const chosen=new Set();
@@ -20,7 +20,7 @@
       status.textContent=chosen.size<2?'Выберите от двух до четырёх слов.':'Выбрано '+chosen.size+' из 4';
       const entries=list.filter(word=>chosen.has(word.id));
       pane.querySelector('.pwr-results').innerHTML=entries.length<2?'':'<div class="pwr-result-grid" style="--pwr-cols:'+entries.length+'">'+entries.map(word=>
-        '<article style="'+style(word.id)+'"><header class="pwr-word-head">'+heading(word)+'</header><ol class="pwr-comparison-senses">'+senses(word).map(sense=>{ const sample=sense.examples[0]; return '<li><strong>'+esc(sense.title)+'</strong>'+(sample?example(word.id,sample.en,sample.ru):'')+'</li>'; }).join('')+'</ol>'+
+        '<article style="'+style(word.id)+'"><header class="pwr-word-head">'+heading(word)+'</header>'+meaningTabs(word,'comparison')+
         (word.nuances?.[0]?.text?'<p>'+esc(brief(word.nuances[0].text,1))+'</p>':'')+'</article>').join('')+
         '</div><p class="pwr-orient"><strong>Краткий ориентир.</strong> '+entries.map(word=>esc(word.word)+' — '+esc(word.shortMeaning)).join(' · ')+'</p>';
     });
@@ -88,6 +88,18 @@
     });
   }
   root.addEventListener('click',event=>{
+    const sense = event.target.closest('[data-pwr-sense]');
+    if (sense) {
+      const current=sense.closest('.pwr-senses');
+      for(const tab of current.querySelectorAll('[data-pwr-sense]')){
+        tab.setAttribute('aria-selected',String(tab===sense));
+        tab.tabIndex=tab===sense?0:-1;
+        current.querySelector('#'+CSS.escape(tab.getAttribute('aria-controls'))).hidden=tab!==sense;
+      }
+      const title=current.closest('article').querySelector('.pwr-meaning');
+      if(title)title.textContent=sense.getAttribute('aria-label');
+      return;
+    }
     const pair = event.target.closest('[data-pwr-pair]');
     if (pair) {
       const row = pair.closest('.pwr-relation-body');
@@ -101,6 +113,15 @@
       tab.setAttribute('aria-expanded',String(tab===button));
       tab.nextElementSibling.hidden=tab!==button;
     }
+  });
+  root.addEventListener('keydown',event=>{
+    if(!event.target.matches('[data-pwr-sense]')||!['ArrowLeft','ArrowRight','Home','End'].includes(event.key))return;
+    const tabs=[...event.target.parentElement.children], index=tabs.indexOf(event.target);
+    const next=event.key==='Home'?0:event.key==='End'?tabs.length-1:
+      (index+(event.key==='ArrowRight'?1:-1)+tabs.length)%tabs.length;
+    event.preventDefault();
+    tabs[next].click();
+    tabs[next].focus();
   });
   function openQuireLink() {
     const match=/^#similar-words-(quire|sense|cept)$/.exec(location.hash);

@@ -60,3 +60,8 @@ section.section[data-section="markers"]{width:min(140%,calc(100vw - 32px));max-w
 .im-app .im-dialog .im-overlay-body p { font-size:clamp(17px,1.55vw,22px); line-height:1.55; }
 .im-app .im-dialog :is(.im-comparison-note,.im-usage) h5 { font-size:clamp(14px,1.2vw,17px); }
 .im-app .im-dialog .im-overlay-body :is(.im-current,.im-peers) h5 { font-size:clamp(19px,1.65vw,25px); }
+.im-app .im-dialog .im-overlay-body p,
+.im-app .im-dialog .im-overlay-body .im-example p[lang] { font-size:clamp(18px,1.65vw,24px); line-height:1.55; }
+.im-app .im-dialog .im-overlay-body :is(.im-current,.im-peers) h5 { font-size:clamp(22px,2vw,30px); }
+.im-app .im-dialog .im-overlay-body :is(.im-badge,.im-positions) { font-size:clamp(12px,1.15vw,16px); }
+.im-app .im-dialog .im-positions b { font-size:1.2em; }

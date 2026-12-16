@@ -11,9 +11,18 @@
   })[char]);
   const example = (en,ru) => '<div class="wox-example"><p lang="en">'+escape(en)+'</p><p lang="ru">'+escape(ru)+'</p></div>';
   const id = 'word-order-catalog';
+  const hues = [206,165,190,228,278,320,36,55,247,18,153,132,309,83];
+  const contextGroups = [
+    ['Базовая фраза и дополнения',[0,20,21,1,2,23]],
+    ['Место, время и описание',[3,22,13,18,32,4,24]],
+    ['Вопросы',[5,6,25,26,29,7,27]],
+    ['Акцент и инверсия',[10,11,30,12,31,14,33,34]],
+    ['Связь частей предложения',[15,16,35,36,17,37]],
+    ['Реакция и краткий ответ',[8,9,28,19,38,39]]
+  ];
   root.classList.add('wox');
   root.innerHTML = '<div id="'+id+'" class="wox-tabs" role="tablist" aria-label="Порядок слов">'+
-    lessons.map(([icon,name],i)=>'<button type="button" role="tab" id="wox-tab-'+i+'" aria-controls="wox-panel" data-wox-tab="'+i+
+    lessons.map(([icon,name],i)=>'<button type="button"'+treatment(i)+' role="tab" id="wox-tab-'+i+'" aria-controls="wox-panel" data-wox-tab="'+i+
       '" aria-selected="'+(i===0)+'" tabindex="'+(i===0?0:-1)+'"><span aria-hidden="true">'+icon+'</span> '+escape(name)+'</button>').join('')+
     '<button type="button" role="tab" id="wox-tab-algorithm" aria-controls="wox-panel" data-wox-tab="algorithm" aria-selected="false" tabindex="-1"><span aria-hidden="true">⌘</span> Алгоритм выбора</button>'+
     '</div><div id="wox-panel" role="tabpanel" aria-labelledby="wox-tab-0"></div>';
@@ -21,7 +30,7 @@
   let selectedContext;
 
   function treatment(index) {
-    return ' style="--wox-hue:'+([206,165,190,228,278,320,36,55,247,18,153,132,309,83][index])+'"';
+    return ' style="--wox-hue:'+hues[index]+'"';
   }
   function titleBlock(icon,title){
     return '<header class="wox-title"><h4>'+escape(title)+'</h4><span class="wox-symbol" aria-hidden="true">'+escape(icon)+'</span></header>';
@@ -37,16 +46,20 @@
     }
     return '<article class="wox-lesson"'+treatment(index)+'>'+titleBlock(icon,title)+'<div class="wox-formula"><b lang="en">'+escape(en)+
       '</b><p lang="ru">'+escape(ru)+'</p></div><div class="wox-examples">'+examples.map(([sentence,translation])=>example(sentence,translation)).join('')+
-      '</div><h5>Why English uses this order</h5><p lang="en">'+escape(logic)+'</p>'+
+      '</div>'+(index===7?
+        '<h5>Если указано происхождение</h5><p>Происхождение обычно указывают после цвета, перед материалом и назначением. Например, в <span lang="en">a red Italian leather bag</span> («красная итальянская кожаная сумка») <span lang="en">red</span> — цвет, <span lang="en">Italian</span> — происхождение, а <span lang="en">leather</span> — материал. Такой порядок помогает сначала описать внешний вид вещи, а затем назвать признаки, теснее связанные с самим предметом.</p>':
+        '<h5>Why English uses this order</h5><p lang="en">'+escape(logic)+'</p>')+
       '<h5>Пояснение</h5><p>'+escape(window.WordOrderLogic[index])+'</p>'+
       (russian?'<h5>Сравнение с русским</h5><p>'+escape(russian)+'</p>':'')+'</article>';
   }
 
   function algorithm() {
-    const names = [...new Set(contexts.map(context=>context[0]))];
-    return '<div class="wox-contexts">'+names.map(name=>'<section><h4>'+escape(name)+'</h4>'+
-      contexts.map((context,i)=>context[0]===name?'<button type="button" data-wox-context="'+i+'" aria-controls="wox-answer" aria-pressed="false">'+
-        '<span class="wox-dot" aria-hidden="true"></span>'+escape(context[2])+'</button>':'').join('')+'</section>').join('')+
+    return '<p class="wox-count">'+contexts.length+' ситуаций · '+contextGroups.length+' групп</p><div class="wox-contexts">'+contextGroups.map(([name,indices])=>
+      '<section><h4>'+escape(name)+'</h4>'+indices.map(i=>{
+        const [,lessonIndex,title]=contexts[i];
+        return '<button type="button"'+treatment(lessonIndex)+' data-wox-context="'+i+'" aria-controls="wox-answer" aria-pressed="false">'+
+          '<span class="wox-dot" aria-hidden="true"></span>'+escape(title)+'</button>';
+      }).join('')+'</section>').join('')+
       '</div><div id="wox-answer" class="wox-answer" tabindex="-1" aria-live="polite">Выберите ситуацию.</div>';
   }
 
@@ -58,7 +71,7 @@
     const answer = root.querySelector('#wox-answer');
     const pairs = [];
     for(let i=0;i<examples.length;i+=2) pairs.push(example(examples[i],examples[i+1]));
-    answer.style.setProperty('--wox-hue', [206,165,190,228,278,320,36,55,247,18,153,132,309,83][lessonIndex]);
+    answer.style.setProperty('--wox-hue', hues[lessonIndex]);
     answer.innerHTML = titleBlock(icon,name)+'<div class="wox-formula"><b lang="en">'+escape(formula)+'</b><p>'+escape(translation)+'</p></div>'+
       '<p><b>'+escape(title)+'.</b> '+escape(logic)+'</p><p>'+escape(window.WordOrderLogic[lessonIndex])+'</p><div class="wox-examples">'+pairs.join('')+'</div>'+
       (wrong?'<div class="wox-examples wox-corrections"><section><h5>✗ Неверный порядок</h5>'+example(wrong[0],'Буквально: '+wrong[1])+

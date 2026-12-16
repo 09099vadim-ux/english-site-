@@ -2389,14 +2389,14 @@ section.section[data-section="pronouns"]{width:min(118%,calc(100vw - 24px));max-
 @media(max-width:580px){[data-section="pronouns"] .pr4-combination-list{grid-template-columns:minmax(0,1fr)}}
 </style>
 <link rel="stylesheet" href="assets/vocabulary/style.css?v=6">
-<link rel="stylesheet" href="assets/vocabulary/exercises/style.css?v=4">
+<link rel="stylesheet" href="assets/vocabulary/exercises/style.css?v=5">
 <link rel="stylesheet" href="assets/verb-families/style.css?v=3">
 <link rel="stylesheet" href="assets/affixes/style.css?v=2">
 <link rel="stylesheet" href="assets/vocabulary/affixes.css?v=20261129">
-<link rel="stylesheet" href="assets/similar/views.css?v=3">
+<link rel="stylesheet" href="assets/similar/views.css?v=4">
 <script src="assets/similar/pairs.js?v=1"></script>
 <link rel="stylesheet" href="assets/quantifiers/style.css?v=2">
-<link rel="stylesheet" href="assets/markers/style.css?v=20261215c">
+<link rel="stylesheet" href="assets/markers/style.css?v=20261215d">
 <link rel="stylesheet" href="assets/bookmarks/style.css?v=1">
 </head><body data-intersub-modeplugin="2001" class="intersub-plugin-allowed">
 <header class="site">
@@ -25027,8 +25027,7 @@ PW_CMP.push.apply(PW_CMP, [
     const range=(text,token)=>{const start=text.toLowerCase().indexOf(token);return [[start,start+token.length]];};
     PW_EXAMPLE_MARKS[JSON.stringify([w.id,en,ru])]={en:range(en,enToken),ru:range(ru,ruToken)};
   }
-  var PW_GROUP_COLORS = {ough:'amber', L:'blue', P:'orange', D:'green', Q:'teal', F:'purple',quire:'pink',sense:'mint',cept:'indigo'};
-  var PW_WORD_STYLES = {};
+  const PW_GROUP_COLORS = {ough:'#986a36',L:'#407bb5',P:'#b1594c',D:'#598344',Q:'#268679',F:'#87589f',quire:'#ab5d85',sense:'#23839d',cept:'#5468b1'};
   function pwResolveId(word, hint) {
     if (hint && PW_DATA.some(function(w) { return w.id === hint; })) return hint;
     var base = String(word || '').replace(/\s*\(.*?\)/g,'').trim().toLowerCase();
@@ -25036,16 +25035,9 @@ PW_CMP.push.apply(PW_CMP, [
     return found.length ? found[0].id : 'ext:' + base;
   }
   function pwWordStyle(id) {
-    if (PW_WORD_STYLES[id]) return PW_WORD_STYLES[id];
-    var w = PW_DATA.find(function(w) { return w.id === id; });
-    var group = w ? w.series : 'ough';
-    var words = PW_DATA.filter(function(w) { return w.series === group; });
-    var index = w ? words.indexOf(w) : Array.from(id).reduce(function(n,c) { return n+c.charCodeAt(0); },0) % words.length;
-    var t = index / Math.max(1, words.length-1);
-    var strength = 85+t*15;
-    var base = group === 'P' ? 'var(--pw-p-ink)' : group === 'D' ? 'var(--pw-d-ink)' : 'var(--tint-'+PW_GROUP_COLORS[group]+'-fg)';
-    base='color-mix(in srgb,'+base+' var(--pw-keyword-base-strength,90%),var(--pw-keyword-contrast-anchor,#000))';
-    return PW_WORD_STYLES[id] = '--pw-ink:color-mix(in srgb,'+base+' '+strength.toFixed(3)+'%,var(--color-text));--pw-wash:color-mix(in srgb,'+base+' '+(6+t*12).toFixed(3)+'%,var(--color-surface));--pw-edge:color-mix(in srgb,'+base+' '+(35+t*25).toFixed(3)+'%,var(--color-border));';
+    const group = PW_DATA.find(word=>word.id===id)?.series || 'ough';
+    const color = PW_GROUP_COLORS[group];
+    return '--pw-ink:color-mix(in srgb,'+color+' 70%,var(--color-text));--pw-wash:color-mix(in srgb,'+color+' 7%,var(--color-surface));--pw-edge:color-mix(in srgb,'+color+' 56%,var(--color-border));';
   }
   function pwSpanMarkup(text,ranges,id,others,lang) {
     var out='',from=0,spans=(ranges || []).map(function(range) { return {range:range,id:id}; });
@@ -25234,14 +25226,7 @@ PW_CMP.push.apply(PW_CMP, [
   function pwBrief(text,n){return (String(text||'').match(/[^.!?]+[.!?]?/g)||[]).slice(0,n||2).join(' ').trim();}
   function renderCard(w) {
     const id=w.id, example=w.cardExample||{}, syn=w.synonyms||{}, pairs=window.SimilarWordPairs||{};
-    const senses=pwTableSenses(w);
-    const meanings=senses.map((sense,i)=>{
-      const sample=sense.examples?.[0]||example;
-      const label=sense.ru||sense.title;
-      return '<section class="pwr-sense"><b>'+(i+1)+'. '+esc(label)+'</b>'+
-        (sense.title&&sense.title!==label?' <small>('+esc(sense.title)+')</small>':'')+
-        pwExampleHTML(id,sample.en,sample.ru)+'</section>';
-    }).join('');
+    const meanings=pwMeaningTabs(w,'card');
     const relationTypes=[
       ['По написанию и звучанию',syn.confused||[]],
       ['По смыслу',[...(syn.interchangeable||[]),...(syn.close||[])]]
@@ -25266,13 +25251,24 @@ PW_CMP.push.apply(PW_CMP, [
       '<div class="pw-actions">'+Object.keys(panels).map(name=>'<button type="button" class="pw-btn" data-panel="'+name+'" aria-expanded="false" aria-controls="pw-'+esc(id)+'-'+name+'">'+titles[name]+'</button>').join('')+'</div></div>'+
       Object.entries(panels).map(([name,body])=>'<section class="pw-panel pwr-inner" hidden id="pw-'+esc(id)+'-'+name+'"><button class="pwr-close" type="button" data-pwr-close aria-label="Закрыть">×</button><h5>'+titles[name]+' · '+esc(w.word)+'</h5>'+body+'</section>').join('')+'</article>';
   }
+  function pwMeaningTabs(word,view) {
+    const senses=pwTableSenses(word), key='pw-senses-'+view+'-'+word.id;
+    const tabs=senses.length>1?'<div class="pwr-sense-tabs" role="tablist" aria-label="Значения '+esc(word.word)+'">'+senses.map((sense,i)=>
+      '<button type="button" role="tab" data-pwr-sense="'+i+'" id="'+esc(key)+'-tab-'+i+'" aria-controls="'+esc(key)+'-'+i+
+      '" aria-label="'+esc(sense.title)+'" aria-selected="'+(i===0)+'" tabindex="'+(i===0?0:-1)+'">'+(i+1)+'</button>').join('')+'</div>':'';
+    return '<div class="pwr-senses">'+tabs+senses.map((sense,i)=>{
+      const sample=sense.examples[0];
+      return '<section class="pwr-sense" id="'+esc(key)+'-'+i+'"'+(senses.length>1?' role="tabpanel" aria-labelledby="'+esc(key)+'-tab-'+i+'"':'')+
+        (i?' hidden':'')+'><b>'+esc(sense.title)+'</b>'+(sample?pwExampleHTML(word.id,sample.en,sample.ru):'')+'</section>';
+    }).join('')+'</div>';
+  }
   function pwWordHeading(w) {
-    return '<div class="pwr-word-label"><h5 class="pw-word" lang="en">'+pwSpellingHTML(w)+'</h5>'+pwWordAudio(w)+'</div><p class="pwr-meaning">'+pwDefinitionHTML(w.shortMeaning,w.id)+'</p>';
+    return '<div class="pwr-word-label"><h5 class="pw-word" lang="en">'+pwSpellingHTML(w)+'</h5>'+pwWordAudio(w)+'</div><p class="pwr-meaning">'+pwDefinitionHTML(pwTableSenses(w)[0]?.title||w.shortMeaning,w.id)+'</p>';
   }
   function pwWordAudio(w) {
     return '<button type="button" class="pw-say-btn pwr-audio" data-pw-say="'+esc(w.speechText||w.word)+'" aria-label="Озвучить '+esc(w.word)+'"><svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9v6h4l5 4V5L7 9zM16 9a4 4 0 0 1 0 6m3-9a8 8 0 0 1 0 12"/></svg></button>';
   }
-  window.SimilarCatalog = {words:PW_DATA, example:pwExampleHTML, brief:pwBrief, escape:esc, style:pwWordStyle, heading:pwWordHeading, senses:pwTableSenses};
+  window.SimilarCatalog = {words:PW_DATA, example:pwExampleHTML, brief:pwBrief, escape:esc, style:pwWordStyle, heading:pwWordHeading, meaningTabs:pwMeaningTabs};
   function pwCloseInner(card){var name=card.dataset.pwrOpen;card.querySelector('.pwr-face').hidden=false;card.querySelectorAll('.pw-panel').forEach(function(p){p.hidden=true;});card.querySelectorAll('[data-panel]').forEach(function(b){b.setAttribute('aria-expanded','false');b.classList.remove('on');});delete card.dataset.pwrOpen;if(name)card.querySelector('[data-panel="'+name+'"]').focus({preventScroll:true});}
   document.getElementById('pwRoot').addEventListener('click',function(e){if(e.target.closest('[data-pwr-close]'))pwCloseInner(e.target.closest('.pw-card'));});
   document.getElementById('pwRoot').addEventListener('keydown',function(e){var card=e.target.closest('.pw-card');if(e.key==='Escape'&&card&&card.dataset.pwrOpen){e.preventDefault();e.stopPropagation();pwCloseInner(card);}});
@@ -26003,9 +25999,9 @@ host.addEventListener('keydown',e=>{if(e.key!=='Escape')return;const card=e.targ
 <script src="assets/affixes/app.js?v=20261216"></script>
 <script src="assets/vocabulary/affixes.js?v=1"></script>
 <script src="assets/vocabulary/app.js?v=8"></script>
-<script src="assets/vocabulary/exercises/app.js?v=5"></script>
+<script src="assets/vocabulary/exercises/app.js?v=6"></script>
 <script src="assets/vocabulary/workspace.js?v=2"></script>
-<script src="assets/similar/views.js?v=3"></script>
+<script src="assets/similar/views.js?v=4"></script>
 <script src="assets/quantifiers/data.js?v=1"></script>
 <script src="assets/quantifiers/app.js?v=2"></script>
 <script src="assets/markers/data.js?v=1"></script>

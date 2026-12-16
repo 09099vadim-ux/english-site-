@@ -48,7 +48,7 @@ function sourceName(){return state.source.mode==='all'?'Все темы ('+API.g
 function renderFrame(){root.innerHTML='<header class="vx-heading"><h2>Упражнения</h2><p>Тематический словарь · American English</p></header><div class="vx-source"><div class="vx-source-modes" aria-label="Источник слов"><button type="button" data-vx-mode="all">Все темы ('+API.getThemes().length+')</button><button type="button" data-vx-mode="one">Одна тема</button></div><label id="vx-topic-wrap" hidden>Тематическая группа<select id="vx-topic">'+API.getThemes().map(t=>'<option value="'+t.id+'">'+E(t.title)+'</option>').join('')+'</select></label></div><div id="vx-confirm" hidden></div><nav class="vx-types" role="tablist" aria-label="Тип упражнения">'+TYPES.map((t,i)=>'<button type="button" role="tab" id="vx-tab-'+t.id+'" data-vx-type="'+t.id+'" aria-controls="vx-panel">'+(i+1)+'. '+E(t.title)+'</button>').join('')+'</nav><div id="vx-panel" role="tabpanel"></div>';
  render();}
 function render(){root.querySelectorAll('[data-vx-mode]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.vxMode===state.source.mode)));root.querySelector('#vx-topic-wrap').hidden=state.source.mode!=='one';root.querySelector('#vx-topic').value=state.source.topicId;root.querySelectorAll('[data-vx-type]').forEach(b=>{const on=b.dataset.vxType===state.active;b.setAttribute('aria-selected',String(on));b.tabIndex=on?0:-1});renderBank()}
-function material(q){return '<details class="vx-material"'+(q.hints.preview?' open':'')+'><summary>Материал из словаря</summary>'+q.ids.map(id=>{const w=API.getWord(id);return '<div class="vx-material-word"><b lang="en">'+E(w.en)+'</b> — <span lang="ru">'+E(w.ru)+'</span><p lang="en">'+E(w.example)+'</p><p lang="ru">'+E(w.translation)+'</p></div>'}).join('')+'</details>'}
+function material(q){return '<details class="vx-material"'+(q.hints.preview?' open':'')+'><summary>Подсказка: материал из словаря</summary>'+q.ids.map(id=>{const w=API.getWord(id);return '<div class="vx-material-word"><b lang="en">'+E(w.en)+'</b> — <span lang="ru">'+E(w.ru)+'</span><p lang="en">'+E(w.example)+'</p><p lang="ru">'+E(w.translation)+'</p></div>'}).join('')+'</details>'}
 function answerKey(text) {
   return normalized(text).normalize('NFKC').replace(/ё/g,'е').replace(/[‘’]/g,"'")
     .replace(/[‐‑–—]/g,'-').replace(/\s+/g,' ').replace(/[.!?;:]+$/,'');
@@ -81,10 +81,11 @@ function questionFace(t,q){
       (t.id==='complete'?'Введите слово или недостающие буквы':t.lang==='ru'?'Перевод на русский':'Ответ на английском')+
       '</label><div class="vx-input-row"><input id="vx-draft-'+i+'" data-vx-draft="'+i+'" lang="'+t.lang+
       '" value="'+E(q.drafts[i])+'" autocomplete="off" spellcheck="false"'+(q.result?' disabled':'')+'>'+
+      (!q.result&&q.choices.length?'<button type="button" class="vx-options-toggle" data-vx-reveal="options" aria-expanded="'+!!q.hints.options+'" aria-label="Четыре варианта ответа" title="Четыре варианта ответа"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" aria-hidden="true"><rect x="2" y="2" width="5" height="5" rx="1"/><rect x="11" y="2" width="5" height="5" rx="1"/><rect x="2" y="11" width="5" height="5" rx="1"/><rect x="11" y="11" width="5" height="5" rx="1"/></svg></button>':'')+
       (q.result?'':speakButton(i))+(q.result||t.per!==1?'':'<button type="submit" class="vx-send" aria-label="Проверить ответ" title="Проверить ответ">→</button>')+'</div></div>';
   }).join('');
   return '<div class="vx-questions '+(t.per===4?'vx-four':'')+'">'+fields+'</div>'+
-    (!q.result&&q.choices.length?choicesHTML(q.choices,q.drafts[0]):'');
+    (!q.result&&q.choices.length&&q.hints.options?choicesHTML(q.choices,q.drafts[0]):'');
 }
 function bilingual(en,ru,language){
   const english='<span lang="en">'+E(en)+'</span>', russian='<span lang="ru">'+E(ru)+'</span>';
@@ -163,12 +164,32 @@ function choicesHTML(items,selected){
   return '<div class="vx-choice-bank" role="group" aria-label="Варианты ответа">'+items.map(value=>
     '<button type="button" data-vx-answer="'+E(value)+'" aria-pressed="'+(value===selected)+'">'+E(value)+'</button>').join('')+'</div>';
 }
+const pairColors=['#367bad','#a45a89','#318777','#a26938'];
+const palette=i=>' style="--vx-pair:'+pairColors[i]+'"';
 function matchingFace(q){
   return '<div class="vx-matching"><div><h4>Английские слова</h4>'+q.ids.map((id,i)=>
-    '<button type="button" data-vx-match="'+i+'" aria-pressed="'+(q.selected===i)+'"'+(q.result?' disabled':'')+'><span lang="en">'+E(API.getWord(id).en)+'</span>'+
-    (q.drafts[i]?'<small> → '+E(API.getWord(q.drafts[i]).ru)+'</small>':'')+'</button>').join('')+
-    '</div><div><h4>Русские значения</h4>'+q.options.map(id=>
-    '<button type="button" data-vx-match-value="'+E(id)+'"'+(q.result?' disabled':'')+'>'+E(API.getWord(id).ru)+'</button>').join('')+'</div></div>';
+    '<button type="button"'+palette(i)+' data-vx-match="'+i+'" aria-pressed="'+(q.selected===i)+'"'+(q.result?' disabled':'')+'><span lang="en">'+E(API.getWord(id).en)+'</span>'+
+    (q.drafts[i]?'<span class="vx-pair-status"> → '+E(API.getWord(q.drafts[i]).ru)+'</span>':'')+'</button>').join('')+
+    '</div><div><h4>Русские значения</h4>'+q.options.map(id=>{
+      const i=q.drafts.indexOf(id);
+      return '<button type="button"'+(i>=0?palette(i):'')+' data-vx-match-value="'+E(id)+'"'+(q.result?' disabled':'')+'>'+E(API.getWord(id).ru)+'</button>';
+    }).join('')+'</div><svg class="vx-pair-lines" aria-hidden="true"></svg></div>';
+}
+const matchResize = new ResizeObserver(drawPairs);
+function drawPairs(){
+  const area=root.querySelector('.vx-matching');
+  if(!area)return;
+  const svg=area.querySelector('svg'),bounds=area.getBoundingClientRect();
+  const first=[...area.querySelectorAll('[data-vx-match]')],second=[...area.querySelectorAll('[data-vx-match-value]')];
+  svg.innerHTML=activeQuestion().drafts.map((id,i)=>{
+    const target=second.find(button=>button.dataset.vxMatchValue===id);
+    if(!target||!bounds.width)return '';
+    const left=first[i].getBoundingClientRect(),right=target.getBoundingClientRect();
+    const x1=left.right-bounds.left,x2=right.left-bounds.left,y1=left.top+left.height/2-bounds.top,y2=right.top+right.height/2-bounds.top;
+    const middle=(x1+x2)/2, color=pairColors[i];
+    return '<path class="vx-pair-curve" pathLength="1" d="M'+x1+' '+y1+' C'+middle+' '+y1+' '+middle+' '+y2+' '+x2+' '+y2+'" stroke="'+color+'"/>'+
+      '<path d="M'+(x1+6)+' '+(y1-4)+' L'+x1+' '+y1+' l6 4 M'+(x2-6)+' '+(y2-4)+' L'+x2+' '+y2+' l-6 4" stroke="'+color+'"/>';
+  }).join('');
 }
 function imageHint(word,q){
   if(!word.image)return '';
@@ -180,21 +201,25 @@ function reveal(q,key,label,value){
   return '<button type="button" data-vx-reveal="'+key+'" aria-expanded="'+!!q.hints[key]+'">'+(q.hints[key]?'Скрыть: ':'')+label+'</button>'+
     (q.hints[key]?'<div class="vx-clue">'+value+'</div>':'');
 }
+function hintColumn(content, illustration=false){
+  return content?'<div class="vx-hint-column'+(illustration?' vx-hint-illustration':'')+'">'+content+'</div>':'';
+}
 function hints(t,q){
   if(q.result||t.id==='matching')return '';
   const w=API.getWord(q.ids[0]);
   let body='';
-  if(t.id==='meaning')body=imageHint(w,q)+reveal(q,'example','Английский пример','<span lang="en">'+E(w.example)+'</span>');
-  if(t.id==='complete')body=imageHint(w,q)+reveal(q,'translation','Русское значение',E(w.ru))+
-    reveal(q,'spelling','Варианты написания',choicesHTML(q.spelling,q.drafts[0]));
-  if(t.id==='pictures')body=reveal(q,'pictureWords','Показать четыре слова','<div class="vx-choice-bank">'+q.options.map(id=>
-    '<button type="button" data-vx-picture="'+E(id)+'" aria-pressed="'+(q.selected===id)+'">'+E(API.getWord(id).en)+'</button>').join('')+'</div>');
+  if(t.id==='meaning')body=hintColumn(imageHint(w,q),true)+hintColumn(reveal(q,'example','Английский пример','<span lang="en">'+E(w.example)+'</span>'));
+  if(t.id==='complete')body=hintColumn(reveal(q,'translation','Русское значение',E(w.ru)))+
+    hintColumn(imageHint(w,q),true)+hintColumn(reveal(q,'spelling','Варианты написания',choicesHTML(q.spelling,q.drafts[0])));
+  if(t.id==='pictures')body=hintColumn(reveal(q,'pictureWords','Показать четыре слова','<div class="vx-choice-bank">'+q.options.map((id,i)=>
+    '<button type="button"'+palette(i)+' data-vx-picture="'+E(id)+'" aria-pressed="'+(q.selected===id)+'">'+E(API.getWord(id).en)+'</button>').join('')+'</div>'));
   if(t.id==='gap'||t.id==='reverse'){
     const masked=russianGap(w);
     const clues=[...(t.id==='reverse'&&pattern(w).test(w.example)?[['Пример с пропуском',englishGap(w),'en']]:[]),
       ...(masked?[['Перевод с пропуском',masked,'ru']]:[]),['Полный перевод',w.translation,'ru']];
-    body=clues.slice(0,q.hints.level).map(([,value,lang])=>'<p class="vx-clue" lang="'+lang+'">'+E(value)+'</p>').join('');
-    if(q.hints.level<clues.length)body+='<button type="button" data-vx-hint>'+clues[q.hints.level][0]+'</button>';
+    body=clues.map(([label,value,lang],i)=>i>q.hints.level?'':hintColumn(
+      '<button type="button" data-vx-hint="'+i+'" aria-expanded="'+(i<q.hints.level)+'">'+E(label)+'</button>'+
+      (i<q.hints.level?'<p class="vx-clue" lang="'+lang+'">'+E(value)+'</p>':''))).join('');
   }
   return body?'<div class="vx-hints">'+body+'</div>':'';
 }
@@ -247,6 +272,8 @@ function summary(b){
 }
 function renderBank(){
   const t=TYPES.find(t=>t.id===state.active),b=bank(),panel=root.querySelector('#vx-panel');
+  matchResize.disconnect();
+  endDrag();
   panel.setAttribute('aria-labelledby','vx-tab-'+t.id);
   if(!b.questions.length){
     panel.innerHTML='<div class="vx-empty"><h3>'+E(t.label)+'</h3><p>В теме «'+E(sourceName())+'» недостаточно подходящих слов для этого упражнения. Выберите другую тему или режим «Все темы».</p></div>';return;
@@ -264,6 +291,13 @@ function renderBank(){
     (b.index===b.questions.length-1?'Показать итоги':'Далее →')+'</button>'+
     (finished&&b.index!==b.questions.length-1&&!b.showSummary?'<button type="button" data-vx-summary>Показать итоги</button>':'')+
     '</div><div class="vx-refresh"><button type="button" data-vx-refresh>⟳ '+(t.per===4?'Новые 5 заданий':'Новые 10 вопросов')+'</button></div>';
+  const matching=panel.querySelector('.vx-matching');
+  if(matching){
+    matchResize.observe(matching);
+    matching.querySelectorAll('button').forEach(button=>matchResize.observe(button));
+    drawPairs();
+  }
+
 }
 function hasUnfinished(){return Object.values(state.banks).some(b=>b.questions.some(q=>!q.result))}
 function requestAction(action){if(action.kind==='source'?hasUnfinished():state.banks[action.typeId]?.questions.some(q=>!q.result)){pendingAction=action;const box=root.querySelector('#vx-confirm');box.hidden=false;box.setAttribute('role','alertdialog');box.setAttribute('aria-labelledby','vx-confirm-title');box.innerHTML='<h3 id="vx-confirm-title">'+(action.kind==='source'?'Сменить источник слов?':'Создать новый набор?')+'</h3><p>'+(action.kind==='source'?'Текущие незавершённые наборы и черновики будут заменены. Новые вопросы появятся при открытии каждого типа упражнения.':'Будет заменён только набор этой вкладки. Его черновики исчезнут, остальные пять вкладок сохранятся.')+'</p><button type="button" data-vx-confirm>Заменить</button><button type="button" data-vx-cancel>Отмена</button>';box.querySelector('[data-vx-cancel]').focus({preventScroll:true});}else apply(action)}
@@ -274,7 +308,11 @@ root.addEventListener('click',e=>{const b=e.target.closest('button');if(!b||!loa
  else if(b.hasAttribute('data-vx-confirm')&&pendingAction){apply(pendingAction);root.querySelector('[data-vx-type='+state.active+']').focus({preventScroll:true})}
  else if(b.hasAttribute('data-vx-cancel')){pendingAction=null;root.querySelector('#vx-confirm').hidden=true;render();root.querySelector('[data-vx-type='+state.active+']').focus({preventScroll:true})}
  else if(b.hasAttribute('data-vx-refresh'))requestAction({kind:'refresh',typeId:state.active});
- else if(b.hasAttribute('data-vx-hint')){activeQuestion().hints.level++;renderBank();root.querySelector('[data-vx-hint],.vx-clue')?.focus();}
+ else if(b.hasAttribute('data-vx-hint')){
+   const level=Number(b.dataset.vxHint),hints=activeQuestion().hints;
+   hints.level=level<hints.level?level:level+1;
+   renderBank();root.querySelector('[data-vx-hint="'+level+'"]')?.focus();
+ }
  else if(b.dataset.vxReveal){const q=activeQuestion(),key=b.dataset.vxReveal;q.hints[key]=!q.hints[key];renderBank();root.querySelector('[data-vx-reveal="'+key+'"]')?.focus();}
  else if(b.hasAttribute('data-vx-answer')){writeAnswer(0,b.dataset.vxAnswer);}
  else if(b.hasAttribute('data-vx-mic')){dictate(Number(b.dataset.vxMic),b);}
@@ -323,21 +361,44 @@ root.addEventListener('keydown',e=>{
   if(state.active!=='pictures'||!e.target.hasAttribute('data-vx-draft')||e.key!==' '||!activeQuestion()?.selected)return;
   e.preventDefault();pictureAnswer(Number(e.target.dataset.vxDraft),activeQuestion().selected);
 });
+function endDrag(){
+  drag?.ghost?.remove();
+  root.querySelector('.vx-drop-ready')?.classList.remove('vx-drop-ready');
+  drag=null;
+}
 root.addEventListener('pointerdown',e=>{
   const button=e.target.closest('[data-vx-picture]');
-  if(!button||e.button!==0)return;
-  drag={id:button.dataset.vxPicture,pointer:e.pointerId,x:e.clientX,y:e.clientY};
+  if(!button||e.button!==0||drag)return;
+  drag={id:button.dataset.vxPicture,pointer:e.pointerId,x:e.clientX,y:e.clientY,button,ghost:null};
   button.setPointerCapture(e.pointerId);
+});
+root.addEventListener('pointermove',e=>{
+  if(!drag||drag.pointer!==e.pointerId)return;
+  if(!drag.ghost&&Math.hypot(e.clientX-drag.x,e.clientY-drag.y)<6)return;
+  if(!drag.ghost){
+    const ghost=document.createElement('span');
+    ghost.className='vx-drag-ghost';
+    ghost.textContent=drag.button.textContent;
+    ghost.setAttribute('aria-hidden','true');
+    ghost.style.setProperty('--vx-pair',drag.button.style.getPropertyValue('--vx-pair'));
+    document.body.append(ghost);
+    drag.ghost=ghost;
+  }
+  drag.ghost.style.transform='translate('+e.clientX+'px,'+e.clientY+'px) translate(-50%,-50%)';
+  const target=document.elementFromPoint(e.clientX,e.clientY)?.closest('[data-vx-picture-target]');
+  root.querySelector('.vx-drop-ready')?.classList.remove('vx-drop-ready');
+  if(target)target.classList.add('vx-drop-ready');
 });
 root.addEventListener('pointerup',e=>{
   if(!drag||drag.pointer!==e.pointerId)return;
-  const moved=Math.hypot(e.clientX-drag.x,e.clientY-drag.y)>6;
+  const moved=!!drag.ghost;
   const target=moved&&document.elementFromPoint(e.clientX,e.clientY)?.closest('[data-vx-picture-target]');
   if(target)pictureAnswer(Number(target.dataset.vxPictureTarget),drag.id);
   if(moved){const stopClick=event=>{if(event.target.closest('[data-vx-picture]'))event.stopImmediatePropagation();};root.addEventListener('click',stopClick,{capture:true,once:true});setTimeout(()=>root.removeEventListener('click',stopClick,true),0);}
-  drag=null;
+  endDrag();
 });
-root.addEventListener('pointercancel',()=>{drag=null;});
+root.addEventListener('pointercancel',endDrag);
+root.addEventListener('lostpointercapture',endDrag);
 root.addEventListener('change',e=>{if(e.target.id==='vx-topic'&&e.target.value!==state.source.topicId)requestAction({kind:'source',source:{mode:'one',topicId:e.target.value}})});
 root.addEventListener('toggle',e=>{if(e.target.classList.contains('vx-material')){const b=bank();if(b.questions[b.index])b.questions[b.index].hints.preview=e.target.open}},true);
 root.addEventListener('submit',e=>{
