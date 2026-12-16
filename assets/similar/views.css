@@ -23,3 +23,35 @@
 #pwRoot .pwr-inner .pw-paired-en{font-size:14px;line-height:1.65}
 #pwRoot .pwr-inner .pw-paired-ru{font-size:13px;line-height:1.65}
 #pwRoot .pwr-pair :is(.pw-paired-en,.pw-paired-ru){font-size:13px!important;line-height:1.65!important;margin:7px 0}
+
+#pwRoot .pw-group-cards {
+  display:grid;
+  grid-template-columns:repeat(4,minmax(0,1fr));
+  gap:14px;
+}
+#pwRoot .pw-card { height:auto; min-height:400px; display:flex; }
+#pwRoot .pwr-face { height:auto; flex:1; overflow:visible; width:100%; display:flex; flex-direction:column; }
+#pwRoot .pwr-word-head { display:flex; align-items:center; justify-content:center; gap:9px; }
+#pwRoot .pwr-word-head .pw-word { margin:0; font-size:clamp(24px,2.4vw,36px); }
+#pwRoot .pwr-word-form { margin:4px auto; font-size:.82rem; }
+#pwRoot .pwr-sense { padding:8px 0; border-top:1px solid var(--color-border); }
+#pwRoot .pwr-sense .pw-speak { display:none; }
+#pwRoot .pw-actions { margin-top:auto; }
+#pwRoot :is(.pwr-choices,.pwr-relation) { margin:8px 0; }
+#pwRoot .pwr-choices { display:flex; flex-wrap:wrap; gap:8px; }
+#pwRoot .pwr-choices [aria-pressed=true], #pwRoot [data-pwr-relation][aria-expanded=true] { background:var(--tint-blue-bg); }
+#pwRoot .pwr-result-grid { display:grid; grid-template-columns:repeat(var(--pwr-cols),minmax(0,1fr)); gap:12px; }
+#pwRoot .pwr-result-grid article { min-width:0; border:1px solid var(--color-border); border-radius:9px; padding:12px; overflow-wrap:anywhere; }
+@media(max-width:1100px){#pwRoot .pw-group-cards{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:780px){#pwRoot :is(.pw-group-cards,.pwr-result-grid){grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:530px){#pwRoot :is(.pw-group-cards,.pwr-result-grid){grid-template-columns:1fr}}
+#pwRoot .pwr-pair-buttons { display:flex; flex-wrap:wrap; gap:5px; margin:9px 0; }
+#pwRoot .pwr-pair-buttons [aria-pressed=true] { background:var(--tint-blue-bg); }
+
+[data-section="similar"]:has(#pwRoot) {
+  position:relative; left:50%; transform:translateX(-50%);
+  width:min(135%,calc(100vw - 32px)); max-width:1420px;
+}
+
+/* The saved translation widget has no controls on this page and can cover the comparison buttons. */
+body:has([data-section="similar"].active) > xt-control-center#trancy-card { display:none!important; }

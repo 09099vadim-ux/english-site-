@@ -1,1 +1,113 @@
-(()=>{'use strict';const root=document.getElementById('pwRoot');if(!root)return;for(const group of ['ough','L','P','D','Q','F']){const host=document.getElementById('pwGroup'+group),th=document.getElementById(group==='ough'?'pwTableBlockough':'pwQFSummaryBlock'+group),ch=document.getElementById('pwGroupCardsBlock'+group);if(!host||!th||!ch)continue;const table=th.nextElementSibling,cards=ch.nextElementSibling,nav=document.createElement('nav');nav.className='pwr-views';nav.setAttribute('role','tablist');nav.setAttribute('aria-label','Вид группы '+group);const panes={};for(const [id,title,head,body] of [['table','Общая таблица',th,table],['cards','Индивидуальные карточки',ch,cards]]){const pane=document.createElement('div');pane.id='pwr-'+group+'-'+id;pane.dataset.pwrPane=id;pane.setAttribute('role','tabpanel');pane.setAttribute('aria-labelledby',pane.id+'-tab');head.before(pane);pane.append(head,body);pane.hidden=id!=='table';panes[id]=pane;const b=document.createElement('button');b.type='button';b.id=pane.id+'-tab';b.dataset.pwrView=id;b.textContent=title;b.setAttribute('role','tab');b.setAttribute('aria-controls',pane.id);b.setAttribute('aria-selected',String(id==='table'));b.tabIndex=id==='table'?0:-1;nav.append(b);}host.querySelector('h3').after(nav);nav.addEventListener('click',e=>{const b=e.target.closest('[data-pwr-view]');if(!b)return;for(const [id,p] of Object.entries(panes))p.hidden=id!==b.dataset.pwrView;for(const t of nav.children){const on=t===b;t.setAttribute('aria-selected',String(on));t.tabIndex=on?0:-1;}const toggle=panes[b.dataset.pwrView].querySelector('[data-blk-toggle]');if(toggle?.getAttribute('aria-expanded')==='false')toggle.click();});nav.addEventListener('keydown',e=>{if(!['ArrowLeft','ArrowRight','Home','End'].includes(e.key))return;e.preventDefault();const bs=[...nav.children],i=bs.indexOf(e.target),n=e.key==='Home'?0:e.key==='End'?bs.length-1:(i+1)%bs.length;bs[n].click();bs[n].focus();});}})();
+(() => {
+  'use strict';
+  const root = document.getElementById('pwRoot');
+  const catalog = window.SimilarCatalog;
+  if (!root || !catalog) return;
+  const {words, escape:esc, example, brief} = catalog;
+  function comparePane(group,pane) {
+    const list=words.filter(word=>word.series===group);
+    const chosen=new Set();
+    pane.innerHTML='<div class="pwr-choices" role="group" aria-label="Слова для сравнения">'+list.map(word=>
+      '<button type="button" class="pw-btn" data-pwr-choice="'+esc(word.id)+'" aria-pressed="false">'+esc(word.word)+'</button>').join('')+
+      '</div><p role="status">Выберите от двух до четырёх слов.</p><div class="pwr-results"></div>';
+    pane.addEventListener('click',event=>{
+      const b=event.target.closest('[data-pwr-choice]');
+      if(!b)return;
+      const id=b.dataset.pwrChoice,status=pane.querySelector('[role=status]');
+      if(chosen.size===4&&!chosen.has(id)){status.textContent='Можно выбрать максимум четыре слова.';return;}
+      if(chosen.has(id))chosen.delete(id);else chosen.add(id);
+      b.setAttribute('aria-pressed',String(chosen.has(id)));
+      status.textContent=chosen.size<2?'Выберите от двух до четырёх слов.':'Выбрано '+chosen.size+' из 4';
+      const entries=list.filter(word=>chosen.has(word.id));
+      pane.querySelector('.pwr-results').innerHTML=entries.length<2?'':'<div class="pwr-result-grid" style="--pwr-cols:'+entries.length+'">'+entries.map(word=>
+        '<article><h5>'+esc(word.word)+'</h5><p>'+esc(word.shortMeaning)+'</p>'+example(word.id,word.cardExample.en,word.cardExample.ru)+
+        (word.nuances?.[0]?.text?'<p>'+esc(brief(word.nuances[0].text,1))+'</p>':'')+'</article>').join('')+
+        '</div><p><strong>Краткий ориентир.</strong> '+entries.map(word=>esc(word.word)+' — '+esc(word.shortMeaning)).join(' · ')+'</p>';
+    });
+  }
+  for(const host of root.querySelectorAll('[data-pw-group]')){
+    const group=host.dataset.pwGroup;
+    const table=document.getElementById(group==='ough'?'pwTableBlockough':'pwQFSummaryBlock'+group);
+    const cards=document.getElementById('pwGroupCardsBlock'+group);
+    if(!table||!cards)continue;
+    const nav=document.createElement('nav');
+    nav.className='pwr-views';
+    nav.setAttribute('role','tablist');
+    nav.setAttribute('aria-label','Вид группы '+group);
+    const panes=new Map();
+    for(const [id,title,heading] of [['table','Общая таблица',table],['cards','Индивидуальные карточки',cards],['compare','Сравнение',null]]){
+      const pane=document.createElement('div');
+      pane.id='pwr-'+group+'-'+id;
+      pane.dataset.pwrPane=id;
+      pane.setAttribute('role','tabpanel');
+      pane.setAttribute('aria-labelledby',pane.id+'-tab');
+      if(heading){
+        const body=heading.nextElementSibling;
+        heading.before(pane);
+        pane.append(heading,body);
+      }else{
+        (panes.get('cards')).after(pane);
+        comparePane(group,pane);
+      }
+      pane.hidden=id!=='table';
+      panes.set(id,pane);
+      const button=document.createElement('button');
+      button.type='button';
+      button.id=pane.id+'-tab';
+      button.dataset.pwrView=id;
+      button.textContent=title;
+      button.setAttribute('role','tab');
+      button.setAttribute('aria-controls',pane.id);
+      button.setAttribute('aria-selected',String(id==='table'));
+      button.tabIndex=id==='table'?0:-1;
+      nav.append(button);
+    }
+    host.querySelector('h3').after(nav);
+    for(const old of host.querySelectorAll('[id^="pwGroupComparisonsBlock"],.pw-group-comparisons,[id^="pwQFNuanceBlock"],.pw-nuance-table-wrap'))old.hidden=true;
+    nav.addEventListener('click',event=>{
+      const b=event.target.closest('[data-pwr-view]');
+      if(!b)return;
+      for(const [id,pane] of panes)pane.hidden=id!==b.dataset.pwrView;
+      for(const tab of nav.children){
+        const on=tab===b;
+        tab.setAttribute('aria-selected',String(on));
+        tab.tabIndex=on?0:-1;
+      }
+      const toggle=panes.get(b.dataset.pwrView).querySelector('[data-blk-toggle]');
+      if(toggle?.getAttribute('aria-expanded')==='false')toggle.click();
+    });
+    nav.addEventListener('keydown',event=>{
+      const keys=['ArrowLeft','ArrowRight','Home','End'];
+      if(!keys.includes(event.key))return;
+      event.preventDefault();
+      const buttons=[...nav.children],i=buttons.indexOf(event.target);
+      const next=event.key==='Home'?0:event.key==='End'?buttons.length-1:
+        (i+(event.key==='ArrowRight'?1:-1)+buttons.length)%buttons.length;
+      buttons[next].click();
+      buttons[next].focus();
+    });
+  }
+  root.addEventListener('click',event=>{
+    const pair = event.target.closest('[data-pwr-pair]');
+    if (pair) {
+      const row = pair.closest('.pwr-relation-body');
+      for (const button of row.querySelectorAll('[data-pwr-pair]')) button.setAttribute('aria-pressed',String(button===pair));
+      for (const panel of row.querySelectorAll('[data-pwr-pair-panel]')) panel.hidden=panel.dataset.pwrPairPanel!==pair.dataset.pwrPair;
+      return;
+    }
+    const button=event.target.closest('[data-pwr-relation]');
+    if(!button)return;
+    for(const tab of button.closest('.pwr-inner').querySelectorAll('[data-pwr-relation]')){
+      tab.setAttribute('aria-expanded',String(tab===button));
+      tab.nextElementSibling.hidden=tab!==button;
+    }
+  });
+  function openQuireLink() {
+    if(location.hash!=='#similar-words-quire')return;
+    document.querySelector('nav.tabs [data-tab="similar"]')?.click();
+    root.querySelector('[data-filter=series][data-value=quire]')?.click();
+  }
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',openQuireLink);
+  else openQuireLink();
+  window.addEventListener('hashchange',openQuireLink);
+})();

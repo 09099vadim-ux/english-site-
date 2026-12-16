@@ -56,3 +56,7 @@ section.section[data-section="markers"]{width:min(140%,calc(100vw - 32px));max-w
 .im-app .im-dialog .im-overlay-body p { font-size:clamp(14px,1.35vw,19px); }
 .im-app .im-dialog .im-overlay-body h5 { font-size:clamp(20px,2vw,30px); }
 .im-app .im-dialog .im-badge,.im-app .im-dialog .im-positions { font-size:clamp(10px,1vw,14px); }
+
+.im-app .im-dialog .im-overlay-body p { font-size:clamp(17px,1.55vw,22px); line-height:1.55; }
+.im-app .im-dialog :is(.im-comparison-note,.im-usage) h5 { font-size:clamp(14px,1.2vw,17px); }
+.im-app .im-dialog .im-overlay-body :is(.im-current,.im-peers) h5 { font-size:clamp(19px,1.65vw,25px); }

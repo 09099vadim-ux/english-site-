@@ -59,3 +59,6 @@
 #adverb-catalog .adc-filters select { min-height:42px; font-size:.88rem; background:color-mix(in srgb,hsl(var(--adc-marker,210) 50% 86%) 32%,var(--color-surface,#fff)); }
 #adverb-catalog .adc-position { margin:0 0 12px; font-size:.8rem; }
 #adverb-catalog .adc-example mark { background:transparent; color:hsl(var(--adc-hue) 50% 35%); font-weight:700; }
+
+#adverb-catalog .adc-card header h4 { color: hsl(var(--adc-hue) 53% 34%); }
+#adverb-catalog .adc-card { background:color-mix(in srgb,hsl(var(--adc-hue) 38% 85%) 26%,var(--color-surface,#fff)); }

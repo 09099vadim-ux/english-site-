@@ -99,6 +99,14 @@
     return esc(card.en.slice(0,index))+'<mark>'+esc(card.en.slice(index,end))+'</mark>'+esc(card.en.slice(end));
   }
 
+  function compactNote(note) {
+    const sentences = note.match(/.*?[.!?](?=\s|$)|.+$/g) || [note];
+    const short = sentences.slice(0,2).join(' ').trim();
+    const rest = sentences.slice(2).join(' ').trim();
+    return '<p class="adc-note">'+esc(short)+'</p>'+
+      (rest?'<details class="adc-note"><summary>Подробнее</summary><p>'+esc(rest)+'</p></details>':'');
+  }
+
   function face(card, comparison = false) {
     const group = groups.get(card.group);
     const icon = group?.icon || '◇';
@@ -106,7 +114,7 @@
       '<h4 lang="en">'+esc(card.word)+'</h4><p lang="ru">'+esc(card.meaning)+'</p></header>'+
       '<div class="adc-example"><p lang="en">'+markedExample(card)+'</p><p lang="ru">'+esc(card.ru)+'</p></div>'+
       markers(card)+'<p class="adc-position"><b>Расположение</b> · '+esc(card.positionLabel || 'В примере')+'</p>'+
-      (comparison?'<p class="adc-note">'+esc(card.note)+'</p>':
+      (comparison?compactNote(card.note):
         '<footer><button type="button" data-adv-open="'+card.id+'">Сравнение и тонкости</button>'+
         '<span class="adc-icon" aria-hidden="true">'+icon+'</span></footer>')+'</article>';
   }
