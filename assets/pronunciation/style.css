@@ -27,3 +27,15 @@
 .pron-word .pron-meaning{text-align:right;overflow-wrap:anywhere}
 @media(max-width:850px){.pron-stress-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:530px){.pron-stress-grid{grid-template-columns:minmax(0,1fr)}.pron-word{font-size:.87rem}.pron-card,.pron-group{padding:.75rem}.pron-play{width:44px;height:44px}}
+.pron-readings,.pron-groups-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.6rem;align-items:start}
+.pron-groups-grid{grid-template-columns:repeat(3,minmax(0,1fr));margin-top:1rem}
+.pron-card .pron-level{float:none;display:table;margin-left:auto;margin-bottom:.3rem}
+.pron-reading{min-width:0;border-radius:.45rem;padding:.45rem;background:color-mix(in srgb,#6b91b6 12%,var(--color-surface,#fff))}
+.pron-reading+.pron-reading{border-top:0;margin:0;padding:.45rem;background:color-mix(in srgb,#a37ab3 12%,var(--color-surface,#fff))}
+.pron-groups-grid .pron-group{margin:0;width:100%;box-sizing:border-box}
+.pron-groups-grid .pron-group h4{text-align:center}
+.pron-groups-grid .pron-word{grid-template-columns:minmax(0,1fr) max-content;gap:.05rem .3rem}
+.pron-groups-grid .pron-word .pron-meaning{text-align:start;grid-row:2;grid-column:1/-1}
+.pron-group-filter[hidden]{display:none}
+@media(max-width:850px){.pron-groups-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:530px){.pron-groups-grid{grid-template-columns:minmax(0,1fr)}}

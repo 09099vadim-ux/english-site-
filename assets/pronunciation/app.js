@@ -2,7 +2,7 @@
   const section = document.querySelector('[data-section="pronunciation"]');
   const data = window.PronunciationStudy;
   if (!section || !data) return;
-  const audioURL = new URL('american-english.mp3?v=1',document.currentScript.src);
+  const audioURL = new URL('american-english.mp3?v=2',document.currentScript.src);
   const tabs = {
     stress: ['Ударение и часть речи', 'В этих парах существительное и глагол пишутся одинаково. Выделенный слог показывает, куда падает ударение в каждом варианте.'],
     silent: ['Немая первая буква', 'При чтении пропускайте выделенную первую букву. Knight и night звучат одинаково. В knight немая первая k, а в night начальная n произносится. Русская подсказка передаёт звучание приблизительно.'],
@@ -10,7 +10,7 @@
   };
   const labels = {
     kn:'kn → /n/', wr:'wr → /r/', h:'Немая h', gn:'gn → /n/', pn:'pn → /n/',
-    ps:'ps → /s/', pt:'pt → /t/', t:'Окончание /t/', d:'Окончание /d/', id:'Окончание /ɪd/',
+    ps:'ps → /s/', pt:'pt → /t/', wh:'wh → /h/', mn:'mn → /n/', t:'Окончание /t/', d:'Окончание /d/', id:'Окончание /ɪd/',
   };
   const escape = value => String(value).replace(/[&<>"']/g,char=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[char]));
   const normalize = value => value.toLocaleLowerCase().replace(/ё/g,'е');
@@ -21,12 +21,15 @@
       `<button type="button" role="tab" id="pron-tab-${id}" data-pron-tab="${id}" aria-controls="pron-content" aria-selected="${i===0}" tabindex="${i===0?0:-1}">${label}</button>`).join('')}</div>
     <p class="pron-guide"></p>
     <div class="pron-filters"><label>Поиск <input type="search" placeholder="Слово или перевод"></label>
-    <label>Уровень <select aria-label="Уровень произношения"><option value="">Все уровни</option>${levels.map(l=>`<option>${l}</option>`).join('')}</select></label></div>
+    <label class="pron-group-filter" hidden>Группа <select aria-label="Группа произношения"></select></label>
+    <label>Уровень <select data-pron-level aria-label="Уровень произношения"><option value="">Все уровни</option>${levels.map(l=>`<option>${l}</option>`).join('')}</select></label></div>
     <p class="pron-count" role="status"></p><p class="pron-audio-status" role="status"></p>
     <div id="pron-content" role="tabpanel"></div>`;
   const content = section.querySelector('#pron-content');
   const query = section.querySelector('input');
-  const level = section.querySelector('select');
+  const level = section.querySelector('[data-pron-level]');
+  const category = section.querySelector('.pron-group-filter select');
+  const categoryChoice = new Map();
   const status = section.querySelector('.pron-audio-status');
 
   function audioButton(offset, label) {
@@ -42,7 +45,7 @@
         <div class="pron-wordline"><strong lang="en">${spelling}</strong>${audioButton(clip,word+' · '+type)}</div>
         <p class="pron-ipa">/${escape(ipa)}/</p><p lang="ru">${escape(ru)}</p><p lang="en">${escape(en)}</p></section>`;
     });
-    return `<article class="pron-card" aria-label="${escape(word)}"><div class="pron-level">${band}</div>${versions.join('')}</article>`;
+    return `<article class="pron-card" aria-label="${escape(word)}"><div class="pron-level">${band}</div><div class="pron-readings">${versions.join('')}</div></article>`;
   }
 
   function wordRow([,word,ru,hint,ipa,band,clip]) {
@@ -56,7 +59,7 @@
     const text=normalize(query.value.trim());
     const rows=data[active].filter(row=>{
       const fields=active==='stress'?[row[0],row[4][1],row[5][1]]:row.slice(1,3);
-      return (!text||fields.some(field=>normalize(field).includes(text)))&&(!level.value||row[active==='stress'?1:5]===level.value);
+      return (!text||fields.some(field=>normalize(field).includes(text)))&&(!level.value||row[active==='stress'?1:5]===level.value)&&(active==='stress'||!category.value||row[0]===category.value);
     });
     const kind=active==='stress'?'пар':'слов';
     section.querySelector('.pron-count').textContent=`Найдено: ${rows.length} из ${data[active].length} (${kind}). Уровни ориентировочные.`;
@@ -67,7 +70,7 @@
       if(!groups.has(row[0]))groups.set(row[0],[]);
       groups.get(row[0]).push(row);
     }
-    content.innerHTML=[...groups].map(([id,items])=>`<section class="pron-group"><h4>${labels[id]}</h4><ul>${items.map(wordRow).join('')}</ul></section>`).join('');
+    content.innerHTML='<div class="pron-groups-grid">'+[...groups].map(([id,items])=>`<section class="pron-group"><h4>${labels[id]}</h4><ul>${items.map(wordRow).join('')}</ul></section>`).join('')+'</div>';
   }
 
   let context, buffer, source, playing, request=0;
@@ -117,6 +120,10 @@
     });
     content.setAttribute('aria-labelledby','pron-tab-'+active);
     section.querySelector('.pron-guide').textContent=tabs[active][1];
+    category.parentElement.hidden=active==='stress';
+    const keys=active==='stress'?[]:[...new Set(data[active].map(row=>row[0]))];
+    category.innerHTML='<option value="">Все группы</option>'+keys.map(key=>'<option value="'+key+'">'+labels[key]+'</option>').join('');
+    category.value=categoryChoice.get(active)||'';
     if(updateURL)history.replaceState(null,'','#pronunciation/'+active);
     render();
   }
@@ -138,6 +145,7 @@
   });
   query.addEventListener('input',render);
   level.addEventListener('change',render);
+  category.addEventListener('change',()=>{categoryChoice.set(active,category.value);render();});
   const mainTab=document.querySelector('[data-tab="pronunciation"]');
   mainTab.addEventListener('click',()=>history.replaceState(null,'','#pronunciation/'+active));
   document.querySelector('nav.tabs').addEventListener('click',event=>{

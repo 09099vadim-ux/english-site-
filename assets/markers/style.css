@@ -68,3 +68,5 @@ section.section[data-section="markers"]{width:min(140%,calc(100vw - 32px));max-w
 .im-app .im-dialog .im-overlay-body .im-example p[lang] { font-size:clamp(17px,1.5vw,21px); }
 .im-app .im-dialog .im-overlay-body :is(.im-comparison-note,.im-usage) p,
 .im-app .im-dialog .im-overlay-body p.im-nuance { font-size:clamp(17px,1.5vw,21px); line-height:1.55; }
+.im-app .im-dialog .im-overlay-body p.im-meaning{font-size:clamp(20px,1.9vw,27px);line-height:1.4;margin-bottom:.65rem}
+.im-app .im-spoken-word .im-speak{margin-inline-start:.55rem}
