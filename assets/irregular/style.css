@@ -53,3 +53,10 @@ main.shell:has(>#vhub-section.active .irr-app){max-width:1580px}
 
 @media(max-width:980px){.irr-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:590px){.irr-grid{grid-template-columns:minmax(0,1fr)}}
+.irr-card .irr-gloss{font-size:clamp(.95rem,1.35vw,1.1rem);line-height:1.35}
+.irr-grid .irr-card{display:grid;grid-template-rows:subgrid;grid-row:span 5;row-gap:.4rem}
+.irr-grid .irr-card .irr-badges{align-self:start;margin:0}
+.irr-grid .irr-forms{grid-template-rows:subgrid;grid-row:span 2;margin:.2rem 0 .45rem}
+.irr-grid .irr-examples{align-content:start}
+.irr-table-section table tbody td{border-block-end:0}
+.irr-table-section table tbody tr+tr td{border-top:1px solid color-mix(in srgb,var(--irr-color) 38%,var(--color-border,#d6deed))}

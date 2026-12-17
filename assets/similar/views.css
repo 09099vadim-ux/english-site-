@@ -112,3 +112,9 @@ body:has([data-section="similar"].active) > xt-control-center#trancy-card { disp
   #pwRoot .pw-subsection .pw-main-table tr.pw-word-start:not(:first-child){border-top:2px solid var(--pw-edge,var(--color-border))}
   #pwRoot .pw-subsection .pw-main-table tr.pw-word-start:not(:first-child)>:is(th,td){border-top:0}
 }
+#pwRoot .pw-subsection .pw-main-table tbody tr:not(.pw-word-start) > :is(th,td){border-top:0}
+#pwRoot .pw-subsection .pw-main-table tbody tr > :is(th,td){border-bottom:0}
+@media(max-width:700px){
+  #pwRoot .pw-subsection .pw-main-table tbody tr{border:0;border-radius:0;margin:0}
+  #pwRoot .pw-subsection .pw-main-table tbody tr.pw-word-start:not(:first-child){border-top:2px solid var(--pw-edge,var(--color-border))}
+}
