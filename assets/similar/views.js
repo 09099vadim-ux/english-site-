@@ -20,7 +20,7 @@
       status.textContent=chosen.size<2?'Выберите от двух до четырёх слов.':'Выбрано '+chosen.size+' из 4';
       const entries=list.filter(word=>chosen.has(word.id));
       pane.querySelector('.pwr-results').innerHTML=entries.length<2?'':'<div class="pwr-result-grid" style="--pwr-cols:'+entries.length+'">'+entries.map(word=>
-        '<article style="'+style(word.id)+'"><header class="pwr-word-head">'+heading(word)+'</header>'+meaningTabs(word,'comparison')+
+        '<article style="'+style(word.id)+'"><header class="pwr-word-head">'+heading(word,true)+'</header>'+meaningTabs(word,'comparison')+
         (word.nuances?.[0]?.text?'<p>'+esc(brief(word.nuances[0].text,1))+'</p>':'')+'</article>').join('')+
         '</div><p class="pwr-orient"><strong>Краткий ориентир.</strong> '+entries.map(word=>esc(word.word)+' — '+esc(word.shortMeaning)).join(' · ')+'</p>';
     });
@@ -104,7 +104,10 @@
         current.querySelector('#'+CSS.escape(tab.getAttribute('aria-controls'))).hidden=tab!==sense;
       }
       const title=current.closest('article').querySelector('.pwr-meaning');
-      if(title)title.textContent=sense.getAttribute('aria-label');
+      if(title){
+        const meaning=sense.getAttribute('aria-label');
+        title.textContent=title.hasAttribute('data-pwr-parenthetical')?'('+meaning+')':meaning;
+      }
       return;
     }
     const pair = event.target.closest('[data-pwr-pair]');

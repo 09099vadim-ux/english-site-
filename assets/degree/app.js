@@ -1,8 +1,8 @@
 (() => {
   const datasets = [
-    ['means','Способ и инструмент',window.MeansStudy],
     ['degree','Степень',window.DegreeStudy],
-    ['certainty','Вероятность и уверенность',window.CertaintyStudy]
+    ['certainty','Вероятность и уверенность',window.CertaintyStudy],
+    ['means','Способ и инструмент',window.MeansStudy]
   ];
   const modules = new Map();
   const esc = value => String(value??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -74,7 +74,7 @@
       return '<article class="study-card"'+tint(key)+'><header class="study-card-heading"><h5 lang="en">'+(comparison?wordLink(word):esc(word))+'</h5>'+(!comparison?bookmarkButton(word):'')+'</header><p class="study-meaning" lang="ru">'+esc(ru)+'</p>'+
         (showGroup||level?'<div class="study-badges">'+(showGroup?'<span>'+esc(groups.get(key).label)+'</span>':'')+(level?'<span title="Ориентировочный уровень">'+esc(level)+'</span>':'')+'</div>':'')+
         '<p class="study-note">'+esc(note)+'</p>'+example(en,translation)+
-        (!comparison&&error?'<div class="study-error"><p class="study-wrong"><b aria-label="Неверно">✕</b> <span lang="en">'+esc(error[0])+'</span> <span lang="ru">('+esc(error[1])+')</span></p><p class="study-right"><b aria-label="Верно">✓</b> <span lang="en">'+esc(en)+'</span> <span lang="ru">('+esc(translation)+')</span></p></div>':'')+
+        (!comparison&&error?'<div class="study-error"><p class="study-wrong"><b aria-label="Неверно">✕</b> <span lang="en">'+esc(error[0])+'</span> <span lang="ru">('+esc(error[1])+')</span></p>'+(error[2]?'<p class="study-wrong study-error-note">('+esc(error[2])+')</p>':'')+'<p class="study-right"><b aria-label="Верно">✓</b> <span lang="en">'+esc(en)+'</span> <span lang="ru">('+esc(translation)+')</span></p></div>':'')+
         (!comparison&&(usage?.length||anyComparison)?'<div class="study-actions">'+(usage?.length?'<button type="button" data-study-usage="'+esc(word)+'" aria-haspopup="dialog">С чем употребляется</button>':'')+
         (anyComparison?'<button type="button" data-study-open="'+esc(word)+'" aria-haspopup="dialog">Сравнение</button>':'')+'</div>':'')+'</article>';
     }
@@ -91,11 +91,11 @@
     function render() {
       const display=views.get(group)||defaultView;
       if(families.length){
-        const family=families.find(([, ,keys])=>keys.includes(group));
+        const family=families.find(([key, ,keys])=>keys.includes(group)||key===group);
         root.querySelector('.study-families').innerHTML=tabs('family',[['all','Общий список'],...families],family?.[0]||'all','Тип способа');
         const subgroups=root.querySelector('#'+id+'-subgroups');
-        subgroups.innerHTML=family?tabs('group',data.groups.filter(([key])=>family[2].includes(key)),group,'Подгруппы'):'';
-        subgroups.hidden=!family;
+        subgroups.innerHTML=family&&family[0]!=='labels'?tabs('group',data.groups.filter(([key])=>family[2].includes(key)),group,'Подгруппы'):'';
+        subgroups.hidden=!family||family[0]==='labels';
       }
       root.querySelectorAll('[data-study-group]').forEach(button=>{
         const on=button.dataset.studyGroup===group;
@@ -119,13 +119,13 @@
         return;
       }
       content.removeAttribute('aria-label');
-      content.setAttribute('aria-labelledby',id+(families.length&&group==='all'?'-family-':'-group-')+group+' '+id+'-view-'+display);
+      content.setAttribute('aria-labelledby',id+(families.length&&['all','labels'].includes(group)?'-family-':'-group-')+group+' '+id+'-view-'+display);
       const search=norm(root.querySelector('input[type="search"]')?.value.trim()||'');
       const level=root.querySelector('[data-study-level]')?.value;
       const themeSelector=root.querySelector('[data-study-group-filter]');
       if(themeSelector)themeSelector.hidden=group!=='all';
       const target=group==='all'?(themeSelector?.querySelector('select').value||''):group;
-      const rows=all.filter(record=>(!target||record[0]===target)&&(!level||record[6]===level)&&(!search||norm([record[1],record[2],record[4],record[5]].join(' ')).includes(search)));
+      const rows=all.filter(record=>(!target||record[0]===target||(target==='labels'&&families.find(([key])=>key==='labels')?.[2].includes(record[0])))&&(!level||record[6]===level)&&(!search||norm([record[1],record[2],record[4],record[5]].join(' ')).includes(search)));
       if(root.querySelector('[data-study-order]')?.value==='alpha')rows.sort((a,b)=>a[1].localeCompare(b[1],'en'));
       root.querySelector('.study-count').textContent='Показано '+rows.length+' из '+all.length+(hasLevels?' · Уровни ориентировочные':'');
       content.innerHTML=!rows.length?'<p>Совпадений нет.</p>':display==='table'?table(rows,group==='all'):
@@ -171,7 +171,12 @@
       modalHistory.push({type,word});
       drawModal();
     }
-    function choose(key) {bookmarkView=false;group=groups.has(key)?key:'all';render();}
+    function choose(key) {
+      bookmarkView=false;
+      const labelKeys=families.find(([family])=>family==='labels')?.[2];
+      group=(key==='labels'||labelKeys?.includes(key))?'labels':groups.has(key)?key:'all';
+      render();
+    }
     modules.set(id,{choose,root,panel,title,openWord:word=>openModal('word',word)});
     root.addEventListener('click',event=>{
       const link=event.target.closest('[data-study-word-link]');
@@ -184,7 +189,7 @@
       const b=event.target.closest('button');
       if(!b)return;
       if(b.hasAttribute('data-study-family')){
-        choose(families.find(([key])=>key===b.dataset.studyFamily)?.[2][0]);
+        choose(b.dataset.studyFamily==='labels'?'labels':families.find(([key])=>key===b.dataset.studyFamily)?.[2][0]);
         root.querySelector('[data-study-family="'+b.dataset.studyFamily+'"]').focus({preventScroll:true});
       }else if(b.hasAttribute('data-study-group')){
         choose(b.dataset.studyGroup);
@@ -242,6 +247,16 @@
   const first=modules.values().next().value;
   if(!first)return;
   first.panel.parentElement.prepend(nav,...[...modules.values()].map(item=>item.panel));
+  const list=nav.parentElement;
+  const legacy=[...list.querySelectorAll(':scope > details.mx-acc')];
+  if(legacy.length){
+    const archived=document.createElement('details');
+    archived.className='study-archive';
+    const summary=document.createElement('summary');
+    summary.textContent='Другие смысловые категории';
+    archived.append(summary,...legacy);
+    list.append(archived);
+  }
   for(const [id,module] of modules){
     const button=document.createElement('button');
     button.type='button';

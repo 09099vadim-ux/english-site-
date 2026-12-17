@@ -2393,7 +2393,7 @@ section.section[data-section="pronouns"]{width:min(118%,calc(100vw - 24px));max-
 <link rel="stylesheet" href="assets/verb-families/style.css?v=4">
 <link rel="stylesheet" href="assets/affixes/style.css?v=2">
 <link rel="stylesheet" href="assets/vocabulary/affixes.css?v=20261129">
-<link rel="stylesheet" href="assets/similar/views.css?v=6">
+<link rel="stylesheet" href="assets/similar/views.css?v=7">
 <script src="assets/similar/pairs.js?v=1"></script>
 <link rel="stylesheet" href="assets/quantifiers/style.css?v=2">
 <link rel="stylesheet" href="assets/pronunciation/style.css?v=1">
@@ -2855,7 +2855,6 @@ h4.pw-blk-h.pw-blk-h-tg { display: flex; align-items: center; justify-content: s
 #pwRoot .pw-subsection[hidden], #pwRoot tr[hidden] { display: none; }
 #pwRoot .pw-group-title { margin: 0 0 var(--space-4); color: var(--pw-group-fg); display: flex; gap: var(--space-3); align-items: center; flex-wrap: wrap; }
 #pwRoot .pw-group-cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(310px, 100%), 1fr)); gap: var(--space-4); align-items: start; min-width: 0; }
-#pwRoot #pwCardsough { display: block; }
 #pwRoot #pwCardsough > .pw-category { margin-bottom: var(--space-4); }
 #pwRoot .pw-subsection .pw-category { border-color: var(--pw-group-bd); }
 #pwRoot .pw-subsection .pw-cat-header { color: var(--pw-group-fg); background: var(--pw-group-bg); }
@@ -2959,7 +2958,6 @@ h4.pw-blk-h.pw-blk-h-tg { display: flex; align-items: center; justify-content: s
 #pwRoot .pw-main-table .pw-word-start > td, #pwRoot .pw-main-table .pw-word-start > th { border-top:2px solid var(--pw-group-bd); }
 #pwRoot .pw-main-table .pw-word-continuation > td { border-top:0; }
 #pwRoot .pw-subsection .pw-group-cards, #pwRoot .pw-subsection .pw-cat-body { display:flex; flex-wrap:wrap; justify-content:center; gap:var(--space-4); align-items:flex-start; }
-#pwRoot #pwCardsough { display:block; }
 #pwRoot #pwCardsough .pw-category { width:100%; box-sizing:border-box; }
 #pwRoot .pw-subsection .pw-cat-body { padding-inline:0; }
 #pwRoot .pw-subsection .pw-card { flex:0 0 var(--pw-card-width); width:var(--pw-card-width); max-width:var(--pw-card-width); box-sizing:border-box; }
@@ -25240,10 +25238,13 @@ PW_CMP.push.apply(PW_CMP, [
         const pair=pairs[id+'|'+item.word];
         const source=pair?.source||(item.compare?.en?item.compare:example);
         const other=pair?.synonym||item.example;
+        const otherId=pwResolveId(item.word);
+        const otherWord=PW_DATA.find(entry=>entry.id===otherId);
+        const otherMeaning=otherWord?.shortMeaning||item.ru;
         return '<section data-pwr-pair-panel="'+index+'"'+(index?' hidden':'')+'>'+
-          '<p>'+esc(item.ru)+'</p><p>'+esc(pwBrief(item.limit,2))+'</p>'+
-          '<div class="pwr-pair"><section><b>'+esc(w.word)+'</b>'+pwExampleHTML(id,source.en,source.ru)+'</section>'+
-          '<section><b>'+esc(item.word)+'</b>'+(other?.en?pwExampleHTML(pwResolveId(item.word),other.en,other.ru):'')+'</section></div></section>';
+          '<p>'+esc(pwBrief(item.limit,2))+'</p>'+
+          '<div class="pwr-pair"><section>'+pwPairHeading(w.word,pwTableSenses(w)[0]?.title||w.shortMeaning)+pwExampleHTML(id,source.en,source.ru)+'</section>'+
+          '<section>'+pwPairHeading(item.word,otherMeaning)+(other?.en?pwExampleHTML(otherId,other.en,other.ru):'')+'</section></div></section>';
       }).join('')+'</div></section>').join('');
     const nuances=(w.nuances||[]).map(n=>'<section class="pw-nuance"><h6>'+esc(n.title||'Тонкость')+'</h6><p>'+esc(pwBrief(n.text,2))+'</p></section>').join('');
     const panels={...(synHTML?{syn:synHTML}:{}),...(nuances?{nuances}:{}),pron:pwRuPron(w,false)+pwSayBtns(w,false)};
@@ -25254,6 +25255,10 @@ PW_CMP.push.apply(PW_CMP, [
       '<div class="pw-actions">'+Object.keys(panels).map(name=>'<button type="button" class="pw-btn" data-panel="'+name+'" aria-expanded="false" aria-controls="pw-'+esc(id)+'-'+name+'">'+titles[name]+'</button>').join('')+'</div></div>'+
       Object.entries(panels).map(([name,body])=>'<section class="pw-panel pwr-inner" hidden id="pw-'+esc(id)+'-'+name+'"><button class="pwr-close" type="button" data-pwr-close aria-label="Закрыть">×</button><h5>'+titles[name]+' · '+esc(w.word)+'</h5>'+body+'</section>').join('')+'</article>';
   }
+  function pwPairHeading(word, meaning){
+    return '<div class="pwr-pair-heading"><b lang="en">'+esc(word)+'</b>'+
+      (meaning?'<span lang="ru"> ('+esc(meaning)+')</span>':'')+'</div>';
+  }
   function pwMeaningTabs(word,view) {
     const senses=pwTableSenses(word), key='pw-senses-'+view+'-'+word.id;
     const tabs=senses.length>1?'<div class="pwr-sense-tabs" role="tablist" aria-label="Значения '+esc(word.word)+'">'+senses.map((sense,i)=>
@@ -25262,11 +25267,13 @@ PW_CMP.push.apply(PW_CMP, [
     return '<div class="pwr-senses">'+tabs+senses.map((sense,i)=>{
       const sample=sense.examples[0];
       return '<section class="pwr-sense" id="'+esc(key)+'-'+i+'"'+(senses.length>1?' role="tabpanel" aria-labelledby="'+esc(key)+'-tab-'+i+'"':'')+
-        (i?' hidden':'')+'><b>'+esc(sense.title)+'</b>'+(sample?pwExampleHTML(word.id,sample.en,sample.ru):'')+'</section>';
+        (i?' hidden':'')+'>'+(sample?pwExampleHTML(word.id,sample.en,sample.ru):'')+'</section>';
     }).join('')+'</div>';
   }
-  function pwWordHeading(w) {
-    return '<div class="pwr-word-label"><h5 class="pw-word" lang="en">'+pwSpellingHTML(w)+'</h5>'+pwWordAudio(w)+'</div><p class="pwr-meaning">'+pwDefinitionHTML(pwTableSenses(w)[0]?.title||w.shortMeaning,w.id)+'</p>';
+  function pwWordHeading(w, comparison=false) {
+    const meaning=pwTableSenses(w)[0]?.title||w.shortMeaning;
+    return '<div class="pwr-word-label"><h5 class="pw-word" lang="en">'+pwSpellingHTML(w)+'</h5>'+pwWordAudio(w)+'</div><p class="pwr-meaning"'+(comparison?' data-pwr-parenthetical':'')+'>'+
+      (comparison?'(':'')+pwDefinitionHTML(meaning,w.id)+(comparison?')':'')+'</p>';
   }
   function pwWordAudio(w) {
     return '<button type="button" class="pw-say-btn pwr-audio" data-pw-say="'+esc(w.speechText||w.word)+'" aria-label="Озвучить '+esc(w.word)+'"><svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9v6h4l5 4V5L7 9zM16 9a4 4 0 0 1 0 6m3-9a8 8 0 0 1 0 12"/></svg></button>';
@@ -26004,7 +26011,7 @@ host.addEventListener('keydown',e=>{if(e.key!=='Escape')return;const card=e.targ
 <script src="assets/vocabulary/app.js?v=8"></script>
 <script src="assets/vocabulary/exercises/app.js?v=6"></script>
 <script src="assets/vocabulary/workspace.js?v=2"></script>
-<script src="assets/similar/views.js?v=5"></script>
+<script src="assets/similar/views.js?v=6"></script>
 <script src="assets/quantifiers/data.js?v=1"></script>
 <script src="assets/quantifiers/app.js?v=2"></script>
 <script src="assets/markers/data.js?v=1"></script>
