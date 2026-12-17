@@ -60,3 +60,6 @@ main.shell:has(>#vhub-section.active .irr-app){max-width:1580px}
 .irr-grid .irr-examples{align-content:start}
 .irr-table-section table tbody td{border-block-end:0}
 .irr-table-section table tbody tr+tr td{border-top:1px solid color-mix(in srgb,var(--irr-color) 38%,var(--color-border,#d6deed))}
+[data-irr-group="0"],[data-irr-group="5"]{--irr-color:#557885}
+.irr-table-section[data-irr-group="0"] table :is(th,td){width:25%}
+.irr-card[data-irr-group="5"] .irr-example{grid-template-columns:max-content minmax(0,1fr)}
