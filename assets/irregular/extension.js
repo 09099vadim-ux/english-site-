@@ -55,7 +55,7 @@
     const v3 = participle.split(' / ')[0];
     const group = word === v2 && word === v3 ? 1 : v2 === v3 ? 2 : word === v3 ? 3 : 4;
     window.IrregularVerbs.push({
-      word, forms: [word, past, participle], meaning, group, level,
+      word, forms: [word, past, participle], meaning, group, level, recent:true,
       glosses: [meaning, pastGloss, pastGloss],
       examples: samples.map(([en, ru]) => ({en, ru})),
     });

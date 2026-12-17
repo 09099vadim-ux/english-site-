@@ -26,15 +26,16 @@ main.shell:has(>#vhub-section.active .irr-app){max-width:1580px}
 .irr-card .irr-badges{margin:.45rem 0 .85rem}
 .irr-card .irr-badges span{font-size:.77rem}
 .irr-card .irr-badges [data-pattern]{color:inherit;background:color-mix(in srgb,var(--irr-color) 15%,var(--color-surface,#fff));border:1px solid var(--irr-color)}
-.irr-forms{display:grid;grid-template-columns:minmax(0,1fr)}
-.irr-form-panel{min-width:0;padding:.5rem .65rem;margin:.25rem 0;border-radius:.45rem;background:var(--color-surface,#fff);border-inline-start:2px solid var(--irr-color)}
-
-.irr-form-panel .irr-form-label{font-size:.87rem;margin:0;text-align:center}
+.irr-forms{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.15rem .5rem;margin:.5rem 0 .85rem}
+.irr-form-column{display:grid;grid-template-rows:subgrid;grid-row:span 2;min-width:0}
 .irr-form,.irr-gloss{display:block;text-align:center}
 .irr-form{font:bold 1.16rem/1.35 Georgia,serif}
 .irr-gloss{font-size:.88rem;margin:.25rem 0 .45rem}
-.irr-example p{margin:.25rem 0;max-width:none;line-height:1.55}
-.irr-example{border-top:1px solid var(--color-border,#d6deed);margin-top:.65rem;padding-top:.45rem}
+.irr-examples{display:grid;gap:.45rem}
+.irr-example{display:grid;grid-template-columns:2ch minmax(0,1fr);gap:.6rem;align-items:baseline}
+.irr-example p{margin:0;max-width:none;line-height:1.55}
+.irr-form-label{font-size:.84rem;color:var(--irr-color)}
+.irr-recent{display:inline-flex;align-items:center;gap:.35rem}
 .irr-table-section + .irr-table-section{margin-top:clamp(2rem,4vw,4rem)}
 .irr-table-section h4{text-align:center;margin:1.15rem 0 .65rem}
 .irr-table-section table{table-layout:fixed}

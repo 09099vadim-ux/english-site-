@@ -11,10 +11,10 @@
   const card = verb => `<article class="irr-card" data-irr-id="${escape(verb.word)}" data-irr-group="${verb.group}">
     <header><strong lang="en">${escape(verb.word)}</strong><span lang="ru">${escape(verb.meaning)}</span></header>
     <div class="irr-badges"><span data-pattern="${verb.group}">${patterns[verb.group-1]}</span><span data-level="${verb.level}">${verb.level}</span></div>
-    <div class="irr-forms">${verb.examples.map((example, i) => `<section class="irr-form-panel">
-      <h5 class="irr-form-label">V${i+1}</h5>${formCell(verb, i)}
-      <div class="irr-example"><p lang="en">${escape(example.en)}</p><p lang="ru">${escape(example.ru)}</p></div>
-    </section>`).join('')}</div></article>`;
+    <div class="irr-forms" aria-label="Формы и переводы">${verb.forms.map((_,i)=>`<div class="irr-form-column">${formCell(verb,i)}</div>`).join('')}</div>
+    <div class="irr-examples">${verb.examples.map((example,i)=>`<div class="irr-example">
+      <b class="irr-form-label">V${i+1}</b><div><p lang="en">${escape(example.en)}</p><p lang="ru">${escape(example.ru)}</p></div>
+    </div>`).join('')}</div></article>`;
   function table(group) {
     return `<section class="irr-table-section" data-irr-group="${group}"><h4>Группа ${group} · ${patterns[group-1]}</h4>
       <div class="irr-table-wrap"><table aria-label="Группа ${group}: ${patterns[group-1]}"><thead><tr>
@@ -32,7 +32,8 @@
     return verb ? card(verb) : '';
   };
   window.mountIrregularVerbs = host => {
-    let tab = 0;
+    const recentLink = location.hash === '#verbs/irregular/new';
+    let tab = recentLink ? 3 : 0;
     host.innerHTML = `<div class="irr-app"><h4>Неправильные глаголы</h4><nav aria-label="Группы неправильных глаголов">${labels.map((label,i)=>`<button type="button" data-irr-tab="${i}">${label}</button>`).join('')}</nav><div class="irr-content"></div></div>`;
     const content = host.querySelector('.irr-content');
     function render() {
@@ -41,12 +42,14 @@
         content.innerHTML = tab===2 ? table(3)+table(4) : table(tab+1);
         return;
       }
-      content.innerHTML = `${chart()}<div class="irr-filters"><input type="search" aria-label="Поиск по формам и переводам" placeholder="Поиск по формам и переводам"><select aria-label="Группа форм">${options(patterns,'Все группы')}</select><select aria-label="Уровень">${options(levels,'Все уровни')}</select><select aria-label="Порядок карточек"><option>По алфавиту</option><option>По группам</option></select></div><p>Уровни ориентировочные. Для V3 показан распространённый перевод в Perfect. В пассиве перевод может меняться.</p><p class="irr-count" aria-live="polite"></p><div class="irr-grid"></div>`;
+      content.innerHTML = `${chart()}<div class="irr-filters"><input type="search" aria-label="Поиск по формам и переводам" placeholder="Поиск по формам и переводам"><select aria-label="Группа форм">${options(patterns,'Все группы')}</select><select aria-label="Уровень">${options(levels,'Все уровни')}</select><select aria-label="Порядок карточек"><option>По алфавиту</option><option>По группам</option></select><label class="irr-recent"><input type="checkbox" data-irr-recent> Новые глаголы</label></div><p>Уровни ориентировочные. Для V3 показан распространённый перевод в Perfect. В пассиве перевод может меняться.</p><p class="irr-count" aria-live="polite"></p><div class="irr-grid"></div>`;
       const filters = content.querySelector('.irr-filters');
+      const recent = filters.querySelector('[data-irr-recent]');
+      recent.checked = recentLink;
       function filter() {
         const [search, pattern, level, order] = filters.children;
         const query = search.value.toLowerCase().trim();
-        const matches = verbs.filter(verb => (!query || [...verb.forms,...verb.glosses].some(value=>value.toLowerCase().includes(query))) &&
+        const matches = verbs.filter(verb => (!recent.checked || verb.recent) && (!query || [...verb.forms,...verb.glosses].some(value=>value.toLowerCase().includes(query))) &&
           (!pattern.value || patterns[verb.group-1]===pattern.value) && (!level.value || verb.level===level.value));
         matches.sort((a,b)=>(order.selectedIndex ? a.group-b.group : 0)||a.word.localeCompare(b.word));
         content.querySelector('.irr-count').textContent = `Найдено ${matches.length} из ${verbs.length}`;

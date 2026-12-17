@@ -1,6 +1,16 @@
 (() => {
   const data = window.VerbGrammarData;
   const state = [
+    ['admire','feelings','восхищаться, уважать','I admire her honesty.','Я восхищаюсь её честностью.','B1','Admire здесь обозначает уважение к человеку или качеству.'],
+    ['adore','feelings','обожать','They adore their grandchildren.','Они обожают своих внуков.','B2','Здесь adore выражает сильную привязанность.'],
+    ['assume','thought','предполагать','I assume the store is closed.','Полагаю, магазин закрыт.','B2','Assume that вводит рабочее предположение, принятое без полной проверки.'],
+    ['anticipate','thought','ожидать, предвидеть','We anticipate a higher turnout.','Мы ожидаем, что придёт больше людей.','C1','Anticipate здесь выражает ожидание будущего события.'],
+    ['apply','properties','относиться, действовать','The same rule applies to everyone.','Одно и то же правило действует для всех.','B1','Apply to здесь показывает, на кого распространяется правило.'],
+    ['amount','properties','составлять, сводиться к','The repairs amount to two hundred dollars.','Ремонт обходится в двести долларов.','B2','Amount to указывает итоговую сумму или смысловой эквивалент.'],
+    ['expect','thought','ожидать','I expect a reply by Friday.','Я жду ответа к пятнице.','A2','Expect здесь выражает ожидание, основанное на сроке или обстоятельствах.'],
+    ['trust','feelings','доверять','I trust her judgment.','Я доверяю её суждению.','B1','Trust в этом примере выражает уверенность в человеке.'],
+    ['owe','possession','быть должным','I owe you twenty dollars.','Я должен тебе двадцать долларов.','B1','Owe описывает долг или обязательство.'],
+    ['pertain','thought','относиться, касаться','These rules pertain to visitors.','Эти правила касаются посетителей.','C2','Pertain to употребляется в официальной речи, чтобы обозначить область действия или тему.'],
     ['appreciate','feelings','ценить, быть благодарным','I appreciate your patience.','Я ценю ваше терпение.','B2','Здесь речь об отношении к человеку или поступку.'],
     ['concern','thought','касаться, иметь отношение','This notice concerns all residents.','Это объявление касается всех жильцов.','B2','В этом значении глагол обозначает связь между темами или людьми.'],
     ['imply','thought','подразумевать','His answer implies a refusal.','Его ответ подразумевает отказ.','B2','Здесь глагол передаёт смысл, который следует из сказанного.'],
@@ -95,7 +105,7 @@
     for (const [word, category, meaning, en, ru, level, note] of rows) {
       if (known.has(word)) continue;
       data[list].push({
-        id: word, word, category, meaning, level, example: {en, ru},
+        id: word, word, category, meaning, level, recent:true, example: {en, ru},
         comparison: list==='gerundinf'&&category==='both' ? word : null,
         logic: note || actionNotes[category],
       });
