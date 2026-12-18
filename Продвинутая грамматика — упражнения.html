@@ -12287,8 +12287,9 @@ function lxChoiceSelect(c,panel,index){
   for(var i=0;i<ctx.words.length;i+=4){
     var group=ctx.words.slice(i,i+4);
     out+='<div class="lx-choice-row" style="--lx-choice-count:'+group.length+'">'+group.map(function(w){
-      return '<article><h6>'+lvWordButton(w.uid,units[w.uid].w,c)+'</h6><p>'+esc(w.ru)+'</p>'+lvExample(w.en,w.tr)+
-        (w.note?'<p><b>Тонкости.</b> '+esc(w.note)+'</p>':'')+'</article>';
+      function highlighted(text){var term=units[w.uid].w.toLowerCase(),parts=String(text).split(/([^a-zA-Z’-]+)/);return parts.map(function(part){return part.toLowerCase()===term?'<strong class="lx-term">'+esc(part)+'</strong>':esc(part)}).join('')}
+      return '<article><h6>'+lvWordButton(w.uid,units[w.uid].w,c)+'</h6><p>'+esc(w.ru)+'</p>'+'<div class="lv-example"><p lang="en">'+highlighted(w.en)+'</p><p lang="ru">'+esc(w.tr)+'</p></div>'+
+        (w.note?'<p><b>Тонкости.</b> '+highlighted(w.note)+'</p>':'')+'</article>';
     }).join('')+'</div>';
   }
   panel.querySelector('.lx-choice-result').innerHTML=out;

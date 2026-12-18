@@ -41,3 +41,5 @@ body:has(#cau-section.active) xt-control-center{display:none!important}
 #cx-p7-17 td:nth-child(2){color:#246644}
 #cx-p7-17 td p{color:#34404a}
 #cau-section .cau-study-grid{grid-auto-flow:row}
+#cau-section .cau-dialog[open]{position:fixed;inset:0;margin:auto;height:fit-content}
+#cau-section .cau-overview>summary{cursor:pointer;text-align:right;font-weight:650;padding:.6rem}

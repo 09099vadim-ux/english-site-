@@ -98,3 +98,7 @@
 @media(max-width:720px){.lx-choice-buttons,.lx-choice-row{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:470px){.lx-choice-buttons,.lx-choice-row{grid-template-columns:minmax(0,1fr)}}
 .lx-face-sentence{text-align:center;margin:.55rem auto 1rem;font-style:italic}
+.lx-choice-row[style="--lx-choice-count:1"]{grid-template-columns:1fr}
+.lx-choice-result article{border-inline-start:3px solid var(--nx-accent,currentColor)}
+.lx-choice-result article h6,.lx-choice-result article p>b{color:var(--nx-accent,currentColor)}
+.lx-choice-row .lx-term{color:var(--nx-accent,currentColor)}
