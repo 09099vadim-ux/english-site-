@@ -202,7 +202,7 @@
     if(!previous)headwords.set(entry.word,{...entry});
     else if(entry.recent)previous.recent=true;
   }
-  const doubled = new Set('admit begin bet control dig fit forget get hit let plan prefer put regret reset rip run set shop shut sit slit spin split stop swim upset win'.split(' '));
+  const doubled = new Set('admit begin bet control defer dig fit forget get hit let plan prefer put regret reset rip run set shop shut sit slit spin split stop swim upset win'.split(' '));
   function past(word) {
     if(word.endsWith('e'))return word+'d';
     if(/[^aeiou]y$/.test(word))return word.slice(0,-1)+'ied';
@@ -212,6 +212,7 @@
   function ing(word) {
     if(word==='be')return 'being';
     if(word.endsWith('ie'))return word.slice(0,-2)+'ying';
+    if(word==='dye')return 'dyeing';
     if(/[^eoy]e$/.test(word))return word.slice(0,-1)+'ing';
     if(doubled.has(word))return word+word.at(-1)+'ing';
     return word+'ing';
