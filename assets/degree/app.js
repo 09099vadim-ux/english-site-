@@ -1,4 +1,38 @@
 (() => {
+  const audioURL=new URL('american-english.mp3?v=1',document.currentScript.src);
+  let audioContext,audioBuffer,audioPlayer,audioButton,playRequest=0;
+  async function playWord(button) {
+    const turn=++playRequest,old=audioButton;
+    if(audioPlayer){audioPlayer.onended=null;audioPlayer.stop();audioPlayer=null;}
+    old?.setAttribute('aria-pressed','false');
+    audioButton=null;
+    if(old===button)return;
+    const clip=window.SemanticAudio?.[button.dataset.studySpeak];
+    if(!clip)return;
+    audioButton=button;
+    button.setAttribute('aria-pressed','true');
+    try{
+      audioContext ||= new AudioContext();
+      await audioContext.resume();
+      audioBuffer ||= fetch(audioURL).then(response=>{
+        if(!response.ok)throw new Error('Audio unavailable');
+        return response.arrayBuffer();
+      }).then(bytes=>audioContext.decodeAudioData(bytes)).catch(error=>{audioBuffer=null;throw error;});
+      const recording=await audioBuffer;
+      if(turn!==playRequest)return;
+      const source=audioContext.createBufferSource();
+      audioPlayer=source;
+      source.buffer=recording;
+      source.connect(audioContext.destination);
+      source.onended=()=>{if(turn===playRequest){button.setAttribute('aria-pressed','false');audioButton=null;audioPlayer=null;}};
+      source.start(0,...clip);
+    }catch{
+      if(turn!==playRequest)return;
+      button.setAttribute('aria-pressed','false');audioButton=null;
+      const status=button.closest('.study-topic')?.querySelector('.study-audio-status');
+      if(status)status.textContent='Не удалось воспроизвести запись. Попробуйте ещё раз.';
+    }
+  }
   const datasets = [
     ['degree','Степень',window.DegreeStudy],
     ['certainty','Вероятность и уверенность',window.CertaintyStudy],
@@ -25,7 +59,7 @@
     previous.replaceWith(panel);
     const records = new Map(all.map(record=>[record[1],record]));
     const hasLevels = all.some(record=>record[6]), views = new Map();
-    const defaultView = id==='certainty'?'table':'cards';
+    const defaultView = 'cards';
     const tint = key => ' style="--study-group-accent:'+groups.get(key).color+'"';
     const families=id==='means'?[
       ['transport','Транспорт и связь',['public','private','route']],
@@ -55,13 +89,13 @@
         '" aria-selected="'+(key===selected)+'" tabindex="'+(key===selected?0:-1)+'"'+(where==='group'&&groups.has(key)?tint(key):'')+'>'+esc(title)+'</button>').join('')+'</div>';
     }
 
-    root.innerHTML = (families.length?'<div class="study-families"></div><div id="'+id+'-subgroups"></div>':tabs('group',[['all','Общий список'],...data.groups],'all','Тематические группы'))+
+    root.innerHTML = (families.length?'<div class="study-families"></div><div id="'+id+'-subgroups"></div>':tabs('group',[...data.groups,['all','Общий список']],'all','Тематические группы'))+
       '<div class="study-toolbar"><div class="study-controls"></div><button type="button" data-study-bookmarks aria-pressed="false">Закладки</button></div>'+
       (hasLevels?'<div class="study-filters"><label>Поиск <input type="search" placeholder="Слово или перевод"></label>'+
       '<label data-study-group-filter>Тема <select><option value="">Все темы</option>'+data.groups.map(([key,label])=>'<option value="'+esc(key)+'">'+esc(label)+'</option>').join('')+'</select></label>'+
       '<label>Уровень <select data-study-level><option value="">Все уровни</option>'+['A1','A2','B1','B2','C1','C2'].map(l=>'<option>'+l+'</option>').join('')+'</select></label>'+
       '<label>Порядок <select data-study-order><option value="groups">По группам</option><option value="alpha">По алфавиту</option></select></label></div>':'')+
-      '<p class="study-count" role="status"></p><div id="'+id+'-content" role="tabpanel"></div><dialog class="study-dialog" aria-labelledby="'+id+'-dialog-title"></dialog>';
+      '<p class="study-audio-status" role="status"></p><p class="study-count" role="status"></p><div id="'+id+'-content" role="tabpanel"></div><dialog class="study-dialog" aria-labelledby="'+id+'-dialog-title"></dialog>';
     const controls=root.querySelector('.study-controls'), content=root.querySelector('#'+id+'-content'), dialog=root.querySelector('dialog');
 
     function related(word, kind) {
@@ -71,12 +105,21 @@
     function card(record,showGroup, comparison=false) {
       const [key,word,ru,note,en,translation,level,usage,error]=record;
       const anyComparison=['near','contrast'].some(kind=>related(word,kind).words.length);
-      return '<article class="study-card"'+tint(key)+'><header class="study-card-heading"><h5 lang="en">'+(comparison?wordLink(word):esc(word))+'</h5>'+(!comparison?bookmarkButton(word):'')+'</header><p class="study-meaning" lang="ru">'+esc(ru)+'</p>'+
-        (showGroup||level?'<div class="study-badges">'+(showGroup?'<span>'+esc(groups.get(key).label)+'</span>':'')+(level?'<span title="Ориентировочный уровень">'+esc(level)+'</span>':'')+'</div>':'')+
+      const audio='<button type="button" class="study-speak" data-study-speak="'+esc(word)+'" aria-label="Озвучить '+esc(word)+'" aria-pressed="false">🔊</button>';
+      return '<article class="study-card"'+tint(key)+'><header class="study-card-heading"><h5 lang="en">'+(comparison?wordLink(word):esc(word))+'</h5>'+audio+'</header><p class="study-meaning" lang="ru">'+esc(ru)+'</p>'+
+        (showGroup?'<div class="study-badges"><span>'+esc(groups.get(key).label)+'</span></div>':'')+
         '<p class="study-note">'+esc(note)+'</p>'+example(en,translation)+
-        (!comparison&&error?'<div class="study-error"><p class="study-wrong"><b aria-label="Неверно">✕</b> <span lang="en">'+esc(error[0])+'</span> <span lang="ru">('+esc(error[1])+')</span></p>'+(error[2]?'<p class="study-wrong study-error-note">('+esc(error[2])+')</p>':'')+'<p class="study-right"><b aria-label="Верно">✓</b> <span lang="en">'+esc(en)+'</span> <span lang="ru">('+esc(translation)+')</span></p></div>':'')+
-        (!comparison&&(usage?.length||anyComparison)?'<div class="study-actions">'+(usage?.length?'<button type="button" data-study-usage="'+esc(word)+'" aria-haspopup="dialog">С чем употребляется</button>':'')+
-        (anyComparison?'<button type="button" data-study-open="'+esc(word)+'" aria-haspopup="dialog">Сравнение</button>':'')+'</div>':'')+'</article>';
+        (!comparison&&(usage?.length||anyComparison||error)?'<div class="study-actions">'+(usage?.length?'<button type="button" data-study-usage="'+esc(word)+'" aria-haspopup="dialog">С чем употребляется</button>':'')+
+        (anyComparison?'<button type="button" data-study-open="'+esc(word)+'" aria-haspopup="dialog">Сравнение</button>':'')+
+        (error?'<button type="button" data-study-error="'+esc(word)+'" aria-haspopup="dialog">Правильный и ошибочный варианты</button>':'')+'</div>':'')+
+        (level||!comparison?'<footer class="study-card-footer">'+(level?'<span class="study-level" title="Ориентировочный уровень">'+esc(level)+'</span>':'')+(!comparison?bookmarkButton(word):'')+'</footer>':'')+'</article>';
+    }
+    function showError(word) {
+      const row=records.get(word), [wrong,literal,detail]=row[8];
+      dialog.innerHTML=header('Правильный и ошибочный варианты',word)+
+        '<div class="study-error"><p class="study-wrong"><b aria-label="Неверно">✕</b> <span lang="en">'+esc(wrong)+'</span> <span lang="ru">('+esc(literal)+')</span></p>'+
+        (detail?'<p class="study-wrong study-error-note">'+esc(detail)+'</p>':'')+
+        '<p class="study-right"><b aria-label="Верно">✓</b> <span lang="en">'+esc(row[4])+'</span> <span lang="ru">('+esc(row[5])+')</span></p></div>';
     }
     function relationList(word,kind) {
       const {words} = related(word,kind);
@@ -92,7 +135,7 @@
       const display=views.get(group)||defaultView;
       if(families.length){
         const family=families.find(([key, ,keys])=>keys.includes(group)||key===group);
-        root.querySelector('.study-families').innerHTML=tabs('family',[['all','Общий список'],...families],family?.[0]||'all','Тип способа');
+        root.querySelector('.study-families').innerHTML=tabs('family',[...families,['all','Общий список']],family?.[0]||'all','Тип способа');
         const subgroups=root.querySelector('#'+id+'-subgroups');
         subgroups.innerHTML=family&&family[0]!=='labels'?tabs('group',data.groups.filter(([key])=>family[2].includes(key)),group,'Подгруппы'):'';
         subgroups.hidden=!family||family[0]==='labels';
@@ -102,7 +145,7 @@
         button.setAttribute('aria-selected',String(on));button.tabIndex=on?0:-1;
       });
       const types=[['cards','Индивидуальные карточки'],['table','Общая таблица']];
-      if(id==='certainty')types.reverse();
+
       controls.innerHTML=tabs('view',types,display,'Вид материала');
       controls.hidden=bookmarkView;
       const bookmarks=root.querySelector('[data-study-bookmarks]');
@@ -161,6 +204,7 @@
       const view=modalHistory.at(-1);
       if(view.type==='compare')showCompare(view.word,view.kind,focusTab);
       else if(view.type==='usage')showUsage(view.word);
+      else if(view.type==='error')showError(view.word);
       else dialog.innerHTML=header('Карточка',view.word)+card(records.get(view.word),true);
       if(!dialog.open)dialog.showModal();
       if(!focusTab)dialog.querySelector('[data-study-close]').focus();
@@ -188,8 +232,10 @@
       }
       const b=event.target.closest('button');
       if(!b)return;
+      if(b.dataset.studySpeak){playWord(b);return;}
+      if(b.dataset.studyError){openModal('error',b.dataset.studyError,b);return;}
       if(b.hasAttribute('data-study-family')){
-        choose(b.dataset.studyFamily==='labels'?'labels':families.find(([key])=>key===b.dataset.studyFamily)?.[2][0]);
+        choose(['all','labels'].includes(b.dataset.studyFamily)?b.dataset.studyFamily:families.find(([key])=>key===b.dataset.studyFamily)?.[2][0]);
         root.querySelector('[data-study-family="'+b.dataset.studyFamily+'"]').focus({preventScroll:true});
       }else if(b.hasAttribute('data-study-group')){
         choose(b.dataset.studyGroup);
