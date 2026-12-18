@@ -39,3 +39,28 @@
 .pron-group-filter[hidden]{display:none}
 @media(max-width:850px){.pron-groups-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:530px){.pron-groups-grid{grid-template-columns:minmax(0,1fr)}}
+.pron-stress-grid{gap:0;align-items:stretch}
+.pron-stress-grid .pron-card{border:0;border-radius:0;padding:1rem}
+.pron-stress-grid .pron-card:not(:nth-child(3n)){border-inline-end:1px solid var(--pron-border)}
+.pron-stress-grid .pron-card:nth-child(n+4){border-block-start:1px solid var(--pron-border)}
+.pron-readings{position:relative;align-items:stretch;gap:.8rem}
+.pron-readings::after{content:'';position:absolute;inset-block:.3rem;left:50%;border-inline-start:1px solid var(--pron-border);pointer-events:none}
+.pron-source{display:inline-block;font-size:.73rem;margin-top:.25rem;color:var(--color-text-muted,#566675)}
+.pron-groups-grid .pron-word{grid-template-columns:minmax(0,1.05fr) minmax(0,.92fr) minmax(0,1.27fr) auto auto;gap:.45rem;padding:.6rem 0}
+.pron-groups-grid .pron-word .pron-wordline strong{font-size:clamp(.96rem,1.3vw,1.3rem)}
+.pron-groups-grid .pron-word :is(.pron-ipa,.pron-meaning){grid-row:auto;grid-column:auto;text-align:start;overflow-wrap:anywhere;line-height:1.28}
+.pron-groups-grid .pron-word .pron-level{align-self:center}
+.pron-groups-grid .pron-word .pron-play{justify-self:end;margin-inline-start:.26rem;min-height:44px;width:40px}
+@media(max-width:1180px){.pron-groups-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:850px){
+  .pron-stress-grid .pron-card:not(:nth-child(3n)){border-inline-end:0}
+  .pron-stress-grid .pron-card:nth-child(odd){border-inline-end:1px solid var(--pron-border)}
+  .pron-stress-grid .pron-card:nth-child(n+3){border-block-start:1px solid var(--pron-border)}
+}
+@media(max-width:760px){.pron-groups-grid{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:530px){
+  .pron-stress-grid .pron-card:nth-child(odd){border-inline-end:0}
+  .pron-stress-grid .pron-card:nth-child(n+2){border-block-start:1px solid var(--pron-border)}
+  .pron-groups-grid .pron-word{gap:.23rem}
+  .pron-groups-grid .pron-word .pron-play{width:39px;margin-inline-start:.15rem}
+}

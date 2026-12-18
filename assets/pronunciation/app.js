@@ -2,7 +2,9 @@
   const section = document.querySelector('[data-section="pronunciation"]');
   const data = window.PronunciationStudy;
   if (!section || !data) return;
-  const audioURL = new URL('american-english.mp3?v=2',document.currentScript.src);
+  const audioURL = new URL('american-english.mp3?v=3',document.currentScript.src);
+  const recordings = window.PronunciationRecordings || {};
+  const recordingBase = new URL('recordings/',document.currentScript.src);
   const tabs = {
     stress: ['Ударение и часть речи', 'В этих парах существительное и глагол пишутся одинаково. Выделенный слог показывает, куда падает ударение в каждом варианте.'],
     silent: ['Немая первая буква', 'При чтении пропускайте выделенную первую букву. Knight и night звучат одинаково. В knight немая первая k, а в night начальная n произносится. Русская подсказка передаёт звучание приблизительно.'],
@@ -32,18 +34,26 @@
   const categoryChoice = new Map();
   const status = section.querySelector('.pron-audio-status');
 
-  function audioButton(offset, label) {
-    return `<button class="pron-play" type="button" data-pron-audio="${offset.join(',')}" aria-pressed="false" aria-label="${escape('Озвучить '+label)}" title="Озвучить">
+  function audioButton(offset, label, file) {
+    return `<button class="pron-play" type="button" data-pron-audio="${offset.join(',')}"${file?` data-pron-recording="${escape(file)}"`:''} aria-pressed="false" aria-label="${escape('Озвучить '+label)}" title="Озвучить">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9v6h4l5 4V5L7 9zM16 9a4 4 0 0 1 0 6m3-9a8 8 0 0 1 0 12"/></svg></button>`;
   }
 
   function stressRow([word,band,first,last,noun,verb]) {
     const versions = [noun,verb].map(([ipa,ru,en,clip],i)=>{
       const type = i===0 ? 'существительное' : 'глагол';
+      const recording = recordings[word]?.[i];
+      const credits=recording?'<small class="pron-source"><a href="'+escape(recording[1])+
+        '" target="_blank" rel="noopener">'+escape(recording[2]||'Wikimedia Commons')+'</a> · '+
+        (recording[3].startsWith('https:')?'<a href="'+escape(recording[3])+'" target="_blank" rel="noopener">'+
+          escape(recording[3].includes('/by-sa/')?'CC BY-SA '+recording[3].split('/').filter(Boolean).at(-1):'Лицензия')+'</a>':'общественное достояние')+(recording[0].endsWith('.mp3')?' · MP3 Wikimedia':'')+'</small>':
+        '<a class="pron-source" href="https://dictionary.cambridge.org/dictionary/english/'+encodeURIComponent(word)+
+          '" target="_blank" rel="noopener">Аудио в словаре</a>';
+
       const spelling = i===0?`<mark>${escape(first)}</mark>${escape(last)}`:`${escape(first)}<mark>${escape(last)}</mark>`;
       return `<section class="pron-reading"><p class="pron-role">${type}</p>
-        <div class="pron-wordline"><strong lang="en">${spelling}</strong>${audioButton(clip,word+' · '+type)}</div>
-        <p class="pron-ipa">/${escape(ipa)}/</p><p lang="ru">${escape(ru)}</p><p lang="en">${escape(en)}</p></section>`;
+        <div class="pron-wordline"><strong lang="en">${spelling}</strong>${audioButton(clip,word+' · '+type,recording?.[0])}</div>
+        <p class="pron-ipa">/${escape(ipa)}/</p><p lang="ru">${escape(ru)}</p><p lang="en">${escape(en)}</p>${credits}</section>`;
     });
     return `<article class="pron-card" aria-label="${escape(word)}"><div class="pron-level">${band}</div><div class="pron-readings">${versions.join('')}</div></article>`;
   }
@@ -51,7 +61,7 @@
   function wordRow([,word,ru,hint,ipa,band,clip]) {
     const spelling=active==='silent'?`<mark class="pron-mute">${escape(word[0])}</mark>${escape(word.slice(1))}`:
       `${escape(word.slice(0,-2))}<mark>${escape(word.slice(-2))}</mark>`;
-    return `<li class="pron-word"><div class="pron-word-main"><div class="pron-wordline"><strong lang="en">${spelling}</strong>${audioButton(clip,word)}</div><p class="pron-ipa">/${escape(ipa)}/ · ${escape(hint)}</p></div><span class="pron-meaning" lang="ru">${escape(ru)}</span><span class="pron-level">${band}</span></li>`;
+    return `<li class="pron-word"><div class="pron-wordline"><strong lang="en">${spelling}</strong></div><span class="pron-ipa" title="${escape(hint)}">/${escape(ipa)}/</span><span class="pron-meaning" lang="ru">${escape(ru)}</span><span class="pron-level">${band}</span>${audioButton(clip,word)}</li>`;
   }
 
   function render() {
@@ -73,9 +83,10 @@
     content.innerHTML='<div class="pron-groups-grid">'+[...groups].map(([id,items])=>`<section class="pron-group"><h4>${labels[id]}</h4><ul>${items.map(wordRow).join('')}</ul></section>`).join('')+'</div>';
   }
 
-  let context, buffer, source, playing, request=0;
+  let context, buffer, source, recordingPlayer, playing, request=0;
   function stopAudio() {
     request++;
+    if(recordingPlayer){recordingPlayer.pause();recordingPlayer=null;}
     if(source){source.onended=null;source.stop();source=null;}
     playing?.setAttribute('aria-pressed','false');
     playing=null;
@@ -90,6 +101,18 @@
     playing=button;
     button.setAttribute('aria-pressed','true');
     try{
+      if(button.dataset.pronRecording){
+        try {
+          const player=new Audio(new URL(button.dataset.pronRecording,recordingBase));
+          recordingPlayer=player;
+          player.addEventListener('ended',()=>{if(token===request)stopAudio();},{once:true});
+          await player.play();
+          return;
+        }catch {
+          if(token!==request)return;
+          recordingPlayer=null;
+        }
+      }
       const AudioContext = window.AudioContext || window.webkitAudioContext;
       context ||= new AudioContext();
       await context.resume();

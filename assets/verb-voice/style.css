@@ -29,3 +29,4 @@
 @media(max-width:1050px) { .vvoice-grid { grid-template-columns:repeat(3,minmax(0,1fr)); } }
 @media(max-width:780px) { .vvoice-grid { grid-template-columns:repeat(2,minmax(0,1fr)); } }
 @media(max-width:485px) { .vvoice-grid { grid-template-columns:minmax(0,1fr); } }
+.vvoice .vvoice-scroll tbody th[scope="row"]{color:var(--vv-ink);box-shadow:inset 3px 0 var(--vv-ink);font-weight:750}

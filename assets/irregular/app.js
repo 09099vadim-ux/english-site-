@@ -14,11 +14,11 @@
     <div class="irr-badges"><span data-pattern="${verb.group}">${patterns[verb.group-1]}</span>${verb.level?`<span data-level="${verb.level}">${verb.level}</span>`:''}</div>
     <div class="irr-forms" aria-label="Формы и переводы">${verb.forms.map((_,i)=>`<div class="irr-form-column">${formCell(verb,i)}</div>`).join('')}</div>
     <div class="irr-examples">${verb.examples.map((example,i)=>`<div class="irr-example">
-      <b class="irr-form-label">${verb.group===5?'Пример':`V${i+1}`}</b><div><p lang="en">${escape(example.en)}</p><p lang="ru">${escape(example.ru)}</p></div>
+      <b class="irr-form-label">V${i+1}</b><div><p lang="en">${escape(example.en)}</p><p lang="ru">${escape(example.ru)}</p></div>
     </div>`).join('')}</div></article>`;
-  function table(group, entries) {
+  function table(group, entries, hideTitle=false) {
     const title = group ? `Группа ${group} · ${patterns[group-1]}` : 'Общий список форм';
-    return `<section class="irr-table-section" data-irr-group="${group||0}"><h4>${title}</h4>
+    return `<section class="irr-table-section" data-irr-group="${group||0}">${hideTitle?'':`<h4>${title}</h4>`}
       <div class="irr-table-wrap"><table aria-label="${title}"><thead><tr>
       <th scope="col">V1</th><th scope="col">V2</th><th scope="col">V3</th>${group?'':'<th scope="col">Тип</th>'}
       </tr></thead><tbody>${(entries || irregular.filter(v => v.group === group)).map(v => `<tr>${v.forms.map((_,i)=>`<td>${formCell(v,i)}</td>`).join('')}${group?'':`<td lang="ru">${v.group===5?'Правильный':'Неправильный'}</td>`}</tr>`).join('')}</tbody></table></div></section>`;
@@ -36,12 +36,23 @@
   window.mountIrregularVerbs = host => {
     const recentLink = location.hash === '#verbs/irregular/new';
     let tab = recentLink ? 3 : 4;
+    const groupViews=new Map();
     host.innerHTML = `<div class="irr-app"><h4>Неправильные глаголы и общий список форм</h4><p>Общий список и карточки включают все ${verbs.length} глагола. Группы 1–4 показывают ${irregular.length} неправильных глагола.</p><nav aria-label="Группы неправильных глаголов">${labels.map((label,i)=>`<button type="button" data-irr-tab="${i}">${label}</button>`).join('')}</nav><div class="irr-content"></div></div>`;
     const content = host.querySelector('.irr-content');
     function render() {
       host.querySelectorAll('[data-irr-tab]').forEach((button,i)=>button.setAttribute('aria-pressed',String(i===tab)));
       if (tab<3) {
-        content.innerHTML = tab===2 ? table(3)+table(4) : table(tab+1);
+        const selected=tab===2?[3,4]:[tab+1];
+        content.innerHTML=selected.map(group=>{
+          const cards=groupViews.get(group)==='cards';
+          const rows=irregular.filter(verb=>verb.group===group);
+          return `<section class="irr-group-view" data-irr-group="${group}">
+            <h4>Группа ${group} · ${patterns[group-1]}</h4>
+            <div class="irr-group-actions" role="group" aria-label="Вид группы ${group}">
+              <button type="button" data-irr-view="table" aria-pressed="${!cards}">Таблица</button>
+              <button type="button" data-irr-view="cards" aria-pressed="${cards}">Индивидуальные карточки</button>
+            </div>${cards?`<div class="irr-grid">${rows.map(card).join('')}</div>`:table(group,rows,true)}</section>`;
+        }).join('');
         return;
       }
       content.innerHTML = `${chart()}<div class="irr-filters"><input type="search" aria-label="Поиск по формам и переводам" placeholder="Поиск по формам и переводам"><select aria-label="Группа форм">${options(patterns,'Все группы')}</select><select aria-label="Уровень">${options(levels,'Все уровни')}</select><select aria-label="Порядок карточек"><option>По алфавиту</option><option>По группам</option></select><label class="irr-recent"><input type="checkbox" data-irr-recent> Новые глаголы</label></div><p>Уровни ориентировочные. Для V3 показан распространённый перевод в Perfect. В пассиве перевод может меняться.</p><p class="irr-count" aria-live="polite"></p><div class="irr-results"></div>`;
@@ -60,6 +71,15 @@
       filters.addEventListener('input', filter);
       filter();
     }
+    content.addEventListener('click',event=>{
+      const control=event.target.closest('[data-irr-view]');
+      if(!control)return;
+      const group=Number(control.closest('.irr-group-view').dataset.irrGroup);
+      const view=control.dataset.irrView;
+      groupViews.set(group,view);
+      render();
+      content.querySelector('.irr-group-view[data-irr-group="'+group+'"] [data-irr-view="'+view+'"]').focus({preventScroll:true});
+    });
     host.querySelector('.irr-app nav').addEventListener('click', event => {
       const button = event.target.closest('[data-irr-tab]');
       if (!button) return;

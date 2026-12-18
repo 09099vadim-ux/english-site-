@@ -5,16 +5,7 @@
   const esc=value=>String(value??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   const pair=(en,ru)=>'<div class="val-example"><p lang="en">'+esc(en)+'</p><p lang="ru">'+esc(ru)+'</p></div>';
   const labels=[['all','Общий список'],...groups];
-  const histories={
-    go:'Форма went исторически связана с другим глаголом, wend. Современные to и through выбирают по направлению и маршруту.',
-    come:'Come восходит к древнеанглийскому cuman. Значение движения к выбранной точке помогает различать come to и come from.',
-    listen:'У listen древнеанглийские корни. Современная модель listen to закрепилась как способ назвать источник или объект внимания.',
-    depend:'Depend пришёл через французский из латыни, где исходная идея связана с тем, что нечто «висит» на опоре. В современном английском опору называют после on.',
-    discuss:'В истории discuss лежит латинский глагол со значением «растрясти, разогнать». Современное «разбирать тему» использует прямое дополнение.',
-    resemble:'Resemble пришло через старофранцузский. В современном английском объект сходства стоит после глагола без отдельного предлога.',
-    contact:'Contact пришло в английский как существительное со значением соприкосновения. В современном переходном глаголе человек или организация становятся прямым дополнением.',
-    enter:'Enter пришло через французский из латыни. В обычной модели место входа можно назвать непосредственно после enter.',
-  };
+  const histories = window.ValencyHistories || {};
   window.mountValencyStudy = host => {
     let group='all', view='cards', focusReturn, pointerOutside=false;
     const history=[];
@@ -62,9 +53,15 @@
       let body='';
       if(mode==='word')body=card(record);
       else if(mode==='history'){
-        body='<div class="val-history">'+(histories[word]?'<h5>Происхождение</h5><p>'+esc(histories[word])+'</p>':'')+
+        const variants=record[8];
+        const source='https://en.wiktionary.org/wiki/'+encodeURIComponent(word)+'#English';
+        body='<div class="val-history"><h5>Происхождение</h5>'+
+          (histories[word]?'<p>'+esc(histories[word])+'</p>':'')+
+          '<p><a href="'+source+'" target="_blank" rel="noopener">'+(histories[word]?'Словарная статья':'Открыть происхождение слова в словаре')+'</a></p>'+
           '<h5>Почему употребляется так</h5><p>'+esc(record[7])+'</p>'+
-          '<p class="val-pattern">'+esc(record[4])+'</p>'+pair(record[5],record[6])+'</div>';
+          '<p class="val-pattern">'+esc(record[4])+'</p>'+
+          (variants?.length?'<div class="val-history-examples">'+variants.map(([prep,en,ru])=>
+            '<section><h6 lang="en">'+esc(word+' · '+prep)+'</h6>'+pair(en,ru)+'</section>').join('')+'</div>':pair(record[5],record[6]))+'</div>';
       }else{
         const [words,note]=comparisons.find(([words])=>words.includes(word));
         const peers=words.filter(other=>other!==word);

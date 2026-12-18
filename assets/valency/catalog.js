@@ -51,6 +51,18 @@
   ];
   const listedFixed = new Map(fixed.map(([word,...parts])=>[word,parts.reduce((all,value,i)=>
     i%3===0?[...all,parts.slice(i,i+3)]:all,[])]));
+  for (const [word,prep,en,ru] of [
+    ['look','into','We looked into the complaint.','Мы разобрались с жалобой.'],
+    ['look','like','It looks like rain.','Похоже, будет дождь.'],
+    ['listen','for','Listen for the doorbell.','Прислушайся, не звонят ли в дверь.'],
+    ['wait','until','Wait until noon.','Подожди до полудня.'],
+    ['wait','on','She waited on six tables at once.','Она обслуживала шесть столиков одновременно.'],
+    ['insist','upon','They insisted upon an apology.','Они настояли на извинениях.'],
+    ['ask','after','He asked after your mother.','Он поинтересовался, как поживает твоя мама.'],
+  ]) {
+    const row=indexed.get(word);
+    if(!row[8].some(variant=>variant[0]===prep))row[8].push([prep,en,ru]);
+  }
   const free = new Map([
     ['jump',[['over','The dog jumped over the fence.','Собака перепрыгнула через забор.'],['into','We jumped into the pool.','Мы прыгнули в бассейн.']]],
     ['swim',[['across','She swam across the lake.','Она переплыла озеро.'],['under','The fish swam under the boat.','Рыба проплыла под лодкой.']]],

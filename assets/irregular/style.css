@@ -63,3 +63,8 @@ main.shell:has(>#vhub-section.active .irr-app){max-width:1580px}
 [data-irr-group="0"],[data-irr-group="5"]{--irr-color:#557885}
 .irr-table-section[data-irr-group="0"] table :is(th,td){width:25%}
 .irr-card[data-irr-group="5"] .irr-example{grid-template-columns:max-content minmax(0,1fr)}
+.irr-card header{justify-content:space-between;align-items:baseline;column-gap:1rem}
+.irr-card header [lang=ru]{margin-inline-start:auto;text-align:end}
+.irr-group-view h4{color:var(--irr-color)}
+.irr-group-view+.irr-group-view{margin-block-start:1.55rem}
+.irr-group-actions{display:flex;flex-wrap:wrap;gap:.55rem;margin:.5rem 0 1rem}
