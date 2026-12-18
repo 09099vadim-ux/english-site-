@@ -42,3 +42,6 @@ section.section[data-section="quantifiers"]{width:min(140%,calc(100vw - 32px));m
   .qn-dialog .qn-comparison { grid-template-columns: minmax(0, 1fr); }
 }
 .qn-dialog { position: fixed; inset: 0; margin: auto; }
+.qn-modern .qn-card .qn-face header{display:grid;justify-items:center;text-align:center;gap:.3rem}
+.qn-modern .qn-card .qn-face header p{font-size:1.15rem;text-align:center;margin:0}
+.qn-modern .qn-card .qn-face header>*{max-width:100%;justify-self:center}
