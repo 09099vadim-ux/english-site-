@@ -36,6 +36,10 @@ window.CollocationStudyData={
         {
           "en": "What is the reason for the delay?",
           "ru": "В чём причина задержки?"
+        },
+        {
+          "en": "Nobody gave us a reason for the cancellation.",
+          "ru": "Нам так и не объяснили причину отмены."
         }
       ],
       "logic": "Reason for вводит то, что объясняют. Предлог for закреплён в этой модели.",
@@ -141,6 +145,10 @@ window.CollocationStudyData={
         {
           "en": "There is a difference between the two plans.",
           "ru": "Между двумя планами есть разница."
+        },
+        {
+          "en": "Can you hear the difference between these two notes?",
+          "ru": "Ты слышишь разницу между этими двумя нотами?"
         }
       ],
       "logic": "Between связывает сравниваемые объекты; обычно дальше перечисляют их с and.",
@@ -183,6 +191,10 @@ window.CollocationStudyData={
         {
           "en": "Researchers found a link between the two events.",
           "ru": "Исследователи нашли связь между двумя событиями."
+        },
+        {
+          "en": "The report found a link between noise and poor sleep.",
+          "ru": "В отчёте выявили связь между шумом и плохим сном."
         }
       ],
       "logic": "Link between называет связь, но сам по себе не доказывает причинность.",
@@ -369,6 +381,10 @@ window.CollocationStudyData={
         {
           "en": "It is important to collect data systematically.",
           "ru": "Важно собирать данные систематически."
+        },
+        {
+          "en": "We collect data during the morning rush.",
+          "ru": "Мы собираем данные в утренний час пик."
         }
       ],
       "logic": "Сочетание collect data употребляется в значении «собирать данные». Выбор глагола и дополнения закреплён в употреблении; близкий перевод отдельного слова не гарантирует такую же сочетаемость.",
@@ -424,6 +440,10 @@ window.CollocationStudyData={
         {
           "en": "We cannot draw firm conclusions from such a small sample.",
           "ru": "Мы не можем делать твёрдые выводы из такой небольшой выборки."
+        },
+        {
+          "en": "It’s too early to draw a conclusion from one interview.",
+          "ru": "По одному интервью пока рано делать вывод."
         }
       ],
       "logic": "Draw употребляется образно: вывод получают из данных, а внимание направляют на объект. Конкретный смысл задаёт дополнение.",
@@ -532,6 +552,10 @@ window.CollocationStudyData={
         {
           "en": "It's important to meet deadlines.",
           "ru": "Важно укладываться в сроки."
+        },
+        {
+          "en": "We cut one scene to meet the deadline.",
+          "ru": "Мы вырезали одну сцену, чтобы успеть к сроку."
         }
       ],
       "logic": "Meet здесь относится к соблюдению срока, требований или ожиданий; перевод «встретить» служит только буквальной подсказкой.",
@@ -4021,6 +4045,10 @@ window.CollocationStudyData={
         {
           "en": "Officials are deeply concerned about the situation.",
           "ru": "Чиновники глубоко обеспокоены ситуацией."
+        },
+        {
+          "en": "Residents are deeply concerned about the water supply.",
+          "ru": "Жителей очень беспокоит водоснабжение."
         }
       ],
       "logic": "Наречие уточняет степень или характер признака / действия. В сочетании deeply concerned слова совместимы по норме употребления, а не только по общему переводу.",
@@ -4048,6 +4076,10 @@ window.CollocationStudyData={
         {
           "en": "Doctors strongly recommend regular exercise.",
           "ru": "Врачи настоятельно рекомендуют регулярные упражнения."
+        },
+        {
+          "en": "I strongly recommend booking a seat on the last train.",
+          "ru": "Очень советую забронировать место на последний поезд."
         }
       ],
       "logic": "Наречие уточняет степень или характер признака / действия. В сочетании strongly recommend слова совместимы по норме употребления, а не только по общему переводу.",
@@ -4102,6 +4134,10 @@ window.CollocationStudyData={
         {
           "en": "We are fully aware of the consequences.",
           "ru": "Мы полностью осведомлены о последствиях."
+        },
+        {
+          "en": "She was fully aware of the extra cost.",
+          "ru": "Она прекрасно понимала, какими будут дополнительные расходы."
         }
       ],
       "logic": "Наречие уточняет степень или характер признака / действия. В сочетании fully aware слова совместимы по норме употребления, а не только по общему переводу.",
@@ -5098,6 +5134,10 @@ window.CollocationStudyData={
         {
           "en": "Don't hesitate to ask for clarification.",
           "ru": "Не стесняйтесь просить уточнить."
+        },
+        {
+          "en": "I had to ask for clarification before signing the lease.",
+          "ru": "Перед подписанием договора аренды мне пришлось попросить разъяснений."
         }
       ],
       "logic": "Сочетание ask for clarification употребляется в значении «попросить уточнить». Выбор глагола и дополнения закреплён в употреблении; близкий перевод отдельного слова не гарантирует такую же сочетаемость.",
@@ -5161,6 +5201,10 @@ window.CollocationStudyData={
         {
           "en": "We reached a compromise after long talks.",
           "ru": "Мы пришли к компромиссу после долгих переговоров."
+        },
+        {
+          "en": "The neighbors finally reached a compromise on parking.",
+          "ru": "Соседи наконец договорились о компромиссе по поводу парковки."
         }
       ],
       "logic": "Сочетание reach a compromise употребляется в значении «прийти к компромиссу». Выбор глагола и дополнения закреплён в употреблении; близкий перевод отдельного слова не гарантирует такую же сочетаемость.",
@@ -5196,6 +5240,10 @@ window.CollocationStudyData={
         {
           "en": "Honesty is the best way to build trust.",
           "ru": "Честность — лучший способ завоевать доверие."
+        },
+        {
+          "en": "Keeping small promises helped us build trust.",
+          "ru": "Выполняя даже небольшие обещания, мы укрепили доверие."
         }
       ],
       "logic": "Сочетание build trust употребляется в значении «завоёвывать доверие». Выбор глагола и дополнения закреплён в употреблении; близкий перевод отдельного слова не гарантирует такую же сочетаемость.",
@@ -6139,6 +6187,10 @@ window.CollocationStudyData={
         {
           "en": "The government took action to reduce pollution.",
           "ru": "Правительство приняло меры по снижению загрязнения."
+        },
+        {
+          "en": "The school took action after parents reported the leak.",
+          "ru": "Школа приняла меры после того, как родители сообщили о протечке."
         }
       ],
       "logic": "Take в этом сочетании имеет закреплённое переносное значение, а не обязательно означает физически взять предмет.",
@@ -6193,6 +6245,10 @@ window.CollocationStudyData={
         {
           "en": "The team has made significant progress.",
           "ru": "Команда добилась значительных успехов."
+        },
+        {
+          "en": "We began to make progress once we fixed the timer.",
+          "ru": "Дело пошло лучше, когда мы починили таймер."
         }
       ],
       "logic": "Make здесь связан с получением результата или совершением действия; в этой модели его выбирают по устойчивому сочетанию, а не переводят как физическое изготовление.",
@@ -6247,6 +6303,10 @@ window.CollocationStudyData={
         {
           "en": "It helps to set a goal before you start.",
           "ru": "Полезно поставить цель перед началом."
+        },
+        {
+          "en": "We set a goal of reading a chapter each evening.",
+          "ru": "Мы поставили цель читать по главе каждый вечер."
         }
       ],
       "logic": "Сочетание set a goal употребляется в значении «поставить цель». Выбор глагола и дополнения закреплён в употреблении; близкий перевод отдельного слова не гарантирует такую же сочетаемость.",

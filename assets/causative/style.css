@@ -43,3 +43,6 @@ body:has(#cau-section.active) xt-control-center{display:none!important}
 #cau-section .cau-study-grid{grid-auto-flow:row}
 #cau-section .cau-dialog[open]{position:fixed;inset:0;margin:auto;height:fit-content}
 #cau-section .cau-overview>summary{cursor:pointer;text-align:right;font-weight:650;padding:.6rem}
+#cau-section .cau-overview>summary{display:table;margin-left:auto;border:1px solid #8196a9;border-radius:.65rem;background:var(--color-surface,#fff);padding:.65rem 1rem}
+#cau-section .cau-overview>summary::after{content:' ＋'}
+#cau-section .cau-overview[open]>summary::after{content:' −'}
