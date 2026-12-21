@@ -23,7 +23,8 @@ window.LexiconComparisonThemes=[
       "cure-heal-treat-remedy",
       "support-aid-help",
       "locate-place-spot",
-      "forward-ahead"
+      "forward-ahead",
+      "set-out-set-off"
     ]
   },
   {
@@ -68,7 +69,8 @@ window.LexiconComparisonThemes=[
       "group-47",
       "board-staff",
       "employment",
-      "jail-prison"
+      "jail-prison",
+      "probability-likelihood-chance-odds"
     ]
   },
   {
@@ -91,7 +93,9 @@ window.LexiconComparisonThemes=[
       "ground-soil-land",
       "hard-solid-rigid",
       "fit-match-suit",
-      "similar-alike-identical"
+      "similar-alike-identical",
+      "type-sort-kind",
+      "four-pair-couple-dozen"
     ]
   },
   {
@@ -16254,6 +16258,580 @@ window.LexiconComparisonData=[
     "passage": {
       "en": "From the sidewalk, it looks like the café is closed. At the door, it sounds like someone is moving chairs. It feels like we got here too early. The sign says they open at ten, so it seems like we have time for a walk.",
       "ru": "С тротуара кажется, что кафе закрыто. У двери слышно, будто кто-то двигает стулья. Такое ощущение, что мы пришли слишком рано. На табличке написано, что кафе открывается в десять, так что, похоже, у нас есть время прогуляться."
+    }
+  },
+  {
+    "id": "probability-likelihood-chance-odds",
+    "theme": "work",
+    "title": "likely / Possibility / Chance / Odds / Probability / Likelihood",
+    "sourceTitle": "Вероятность и шансы",
+    "sourceGroup": 48,
+    "hue": 155,
+    "columns": [
+      {
+        "word": "likely",
+        "meaning": "вероятный; скорее всего",
+        "en": "The train is likely to be late.",
+        "ru": "Поезд, скорее всего, опоздает.",
+        "feature": "Likely описывает ожидаемый исход. В этой модели после likely ставят инфинитив с to.",
+        "tags": [
+          "прилагательное",
+          "be likely to + глагол"
+        ],
+        "enRanges": [],
+        "ruRanges": []
+      },
+      {
+        "word": "Possibility",
+        "meaning": "возможность; возможный вариант",
+        "en": "There is a possibility that the trail will close.",
+        "ru": "Есть вероятность, что тропу закроют.",
+        "feature": "Достаточно того, что исход возможен. Слово само по себе не означает, что исход вероятен.",
+        "tags": [
+          "существительное",
+          "a possibility that…"
+        ],
+        "enRanges": [],
+        "ruRanges": []
+      },
+      {
+        "word": "Chance",
+        "meaning": "шанс, вероятность",
+        "en": "There is a chance of rain tonight.",
+        "ru": "Сегодня вечером возможен дождь.",
+        "feature": "Обычное разговорное слово. A chance to do something также означает возможность что-то сделать.",
+        "tags": [
+          "существительное",
+          "a chance of"
+        ],
+        "enRanges": [],
+        "ruRanges": []
+      },
+      {
+        "word": "Odds",
+        "meaning": "шансы, соотношение шансов",
+        "en": "The odds of rain are three to one.",
+        "ru": "Шансы на дождь — три к одному.",
+        "feature": "При соотношении 3 к 1 три исхода «за» приходятся на один «против». Odds требует глагола во множественном числе.",
+        "tags": [
+          "существительное",
+          "the odds of"
+        ],
+        "enRanges": [],
+        "ruRanges": []
+      }
+    ],
+    "choices": [
+      {
+        "word": "likely",
+        "meaning": "вероятный; скорее всего",
+        "en": "The train is likely to be late.",
+        "ru": "Поезд, скорее всего, опоздает.",
+        "feature": "Likely описывает ожидаемый исход. В этой модели после likely ставят инфинитив с to.",
+        "tags": [
+          "прилагательное",
+          "be likely to + глагол"
+        ],
+        "enRanges": [],
+        "ruRanges": []
+      },
+      {
+        "word": "Possibility",
+        "meaning": "возможность; возможный вариант",
+        "en": "There is a possibility that the trail will close.",
+        "ru": "Есть вероятность, что тропу закроют.",
+        "feature": "Достаточно того, что исход возможен. Слово само по себе не означает, что исход вероятен.",
+        "tags": [
+          "существительное",
+          "a possibility that…"
+        ],
+        "enRanges": [],
+        "ruRanges": []
+      },
+      {
+        "word": "Chance",
+        "meaning": "шанс, вероятность",
+        "en": "There is a chance of rain tonight.",
+        "ru": "Сегодня вечером возможен дождь.",
+        "feature": "Обычное разговорное слово. A chance to do something также означает возможность что-то сделать.",
+        "tags": [
+          "существительное",
+          "a chance of"
+        ],
+        "enRanges": [],
+        "ruRanges": []
+      },
+      {
+        "word": "Odds",
+        "meaning": "шансы, соотношение шансов",
+        "en": "The odds of rain are three to one.",
+        "ru": "Шансы на дождь — три к одному.",
+        "feature": "При соотношении 3 к 1 три исхода «за» приходятся на один «против». Odds требует глагола во множественном числе.",
+        "tags": [
+          "существительное",
+          "the odds of"
+        ],
+        "enRanges": [],
+        "ruRanges": []
+      },
+      {
+        "word": "Probability",
+        "meaning": "вероятность",
+        "en": "The probability of rain is 60 percent.",
+        "ru": "Вероятность дождя составляет 60 процентов.",
+        "feature": "Подходит для численной оценки по данным или модели.",
+        "tags": [
+          "существительное",
+          "the probability of"
+        ],
+        "enRanges": [],
+        "ruRanges": []
+      },
+      {
+        "word": "Likelihood",
+        "meaning": "вероятность, правдоподобие",
+        "en": "Clouds increase the likelihood of rain.",
+        "ru": "Облака повышают вероятность дождя.",
+        "feature": "Оцените, насколько вероятен исход. Точное число указывать необязательно.",
+        "tags": [
+          "существительное",
+          "the likelihood of"
+        ],
+        "enRanges": [],
+        "ruRanges": []
+      }
+    ],
+    "overview": "Подходит для численной оценки по данным или модели. При соотношении 3 к 1 три исхода «за» приходятся на один «против». Odds требует глагола во множественном числе.",
+    "interchangeable": "Оцените, насколько вероятен исход. Точное число указывать необязательно.",
+    "notInterchangeable": "Likely — прилагательное в be likely to. Probability и likelihood называют степень вероятности, possibility допускает исход, а odds обычно употребляется во множественном числе.",
+    "summary": "Likely — прилагательное в be likely to. Probability и likelihood называют степень вероятности, possibility допускает исход, а odds обычно употребляется во множественном числе.",
+    "passage": {
+      "en": "The probability of rain is 60 percent. Clouds increase the likelihood of rain. There is a chance of rain tonight. The odds of rain are three to one. ",
+      "ru": "Вероятность дождя составляет 60 процентов. Облака повышают вероятность дождя. Сегодня вечером возможен дождь. Шансы на дождь — три к одному. "
+    }
+  },
+  {
+    "id": "type-sort-kind",
+    "theme": "properties",
+    "title": "Type / Sort / Kind / Result / category / variety",
+    "sourceTitle": "Вид, разновидность и результат",
+    "sourceGroup": 49,
+    "hue": 275,
+    "columns": [
+      {
+        "word": "Type",
+        "meaning": "тип, вид",
+        "en": "What type of test did they run?",
+        "ru": "Какой тип теста они провели?",
+        "feature": "Удобно для классификации по конкретному признаку.",
+        "tags": [
+          "существительное",
+          "a type of"
+        ],
+        "enRanges": [],
+        "ruRanges": []
+      },
+      {
+        "word": "Sort",
+        "meaning": "сорт, вид",
+        "en": "What sort of test did they run?",
+        "ru": "Что за тест они провели?",
+        "feature": "В этом вопросе близко к kind. Также встречается при приблизительном описании.",
+        "tags": [
+          "существительное",
+          "a sort of"
+        ],
+        "enRanges": [],
+        "ruRanges": []
+      },
+      {
+        "word": "Kind",
+        "meaning": "вид, разновидность",
+        "en": "What kind of test did they run?",
+        "ru": "Какую разновидность теста они провели?",
+        "feature": "Обычный способ спросить, к какой категории относится предмет.",
+        "tags": [
+          "существительное",
+          "a kind of"
+        ],
+        "enRanges": [],
+        "ruRanges": []
+      },
+      {
+        "word": "Result",
+        "meaning": "результат, итог",
+        "en": "What was the result of the test?",
+        "ru": "Каков был результат теста?",
+        "feature": "Описывает, что показал тест. Ответом будет итог, например отрицательный результат.",
+        "tags": [
+          "существительное",
+          "the result of"
+        ],
+        "enRanges": [],
+        "ruRanges": []
+      }
+    ],
+    "choices": [
+      {
+        "word": "Type",
+        "meaning": "тип, вид",
+        "en": "What type of test did they run?",
+        "ru": "Какой тип теста они провели?",
+        "feature": "Удобно для классификации по конкретному признаку.",
+        "tags": [
+          "существительное",
+          "a type of"
+        ],
+        "enRanges": [],
+        "ruRanges": []
+      },
+      {
+        "word": "Sort",
+        "meaning": "сорт, вид",
+        "en": "What sort of test did they run?",
+        "ru": "Что за тест они провели?",
+        "feature": "В этом вопросе близко к kind. Также встречается при приблизительном описании.",
+        "tags": [
+          "существительное",
+          "a sort of"
+        ],
+        "enRanges": [],
+        "ruRanges": []
+      },
+      {
+        "word": "Kind",
+        "meaning": "вид, разновидность",
+        "en": "What kind of test did they run?",
+        "ru": "Какую разновидность теста они провели?",
+        "feature": "Обычный способ спросить, к какой категории относится предмет.",
+        "tags": [
+          "существительное",
+          "a kind of"
+        ],
+        "enRanges": [],
+        "ruRanges": []
+      },
+      {
+        "word": "Result",
+        "meaning": "результат, итог",
+        "en": "What was the result of the test?",
+        "ru": "Каков был результат теста?",
+        "feature": "Описывает, что показал тест. Ответом будет итог, например отрицательный результат.",
+        "tags": [
+          "существительное",
+          "the result of"
+        ],
+        "enRanges": [],
+        "ruRanges": []
+      },
+      {
+        "word": "category",
+        "meaning": "категория",
+        "en": "These expenses fall into the same category.",
+        "ru": "Эти расходы относятся к одной категории.",
+        "feature": "Category — рубрика системы классификации. Например, расходы можно распределить по статьям бюджета.",
+        "tags": [
+          "существительное",
+          "fall into a category"
+        ],
+        "enRanges": [],
+        "ruRanges": []
+      },
+      {
+        "word": "variety",
+        "meaning": "разновидность; сорт",
+        "en": "Honeycrisp is a variety of apple.",
+        "ru": "Ханикрисп — сорт яблок.",
+        "feature": "Variety называет отдельный сорт или разновидность. В сочетании a variety of apples те же слова могут означать разнообразие яблок.",
+        "tags": [
+          "существительное",
+          "a variety of + название растения"
+        ],
+        "enRanges": [],
+        "ruRanges": []
+      }
+    ],
+    "overview": "Удобно для классификации по конкретному признаку. Описывает, что показал тест. Ответом будет итог, например отрицательный результат.",
+    "interchangeable": "Обычный способ спросить, к какой категории относится предмет.",
+    "notInterchangeable": "Type, sort и kind называют вид или тип. Result отвечает на другой вопрос: что получилось в итоге?",
+    "summary": "Type, sort и kind называют вид или тип. Result отвечает на другой вопрос: что получилось в итоге?",
+    "passage": {
+      "en": "What type of test did they run? What kind of test did they run? What sort of test did they run? What was the result of the test? ",
+      "ru": "Какой тип теста они провели? Какую разновидность теста они провели? Что за тест они провели? Каков был результат теста? "
+    }
+  },
+  {
+    "id": "four-pair-couple-dozen",
+    "theme": "properties",
+    "title": "Four / Pair / Couple / Dozen",
+    "sourceTitle": "Количество и пары",
+    "sourceGroup": 50,
+    "hue": 24,
+    "columns": [
+      {
+        "word": "Four",
+        "meaning": "четыре",
+        "en": "We packed four gloves.",
+        "ru": "Мы упаковали четыре перчатки.",
+        "feature": "Считаем отдельные предметы. Число ничего не говорит о том, составляют ли они пары.",
+        "tags": [
+          "числительное",
+          "four + существительное во множественном числе"
+        ],
+        "enRanges": [],
+        "ruRanges": []
+      },
+      {
+        "word": "Pair",
+        "meaning": "пара",
+        "en": "We packed a pair of gloves.",
+        "ru": "Мы упаковали пару перчаток.",
+        "feature": "Два предмета образуют комплект, например левая и правая перчатки.",
+        "tags": [
+          "существительное",
+          "a pair of"
+        ],
+        "enRanges": [],
+        "ruRanges": []
+      },
+      {
+        "word": "Couple",
+        "meaning": "пара, два",
+        "en": "I packed a couple of shirts.",
+        "ru": "Я упаковал пару рубашек.",
+        "feature": "Обычно речь о двух вещах. В разговоре количество иногда приблизительно. Комплект не обязателен.",
+        "tags": [
+          "существительное",
+          "a couple of"
+        ],
+        "enRanges": [],
+        "ruRanges": []
+      },
+      {
+        "word": "Dozen",
+        "meaning": "дюжина",
+        "en": "I counted a dozen eggs.",
+        "ru": "Я насчитал дюжину яиц.",
+        "feature": "Дюжина обозначает ровно двенадцать единиц.",
+        "tags": [
+          "существительное",
+          "a dozen"
+        ],
+        "enRanges": [],
+        "ruRanges": []
+      }
+    ],
+    "choices": [
+      {
+        "word": "Four",
+        "meaning": "четыре",
+        "en": "We packed four gloves.",
+        "ru": "Мы упаковали четыре перчатки.",
+        "feature": "Считаем отдельные предметы. Число ничего не говорит о том, составляют ли они пары.",
+        "tags": [
+          "числительное",
+          "four + существительное во множественном числе"
+        ],
+        "enRanges": [],
+        "ruRanges": []
+      },
+      {
+        "word": "Pair",
+        "meaning": "пара",
+        "en": "We packed a pair of gloves.",
+        "ru": "Мы упаковали пару перчаток.",
+        "feature": "Два предмета образуют комплект, например левая и правая перчатки.",
+        "tags": [
+          "существительное",
+          "a pair of"
+        ],
+        "enRanges": [],
+        "ruRanges": []
+      },
+      {
+        "word": "Couple",
+        "meaning": "пара, два",
+        "en": "I packed a couple of shirts.",
+        "ru": "Я упаковал пару рубашек.",
+        "feature": "Обычно речь о двух вещах. В разговоре количество иногда приблизительно. Комплект не обязателен.",
+        "tags": [
+          "существительное",
+          "a couple of"
+        ],
+        "enRanges": [],
+        "ruRanges": []
+      },
+      {
+        "word": "Dozen",
+        "meaning": "дюжина",
+        "en": "I counted a dozen eggs.",
+        "ru": "Я насчитал дюжину яиц.",
+        "feature": "Дюжина обозначает ровно двенадцать единиц.",
+        "tags": [
+          "существительное",
+          "a dozen"
+        ],
+        "enRanges": [],
+        "ruRanges": []
+      }
+    ],
+    "overview": "Считаем отдельные предметы. Число ничего не говорит о том, составляют ли они пары. Дюжина обозначает ровно двенадцать единиц.",
+    "interchangeable": "Два предмета образуют комплект, например левая и правая перчатки.",
+    "notInterchangeable": "Pair называет два связанных предмета, а dozen означает двенадцать.",
+    "summary": "Pair называет два связанных предмета, а dozen означает двенадцать.",
+    "passage": {
+      "en": "We packed four gloves. We packed a pair of gloves. I packed a couple of shirts. I counted a dozen eggs. ",
+      "ru": "Мы упаковали четыре перчатки. Мы упаковали пару перчаток. Я упаковал пару рубашек. Я насчитал дюжину яиц. "
+    }
+  },
+  {
+    "id": "set-out-set-off",
+    "theme": "actions",
+    "title": "set out / set off / head out / leave / depart / embark",
+    "sourceTitle": "Отправляться в путь",
+    "sourceGroup": 55,
+    "hue": 187,
+    "columns": [
+      {
+        "word": "set out",
+        "meaning": "отправляться в путь",
+        "en": "We set out for Denver at dawn.",
+        "ru": "На рассвете мы отправились в Денвер.",
+        "feature": "В центре внимания начало пути. В другой модели set out to do something речь идёт о намерении что-то сделать.",
+        "tags": [
+          "фразовый глагол",
+          "set out for + место"
+        ],
+        "enRanges": [],
+        "ruRanges": []
+      },
+      {
+        "word": "set off",
+        "meaning": "отправиться, тронуться",
+        "en": "They set off on a long hike.",
+        "ru": "Они отправились в долгий поход.",
+        "feature": "Удобно, когда описываете момент старта путешествия.",
+        "tags": [
+          "фразовый глагол",
+          "set off on + поездка"
+        ],
+        "enRanges": [],
+        "ruRanges": []
+      },
+      {
+        "word": "head out",
+        "meaning": "выходить, отправляться",
+        "en": "I’m heading out for the airport.",
+        "ru": "Я уже выезжаю в аэропорт.",
+        "feature": "Обычное разговорное сообщение о том, что вы уходите или выезжаете.",
+        "tags": [
+          "фразовый глагол",
+          "head out for + место"
+        ],
+        "enRanges": [],
+        "ruRanges": []
+      },
+      {
+        "word": "leave",
+        "meaning": "уезжать, покидать",
+        "en": "We leave Boston for Chicago tonight.",
+        "ru": "Сегодня вечером мы уезжаем из Бостона в Чикаго.",
+        "feature": "Исходный пункт идёт прямо после leave, а цель поездки можно добавить с for.",
+        "tags": [
+          "обычный глагол",
+          "leave A for B"
+        ],
+        "enRanges": [],
+        "ruRanges": []
+      }
+    ],
+    "choices": [
+      {
+        "word": "set out",
+        "meaning": "отправляться в путь",
+        "en": "We set out for Denver at dawn.",
+        "ru": "На рассвете мы отправились в Денвер.",
+        "feature": "В центре внимания начало пути. В другой модели set out to do something речь идёт о намерении что-то сделать.",
+        "tags": [
+          "фразовый глагол",
+          "set out for + место"
+        ],
+        "enRanges": [],
+        "ruRanges": []
+      },
+      {
+        "word": "set off",
+        "meaning": "отправиться, тронуться",
+        "en": "They set off on a long hike.",
+        "ru": "Они отправились в долгий поход.",
+        "feature": "Удобно, когда описываете момент старта путешествия.",
+        "tags": [
+          "фразовый глагол",
+          "set off on + поездка"
+        ],
+        "enRanges": [],
+        "ruRanges": []
+      },
+      {
+        "word": "head out",
+        "meaning": "выходить, отправляться",
+        "en": "I’m heading out for the airport.",
+        "ru": "Я уже выезжаю в аэропорт.",
+        "feature": "Обычное разговорное сообщение о том, что вы уходите или выезжаете.",
+        "tags": [
+          "фразовый глагол",
+          "head out for + место"
+        ],
+        "enRanges": [],
+        "ruRanges": []
+      },
+      {
+        "word": "leave",
+        "meaning": "уезжать, покидать",
+        "en": "We leave Boston for Chicago tonight.",
+        "ru": "Сегодня вечером мы уезжаем из Бостона в Чикаго.",
+        "feature": "Исходный пункт идёт прямо после leave, а цель поездки можно добавить с for.",
+        "tags": [
+          "обычный глагол",
+          "leave A for B"
+        ],
+        "enRanges": [],
+        "ruRanges": []
+      },
+      {
+        "word": "depart",
+        "meaning": "отправляться, отбывать",
+        "en": "Flight 204 departs from Terminal B.",
+        "ru": "Рейс 204 отправляется из терминала B.",
+        "feature": "Характерно для расписаний и объявлений. В обычной беседе чаще говорят leave.",
+        "tags": [
+          "обычный глагол",
+          "depart from + место"
+        ],
+        "enRanges": [],
+        "ruRanges": []
+      },
+      {
+        "word": "embark",
+        "meaning": "садиться на судно; приступать",
+        "en": "The crew embarked on a six-week voyage.",
+        "ru": "Экипаж отправился в шестинедельное плавание.",
+        "feature": "Embark on обозначает начало заметного предприятия или путешествия. В прямом смысле embark также означает подняться на борт.",
+        "tags": [
+          "обычный глагол",
+          "embark on + путешествие"
+        ],
+        "enRanges": [],
+        "ruRanges": []
+      }
+    ],
+    "overview": "Выберите выражение по тому, что важно: момент ухода, начало путешествия или официальное время отправления.",
+    "interchangeable": "Set out и set off близки при описании начала поездки.",
+    "notInterchangeable": "Depart характерно для расписаний, head out — для разговора, embark on подчёркивает начало путешествия или предприятия.",
+    "summary": "Depart характерно для расписаний, head out — для разговора, embark on подчёркивает начало путешествия или предприятия.",
+    "passage": {
+      "en": "We leave home at six. Our ferry departs at seven, and then we embark on a voyage along the coast.",
+      "ru": "Мы выезжаем из дома в шесть. Паром отправляется в семь, и тогда начинается наше путешествие вдоль побережья."
     }
   }
 ];
