@@ -49,7 +49,8 @@ window.LexiconComparisonThemes=[
       "belief-faith",
       "mystery-secret-enigma",
       "beg-pray",
-      "history-story-tale"
+      "history-story-tale",
+      "impressions-like"
     ]
   },
   {
@@ -88,7 +89,9 @@ window.LexiconComparisonThemes=[
       "level-stage-floor",
       "level-floor-story",
       "ground-soil-land",
-      "hard-solid-rigid"
+      "hard-solid-rigid",
+      "fit-match-suit",
+      "similar-alike-identical"
     ]
   },
   {
@@ -15718,39 +15721,126 @@ window.LexiconComparisonData=[
   {
     "id": "forward-ahead",
     "theme": "actions",
-    "sourceTitle": "Движение вперёд и положение впереди",
-    "sourceGroup": null,
-    "title": "forward / ahead",
+    "sourceTitle": "Движение и положение впереди",
+    "sourceGroup": 51,
+    "title": "ahead / forward / onward / forth",
     "columns": [
       {
-        "word": "forward",
-        "meaning": "вперёд",
-        "en": "Move forward a step.",
-        "ru": "Сделай шаг вперёд.",
-        "feature": "Показывает направление движения или развития.",
-        "tags": [],
+        "word": "ahead",
+        "meaning": "впереди, заранее",
+        "en": "There’s a bridge ahead.",
+        "ru": "Впереди мост.",
+        "feature": "Где относительно нас? Ahead указывает на место по ходу движения. В plan ahead («планировать заранее») ориентиром становится будущее.",
+        "tags": [
+          "наречие",
+          "ahead of + ориентир"
+        ],
         "enRanges": [],
         "ruRanges": []
       },
       {
-        "word": "ahead",
-        "meaning": "впереди, вперёд",
-        "en": "There’s a bridge ahead.",
-        "ru": "Впереди мост.",
-        "feature": "Показывает положение впереди или продолжение: go ahead.",
-        "tags": [],
+        "word": "forward",
+        "meaning": "вперёд",
+        "en": "She stepped forward to shake his hand.",
+        "ru": "Она шагнула вперёд, чтобы пожать ему руку.",
+        "feature": "В какую сторону? Forward обозначает направление шага, взгляда или перемотки записи.",
+        "tags": [
+          "наречие",
+          "step forward"
+        ],
+        "enRanges": [],
+        "ruRanges": []
+      },
+      {
+        "word": "onward",
+        "meaning": "дальше, далее",
+        "en": "After a short break, we traveled onward to Denver.",
+        "ru": "После короткого перерыва мы поехали дальше, в Денвер.",
+        "feature": "Что происходит после этой точки? Путь продолжается. From Monday onward означает «начиная с понедельника».",
+        "tags": [
+          "наречие",
+          "from + момент + onward"
+        ],
+        "enRanges": [],
+        "ruRanges": []
+      },
+      {
+        "word": "forth",
+        "meaning": "наружу, вперёд; туда в сочетании back and forth",
+        "en": "Water poured forth from the rock.",
+        "ru": "Из скалы хлынула вода.",
+        "feature": "Образ выхода наружу характерен для книжной речи. В повседневном back and forth («туда и обратно») слово стилистически нейтрально.",
+        "tags": [
+          "наречие",
+          "back and forth"
+        ],
         "enRanges": [],
         "ruRanges": []
       }
     ],
-    "overview": "Forward выделяет направление, ahead — положение впереди или дальнейшее действие.",
-    "interchangeable": "Go forward и go ahead близки в некоторых указаниях двигаться вперёд.",
-    "notInterchangeable": "Go ahead часто означает разрешение начать. Go forward обычно звучит как указание направления или продвижения.",
-    "summary": "Forward выделяет направление, ahead — положение впереди или дальнейшее действие. Go forward и go ahead близки в некоторых указаниях двигаться вперёд. Go ahead часто означает разрешение начать. Go forward обычно звучит как указание направления или продвижения.",
+    "overview": "Чтобы указать, где находится мост, скажите ahead. Команда шагнуть вперёд обычно звучит как step forward.",
+    "interchangeable": "Go ahead и go forward допускают буквальное движение вперёд. Go ahead также даёт собеседнику разрешение начать.",
+    "notInterchangeable": "Для продолжения пути подходит onward. В сочетании back and forth закрепилось forth.",
+    "summary": "Чтобы указать, где находится мост, скажите ahead. Команда шагнуть вперёд обычно звучит как step forward. Для продолжения пути подходит onward. В сочетании back and forth закрепилось forth.",
     "passage": {
-      "en": "Move forward slowly. There’s a turn ahead, so watch the road. The bend is hard to see from here because of the trees.",
-      "ru": "Двигайся медленно вперёд. Впереди поворот, так что следи за дорогой. Отсюда поворот плохо видно из-за деревьев."
-    }
+      "en": "There’s a bridge ahead. Step forward so you can see it. From there we’ll travel onward by bus. Across the river, a ferry goes back and forth.",
+      "ru": "Впереди мост. Шагни вперёд, чтобы его увидеть. Оттуда мы продолжим путь на автобусе. Через реку туда и обратно ходит паром."
+    },
+    "hue": 195,
+    "choices": [
+      {
+        "word": "ahead",
+        "meaning": "впереди, заранее",
+        "en": "There’s a bridge ahead.",
+        "ru": "Впереди мост.",
+        "feature": "Где относительно нас? Ahead указывает на место по ходу движения. В plan ahead («планировать заранее») ориентиром становится будущее.",
+        "tags": [
+          "наречие",
+          "ahead of + ориентир"
+        ],
+        "enRanges": [],
+        "ruRanges": []
+      },
+      {
+        "word": "forward",
+        "meaning": "вперёд",
+        "en": "She stepped forward to shake his hand.",
+        "ru": "Она шагнула вперёд, чтобы пожать ему руку.",
+        "feature": "В какую сторону? Forward обозначает направление шага, взгляда или перемотки записи.",
+        "tags": [
+          "наречие",
+          "step forward"
+        ],
+        "enRanges": [],
+        "ruRanges": []
+      },
+      {
+        "word": "onward",
+        "meaning": "дальше, далее",
+        "en": "After a short break, we traveled onward to Denver.",
+        "ru": "После короткого перерыва мы поехали дальше, в Денвер.",
+        "feature": "Что происходит после этой точки? Путь продолжается. From Monday onward означает «начиная с понедельника».",
+        "tags": [
+          "наречие",
+          "from + момент + onward"
+        ],
+        "enRanges": [],
+        "ruRanges": []
+      },
+      {
+        "word": "forth",
+        "meaning": "наружу, вперёд; туда в сочетании back and forth",
+        "en": "Water poured forth from the rock.",
+        "ru": "Из скалы хлынула вода.",
+        "feature": "Образ выхода наружу характерен для книжной речи. В повседневном back and forth («туда и обратно») слово стилистически нейтрально.",
+        "tags": [
+          "наречие",
+          "back and forth"
+        ],
+        "enRanges": [],
+        "ruRanges": []
+      }
+    ]
   },
   {
     "id": "history-story-tale",
@@ -15845,5 +15935,325 @@ window.LexiconComparisonData=[
     "interchangeable": "Один предмет может быть и hard, и solid, и rigid, если обладает всеми тремя свойствами.",
     "notInterchangeable": "Губка в физическом смысле solid, хотя она не hard и легко изгибается. Rigid frame не сообщает, полая рама или цельная.",
     "summary": "Hard относится к поверхности, solid — к состоянию или цельности, rigid — к сопротивлению изгибу. Один предмет может быть и hard, и solid, и rigid, если обладает всеми тремя свойствами. Губка в физическом смысле solid, хотя она не hard и легко изгибается. Rigid frame не сообщает, полая рама или цельная."
+  },
+  {
+    "id": "fit-match-suit",
+    "theme": "properties",
+    "title": "fit / match / suit",
+    "sourceTitle": "Подходить по размеру, сочетаться, идти",
+    "sourceGroup": 52,
+    "hue": 158,
+    "columns": [
+      {
+        "word": "fit",
+        "meaning": "подходить по размеру или форме",
+        "en": "The dress fits me perfectly.",
+        "ru": "Платье идеально подходит мне по размеру.",
+        "feature": "Помещается ли предмет, хорошо ли сидит одежда? Учитывайте длину, ширину или форму.",
+        "tags": [
+          "обычный глагол",
+          "fit + человек или предмет"
+        ],
+        "enRanges": [],
+        "ruRanges": []
+      },
+      {
+        "word": "match",
+        "meaning": "сочетаться, совпадать",
+        "en": "The curtains match the carpet.",
+        "ru": "Шторы сочетаются с ковром.",
+        "feature": "Как смотрятся две вещи вместе? Можно сравнивать цвета и узоры, а также проверять совпадение данных.",
+        "tags": [
+          "обычный глагол",
+          "match + предмет"
+        ],
+        "enRanges": [],
+        "ruRanges": []
+      },
+      {
+        "word": "suit",
+        "meaning": "идти, устраивать",
+        "en": "This haircut suits you.",
+        "ru": "Эта стрижка тебе идёт.",
+        "feature": "Идёт ли это человеку или удобно ли ему? Would Friday suit you? означает «Вам удобно в пятницу?».",
+        "tags": [
+          "обычный глагол",
+          "suit + человек"
+        ],
+        "enRanges": [],
+        "ruRanges": []
+      }
+    ],
+    "choices": [
+      {
+        "word": "fit",
+        "meaning": "подходить по размеру или форме",
+        "en": "The dress fits me perfectly.",
+        "ru": "Платье идеально подходит мне по размеру.",
+        "feature": "Помещается ли предмет, хорошо ли сидит одежда? Учитывайте длину, ширину или форму.",
+        "tags": [
+          "обычный глагол",
+          "fit + человек или предмет"
+        ],
+        "enRanges": [],
+        "ruRanges": []
+      },
+      {
+        "word": "match",
+        "meaning": "сочетаться, совпадать",
+        "en": "The curtains match the carpet.",
+        "ru": "Шторы сочетаются с ковром.",
+        "feature": "Как смотрятся две вещи вместе? Можно сравнивать цвета и узоры, а также проверять совпадение данных.",
+        "tags": [
+          "обычный глагол",
+          "match + предмет"
+        ],
+        "enRanges": [],
+        "ruRanges": []
+      },
+      {
+        "word": "suit",
+        "meaning": "идти, устраивать",
+        "en": "This haircut suits you.",
+        "ru": "Эта стрижка тебе идёт.",
+        "feature": "Идёт ли это человеку или удобно ли ему? Would Friday suit you? означает «Вам удобно в пятницу?».",
+        "tags": [
+          "обычный глагол",
+          "suit + человек"
+        ],
+        "enRanges": [],
+        "ruRanges": []
+      }
+    ],
+    "overview": "Проверьте, что сравнивается: размер вещи, две вещи между собой или вещь и человек.",
+    "interchangeable": "Об одном наряде можно сказать и it fits, и it suits you, если верны оба наблюдения.",
+    "notInterchangeable": "The jacket fits me говорит о размере. The jacket suits me говорит о том, как я в ней выгляжу.",
+    "summary": "Проверьте, что сравнивается: размер вещи, две вещи между собой или вещь и человек. The jacket fits me говорит о размере. The jacket suits me говорит о том, как я в ней выгляжу.",
+    "passage": {
+      "en": "The jacket fits me. Its buttons match my shoes, but the pale color doesn’t suit me.",
+      "ru": "Куртка мне по размеру. Пуговицы сочетаются с моими туфлями, но бледный цвет мне не идёт."
+    }
+  },
+  {
+    "id": "similar-alike-identical",
+    "theme": "properties",
+    "title": "similar / alike / identical",
+    "sourceTitle": "Сходство и полное совпадение",
+    "sourceGroup": 53,
+    "hue": 286,
+    "columns": [
+      {
+        "word": "similar",
+        "meaning": "похожий, сходный",
+        "en": "My camera is similar to yours.",
+        "ru": "Моя камера похожа на твою.",
+        "feature": "Есть общие черты, хотя детали могут различаться. Можно назвать признак: similar in size — «похожие по размеру».",
+        "tags": [
+          "прилагательное",
+          "similar to + объект"
+        ],
+        "enRanges": [],
+        "ruRanges": []
+      },
+      {
+        "word": "alike",
+        "meaning": "похожие друг на друга",
+        "en": "The two keys look alike.",
+        "ru": "Эти два ключа выглядят одинаково.",
+        "feature": "Ставьте после look или be, когда оба участника сравнения уже названы. Перед keys подойдёт similar.",
+        "tags": [
+          "прилагательное",
+          "look alike"
+        ],
+        "enRanges": [],
+        "ruRanges": []
+      },
+      {
+        "word": "identical",
+        "meaning": "идентичный, в точности такой же",
+        "en": "This copy is identical to the original.",
+        "ru": "Эта копия в точности совпадает с оригиналом.",
+        "feature": "У сравниваемых вещей нет различий по рассматриваемым признакам. Identical in length означает равную длину.",
+        "tags": [
+          "прилагательное",
+          "identical to + объект"
+        ],
+        "enRanges": [],
+        "ruRanges": []
+      }
+    ],
+    "choices": [
+      {
+        "word": "similar",
+        "meaning": "похожий, сходный",
+        "en": "My camera is similar to yours.",
+        "ru": "Моя камера похожа на твою.",
+        "feature": "Есть общие черты, хотя детали могут различаться. Можно назвать признак: similar in size — «похожие по размеру».",
+        "tags": [
+          "прилагательное",
+          "similar to + объект"
+        ],
+        "enRanges": [],
+        "ruRanges": []
+      },
+      {
+        "word": "alike",
+        "meaning": "похожие друг на друга",
+        "en": "The two keys look alike.",
+        "ru": "Эти два ключа выглядят одинаково.",
+        "feature": "Ставьте после look или be, когда оба участника сравнения уже названы. Перед keys подойдёт similar.",
+        "tags": [
+          "прилагательное",
+          "look alike"
+        ],
+        "enRanges": [],
+        "ruRanges": []
+      },
+      {
+        "word": "identical",
+        "meaning": "идентичный, в точности такой же",
+        "en": "This copy is identical to the original.",
+        "ru": "Эта копия в точности совпадает с оригиналом.",
+        "feature": "У сравниваемых вещей нет различий по рассматриваемым признакам. Identical in length означает равную длину.",
+        "tags": [
+          "прилагательное",
+          "identical to + объект"
+        ],
+        "enRanges": [],
+        "ruRanges": []
+      }
+    ],
+    "overview": "Выберите, хотите ли вы отметить общее впечатление, сравнить признаки или подчеркнуть полное совпадение.",
+    "interchangeable": "The houses look similar и The houses look alike описывают похожий внешний вид.",
+    "notInterchangeable": "Перед существительным можно поставить similar или identical. Alike обычно стоит после be, look или sound.",
+    "summary": "Выберите, хотите ли вы отметить общее впечатление, сравнить признаки или подчеркнуть полное совпадение. Перед существительным можно поставить similar или identical. Alike обычно стоит после be, look или sound.",
+    "passage": {
+      "en": "The twins look alike. Their jackets are similar in color, but only their caps are identical.",
+      "ru": "Близнецы похожи друг на друга. Их куртки близки по цвету, а вот кепки совершенно одинаковые."
+    }
+  },
+  {
+    "id": "impressions-like",
+    "theme": "mind",
+    "title": "It sounds like / It feels like / It seems like / It looks like",
+    "sourceTitle": "Теоретическая гипотеза: на чём основано предположение?",
+    "sourceGroup": 54,
+    "hue": 264,
+    "columns": [
+      {
+        "word": "It sounds like",
+        "meaning": "судя по звуку или по сказанному, похоже…",
+        "en": "It sounds like someone is knocking on the back door.",
+        "ru": "Кажется, кто-то стучит в заднюю дверь.",
+        "feature": "Вы слышите стук и предполагаете его источник. Реагируя на рассказ, можно сказать It sounds like a good idea — «По описанию это хорошая идея».",
+        "tags": [
+          "глагольная конструкция",
+          "It sounds like + описание ситуации"
+        ],
+        "enRanges": [],
+        "ruRanges": []
+      },
+      {
+        "word": "It feels like",
+        "meaning": "на ощупь как…; такое ощущение, что…",
+        "en": "It feels like silk, but the label says polyester.",
+        "ru": "На ощупь это как шёлк, хотя на ярлыке указан полиэстер.",
+        "feature": "Основанием может быть прикосновение или внутреннее ощущение. It feels like we’ve met before — «Такое ощущение, что мы уже встречались».",
+        "tags": [
+          "глагольная конструкция",
+          "It feels like + предмет или ситуация"
+        ],
+        "enRanges": [],
+        "ruRanges": []
+      },
+      {
+        "word": "It seems like",
+        "meaning": "кажется, что…; по всему выходит, что…",
+        "en": "It seems like we need a bigger table: twelve people have already signed up.",
+        "ru": "Похоже, нам нужен стол побольше: записались уже двенадцать человек.",
+        "feature": "Вы сопоставляете факты и делаете предварительный вывод. В этом примере основание — число записавшихся.",
+        "tags": [
+          "глагольная конструкция",
+          "It seems like + описание ситуации"
+        ],
+        "enRanges": [],
+        "ruRanges": []
+      },
+      {
+        "word": "It looks like",
+        "meaning": "на вид похоже на…; судя по виду, похоже…",
+        "en": "It looks like rain. Look at those dark clouds.",
+        "ru": "Похоже, будет дождь. Посмотри на эти тёмные тучи.",
+        "feature": "Вы видите признак и по нему судите о ситуации. Так же можно сравнить очертания двух предметов: It looks like a key — «На вид это похоже на ключ».",
+        "tags": [
+          "глагольная конструкция",
+          "It looks like + предмет или ситуация"
+        ],
+        "enRanges": [],
+        "ruRanges": []
+      }
+    ],
+    "choices": [
+      {
+        "word": "It sounds like",
+        "meaning": "судя по звуку или по сказанному, похоже…",
+        "en": "It sounds like someone is knocking on the back door.",
+        "ru": "Кажется, кто-то стучит в заднюю дверь.",
+        "feature": "Вы слышите стук и предполагаете его источник. Реагируя на рассказ, можно сказать It sounds like a good idea — «По описанию это хорошая идея».",
+        "tags": [
+          "глагольная конструкция",
+          "It sounds like + описание ситуации"
+        ],
+        "enRanges": [],
+        "ruRanges": []
+      },
+      {
+        "word": "It feels like",
+        "meaning": "на ощупь как…; такое ощущение, что…",
+        "en": "It feels like silk, but the label says polyester.",
+        "ru": "На ощупь это как шёлк, хотя на ярлыке указан полиэстер.",
+        "feature": "Основанием может быть прикосновение или внутреннее ощущение. It feels like we’ve met before — «Такое ощущение, что мы уже встречались».",
+        "tags": [
+          "глагольная конструкция",
+          "It feels like + предмет или ситуация"
+        ],
+        "enRanges": [],
+        "ruRanges": []
+      },
+      {
+        "word": "It seems like",
+        "meaning": "кажется, что…; по всему выходит, что…",
+        "en": "It seems like we need a bigger table: twelve people have already signed up.",
+        "ru": "Похоже, нам нужен стол побольше: записались уже двенадцать человек.",
+        "feature": "Вы сопоставляете факты и делаете предварительный вывод. В этом примере основание — число записавшихся.",
+        "tags": [
+          "глагольная конструкция",
+          "It seems like + описание ситуации"
+        ],
+        "enRanges": [],
+        "ruRanges": []
+      },
+      {
+        "word": "It looks like",
+        "meaning": "на вид похоже на…; судя по виду, похоже…",
+        "en": "It looks like rain. Look at those dark clouds.",
+        "ru": "Похоже, будет дождь. Посмотри на эти тёмные тучи.",
+        "feature": "Вы видите признак и по нему судите о ситуации. Так же можно сравнить очертания двух предметов: It looks like a key — «На вид это похоже на ключ».",
+        "tags": [
+          "глагольная конструкция",
+          "It looks like + предмет или ситуация"
+        ],
+        "enRanges": [],
+        "ruRanges": []
+      }
+    ],
+    "overview": "Когда объяснение ещё не проверено, эти конструкции помогают высказать предположение. Например, It sounds like the fan is loose («Судя по звуку, вентилятор плохо закреплён»): дребезжание слышно, а причину ещё предстоит проверить. После like можно назвать предмет сравнения (like silk — «как шёлк») или описать ситуацию целым предложением (like someone is knocking — «будто кто-то стучит»).",
+    "interchangeable": "Все четыре конструкции могут передавать русское «похоже, что…». Выбор показывает, что именно подсказало говорящему такую мысль.",
+    "notInterchangeable": "Когда вы передаёте услышанное объяснение, sounds like естественно даже в ответ на сообщение. Looks like обычно отсылает к видимым признакам, feels like — к ощущению, а seems like оставляет источник вывода открытым.",
+    "summary": "После like можно назвать предмет сравнения (like silk — «как шёлк») или описать ситуацию целым предложением (like someone is knocking — «будто кто-то стучит»). Когда вы передаёте услышанное объяснение, sounds like естественно даже в ответ на сообщение. Looks like обычно отсылает к видимым признакам, feels like — к ощущению, а seems like оставляет источник вывода открытым.",
+    "passage": {
+      "en": "From the sidewalk, it looks like the café is closed. At the door, it sounds like someone is moving chairs. It feels like we got here too early. The sign says they open at ten, so it seems like we have time for a walk.",
+      "ru": "С тротуара кажется, что кафе закрыто. У двери слышно, будто кто-то двигает стулья. Такое ощущение, что мы пришли слишком рано. На табличке написано, что кафе открывается в десять, так что, похоже, у нас есть время прогуляться."
+    }
   }
 ];
