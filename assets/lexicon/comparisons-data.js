@@ -24,7 +24,8 @@ window.LexiconComparisonThemes=[
       "support-aid-help",
       "locate-place-spot",
       "forward-ahead",
-      "set-out-set-off"
+      "set-out-set-off",
+      "recover-regain"
     ]
   },
   {
@@ -52,7 +53,8 @@ window.LexiconComparisonThemes=[
       "beg-pray",
       "history-story-tale",
       "impressions-like",
-      "luck-fate"
+      "luck-fate",
+      "sentence-offer"
     ]
   },
   {
@@ -118,7 +120,8 @@ window.LexiconComparisonThemes=[
       "modals-obligation-possibility",
       "used-to-habits",
       "at-on-in",
-      "on-onto-upon"
+      "on-onto-upon",
+      "do-does-is"
     ]
   }
 ];
@@ -2367,58 +2370,10 @@ window.LexiconComparisonData=[
   {
     "id": "group-8",
     "group": 8,
-    "title": "understand / realize / figure out",
+    "title": "figure out / see / get / find out / think / understand / catch on / realize",
     "sourceTitle": "Мышление и понимание",
     "hue": 284,
     "columns": [
-      {
-        "word": "understand",
-        "meaning": "понимать (смысл, язык, причину, чувства)",
-        "en": "I understand the instructions now.",
-        "ru": "Теперь я понимаю инструкцию.",
-        "enRanges": [
-          [
-            2,
-            12
-          ]
-        ],
-        "ruRanges": [
-          [
-            9,
-            16
-          ]
-        ],
-        "feature": "Understand означает понимать смысл, причину или положение другого человека. Оно может описывать устойчивое понимание, тогда как realize часто выделяет момент осознания. Выберите understand для понимания смысла, причины или положения другого человека.",
-        "tags": [
-          "понимание",
-          "Мышление и понимание",
-          "глагол"
-        ]
-      },
-      {
-        "word": "realize",
-        "meaning": "осознать, понять, вдруг сообразить",
-        "en": "I suddenly realized that I had forgotten my keys.",
-        "ru": "Я вдруг понял, что забыл ключи.",
-        "enRanges": [
-          [
-            11,
-            19
-          ]
-        ],
-        "ruRanges": [
-          [
-            8,
-            13
-          ]
-        ],
-        "feature": "Realize часто описывает момент, когда человек понял факт. В другом контексте оно означает осуществить замысел; основное американское написание — realize. Выберите realize, когда подчёркиваете момент осознания факта.",
-        "tags": [
-          "осознание факта",
-          "Мышление и понимание",
-          "глагол"
-        ]
-      },
       {
         "word": "figure out",
         "meaning": "разобраться, выяснить, сообразить в результате размышления",
@@ -2442,15 +2397,133 @@ window.LexiconComparisonData=[
           "Мышление и понимание",
           "фразовый глагол"
         ]
+      },
+      {
+        "word": "see",
+        "meaning": "понимать, улавливать мысль",
+        "en": "I see what you mean.",
+        "ru": "Я понимаю, что ты имеешь в виду.",
+        "feature": "I see what…. Используйте see, когда показываете собеседнику, что его мысль стала ясной. Короткий ответ I see означает «Понятно».",
+        "tags": [
+          "обычный глагол",
+          "I see what…"
+        ],
+        "pos": "обычный глагол",
+        "enRanges": [],
+        "ruRanges": []
+      },
+      {
+        "word": "get",
+        "meaning": "понимать, «въезжать»",
+        "pos": "глагол (разговорный)",
+        "en": "I don't get why it needs so many steps.",
+        "ru": "Я не понимаю, зачем там столько шагов.",
+        "feature": "Get — разговорное «понимать». Часто используется в неформальной речи. Разговорное слово. Фраза I get it может значить «понимаю, ясно» и говорит о понимании сути.",
+        "tags": [
+          "Мышление и понимание",
+          "глагол (разговорный)"
+        ],
+        "enRanges": [
+          [
+            8,
+            11
+          ]
+        ],
+        "ruRanges": []
+      },
+      {
+        "word": "find out",
+        "meaning": "узнать, выяснить",
+        "en": "I called to find out when the store closes.",
+        "ru": "Я позвонил, чтобы узнать, когда закрывается магазин.",
+        "feature": "find out + вопросительное слово. Используйте find out, когда получаете новую информацию из источника или в результате проверки.",
+        "tags": [
+          "фразовый глагол",
+          "find out + вопросительное слово"
+        ],
+        "pos": "фразовый глагол",
+        "enRanges": [],
+        "ruRanges": []
       }
     ],
-    "summary": "Understand — понимать смысл или устройство. Realize — осознать факт; figure out — разобраться, приложив усилия. Figure out часто описывает путь к ответу, а realize — момент осознания. Understand и figure out могут привести к одному результату понимания, но figure out выделяет поиск решения. Realize that описывает осознание факта и не заменяет understand перед любым дополнением.",
+    "summary": "I see и I get it подтверждают понимание. Figure out подчёркивает ход рассуждений, find out — получение нового сведения. I see звучит нейтрально, I get it разговорно. Оба ответа могут означать «Понятно». Можно узнать ответ у учителя (find out) или самому разобраться в задаче (figure out).",
     "theme": "mind",
     "sourceGroup": 8,
-    "overview": "Understand — понимать смысл или устройство. Realize — осознать факт; figure out — разобраться, приложив усилия. Figure out часто описывает путь к ответу, а realize — момент осознания.",
-    "interchangeable": "Understand и figure out могут передавать достигнутое понимание; figure out дополнительно выделяет поиск решения.",
-    "notInterchangeable": "Realize that описывает осознание факта и не заменяет understand перед любым дополнением.",
+    "overview": "I see и I get it подтверждают понимание. Figure out подчёркивает ход рассуждений, find out — получение нового сведения.",
+    "interchangeable": "I see звучит нейтрально, I get it разговорно. Оба ответа могут означать «Понятно».",
+    "notInterchangeable": "Можно узнать ответ у учителя (find out) или самому разобраться в задаче (figure out).",
     "choices": [
+      {
+        "word": "figure out",
+        "meaning": "разобраться, выяснить, сообразить в результате размышления",
+        "en": "I can't figure out how this app works.",
+        "ru": "Я не могу разобраться, как работает это приложение.",
+        "enRanges": [
+          [
+            8,
+            18
+          ]
+        ],
+        "ruRanges": [
+          [
+            10,
+            21
+          ]
+        ],
+        "feature": "Figure out означает разобраться или найти ответ. Самостоятельное I figure часто лишь выражает мнение, ещё не решение задачи. Выберите figure out, если ответ найден после размышления или попыток разобраться.",
+        "tags": [
+          "поиск решения",
+          "Мышление и понимание",
+          "фразовый глагол"
+        ]
+      },
+      {
+        "word": "see",
+        "meaning": "понимать, улавливать мысль",
+        "en": "I see what you mean.",
+        "ru": "Я понимаю, что ты имеешь в виду.",
+        "feature": "I see what…. Используйте see, когда показываете собеседнику, что его мысль стала ясной. Короткий ответ I see означает «Понятно».",
+        "tags": [
+          "обычный глагол",
+          "I see what…"
+        ],
+        "pos": "обычный глагол",
+        "enRanges": [],
+        "ruRanges": []
+      },
+      {
+        "word": "get",
+        "meaning": "понимать, «въезжать»",
+        "pos": "глагол (разговорный)",
+        "en": "I don't get why it needs so many steps.",
+        "ru": "Я не понимаю, зачем там столько шагов.",
+        "feature": "Get — разговорное «понимать». Часто используется в неформальной речи. Разговорное слово. Фраза I get it может значить «понимаю, ясно» и говорит о понимании сути.",
+        "tags": [
+          "Мышление и понимание",
+          "глагол (разговорный)"
+        ],
+        "enRanges": [
+          [
+            8,
+            11
+          ]
+        ],
+        "ruRanges": []
+      },
+      {
+        "word": "find out",
+        "meaning": "узнать, выяснить",
+        "en": "I called to find out when the store closes.",
+        "ru": "Я позвонил, чтобы узнать, когда закрывается магазин.",
+        "feature": "find out + вопросительное слово. Используйте find out, когда получаете новую информацию из источника или в результате проверки.",
+        "tags": [
+          "фразовый глагол",
+          "find out + вопросительное слово"
+        ],
+        "pos": "фразовый глагол",
+        "enRanges": [],
+        "ruRanges": []
+      },
       {
         "word": "think",
         "meaning": "размышлять, обдумывать",
@@ -2493,63 +2566,6 @@ window.LexiconComparisonData=[
           "Мышление и понимание",
           "глагол"
         ]
-      },
-      {
-        "word": "realize / realise",
-        "meaning": "осознать, понять, вдруг сообразить",
-        "pos": "глагол",
-        "en": "I realized I had entered the wrong password.",
-        "ru": "Я осознал, что ввёл неверный пароль.",
-        "feature": "Realize — момент осознания. Он не говорит о том, что человек понял принцип работы. Момент осознания факта. Realize не означает «понять смысл текста». Британский вариант написания: realise.",
-        "tags": [
-          "Мышление и понимание",
-          "глагол"
-        ],
-        "enRanges": [],
-        "ruRanges": []
-      },
-      {
-        "word": "figure out",
-        "meaning": "разобраться, выяснить, сообразить в результате размышления",
-        "en": "I can't figure out how this app works.",
-        "ru": "Я не могу разобраться, как работает это приложение.",
-        "enRanges": [
-          [
-            8,
-            18
-          ]
-        ],
-        "ruRanges": [
-          [
-            10,
-            21
-          ]
-        ],
-        "feature": "Figure out означает разобраться или найти ответ. Самостоятельное I figure часто лишь выражает мнение, ещё не решение задачи. Выберите figure out, если ответ найден после размышления или попыток разобраться.",
-        "tags": [
-          "поиск решения",
-          "Мышление и понимание",
-          "фразовый глагол"
-        ]
-      },
-      {
-        "word": "get",
-        "meaning": "понимать, «въезжать»",
-        "pos": "глагол (разговорный)",
-        "en": "I don't get why it needs so many steps.",
-        "ru": "Я не понимаю, зачем там столько шагов.",
-        "feature": "Get — разговорное «понимать». Часто используется в неформальной речи. Разговорное слово. Фраза I get it может значить «понимаю, ясно» и говорит о понимании сути.",
-        "tags": [
-          "Мышление и понимание",
-          "глагол (разговорный)"
-        ],
-        "enRanges": [
-          [
-            8,
-            11
-          ]
-        ],
-        "ruRanges": []
       },
       {
         "word": "catch on",
@@ -5192,35 +5208,11 @@ window.LexiconComparisonData=[
   {
     "id": "group-16",
     "group": 16,
-    "title": "refuse / deny / turn down",
+    "title": "deny / turn down / reject / denial / refuse / say no / give up / back out",
     "sourceTitle": "Отказ и несогласие",
     "hue": 304,
     "columns": [
       {
-        "word": "refuse",
-        "meaning": "отказаться (делать), отказывать",
-        "en": "She refused to sign the contract.",
-        "ru": "Она отказалась подписывать контракт.",
-        "enRanges": [
-          [
-            4,
-            11
-          ]
-        ],
-        "ruRanges": [
-          [
-            4,
-            14
-          ]
-        ],
-        "feature": "Refuse отклоняет просьбу, предложение или требование. Refuse to do говорит о нежелании действовать, а deny doing — об отрицании факта действия. Выберите refuse для отклонения просьбы, предложения или требования действовать.",
-        "tags": [
-          "отказ действовать",
-          "Отказ и несогласие",
-          "глагол"
-        ]
-      },
-      {
         "word": "deny",
         "meaning": "отрицать (что-то было), отвергать утверждение",
         "en": "He denied taking the money.",
@@ -5267,39 +5259,43 @@ window.LexiconComparisonData=[
           "Отказ и несогласие",
           "фразовый глагол"
         ]
+      },
+      {
+        "word": "reject",
+        "meaning": "отклонять, отвергать",
+        "en": "The editor rejected the manuscript.",
+        "ru": "Редактор отклонил рукопись.",
+        "feature": "reject something. Используйте reject, когда после оценки идею, заявку или кандидатуру сочли неприемлемой.",
+        "tags": [
+          "обычный глагол",
+          "reject something"
+        ],
+        "pos": "обычный глагол",
+        "enRanges": [],
+        "ruRanges": []
+      },
+      {
+        "word": "denial",
+        "meaning": "отрицание, отказ",
+        "en": "The company issued a denial.",
+        "ru": "Компания выступила с опровержением.",
+        "feature": "a denial of something. Используйте denial, когда называете сам факт отрицания. Denial of access означает отказ в доступе.",
+        "tags": [
+          "существительное",
+          "a denial of something"
+        ],
+        "pos": "существительное",
+        "enRanges": [],
+        "ruRanges": []
       }
     ],
-    "summary": "Refuse — отказаться сделать или принять что-то. Deny — отрицать факт либо не предоставлять что-то; turn down — отклонить предложение или просьбу. Deny doing не заменяет refuse to do. Refuse и turn down часто близки при отклонении предложения, но модели предложения различаются. Deny a claim означает отрицать утверждение, а refuse to answer — отказаться отвечать; простой подстановки здесь нет.",
+    "summary": "Различайте отказ выполнить действие, отклонение предложения и отрицание факта. Reject и turn down подходят для отклонения предложения. Turn down чаще встречается в беседе. Deny означает отрицать утверждение или отказать в доступе. Denial — существительное, которое называет такой ответ или решение.",
     "theme": "actions",
     "sourceGroup": 16,
-    "overview": "Refuse — отказаться сделать или принять что-то. Deny — отрицать факт либо не предоставлять что-то; turn down — отклонить предложение или просьбу. Deny doing не заменяет refuse to do.",
-    "interchangeable": "Refuse и turn down часто близки при отклонении предложения, если сохранить подходящую модель.",
-    "notInterchangeable": "Deny a claim означает отрицать утверждение, а refuse to answer — отказаться отвечать. Простая подстановка здесь меняет смысл.",
+    "overview": "Различайте отказ выполнить действие, отклонение предложения и отрицание факта.",
+    "interchangeable": "Reject и turn down подходят для отклонения предложения. Turn down чаще встречается в беседе.",
+    "notInterchangeable": "Deny означает отрицать утверждение или отказать в доступе. Denial — существительное, которое называет такой ответ или решение.",
     "choices": [
-      {
-        "word": "refuse",
-        "meaning": "отказаться (делать), отказывать",
-        "en": "She refused to sign the contract.",
-        "ru": "Она отказалась подписывать контракт.",
-        "enRanges": [
-          [
-            4,
-            11
-          ]
-        ],
-        "ruRanges": [
-          [
-            4,
-            14
-          ]
-        ],
-        "feature": "Refuse отклоняет просьбу, предложение или требование. Refuse to do говорит о нежелании действовать, а deny doing — об отрицании факта действия. Выберите refuse для отклонения просьбы, предложения или требования действовать.",
-        "tags": [
-          "отказ действовать",
-          "Отказ и несогласие",
-          "глагол"
-        ]
-      },
       {
         "word": "deny",
         "meaning": "отрицать (что-то было), отвергать утверждение",
@@ -5346,6 +5342,58 @@ window.LexiconComparisonData=[
           "отклонение предложения",
           "Отказ и несогласие",
           "фразовый глагол"
+        ]
+      },
+      {
+        "word": "reject",
+        "meaning": "отклонять, отвергать",
+        "en": "The editor rejected the manuscript.",
+        "ru": "Редактор отклонил рукопись.",
+        "feature": "reject something. Используйте reject, когда после оценки идею, заявку или кандидатуру сочли неприемлемой.",
+        "tags": [
+          "обычный глагол",
+          "reject something"
+        ],
+        "pos": "обычный глагол",
+        "enRanges": [],
+        "ruRanges": []
+      },
+      {
+        "word": "denial",
+        "meaning": "отрицание, отказ",
+        "en": "The company issued a denial.",
+        "ru": "Компания выступила с опровержением.",
+        "feature": "a denial of something. Используйте denial, когда называете сам факт отрицания. Denial of access означает отказ в доступе.",
+        "tags": [
+          "существительное",
+          "a denial of something"
+        ],
+        "pos": "существительное",
+        "enRanges": [],
+        "ruRanges": []
+      },
+      {
+        "word": "refuse",
+        "meaning": "отказаться (делать), отказывать",
+        "en": "She refused to sign the contract.",
+        "ru": "Она отказалась подписывать контракт.",
+        "enRanges": [
+          [
+            4,
+            11
+          ]
+        ],
+        "ruRanges": [
+          [
+            4,
+            14
+          ]
+        ],
+        "feature": "Refuse отклоняет просьбу, предложение или требование. Refuse to do говорит о нежелании действовать, а deny doing — об отрицании факта действия. Выберите refuse для отклонения просьбы, предложения или требования действовать.",
+        "tags": [
+          "отказ действовать",
+          "Отказ и несогласие",
+          "глагол"
         ]
       },
       {
@@ -17076,5 +17124,474 @@ window.LexiconComparisonData=[
       "ru": "Мне просто повезло успеть на последний поезд. Судьба старого театра пока неизвестна. Нам посчастливилось встретить автора. Она чувствовала, что её призвание — учить. Экипаж охватило чувство обречённости. Мы случайно встретились в Сиэтле."
     },
     "selectionRules": []
+  },
+  {
+    "id": "do-does-is",
+    "theme": "grammar",
+    "choices": [
+      {
+        "word": "do",
+        "meaning": "вспомогательный глагол в вопросе",
+        "en": "Do you get along with Sam?",
+        "ru": "Ты ладишь с Сэмом?",
+        "feature": "Do + подлежащее + V1. Используйте do, когда спрашиваете о действии с I, you, we или they.",
+        "tags": [
+          "обычный глагол",
+          "Do + подлежащее + V1"
+        ],
+        "pos": "обычный глагол",
+        "enRanges": [],
+        "ruRanges": []
+      },
+      {
+        "word": "does",
+        "meaning": "вспомогательный глагол для he, she, it",
+        "en": "Does she get along with Sam?",
+        "ru": "Она ладит с Сэмом?",
+        "feature": "Does + подлежащее + V1. Используйте does, когда подлежащее в третьем лице единственного числа и за ним следует смысловой глагол в начальной форме.",
+        "tags": [
+          "обычный глагол",
+          "Does + подлежащее + V1"
+        ],
+        "pos": "обычный глагол",
+        "enRanges": [],
+        "ruRanges": []
+      },
+      {
+        "word": "is",
+        "meaning": "форма be для he, she, it",
+        "en": "Is she free tonight?",
+        "ru": "Она свободна сегодня вечером?",
+        "feature": "Is + подлежащее + признак. Используйте is, когда спрашиваете о состоянии одного человека или предмета в третьем лице.",
+        "tags": [
+          "обычный глагол",
+          "Is + подлежащее + признак"
+        ],
+        "pos": "обычный глагол",
+        "enRanges": [],
+        "ruRanges": []
+      },
+      {
+        "word": "free",
+        "meaning": "свободный",
+        "en": "Are you free on Friday?",
+        "ru": "Ты свободен в пятницу?",
+        "feature": "be free + время. Используйте free, когда узнаёте, есть ли у человека свободное время.",
+        "tags": [
+          "прилагательное",
+          "be free + время"
+        ],
+        "pos": "прилагательное",
+        "enRanges": [],
+        "ruRanges": []
+      },
+      {
+        "word": "get along with",
+        "meaning": "ладить с кем-либо",
+        "en": "How does Mia get along with her neighbors?",
+        "ru": "Как Мия ладит с соседями?",
+        "feature": "get along with someone. Используйте get along with, когда речь о том, насколько хорошо люди уживаются.",
+        "tags": [
+          "фразовый глагол",
+          "get along with someone"
+        ],
+        "pos": "фразовый глагол",
+        "enRanges": [],
+        "ruRanges": []
+      }
+    ],
+    "selectionRules": [],
+    "title": "do / does / is / free / get along with",
+    "sourceTitle": "Вопросы с do, does и is",
+    "sourceGroup": 59,
+    "hue": 187,
+    "columns": [
+      {
+        "word": "do",
+        "meaning": "вспомогательный глагол в вопросе",
+        "en": "Do you get along with Sam?",
+        "ru": "Ты ладишь с Сэмом?",
+        "feature": "Do + подлежащее + V1. Используйте do, когда спрашиваете о действии с I, you, we или they.",
+        "tags": [
+          "обычный глагол",
+          "Do + подлежащее + V1"
+        ],
+        "pos": "обычный глагол",
+        "enRanges": [],
+        "ruRanges": []
+      },
+      {
+        "word": "does",
+        "meaning": "вспомогательный глагол для he, she, it",
+        "en": "Does she get along with Sam?",
+        "ru": "Она ладит с Сэмом?",
+        "feature": "Does + подлежащее + V1. Используйте does, когда подлежащее в третьем лице единственного числа и за ним следует смысловой глагол в начальной форме.",
+        "tags": [
+          "обычный глагол",
+          "Does + подлежащее + V1"
+        ],
+        "pos": "обычный глагол",
+        "enRanges": [],
+        "ruRanges": []
+      },
+      {
+        "word": "is",
+        "meaning": "форма be для he, she, it",
+        "en": "Is she free tonight?",
+        "ru": "Она свободна сегодня вечером?",
+        "feature": "Is + подлежащее + признак. Используйте is, когда спрашиваете о состоянии одного человека или предмета в третьем лице.",
+        "tags": [
+          "обычный глагол",
+          "Is + подлежащее + признак"
+        ],
+        "pos": "обычный глагол",
+        "enRanges": [],
+        "ruRanges": []
+      },
+      {
+        "word": "free",
+        "meaning": "свободный",
+        "en": "Are you free on Friday?",
+        "ru": "Ты свободен в пятницу?",
+        "feature": "be free + время. Используйте free, когда узнаёте, есть ли у человека свободное время.",
+        "tags": [
+          "прилагательное",
+          "be free + время"
+        ],
+        "pos": "прилагательное",
+        "enRanges": [],
+        "ruRanges": []
+      }
+    ],
+    "overview": "Сначала определите сказуемое. Для get along нужен вспомогательный do или does. В be free форму be выносят перед подлежащим.",
+    "interchangeable": "Do и does выполняют одну функцию. Выбор зависит от подлежащего.",
+    "notInterchangeable": "Does she get along with you? — «Она с тобой ладит?» Is she free? — «Она свободна?» В первом вопросе get сохраняет начальную форму.",
+    "summary": "Сначала определите сказуемое. Для get along нужен вспомогательный do или does. В be free форму be выносят перед подлежащим. Do и does выполняют одну функцию. Выбор зависит от подлежащего. Does she get along with you? — «Она с тобой ладит?» Is she free? — «Она свободна?» В первом вопросе get сохраняет начальную форму.",
+    "passage": {
+      "en": "Do you get along with Sam? Does she get along with Sam? Is she free tonight? Are you free on Friday? How does Mia get along with her neighbors?",
+      "ru": "Ты ладишь с Сэмом? Она ладит с Сэмом? Она свободна сегодня вечером? Ты свободен в пятницу? Как Мия ладит с соседями?"
+    }
+  },
+  {
+    "id": "sentence-offer",
+    "theme": "mind",
+    "choices": [
+      {
+        "word": "sentence",
+        "meaning": "предложение как единица речи",
+        "en": "Write a sentence using both words.",
+        "ru": "Напишите предложение с обоими словами.",
+        "feature": "write a sentence. Используйте sentence, когда говорите о грамматике или о фрагменте текста.",
+        "tags": [
+          "существительное",
+          "write a sentence"
+        ],
+        "pos": "существительное",
+        "enRanges": [],
+        "ruRanges": []
+      },
+      {
+        "word": "suggestion",
+        "meaning": "предложение, совет",
+        "en": "Do you have a suggestion for our next trip?",
+        "ru": "Есть предложения насчёт нашей следующей поездки?",
+        "feature": "make a suggestion. Используйте suggestion, когда предлагаете идею на рассмотрение без обязательств.",
+        "tags": [
+          "существительное",
+          "make a suggestion"
+        ],
+        "pos": "существительное",
+        "enRanges": [],
+        "ruRanges": []
+      },
+      {
+        "word": "proposal",
+        "meaning": "проект, официальное предложение",
+        "en": "The board approved our proposal.",
+        "ru": "Совет одобрил наше предложение.",
+        "feature": "submit a proposal. Используйте proposal, когда план предполагает обсуждение или решение. A marriage proposal означает предложение руки и сердца.",
+        "tags": [
+          "существительное",
+          "submit a proposal"
+        ],
+        "pos": "существительное",
+        "enRanges": [],
+        "ruRanges": []
+      },
+      {
+        "word": "offer",
+        "meaning": "предложение помощи, работы или сделки",
+        "en": "I accepted their job offer.",
+        "ru": "Я принял их предложение о работе.",
+        "feature": "accept an offer. Используйте offer, когда кто-то готов дать что-либо или сделать что-то для другого.",
+        "tags": [
+          "существительное",
+          "accept an offer"
+        ],
+        "pos": "существительное",
+        "enRanges": [],
+        "ruRanges": []
+      },
+      {
+        "word": "supply",
+        "meaning": "предложение на рынке",
+        "en": "Demand for housing exceeds supply.",
+        "ru": "Спрос на жильё превышает предложение.",
+        "feature": "supply and demand. Используйте supply, когда сравниваете доступный объём товара или услуг со спросом.",
+        "tags": [
+          "существительное",
+          "supply and demand"
+        ],
+        "pos": "существительное",
+        "enRanges": [],
+        "ruRanges": []
+      },
+      {
+        "word": "motion",
+        "meaning": "предложение на голосование",
+        "en": "The committee passed a motion to adjourn.",
+        "ru": "Комитет принял предложение завершить заседание.",
+        "feature": "put forward a motion. Используйте motion, когда участник заседания формально выносит вопрос на голосование.",
+        "tags": [
+          "существительное",
+          "put forward a motion"
+        ],
+        "pos": "существительное",
+        "enRanges": [],
+        "ruRanges": []
+      }
+    ],
+    "selectionRules": [],
+    "title": "sentence / suggestion / proposal / offer / supply / motion",
+    "sourceTitle": "Как перевести «предложение»",
+    "sourceGroup": 60,
+    "hue": 283,
+    "columns": [
+      {
+        "word": "sentence",
+        "meaning": "предложение как единица речи",
+        "en": "Write a sentence using both words.",
+        "ru": "Напишите предложение с обоими словами.",
+        "feature": "write a sentence. Используйте sentence, когда говорите о грамматике или о фрагменте текста.",
+        "tags": [
+          "существительное",
+          "write a sentence"
+        ],
+        "pos": "существительное",
+        "enRanges": [],
+        "ruRanges": []
+      },
+      {
+        "word": "suggestion",
+        "meaning": "предложение, совет",
+        "en": "Do you have a suggestion for our next trip?",
+        "ru": "Есть предложения насчёт нашей следующей поездки?",
+        "feature": "make a suggestion. Используйте suggestion, когда предлагаете идею на рассмотрение без обязательств.",
+        "tags": [
+          "существительное",
+          "make a suggestion"
+        ],
+        "pos": "существительное",
+        "enRanges": [],
+        "ruRanges": []
+      },
+      {
+        "word": "proposal",
+        "meaning": "проект, официальное предложение",
+        "en": "The board approved our proposal.",
+        "ru": "Совет одобрил наше предложение.",
+        "feature": "submit a proposal. Используйте proposal, когда план предполагает обсуждение или решение. A marriage proposal означает предложение руки и сердца.",
+        "tags": [
+          "существительное",
+          "submit a proposal"
+        ],
+        "pos": "существительное",
+        "enRanges": [],
+        "ruRanges": []
+      },
+      {
+        "word": "offer",
+        "meaning": "предложение помощи, работы или сделки",
+        "en": "I accepted their job offer.",
+        "ru": "Я принял их предложение о работе.",
+        "feature": "accept an offer. Используйте offer, когда кто-то готов дать что-либо или сделать что-то для другого.",
+        "tags": [
+          "существительное",
+          "accept an offer"
+        ],
+        "pos": "существительное",
+        "enRanges": [],
+        "ruRanges": []
+      }
+    ],
+    "overview": "Перевод зависит от того, говорите ли вы о тексте, идее, сделке, процедуре или рынке.",
+    "interchangeable": "Suggestion и proposal могут обозначать один план. Proposal предполагает более оформленную инициативу.",
+    "notInterchangeable": "Sentence относится к речи, offer можно принять или отклонить, motion ставят на голосование, а supply сопоставляют со спросом.",
+    "summary": "Перевод зависит от того, говорите ли вы о тексте, идее, сделке, процедуре или рынке. Suggestion и proposal могут обозначать один план. Proposal предполагает более оформленную инициативу. Sentence относится к речи, offer можно принять или отклонить, motion ставят на голосование, а supply сопоставляют со спросом.",
+    "passage": {
+      "en": "Write a sentence using both words. Do you have a suggestion for our next trip? The board approved our proposal. I accepted their job offer. Demand for housing exceeds supply. The committee passed a motion to adjourn.",
+      "ru": "Напишите предложение с обоими словами. Есть предложения насчёт нашей следующей поездки? Совет одобрил наше предложение. Я принял их предложение о работе. Спрос на жильё превышает предложение. Комитет принял предложение завершить заседание."
+    }
+  },
+  {
+    "id": "recover-regain",
+    "theme": "actions",
+    "choices": [
+      {
+        "word": "recover",
+        "meaning": "восстанавливаться, выздоравливать",
+        "en": "It took me a month to recover from the flu.",
+        "ru": "Мне понадобился месяц, чтобы восстановиться после гриппа.",
+        "feature": "recover from something. Используйте recover, когда говорите о возвращении к обычному состоянию после болезни или потрясения.",
+        "tags": [
+          "обычный глагол",
+          "recover from something"
+        ],
+        "pos": "обычный глагол",
+        "enRanges": [],
+        "ruRanges": []
+      },
+      {
+        "word": "heal",
+        "meaning": "заживать, исцелять",
+        "en": "The cut healed quickly.",
+        "ru": "Порез быстро зажил.",
+        "feature": "a wound heals. Используйте heal, когда важно, как затягивается рана или проходит душевная боль.",
+        "tags": [
+          "обычный глагол",
+          "a wound heals"
+        ],
+        "pos": "обычный глагол",
+        "enRanges": [],
+        "ruRanges": []
+      },
+      {
+        "word": "regain",
+        "meaning": "вернуть себе",
+        "en": "She slowly regained her strength.",
+        "ru": "Она понемногу восстанавливала силы.",
+        "feature": "regain + дополнение. Используйте regain, когда можете назвать утраченное качество или способность, которые возвращаются.",
+        "tags": [
+          "обычный глагол",
+          "regain + дополнение"
+        ],
+        "pos": "обычный глагол",
+        "enRanges": [],
+        "ruRanges": []
+      },
+      {
+        "word": "restore",
+        "meaning": "восстановить, вернуть в прежнее состояние",
+        "en": "Crews restored power by noon.",
+        "ru": "Бригады восстановили электроснабжение к полудню.",
+        "feature": "restore something. Используйте restore, когда кто-то возвращает объект или систему в рабочее состояние.",
+        "tags": [
+          "обычный глагол",
+          "restore something"
+        ],
+        "pos": "обычный глагол",
+        "enRanges": [],
+        "ruRanges": []
+      },
+      {
+        "word": "bounce back",
+        "meaning": "быстро оправиться",
+        "en": "Sales bounced back in May.",
+        "ru": "В мае продажи быстро восстановились.",
+        "feature": "bounce back from something. Используйте bounce back, когда хотите разговорно подчеркнуть быстрое возвращение в форму после спада.",
+        "tags": [
+          "фразовый глагол",
+          "bounce back from something"
+        ],
+        "pos": "фразовый глагол",
+        "enRanges": [],
+        "ruRanges": []
+      },
+      {
+        "word": "get better",
+        "meaning": "поправляться, становиться лучше",
+        "en": "I’m getting better every day.",
+        "ru": "Мне с каждым днём лучше.",
+        "feature": "get better. Используйте get better, когда говорите о постепенном улучшении в обычном разговоре.",
+        "tags": [
+          "глагольная конструкция",
+          "get better"
+        ],
+        "pos": "глагольная конструкция",
+        "enRanges": [],
+        "ruRanges": []
+      }
+    ],
+    "selectionRules": [],
+    "title": "recover / heal / regain / restore / bounce back / get better",
+    "sourceTitle": "Восстановление и выздоровление",
+    "sourceGroup": 61,
+    "hue": 151,
+    "columns": [
+      {
+        "word": "recover",
+        "meaning": "восстанавливаться, выздоравливать",
+        "en": "It took me a month to recover from the flu.",
+        "ru": "Мне понадобился месяц, чтобы восстановиться после гриппа.",
+        "feature": "recover from something. Используйте recover, когда говорите о возвращении к обычному состоянию после болезни или потрясения.",
+        "tags": [
+          "обычный глагол",
+          "recover from something"
+        ],
+        "pos": "обычный глагол",
+        "enRanges": [],
+        "ruRanges": []
+      },
+      {
+        "word": "heal",
+        "meaning": "заживать, исцелять",
+        "en": "The cut healed quickly.",
+        "ru": "Порез быстро зажил.",
+        "feature": "a wound heals. Используйте heal, когда важно, как затягивается рана или проходит душевная боль.",
+        "tags": [
+          "обычный глагол",
+          "a wound heals"
+        ],
+        "pos": "обычный глагол",
+        "enRanges": [],
+        "ruRanges": []
+      },
+      {
+        "word": "regain",
+        "meaning": "вернуть себе",
+        "en": "She slowly regained her strength.",
+        "ru": "Она понемногу восстанавливала силы.",
+        "feature": "regain + дополнение. Используйте regain, когда можете назвать утраченное качество или способность, которые возвращаются.",
+        "tags": [
+          "обычный глагол",
+          "regain + дополнение"
+        ],
+        "pos": "обычный глагол",
+        "enRanges": [],
+        "ruRanges": []
+      },
+      {
+        "word": "restore",
+        "meaning": "восстановить, вернуть в прежнее состояние",
+        "en": "Crews restored power by noon.",
+        "ru": "Бригады восстановили электроснабжение к полудню.",
+        "feature": "restore something. Используйте restore, когда кто-то возвращает объект или систему в рабочее состояние.",
+        "tags": [
+          "обычный глагол",
+          "restore something"
+        ],
+        "pos": "обычный глагол",
+        "enRanges": [],
+        "ruRanges": []
+      }
+    ],
+    "overview": "Что восстанавливается? Человек выздоравливает, рана заживает, а силы возвращаются.",
+    "interchangeable": "Recover и get better подходят для самочувствия. Get better может означать даже небольшое улучшение.",
+    "notInterchangeable": "Regain требует указать, что вернулось. Recover again означает «снова восстановиться» и уместно при повторном восстановлении.",
+    "summary": "Что восстанавливается? Человек выздоравливает, рана заживает, а силы возвращаются. Recover и get better подходят для самочувствия. Get better может означать даже небольшое улучшение. Regain требует указать, что вернулось. Recover again означает «снова восстановиться» и уместно при повторном восстановлении.",
+    "passage": {
+      "en": "It took me a month to recover from the flu. The cut healed quickly. She slowly regained her strength. Crews restored power by noon. Sales bounced back in May. I’m getting better every day.",
+      "ru": "Мне понадобился месяц, чтобы восстановиться после гриппа. Порез быстро зажил. Она понемногу восстанавливала силы. Бригады восстановили электроснабжение к полудню. В мае продажи быстро восстановились. Мне с каждым днём лучше."
+    }
   }
 ];
