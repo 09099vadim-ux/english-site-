@@ -23,10 +23,15 @@
     ['Продолжение и краткий ответ',[37,34,19,38,39],44]
   ];
   root.classList.add('wox');
+  const tabGroups = [[0,1,'algorithm'],[2,7,3,8],[6,13,12,4],[5,9,10,11]];
+  function tab(i) {
+    const algorithm = i === 'algorithm';
+    const [icon,name] = algorithm ? ['⌘','Алгоритм выбора'] : lessons[i];
+    return '<button type="button"'+(algorithm?'':treatment(i))+' role="tab" id="wox-tab-'+i+'" aria-controls="wox-panel" data-wox-tab="'+i+
+      '" aria-selected="'+(i===0)+'" tabindex="'+(i===0?0:-1)+'"><span aria-hidden="true">'+icon+'</span> '+escape(name)+'</button>';
+  }
   root.innerHTML = '<div id="'+id+'" class="wox-tabs" role="tablist" aria-label="Порядок слов">'+
-    lessons.map(([icon,name],i)=>'<button type="button"'+treatment(i)+' role="tab" id="wox-tab-'+i+'" aria-controls="wox-panel" data-wox-tab="'+i+
-      '" aria-selected="'+(i===0)+'" tabindex="'+(i===0?0:-1)+'"><span aria-hidden="true">'+icon+'</span> '+escape(name)+'</button>').join('')+
-    '<button type="button" role="tab" id="wox-tab-algorithm" aria-controls="wox-panel" data-wox-tab="algorithm" aria-selected="false" tabindex="-1"><span aria-hidden="true">⌘</span> Алгоритм выбора</button>'+
+    tabGroups.map(group=>'<div class="wox-tab-group" role="presentation">'+group.map(tab).join('')+'</div>').join('')+
     '</div><div id="wox-panel" role="tabpanel" aria-labelledby="wox-tab-0"></div>';
   const panel = root.querySelector('#wox-panel');
   let selectedContext;

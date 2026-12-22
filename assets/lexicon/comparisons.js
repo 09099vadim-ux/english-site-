@@ -27,18 +27,87 @@ function partOf(w) {
   if (['on time','in time'].includes(w.word)) return 'наречие времени';
   return byWord.get(norm(w.word)) || 'служебное слово или выражение';
 }
-for (const group of data) {
-  for (const w of new Set([...group.columns,...(group.choices||[])])) {
-    w.pos = partOf(w);
-    if (!/Выберит|Выбирайт|Используйт/iu.test(w.feature)) {
-      const meaning=w.meaning.split(/[;(]/)[0].trim();
-      const cue = group.sourceGroup && sourceGroups.get(group.sourceGroup)?.senses.find(s =>
-        norm(s.en) === norm(w.en) && s.gov && s.gov.length < 65);
-      const guidance = cue
-        ? 'Используйте '+w.word+' в конструкции «'+cue.gov+'».'
-        : 'Выберите '+w.word+', чтобы передать значение «'+meaning+'».';
-      w.feature += ' '+guidance;
-    }
+const alternateContexts = {
+  "cost": "перечисляете расходы на покупку",
+  "flavor": "добавляете блюду особый вкус",
+  "force": "кто-то действует под давлением",
+  "issue": "организация официально выпускает документ",
+  "might": "осторожно допускаете такую возможность",
+  "mistake": "приняли одного человека за другого",
+  "mistaken": "человек ошибается в своём суждении",
+  "power": "устройство получает энергию от батареи или сети",
+  "price": "устанавливаете цену товара",
+  "sight": "удалось заметить объект вдали",
+  "taste": "описываете, каким блюдо кажется на вкус",
+  "upset": "событие нарушило душевное равновесие",
+  "value": "дорожите человеком или качеством",
+  "work": "говорите о выполнении работы",
+  "besides": "добавляете ещё один довод",
+  "fast": "подчёркиваете скорость действия",
+  "though": "делаете оговорку в конце реплики",
+  "wide": "подчёркиваете, насколько широко что-то раскрыто",
+  "complete": "описываете полный набор без пропусков",
+  "break": "делаете паузу в работе",
+  "call-off": "речь об официальной отмене переговоров",
+  "chat": "речь о непринуждённой беседе",
+  "claim": "пересказываете заявление, требующее проверки",
+  "damage": "оцениваете размер ущерба",
+  "dropout": "называете человека, бросившего учёбу",
+  "end": "указываете конечную точку",
+  "fail": "по-разговорному оцениваете провал",
+  "figure": "приводите числовой показатель",
+  "finish": "описываете покрытие поверхности",
+  "fix": "нужно назвать быстрое решение проблемы",
+  "freak-out": "называете внезапный приступ паники",
+  "glance": "хватило одного короткого взгляда",
+  "guess": "ответ основан на догадке",
+  "handle": "берётесь за ручку двери или чашки",
+  "hope": "сохраняется надежда на успех",
+  "hurry": "речь о спешке",
+  "look": "речь о взгляде или осмотре",
+  "minor": "человек ещё не достиг совершеннолетия",
+  "offer": "называете конкретное предложение о работе или помощи",
+  "overhaul": "нужен капитальный ремонт",
+  "peer": "речь об одном из сверстников",
+  "refuse": "официально называете бытовые отходы",
+  "rent": "обсуждаете плату за жильё",
+  "repair": "говорите о стоимости или результате ремонта",
+  "request": "называете конкретную просьбу",
+  "scare": "описываете краткий испуг",
+  "shock": "новость стала потрясением",
+  "start": "указываете момент начала",
+  "state": "описываете состояние объекта",
+  "stop": "обозначаете остановку на маршруте",
+  "surprise": "произошло что-то неожиданное",
+  "suspect": "человека подозревают в преступлении",
+  "talk": "речь о разговоре или докладе",
+  "total": "приводите итоговую сумму",
+  "wait": "оцениваете длительность ожидания",
+  "walk": "речь о прогулке пешком",
+  "waste": "оцениваете расходы как ненужную трату",
+  "worth": "оцениваете стоимость имущества",
+  "forward": "описываете движение вперёд",
+  "backward": "описываете взгляд назад",
+  "upward": "показатель растёт",
+  "downward": "линия идёт вниз",
+  "inward": "движение направлено внутрь",
+  "outward": "описываете внешнее проявление",
+  "homeward": "речь об обратном пути домой",
+  "northward": "описываете движение на север",
+  "southward": "речь о миграции на юг",
+  "eastward": "маршрут ведёт на восток",
+  "westward": "территория расширяется на запад"
+};
+function explain(w){
+  const detail=w.feature.split(/(?=(?:Выберите|Выбирайте|Используйте)\s)/u)[0].trim();
+  w.nuance=detail;
+  w.advice='Выберите '+w.word+', если '+w.context+'.';
+  return w;
+}
+for(const group of data){
+  for(const word of [...group.columns,...(group.choices||[])]){
+    word.pos=partOf(word);
+    explain(word);
   }
 }
 const chosenParts = new Map();
@@ -62,11 +131,14 @@ function readings(group) {
       const sense = source?.senses.find(s =>
         speechPart(s.pos) === name && norm(sourceUnits[s.u].w) === key);
       if (!sense || rows.has(key)) continue;
-      rows.set(key,{
-        word:word.word, pos:sense.pos, meaning:sense.ru, en:sense.en, ru:sense.tr,
-        feature:sense.note+' Используйте '+word.word+' в модели «'+sense.gov+'».',
+      const spelling={'call off':'call-off','drop out':'dropout','freak out':'freak-out'};
+      const form=name==='существительное' ? spelling[key]||word.word :
+        name==='прилагательное' ? (key==='mistake'?'mistaken':word.word.split(' / ')[0]) : word.word;
+      rows.set(key,explain({
+        word:form, context:alternateContexts[norm(form)], pos:sense.pos, meaning:sense.ru, en:sense.en, ru:sense.tr,
+        feature:sense.note,
         tags:[name,sense.gov], enRanges:[], ruRanges:[]
-      });
+      }));
     }
     if (rows.size) result.set(name,[...rows.values()]);
   }
@@ -118,74 +190,43 @@ function marked(text,ranges){let out='',at=0;for(const [start,end] of [...ranges
 function summary(c,text=c.summary){const terms=c.columns.map((w,i)=>({text:w.word,color:colors[i][0]})).filter((w,i,all)=>all.findIndex(v=>norm(v.text)===norm(w.text))===i).sort((a,b)=>b.text.length-a.text.length);let out='',at=0;const pattern=new RegExp('(?<![A-Za-z])('+terms.map(w=>w.text.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')).join('|')+')(?![A-Za-z])','gi');for(const m of text.matchAll(pattern)){const word=terms.find(w=>norm(w.text)===norm(m[0]));out+=esc(text.slice(at,m.index))+'<span class="lxc-summary-word" style="color:'+word.color+'">'+esc(m[0])+'</span>';at=m.index+m[0].length;}return out+esc(text.slice(at));}
 const sourceUnits = JSON.parse(document.getElementById('lx-data').textContent).units;
 const passageColors = [...colors.map(([ink]) => ink), '#85541c', '#376470', '#804563', '#4b6024', '#69482b'];
-const escapeRegex = value => value.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
-function paint(text, terms) {
-  const valid = terms.filter(term => term.pattern).sort((a,b) => b.pattern.length-a.pattern.length);
-  if (!valid.length) return esc(text);
-  const pattern = new RegExp('(?<![\\p{L}])(?:'+valid.map(term => '('+term.pattern+')').join('|')+')(?![\\p{L}])','giu');
-  let result = '', last = 0;
-  for (const match of text.matchAll(pattern)) {
-    const term = valid[match.slice(1).findIndex(Boolean)];
-    result += esc(text.slice(last,match.index))+'<strong style="color:'+term.color+'">'+esc(match[0])+'</strong>';
-    last = match.index+match[0].length;
-  }
-  return result+esc(text.slice(last));
-}
-function russianTerms(word) {
-  if (word.ruRanges?.length) return word.ruRanges.map(([start,end]) => word.ru.slice(start,end));
-  return word.meaning.split(/[;,(/]/).map(part => part.trim()).filter(Boolean);
-}
-function russianPattern(terms) {
-  return terms.map(term => term.split(/\s+/).map(token => {
-    const stem = token.length >= 5 ? token.replace(/(?:ыми|ими|ого|ому|ая|ое|ый|ий|ить|ать|ять|еть|ей|ом|ов|ам|ую|а|я|ы|и|у|е|о)$/u,'') : token;
-    return escapeRegex(stem)+(stem.length >= 4 ? '[а-яё]*' : '');
-  }).join('\\s+')).join('|');
-}
-const russianHighlights = {
-  'group-33':['попробуй','копчёный привкус'],
-  punctuality:['точно по расписанию','как раз вовремя'],
-  demonstratives:['этот','тот'],
-  'beg-pray':['умолять','молиться'],
-  'group-37':['широкая','широкая панорама','просторного','обширные'],
-  'history-story-tale':['историей города','историю о реальном моряке','народной сказкой'],
-  'hard-solid-rigid':['твёрдая','цельной','жёсткая']
-};
+const stories=JSON.parse(document.getElementById('lx-stories').textContent);
 function passage(base,current) {
-  const group = sourceGroups.get(base.sourceGroup);
-  const words = [...base.columns];
-  for (const id of group?.units || []) {
-    const unit = sourceUnits[id];
-    if (unit && !words.some(word => norm(word.word) === norm(unit.w))) words.push({word:unit.w,meaning:unit.tr});
+  const story=stories[base.sourceGroup];
+  const keys=new Map();
+  const palette=[...passageColors,'#a1361c','#306a98','#684fb6','#ad285a','#595b16','#095c52'];
+  const canonical=text=>norm(text).split(' / ')[0];
+  const used=new Set();
+  const segments=lang=>[...(story?.[lang]||[]),...(base.extension?.[lang]||[])];
+  for(const {u} of segments('en')){
+    if(!u||keys.has(u))continue;
+    const label=canonical(base.sourceGroup && sourceUnits[u]?.w || u);
+    const i=current.columns.findIndex(w=>canonical(w.word)===label);
+    if(i>=0&&!used.has(i)){keys.set(u,i);used.add(i);}
   }
-  const terms = words.map((word,i) => {
-    const index = current.columns.findIndex(column => norm(column.word) === norm(word.word));
-    return {
-      key:norm(word.word), color: passageColors[(index < 0 ? i : index)%passageColors.length],
-      pattern: ({story:'story|stories','be used to':"(?:be|am|is|are|was|were|’m|'m) used to"})[word.word] || escapeRegex(word.word)+'(?:s|es|ed|ing)?',
-      ru:russianHighlights[base.id]?.[i] ? escapeRegex(russianHighlights[base.id][i]) : russianPattern(russianTerms(word))
-    };
-  });
-  const scene = base.sourceGroup === 37 && base.id === 'group-37'
-    ? {en:'A wide road crossed the valley. The hotel gave us a broad view of the region from a spacious lounge, and its terrace offered expansive views of the hills.',
-       ru:'Широкая дорога пересекала долину. Из просторного холла гостиницы открывалась широкая панорама края, а с террасы — обширные виды на холмы.'}
-    : base.passage;
-  const lines = [scene];
-  const covered = new Set(terms.filter(term => new RegExp('(?<![A-Za-z])(?:'+term.pattern+')(?![A-Za-z])','i').test(scene.en)).map(term=>term.key));
-  for (const id of group?.units || []) {
-    const unit = sourceUnits[id], item = group.items.find(example => example.u===id);
-    if (!unit || !item || covered.has(norm(unit.w))) continue;
-    lines.push({en:item.en,ru:item.ru,key:norm(unit.w)});
+  function render({text,u}){
+    if(!u)return esc(text.replace(/\s+/gu,' '));
+    if(!keys.has(u)){
+      const i=palette.findIndex((_,index)=>!used.has(index));
+      keys.set(u,i);used.add(i);
+    }
+    return '<strong data-term="'+esc(u)+'" style="color:'+palette[keys.get(u)]+'">'+esc(text)+'</strong>';
   }
-  const render = (line, language) => {
-    const options = language==='en' ? terms : terms.map(term => ({...term,pattern:term.ru}));
-    return '<p lang="'+language+'">'+paint(line[language],options)+'</p>';
-  };
-  return '<section class="lxc-passage-panel" hidden aria-label="Общий текст" tabindex="-1">'+
-    '<div class="lxc-passage-grid">'+[['en','English'],['ru','Русский перевод']].map(([language,label])=>
-      '<section class="lxc-passage-language" lang="'+language+'"><h5>'+label+'</h5>'+
-      lines.map(line=>render(line,language)).join('')+'</section>').join('')+'</div></section>';
+  return '<section class="lxc-passage-panel" hidden aria-label="Общий текст" tabindex="-1"><div class="lxc-passage-grid">'+
+    [['en','English'],['ru','Русский перевод']].map(([lang,label])=>
+      '<section class="lxc-passage-language" lang="'+lang+'"><h5>'+label+'</h5><p lang="'+lang+'">'+
+      [story,base.extension].filter(Boolean).map(block=>block[lang].map(render).join('')).join(' ')+'</p></section>'
+    ).join('')+'</div></section>';
 }
-
+function conclusion(c){
+  if(chosenParts.get(c.id)||selections.has(selectionKey(c))){
+    const contrasts=c.columns.map(w=>'<p>'+summary(c,w.word)+' — '+esc(w.meaning)+'. '+esc(w.nuance)+'</p>').join('');
+    const part=chosenParts.get(c.id);
+    const heading=part ? 'Итог сравнения · '+esc(part) : 'Итог сравнения';
+    return '<h5>'+heading+'</h5>'+contrasts;
+  }
+  return '<h5>Итог сравнения</h5><p>'+summary(c,c.overview)+'</p><p><b>Взаимозаменяемость.</b> '+summary(c,c.interchangeable)+'</p><p><b>Невзаимозаменяемость.</b> '+summary(c,c.notInterchangeable)+'</p>';
+}
 function pronunciation(word) {
   if (!('speechSynthesis' in window)) return '';
   return [['female','Ж','женский'],['male','М','мужской']].map(([key,label,description]) =>
@@ -220,7 +261,8 @@ function speak(word, voiceType) {
 }
 
 function renderDetail(){detail.classList.remove('lxc-reading');const base=filteredGroup(data.find(c=>c.id===selected)),c=base?selectedComparison(base):null;if(!c){detail.innerHTML='<p class="lxc-empty">Совпадений нет. Измените запрос или очистите поиск.</p>';return;}
-detail.innerHTML='<button type="button" class="lxc-back" data-lxc-back>↑ К списку сравнений</button><header class="lxc-detail-header">'+sourceLink(c)+'<p class="lxc-source">'+esc(c.sourceTitle)+'</p><h4 id="lxc-title" tabindex="-1">'+esc(chosenParts.get(selected)?base.title:c.title)+'</h4><div class="lxc-text-actions"><button type="button" data-lxc-text>Общий текст</button><button type="button" data-lxc-text-close hidden aria-label="Закрыть общий текст">×</button></div></header>'+'<p class="lxc-voice-status" role="status"></p>'+partButtons(data.find(group=>group.id===selected))+selector(base,c)+passage(base,c)+'<div class="lxc-columns" style="--lxc-columns:'+c.columns.length+'">'+c.columns.map((w,i)=>'<article class="lxc-word" style="--lxc-ink:'+colors[i][0]+';--lxc-tint:'+colors[i][1]+'"><header><h5 lang="en">'+'<span class="lxc-headword">'+esc(w.word)+'</span><span class="lxc-pronunciation">'+pronunciation(w.word)+'</span></h5>'+'<small class="lxc-pos"'+(!w.pos?' aria-hidden="true"':'')+'>'+esc(w.pos||'')+'</small>'+'<p class="lxc-meaning">'+esc(w.meaning)+'</p></header><div class="lxc-example"><p lang="en">'+marked(w.en,w.enRanges)+'</p><p lang="ru">'+marked(w.ru,w.ruRanges)+'</p></div><section class="lxc-features"><h6>Особенности</h6>'+w.feature.split(/\s+(?=(?:Выберите|Выбирайте|Используйте)(?:\s|$))/u).map(text=>'<p>'+esc(text)+'</p>').join('')+'</section><ul class="lxc-tags" aria-label="Акценты и контекст">'+w.tags.map(t=>'<li>#'+esc(t.replace(/\s+/g,'_'))+'</li>').join('')+'</ul></article>').join('')+'</div><section class="lxc-summary"'+(chosenParts.get(selected)?' hidden':'')+'><h5>Итог сравнения</h5><p>'+summary(c,c.overview)+'</p><p><b>Взаимозаменяемость.</b> '+summary(c,c.interchangeable)+'</p><p><b>Невзаимозаменяемость.</b> '+summary(c,c.notInterchangeable)+'</p></section>';
+detail.innerHTML='<button type="button" class="lxc-back" data-lxc-back>↑ К списку сравнений</button><header class="lxc-detail-header">'+sourceLink(c)+'<p class="lxc-source">'+esc(c.sourceTitle)+'</p><h4 id="lxc-title" tabindex="-1">'+esc(chosenParts.get(selected)?base.title:c.title)+'</h4><div class="lxc-text-actions"><button type="button" data-lxc-text>Общий текст</button><button type="button" data-lxc-text-close hidden aria-label="Закрыть общий текст">×</button></div></header>'+'<p class="lxc-voice-status" role="status"></p>'+partButtons(data.find(group=>group.id===selected))+selector(base,c)+passage(base,c)+'<div class="lxc-columns" style="--lxc-columns:'+c.columns.length+'">'+c.columns.map((w,i)=>'<article class="lxc-word" style="--lxc-ink:'+colors[i][0]+';--lxc-tint:'+colors[i][1]+'"><header><h5 lang="en">'+'<span class="lxc-headword">'+esc(w.word)+'</span><span class="lxc-pronunciation">'+pronunciation(w.word)+'</span></h5>'+'<small class="lxc-pos"'+(!w.pos?' aria-hidden="true"':'')+'>'+esc(w.pos||'')+'</small>'+'<p class="lxc-meaning">'+esc(w.meaning)+'</p></header><div class="lxc-example"><p lang="en">'+marked(w.en,w.enRanges)+'</p><p lang="ru">'+marked(w.ru,w.ruRanges)+'</p></div><section class="lxc-features"><h6>Особенности</h6>'+'<p>'+esc(w.nuance)+'</p><p>'+esc(w.advice)+'</p>'+'</section><ul class="lxc-tags" aria-label="Акценты и контекст">'+w.tags.map(t=>'<li>#'+esc(t.replace(/\s+/g,'_'))+'</li>').join('')+'</ul></article>').join('')+'</div><section class="lxc-summary">'+conclusion(c)+'</section>';
+
 }
 function sourceLink(c){const group=sourceGroups.get(c.sourceGroup);if(!group)return '';return '<button type="button" class="lxc-source-link" data-lxc-source="'+group.n+'" style="--lxc-button-hue:'+group.hue+'" aria-label="'+esc('Открыть группу: '+group.title)+'" title="'+esc('Открыть группу: '+group.title)+'"><span aria-hidden="true">'+esc(group.icon||'↗')+'</span></button>';}
 function renderPicker(){const matches=matching(),available=themes.filter(t=>matches.some(c=>c.theme===t.id));if(layout==='theme'&&!matches.some(c=>c.theme===theme)&&available.length)theme=available[0].id;const visible=layout==='theme'?matches.filter(c=>c.theme===theme):matches;if(!visible.some(c=>c.id===selected))selected=visible[0]?.id||null;

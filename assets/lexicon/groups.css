@@ -102,3 +102,8 @@
 .lx-choice-result article{border-inline-start:3px solid var(--nx-accent,currentColor)}
 .lx-choice-result article h6,.lx-choice-result article p>b{color:var(--nx-accent,currentColor)}
 .lx-choice-row .lx-term{color:var(--nx-accent,currentColor)}
+.lx-choice-row[style="--lx-choice-count:1"] article :is(h6,p,.lv-example){
+  text-align:center;
+  margin-inline:auto;
+  max-width:68ch;
+}
