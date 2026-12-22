@@ -1,6 +1,48 @@
 (() => {
   // Lemma, English complement, Russian infinitive and past-tense phrases.
-  const frames = `walk|to the station|дойти до вокзала|дошли до вокзала
+  const frames = `crawl|under the fence|проползти под забором|проползли под забором
+sail|across the bay|пересечь залив под парусом|пересекли залив под парусом
+stay|with friends|остановиться у друзей|остановились у друзей
+travel|by train|поехать на поезде|поехали на поезде
+accuse|him of lying|обвинить его во лжи|обвинили его во лжи
+apologize|for the delay|извиниться за задержку|извинились за задержку
+associate|this song with summer|связать эту песню с летом|связали эту песню с летом
+conform|to the rules|соблюдать правила|соблюдали правила
+contribute|to the fund|сделать взнос в фонд|сделали взнос в фонд
+substitute|yogurt for cream|заменить сливки йогуртом|заменили сливки йогуртом
+approach|the gate|подойти к воротам|подошли к воротам
+approve|the budget|утвердить бюджет|утвердили бюджет
+attend|the meeting|посетить собрание|посетили собрание
+await|a decision|ожидать решения|ожидали решения
+boil|the water|вскипятить воду|вскипятили воду
+collapse|the tent|сложить палатку|сложили палатку
+cry|with joy|заплакать от радости|заплакали от радости
+damage|the floor|повредить пол|повредили пол
+depart|from Boston|выехать из Бостона|выехали из Бостона
+describe|the route|описать маршрут|описали маршрут
+die|out|вымереть|вымерли
+disappear|from view|скрыться из виду|скрылись из виду
+discover|a shortcut|найти короткий путь|нашли короткий путь
+dry|the towels|высушить полотенца|высушили полотенца
+emerge|from the tunnel|выйти из туннеля|вышли из туннеля
+happen|to agree|случайно согласиться|случайно согласились
+increase|the price|повысить цену|повысили цену
+marry|in June|пожениться в июне|поженились в июне
+melt|the butter|растопить масло|растопили масло
+occur|here|произойти здесь|произошли здесь
+organize|the event|организовать мероприятие|организовали мероприятие
+publish|the results|опубликовать результаты|опубликовали результаты
+reach|the summit|достичь вершины|достигли вершины
+receive|a refund|получить возврат денег|получили возврат денег
+remain|silent|сохранить молчание|сохранили молчание
+roll|the ball|покатить мяч|покатили мяч
+sell|our bikes|продать велосипеды|продали велосипеды
+sneeze|twice|чихнуть дважды|чихнули дважды
+stretch|the fabric|растянуть ткань|растянули ткань
+thrive|in this climate|процветать в этом климате|процветали в этом климате
+vanish|into the fog|исчезнуть в тумане|исчезли в тумане
+yawn|during class|зевать на уроке|зевали на уроке
+walk|to the station|дойти до вокзала|дошли до вокзала
 jump|over the puddle|перепрыгнуть через лужу|перепрыгнули через лужу
 move|the sofa|передвинуть диван|передвинули диван
 create|a website|создать сайт|создали сайт
@@ -186,6 +228,10 @@ subsist|on a small pension|жить на небольшую пенсию|жил�
     return [word,data];
   }));
   const cases = {
+    happen:['Mistakes happen.','Ошибки случаются.','It happened yesterday.','Это случилось вчера.','It has happened before.','Такое уже случалось.','случилось','случилось'],
+    occur:['Errors occur here.','Здесь возникают ошибки.','An error occurred.','Возникла ошибка.','An error has occurred.','Произошла ошибка.','произошло','произошло'],
+    collapse:['Old roofs can collapse.','Старые крыши могут обрушиться.','The roof collapsed.','Крыша обрушилась.','The roof has collapsed.','Крыша обрушилась.','обрушился','обрушившийся'],
+    die:['Plants die without water.','Растения погибают без воды.','The tree died last year.','Дерево погибло в прошлом году.','The tree has died.','Дерево погибло.','погиб','погибший'],
     rain:['It can rain here in April.','Здесь в апреле может идти дождь.','It rained here yesterday.','Здесь вчера шёл дождь.','It has rained twice this week.','На этой неделе дождь шёл уже два раза.','шёл (о дожде)','шёл (до настоящего момента)'],
     purport:['Such reports often purport to explain the discrepancy.','Подобные отчёты часто претендуют на объяснение расхождения.','The report purported to explain the discrepancy.','Отчёт претендовал на объяснение расхождения.','Several reports have purported to explain the discrepancy.','Уже несколько отчётов претендовали на объяснение расхождения.','претендовал на объяснение','претендовал на объяснение'],
     matter:['Small details matter here.','Мелкие детали здесь важны.','Those details mattered in court.','Те детали оказались важны в суде.','The details have mattered from the start.','Детали были важны с самого начала.','имел значение','имел значение'],

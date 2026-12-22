@@ -51,7 +51,8 @@ window.LexiconComparisonThemes=[
       "mystery-secret-enigma",
       "beg-pray",
       "history-story-tale",
-      "impressions-like"
+      "impressions-like",
+      "luck-fate"
     ]
   },
   {
@@ -7916,205 +7917,153 @@ window.LexiconComparisonData=[
   {
     "id": "group-25",
     "group": 25,
-    "title": "problem / issue / trouble",
-    "sourceTitle": "Problem / Issue / Trouble / Difficulty",
+    "title": "problem / issue / trouble / struggle / difficulty / obstacle",
+    "sourceTitle": "Проблемы и трудности",
     "hue": 206,
     "columns": [
       {
         "word": "problem",
-        "meaning": "проблема",
-        "en": "There’s a problem with the printer.",
-        "ru": "С принтером возникла проблема.",
-        "enRanges": [
-          [
-            10,
-            17
-          ]
-        ],
-        "ruRanges": [
-          [
-            21,
-            29
-          ]
-        ],
-        "feature": "Problem прямо называет препятствие или задачу, которую нужно решить. Сочетается с solve или fix; problem with указывает на источник затруднения.",
+        "meaning": "проблема, задача",
+        "en": "We solved the problem before lunch.",
+        "ru": "Мы решили проблему до обеда.",
+        "feature": "Конкретная задача или помеха, для которой ищут решение. Удобно, когда уже ясно, что требуется исправить.",
         "tags": [
-          "нужно решение",
-          "различия значений",
+          "существительное",
           "solve a problem"
-        ]
+        ],
+        "enRanges": [],
+        "ruRanges": []
       },
       {
         "word": "issue",
-        "meaning": "вопрос для обсуждения",
-        "en": "We need to discuss this issue before Friday.",
-        "ru": "Нам нужно обсудить этот вопрос до пятницы.",
-        "enRanges": [
-          [
-            24,
-            29
-          ]
-        ],
-        "ruRanges": [
-          [
-            24,
-            30
-          ]
-        ],
-        "feature": "Issue может быть нейтральной темой обсуждения; не всякий issue — неисправность. Raise an issue — поднять вопрос; resolve an issue — решить затруднение.",
+        "meaning": "вопрос, спорный момент",
+        "en": "She raised an issue about privacy.",
+        "ru": "Она подняла вопрос о конфиденциальности.",
+        "feature": "Тема, требующая обсуждения или решения. В деловой речи позволяет мягко обозначить проблему.",
         "tags": [
-          "вопрос для обсуждения",
-          "различия значений",
+          "существительное",
           "raise an issue"
-        ]
+        ],
+        "enRanges": [],
+        "ruRanges": []
       },
       {
         "word": "trouble",
-        "meaning": "неприятности",
-        "en": "I’m having trouble opening this file.",
-        "ru": "Мне трудно открыть этот файл.",
-        "enRanges": [
-          [
-            11,
-            18
-          ]
-        ],
-        "ruRanges": [
-          [
-            4,
-            10
-          ]
-        ],
-        "feature": "В значении затруднения обычно неисчисляемо: trouble, не a trouble. Have trouble doing something описывает затруднение с действием без артикля a.",
+        "meaning": "трудности, неприятности",
+        "en": "I had trouble opening the file.",
+        "ru": "Мне было трудно открыть файл.",
+        "feature": "Часто описывает затруднение в процессе действия. В этом значении обычно употребляется без артикля.",
         "tags": [
-          "неприятности",
-          "различия значений",
-          "have trouble doing"
-        ]
-      }
-    ],
-    "summary": "Problem — проблема, требующая решения. Issue может быть вопросом для обсуждения или проблемой; trouble обычно неисчисляемо и описывает неприятности либо затруднение. Одно русское слово не передаёт различий в исчисляемости. Problem и issue могут заменяться, когда речь действительно о проблеме; issue бывает и нейтральным вопросом. Trouble обычно неисчисляемо, поэтому a problem нельзя механически заменить на a trouble.",
-    "theme": "work",
-    "sourceGroup": 25,
-    "overview": "Problem — проблема, требующая решения. Issue может быть вопросом для обсуждения или проблемой; trouble обычно неисчисляемо и описывает неприятности либо затруднение. Одно русское слово не передаёт различий в исчисляемости.",
-    "interchangeable": "Problem и issue могут заменяться, когда речь действительно о проблеме; issue бывает и нейтральным вопросом.",
-    "notInterchangeable": "Trouble обычно неисчисляемо, поэтому a problem нельзя механически заменить на a trouble.",
-    "choices": [
-      {
-        "word": "problem",
-        "meaning": "проблема",
-        "en": "There’s a problem with the printer.",
-        "ru": "С принтером возникла проблема.",
-        "enRanges": [
-          [
-            10,
-            17
-          ]
+          "существительное",
+          "have trouble doing something"
         ],
-        "ruRanges": [
-          [
-            21,
-            29
-          ]
-        ],
-        "feature": "Problem прямо называет препятствие или задачу, которую нужно решить. Сочетается с solve или fix; problem with указывает на источник затруднения.",
-        "tags": [
-          "нужно решение",
-          "различия значений",
-          "solve a problem"
-        ]
+        "enRanges": [],
+        "ruRanges": []
       },
       {
-        "word": "issue",
-        "meaning": "вопрос для обсуждения",
-        "en": "We need to discuss this issue before Friday.",
-        "ru": "Нам нужно обсудить этот вопрос до пятницы.",
-        "enRanges": [
-          [
-            24,
-            29
-          ]
-        ],
-        "ruRanges": [
-          [
-            24,
-            30
-          ]
-        ],
-        "feature": "Issue может быть нейтральной темой обсуждения; не всякий issue — неисправность. Raise an issue — поднять вопрос; resolve an issue — решить затруднение.",
+        "word": "struggle",
+        "meaning": "борьба, тяжёлое усилие",
+        "en": "It was a struggle to keep up.",
+        "ru": "Не отставать было очень трудно.",
+        "feature": "В центре внимания усилия человека и сопротивление, которое приходится преодолевать, иногда в течение долгого времени.",
         "tags": [
-          "вопрос для обсуждения",
-          "различия значений",
-          "raise an issue"
-        ]
-      },
-      {
-        "word": "trouble",
-        "meaning": "неприятности",
-        "en": "I’m having trouble opening this file.",
-        "ru": "Мне трудно открыть этот файл.",
-        "enRanges": [
-          [
-            11,
-            18
-          ]
+          "существительное",
+          "a struggle to do something"
         ],
-        "ruRanges": [
-          [
-            4,
-            10
-          ]
-        ],
-        "feature": "В значении затруднения обычно неисчисляемо: trouble, не a trouble. Have trouble doing something описывает затруднение с действием без артикля a.",
-        "tags": [
-          "неприятности",
-          "различия значений",
-          "have trouble doing"
-        ]
-      },
-      {
-        "word": "difficulty",
-        "meaning": "трудность",
-        "pos": "существительное",
-        "en": "She had difficulty finding the address.",
-        "ru": "Ей было трудно найти этот адрес.",
-        "feature": "Подчёркивает сложность выполнения; бывает difficulty и отдельные difficulties. Подчёркивает сложность выполнения; бывает difficulty и отдельные difficulties.",
-        "tags": [
-          "Problem / Issue / Trouble / Difficulty",
-          "существительное"
-        ],
-        "enRanges": [
-          [
-            8,
-            18
-          ]
-        ],
+        "enRanges": [],
         "ruRanges": []
       }
     ],
-    "selectionRules": [
+    "summary": "Назовите саму задачу, тему обсуждения, помеху или усилия по её преодолению. Have trouble и have difficulty сочетаются с формой на -ing. Problem и issue близки при обсуждении неполадки. Obstacle указывает на барьер, struggle — на усилие. Issue может быть обычным вопросом для обсуждения.",
+    "theme": "work",
+    "sourceGroup": 25,
+    "overview": "Назовите саму задачу, тему обсуждения, помеху или усилия по её преодолению.",
+    "interchangeable": "Have trouble и have difficulty сочетаются с формой на -ing. Problem и issue близки при обсуждении неполадки.",
+    "notInterchangeable": "Obstacle указывает на барьер, struggle — на усилие. Issue может быть обычным вопросом для обсуждения.",
+    "choices": [
       {
-        "kind": "inter",
-        "words": [
-          "trouble",
-          "difficulty"
+        "word": "problem",
+        "meaning": "проблема, задача",
+        "en": "We solved the problem before lunch.",
+        "ru": "Мы решили проблему до обеда.",
+        "feature": "Конкретная задача или помеха, для которой ищут решение. Удобно, когда уже ясно, что требуется исправить.",
+        "tags": [
+          "существительное",
+          "solve a problem"
         ],
-        "context": "Оба варианта обозначают затруднение при открытии файла.",
-        "text": "Оба варианта обозначают затруднение при открытии файла. Difficulty немного нейтральнее и формальнее; trouble обычно проще в разговоре. Сохраняйте управление каждой формы: have trouble + V-ing; difficulty with + существительное; difficulty + V-ing."
+        "enRanges": [],
+        "ruRanges": []
       },
       {
-        "kind": "non",
-        "words": [
-          "problem",
-          "issue"
+        "word": "issue",
+        "meaning": "вопрос, спорный момент",
+        "en": "She raised an issue about privacy.",
+        "ru": "Она подняла вопрос о конфиденциальности.",
+        "feature": "Тема, требующая обсуждения или решения. В деловой речи позволяет мягко обозначить проблему.",
+        "tags": [
+          "существительное",
+          "raise an issue"
         ],
-        "context": "Граница значения и контекста",
-        "text": "Issue в значении выпуска не заменяется на problem. В сочетаниях a problem / an issue счётность не переносится на неисчисляемое trouble."
+        "enRanges": [],
+        "ruRanges": []
+      },
+      {
+        "word": "trouble",
+        "meaning": "трудности, неприятности",
+        "en": "I had trouble opening the file.",
+        "ru": "Мне было трудно открыть файл.",
+        "feature": "Часто описывает затруднение в процессе действия. В этом значении обычно употребляется без артикля.",
+        "tags": [
+          "существительное",
+          "have trouble doing something"
+        ],
+        "enRanges": [],
+        "ruRanges": []
+      },
+      {
+        "word": "struggle",
+        "meaning": "борьба, тяжёлое усилие",
+        "en": "It was a struggle to keep up.",
+        "ru": "Не отставать было очень трудно.",
+        "feature": "В центре внимания усилия человека и сопротивление, которое приходится преодолевать, иногда в течение долгого времени.",
+        "tags": [
+          "существительное",
+          "a struggle to do something"
+        ],
+        "enRanges": [],
+        "ruRanges": []
+      },
+      {
+        "word": "difficulty",
+        "meaning": "трудность, сложность",
+        "en": "He had difficulty reading the sign.",
+        "ru": "Ему было трудно прочитать вывеску.",
+        "feature": "Описывает степень сложности действия. В сочетании have difficulty звучит немного формальнее trouble.",
+        "tags": [
+          "существительное",
+          "have difficulty doing something"
+        ],
+        "enRanges": [],
+        "ruRanges": []
+      },
+      {
+        "word": "obstacle",
+        "meaning": "препятствие",
+        "en": "Cost is the main obstacle to expansion.",
+        "ru": "Стоимость — главное препятствие для расширения.",
+        "feature": "Конкретный барьер на пути к цели. Может быть физическим, финансовым или организационным.",
+        "tags": [
+          "существительное",
+          "an obstacle to something"
+        ],
+        "enRanges": [],
+        "ruRanges": []
       }
     ],
+    "selectionRules": [],
     "passage": {
-      "en": "The main problem is a broken lock. There’s also an issue with the spare key, so we may have trouble getting in.",
-      "ru": "Главная проблема — сломанный замок. Есть ещё вопрос с запасным ключом, поэтому попасть внутрь может быть трудно."
+      "en": "We solved the problem before lunch. She raised an issue about privacy. I had trouble opening the file. It was a struggle to keep up. He had difficulty reading the sign. Cost is the main obstacle to expansion.",
+      "ru": "Мы решили проблему до обеда. Она подняла вопрос о конфиденциальности. Мне было трудно открыть файл. Не отставать было очень трудно. Ему было трудно прочитать вывеску. Стоимость — главное препятствие для расширения."
     }
   },
   {
@@ -14675,94 +14624,153 @@ window.LexiconComparisonData=[
   {
     "id": "belief-faith",
     "theme": "mind",
-    "title": "believe / belief / faith",
-    "sourceTitle": "Вера и доверие",
-    "sourceGroup": null,
+    "title": "believe / belief / faith / trust / confidence / conviction",
+    "sourceTitle": "Вера, убеждение и доверие",
+    "sourceGroup": 57,
     "columns": [
       {
         "word": "believe",
-        "meaning": "верить, считать правдой",
-        "pos": "глагол",
-        "en": "I believe her explanation.",
-        "ru": "Я верю её объяснению.",
-        "feature": "Believe называет действие или состояние: принять слова за правду. Believe in может выражать веру в существование, ценность или способности. Выберите believe, когда нужен глагол, а не название убеждения.",
+        "meaning": "верить, считать",
+        "en": "I believe you.",
+        "ru": "Я тебе верю.",
+        "feature": "Глагол показывает, что вы принимаете слова за правду. Believe in может выражать веру в существование или способности.",
         "tags": [
-          "принять_за_правду",
-          "believe_in",
-          "глагол"
+          "обычный глагол",
+          "believe someone"
         ],
-        "enRanges": [
-          [
-            2,
-            9
-          ]
-        ],
-        "ruRanges": [
-          [
-            2,
-            6
-          ]
-        ]
+        "enRanges": [],
+        "ruRanges": []
       },
       {
         "word": "belief",
-        "meaning": "вера, убеждение",
-        "pos": "существительное",
-        "en": "Her belief in equal rights guides her work.",
-        "ru": "Её вера в равные права направляет её работу.",
-        "feature": "Belief — убеждение или принятие идеи за истину; отдельное убеждение исчисляемо: a belief, beliefs. Оно не обязательно религиозное. Выберите belief для содержания убеждения.",
+        "meaning": "убеждение, вера",
+        "en": "Her belief that people can change shaped her work.",
+        "ru": "Убеждение, что люди могут меняться, повлияло на её работу.",
+        "feature": "Называет представление, которое человек считает верным. Во множественном числе beliefs часто обозначает систему взглядов.",
         "tags": [
-          "убеждение",
-          "a_belief",
-          "идея"
+          "существительное",
+          "a belief that…"
         ],
-        "enRanges": [
-          [
-            4,
-            10
-          ]
-        ],
-        "ruRanges": [
-          [
-            3,
-            7
-          ]
-        ]
+        "enRanges": [],
+        "ruRanges": []
       },
       {
         "word": "faith",
-        "meaning": "вера, доверие",
-        "pos": "существительное",
+        "meaning": "вера, глубокое доверие",
         "en": "I have faith in your judgment.",
-        "ru": "Я доверяю твоему суждению.",
-        "feature": "Faith часто означает глубокое доверие или религиозную веру; обычно неисчисляемо в этом смысле. Это не обязательно уверенность без каких-либо оснований. Выберите faith, чтобы выделить доверие и убеждённость.",
+        "ru": "Я верю в твою рассудительность.",
+        "feature": "Подразумевает внутреннюю уверенность, способную сохраняться в условиях неопределённости. Также обозначает религиозную веру.",
         "tags": [
-          "глубокое_доверие",
-          "have_faith_in",
-          "религия"
+          "существительное",
+          "have faith in"
         ],
-        "enRanges": [
-          [
-            7,
-            12
-          ]
+        "enRanges": [],
+        "ruRanges": []
+      },
+      {
+        "word": "trust",
+        "meaning": "доверять, полагаться",
+        "en": "I trust her with my keys.",
+        "ru": "Я доверяю ей свои ключи.",
+        "feature": "Вы готовы положиться на честность или надёжность человека и поручить ему что-то важное.",
+        "tags": [
+          "обычный глагол",
+          "trust someone with something"
         ],
-        "ruRanges": [
-          [
-            2,
-            9
-          ]
-        ]
+        "enRanges": [],
+        "ruRanges": []
       }
     ],
-    "overview": "Believe — глагол «верить», belief — содержание убеждения, faith — вера или глубокое доверие. Сначала различайте часть речи, затем смысл.",
-    "interchangeable": "Belief и faith могут пересекаться в religious belief / religious faith; faith сильнее выделяет доверие и преданность. I believe in you и I have faith in you близки, но требуют разной конструкции.",
-    "notInterchangeable": "Believe нельзя поставить на место существительного: a belief, не a believe. A belief about a fact не всегда передаёт личное доверие, выраженное faith in someone.",
-    "summary": "Believe — глагол «верить», belief — содержание убеждения, faith — вера или глубокое доверие. Сначала различайте часть речи, затем смысл. Belief и faith могут пересекаться в religious belief / religious faith; faith сильнее выделяет доверие и преданность. I believe in you и I have faith in you близки, но требуют разной конструкции. Believe нельзя поставить на место существительного: a belief, не a believe. A belief about a fact не всегда передаёт личное доверие, выраженное faith in someone.",
+    "overview": "Различайте принятие слов за правду, доверие к человеку и уверенность в его способностях.",
+    "interchangeable": "Faith, trust и confidence могут выражать уверенность в человеке.",
+    "notInterchangeable": "Believe относится к тому, во что верят. Trust подразумевает готовность положиться на кого-то. Conviction подчёркивает твёрдость убеждения.",
+    "summary": "Различайте принятие слов за правду, доверие к человеку и уверенность в его способностях. Faith, trust и confidence могут выражать уверенность в человеке. Believe относится к тому, во что верят. Trust подразумевает готовность положиться на кого-то. Conviction подчёркивает твёрдость убеждения.",
     "passage": {
-      "en": "I believe her account, but my belief in the project comes from the evidence. I also have faith in her judgment.",
-      "ru": "Я верю её рассказу, но моя вера в проект основана на данных. Я также доверяю её суждению."
-    }
+      "en": "I believe you. Her belief that people can change shaped her work. I have faith in your judgment. I trust her with my keys. We have confidence in the new coach. He spoke with conviction.",
+      "ru": "Я тебе верю. Убеждение, что люди могут меняться, повлияло на её работу. Я верю в твою рассудительность. Я доверяю ей свои ключи. Мы уверены в новом тренере. Он говорил с убеждённостью."
+    },
+    "hue": 260,
+    "choices": [
+      {
+        "word": "believe",
+        "meaning": "верить, считать",
+        "en": "I believe you.",
+        "ru": "Я тебе верю.",
+        "feature": "Глагол показывает, что вы принимаете слова за правду. Believe in может выражать веру в существование или способности.",
+        "tags": [
+          "обычный глагол",
+          "believe someone"
+        ],
+        "enRanges": [],
+        "ruRanges": []
+      },
+      {
+        "word": "belief",
+        "meaning": "убеждение, вера",
+        "en": "Her belief that people can change shaped her work.",
+        "ru": "Убеждение, что люди могут меняться, повлияло на её работу.",
+        "feature": "Называет представление, которое человек считает верным. Во множественном числе beliefs часто обозначает систему взглядов.",
+        "tags": [
+          "существительное",
+          "a belief that…"
+        ],
+        "enRanges": [],
+        "ruRanges": []
+      },
+      {
+        "word": "faith",
+        "meaning": "вера, глубокое доверие",
+        "en": "I have faith in your judgment.",
+        "ru": "Я верю в твою рассудительность.",
+        "feature": "Подразумевает внутреннюю уверенность, способную сохраняться в условиях неопределённости. Также обозначает религиозную веру.",
+        "tags": [
+          "существительное",
+          "have faith in"
+        ],
+        "enRanges": [],
+        "ruRanges": []
+      },
+      {
+        "word": "trust",
+        "meaning": "доверять, полагаться",
+        "en": "I trust her with my keys.",
+        "ru": "Я доверяю ей свои ключи.",
+        "feature": "Вы готовы положиться на честность или надёжность человека и поручить ему что-то важное.",
+        "tags": [
+          "обычный глагол",
+          "trust someone with something"
+        ],
+        "enRanges": [],
+        "ruRanges": []
+      },
+      {
+        "word": "confidence",
+        "meaning": "уверенность",
+        "en": "We have confidence in the new coach.",
+        "ru": "Мы уверены в новом тренере.",
+        "feature": "Часто относится к способностям, компетентности или ожидаемому успеху. Может обозначать уверенность в себе.",
+        "tags": [
+          "существительное",
+          "have confidence in"
+        ],
+        "enRanges": [],
+        "ruRanges": []
+      },
+      {
+        "word": "conviction",
+        "meaning": "твёрдое убеждение",
+        "en": "He spoke with conviction.",
+        "ru": "Он говорил с убеждённостью.",
+        "feature": "Подчёркивает силу убеждения и готовность его отстаивать. В юридическом контексте имеет отдельное значение «обвинительный приговор».",
+        "tags": [
+          "существительное",
+          "a conviction that…"
+        ],
+        "enRanges": [],
+        "ruRanges": []
+      }
+    ],
+    "selectionRules": []
   },
   {
     "id": "period-dot-point",
@@ -15227,69 +15235,153 @@ window.LexiconComparisonData=[
   {
     "id": "beg-pray",
     "theme": "mind",
-    "title": "beg / pray",
-    "sourceTitle": "Мольба и молитва",
-    "sourceGroup": null,
+    "title": "beg / pray / plead / appeal / implore / beseech",
+    "sourceTitle": "Просьба, мольба и молитва",
+    "sourceGroup": 56,
     "columns": [
       {
         "word": "beg",
-        "meaning": "умолять, настойчиво просить",
-        "pos": "глагол",
-        "en": "I beg you to stay.",
-        "ru": "Я умоляю тебя остаться.",
-        "feature": "Beg — настойчивая, иногда отчаянная просьба к человеку; также просить милостыню. Обычно beg someone to do something или beg for something. Выберите beg для прямой мольбы к человеку.",
+        "meaning": "умолять, просить",
+        "en": "I begged her to stay.",
+        "ru": "Я умолял её остаться.",
+        "feature": "Сильная личная просьба. Человек показывает, насколько ему важен ответ, и может просить даже о небольшой услуге.",
         "tags": [
-          "настойчивая_просьба",
-          "beg_someone_to",
-          "умолять"
+          "обычный глагол",
+          "beg someone to do something"
         ],
-        "enRanges": [
-          [
-            2,
-            5
-          ]
-        ],
-        "ruRanges": [
-          [
-            2,
-            8
-          ]
-        ]
+        "enRanges": [],
+        "ruRanges": []
       },
       {
         "word": "pray",
         "meaning": "молиться, горячо надеяться",
-        "pos": "глагол",
-        "en": "They pray for peace.",
-        "ru": "Они молятся о мире.",
-        "feature": "Pray обычно означает обращение к Богу или божеству. Pray for — молиться о чём-то, pray to — обращаться к кому-то; pray that бывает и образным выражением надежды. Выберите pray для молитвы.",
+        "en": "We prayed for his recovery.",
+        "ru": "Мы молились о его выздоровлении.",
+        "feature": "Обычно обращение к божеству. В разговорном I pray that… слышна сильная надежда на исход, который говорящий не контролирует.",
         "tags": [
-          "молитва",
-          "pray_for",
-          "pray_to"
+          "обычный глагол",
+          "pray for someone"
         ],
-        "enRanges": [
-          [
-            5,
-            9
-          ]
+        "enRanges": [],
+        "ruRanges": []
+      },
+      {
+        "word": "plead",
+        "meaning": "умолять, настойчиво просить",
+        "en": "She pleaded with the judge for mercy.",
+        "ru": "Она умоляла судью о снисхождении.",
+        "feature": "Говорящий старается повлиять на решение другого человека, часто приводит доводы. В суде plead guilty означает «признать вину».",
+        "tags": [
+          "обычный глагол",
+          "plead with someone for something"
         ],
-        "ruRanges": [
-          [
-            4,
-            11
-          ]
-        ]
+        "enRanges": [],
+        "ruRanges": []
+      },
+      {
+        "word": "appeal",
+        "meaning": "обращаться с призывом",
+        "en": "The mayor appealed to residents for help.",
+        "ru": "Мэр обратился к жителям за помощью.",
+        "feature": "Подходит для публичной просьбы или обращения к чувству долга. Акцент на отклике адресата.",
+        "tags": [
+          "обычный глагол",
+          "appeal to someone for something"
+        ],
+        "enRanges": [],
+        "ruRanges": []
       }
     ],
-    "overview": "Beg — умолять или настойчиво просить, pray — молиться либо горячо надеяться. Различаются адресат и грамматическая конструкция.",
-    "interchangeable": "Оба могут передавать сильное желание, а в старом или литературном употреблении pray бывает вежливой просьбой. В современном обычном AmE это не универсальные синонимы.",
-    "notInterchangeable": "I beg you to stay — просьба к человеку; I pray that you stay — молитва или горячая надежда. Прямая замена без перестройки конструкции не сохраняет обычный смысл и стиль.",
-    "summary": "Beg — умолять или настойчиво просить, pray — молиться либо горячо надеяться. Различаются адресат и грамматическая конструкция. Оба могут передавать сильное желание, а в старом или литературном употреблении pray бывает вежливой просьбой. В современном обычном AmE это не универсальные синонимы. I beg you to stay — просьба к человеку; I pray that you stay — молитва или горячая надежда. Прямая замена без перестройки конструкции не сохраняет обычный смысл и стиль.",
+    "overview": "Выбор зависит от адресата и силы просьбы.",
+    "interchangeable": "Beg и plead подходят для настойчивой личной просьбы. Implore усиливает эмоциональный тон.",
+    "notInterchangeable": "Pray обычно связано с молитвой, appeal — с призывом, beseech — с книжной мольбой.",
+    "summary": "Выбор зависит от адресата и силы просьбы. Beg и plead подходят для настойчивой личной просьбы. Implore усиливает эмоциональный тон. Pray обычно связано с молитвой, appeal — с призывом, beseech — с книжной мольбой.",
     "passage": {
-      "en": "I won’t beg him to stay, but I’ll pray that he gets home safely.",
-      "ru": "Я не буду умолять его остаться, но буду молиться, чтобы он благополучно добрался домой."
-    }
+      "en": "I begged her to stay. We prayed for his recovery. She pleaded with the judge for mercy. The mayor appealed to residents for help. They implored us to reconsider. I beseech you to listen.",
+      "ru": "Я умолял её остаться. Мы молились о его выздоровлении. Она умоляла судью о снисхождении. Мэр обратился к жителям за помощью. Они умоляли нас пересмотреть решение. Заклинаю вас выслушать меня."
+    },
+    "hue": 320,
+    "choices": [
+      {
+        "word": "beg",
+        "meaning": "умолять, просить",
+        "en": "I begged her to stay.",
+        "ru": "Я умолял её остаться.",
+        "feature": "Сильная личная просьба. Человек показывает, насколько ему важен ответ, и может просить даже о небольшой услуге.",
+        "tags": [
+          "обычный глагол",
+          "beg someone to do something"
+        ],
+        "enRanges": [],
+        "ruRanges": []
+      },
+      {
+        "word": "pray",
+        "meaning": "молиться, горячо надеяться",
+        "en": "We prayed for his recovery.",
+        "ru": "Мы молились о его выздоровлении.",
+        "feature": "Обычно обращение к божеству. В разговорном I pray that… слышна сильная надежда на исход, который говорящий не контролирует.",
+        "tags": [
+          "обычный глагол",
+          "pray for someone"
+        ],
+        "enRanges": [],
+        "ruRanges": []
+      },
+      {
+        "word": "plead",
+        "meaning": "умолять, настойчиво просить",
+        "en": "She pleaded with the judge for mercy.",
+        "ru": "Она умоляла судью о снисхождении.",
+        "feature": "Говорящий старается повлиять на решение другого человека, часто приводит доводы. В суде plead guilty означает «признать вину».",
+        "tags": [
+          "обычный глагол",
+          "plead with someone for something"
+        ],
+        "enRanges": [],
+        "ruRanges": []
+      },
+      {
+        "word": "appeal",
+        "meaning": "обращаться с призывом",
+        "en": "The mayor appealed to residents for help.",
+        "ru": "Мэр обратился к жителям за помощью.",
+        "feature": "Подходит для публичной просьбы или обращения к чувству долга. Акцент на отклике адресата.",
+        "tags": [
+          "обычный глагол",
+          "appeal to someone for something"
+        ],
+        "enRanges": [],
+        "ruRanges": []
+      },
+      {
+        "word": "implore",
+        "meaning": "горячо умолять",
+        "en": "They implored us to reconsider.",
+        "ru": "Они умоляли нас пересмотреть решение.",
+        "feature": "Передаёт отчаянную просьбу. Звучит торжественнее и драматичнее, чем beg.",
+        "tags": [
+          "обычный глагол",
+          "implore someone to do something"
+        ],
+        "enRanges": [],
+        "ruRanges": []
+      },
+      {
+        "word": "beseech",
+        "meaning": "заклинать, умолять",
+        "en": "I beseech you to listen.",
+        "ru": "Заклинаю вас выслушать меня.",
+        "feature": "Книжное слово для торжественной мольбы. В повседневной беседе может звучать нарочито театрально.",
+        "tags": [
+          "обычный глагол",
+          "beseech someone to do something"
+        ],
+        "enRanges": [],
+        "ruRanges": []
+      }
+    ],
+    "selectionRules": []
   },
   {
     "id": "support-aid-help",
@@ -16833,5 +16925,156 @@ window.LexiconComparisonData=[
       "en": "We leave home at six. Our ferry departs at seven, and then we embark on a voyage along the coast.",
       "ru": "Мы выезжаем из дома в шесть. Паром отправляется в семь, и тогда начинается наше путешествие вдоль побережья."
     }
+  },
+  {
+    "id": "luck-fate",
+    "theme": "mind",
+    "title": "luck / fate / fortune / destiny / doom / chance",
+    "sourceTitle": "Случай, удача и судьба",
+    "sourceGroup": 58,
+    "hue": 165,
+    "columns": [
+      {
+        "word": "luck",
+        "meaning": "удача, везение",
+        "en": "By sheer luck, I caught the last train.",
+        "ru": "Мне просто повезло успеть на последний поезд.",
+        "feature": "Случайное стечение обстоятельств. Без уточнения часто подразумевается везение, а bad luck означает неудачу.",
+        "tags": [
+          "существительное",
+          "by sheer luck"
+        ],
+        "enRanges": [],
+        "ruRanges": []
+      },
+      {
+        "word": "fate",
+        "meaning": "судьба, участь",
+        "en": "The fate of the old theater is still uncertain.",
+        "ru": "Судьба старого театра пока неизвестна.",
+        "feature": "Что станет с человеком или предметом под действием внешних сил. Исход может быть и хорошим, и плохим.",
+        "tags": [
+          "существительное",
+          "the fate of"
+        ],
+        "enRanges": [],
+        "ruRanges": []
+      },
+      {
+        "word": "fortune",
+        "meaning": "удача, фортуна; состояние",
+        "en": "We had the good fortune to meet the author.",
+        "ru": "Нам посчастливилось встретить автора.",
+        "feature": "В значении удачи часто звучит формальнее luck. A fortune также означает большое состояние.",
+        "tags": [
+          "существительное",
+          "have the good fortune to"
+        ],
+        "enRanges": [],
+        "ruRanges": []
+      },
+      {
+        "word": "destiny",
+        "meaning": "предназначение, судьба",
+        "en": "She felt it was her destiny to teach.",
+        "ru": "Она чувствовала, что её призвание — учить.",
+        "feature": "Придаёт жизненному пути смысл или направление. Часто предполагает, что человек призван к определённой роли.",
+        "tags": [
+          "существительное",
+          "fulfill one's destiny"
+        ],
+        "enRanges": [],
+        "ruRanges": []
+      }
+    ],
+    "choices": [
+      {
+        "word": "luck",
+        "meaning": "удача, везение",
+        "en": "By sheer luck, I caught the last train.",
+        "ru": "Мне просто повезло успеть на последний поезд.",
+        "feature": "Случайное стечение обстоятельств. Без уточнения часто подразумевается везение, а bad luck означает неудачу.",
+        "tags": [
+          "существительное",
+          "by sheer luck"
+        ],
+        "enRanges": [],
+        "ruRanges": []
+      },
+      {
+        "word": "fate",
+        "meaning": "судьба, участь",
+        "en": "The fate of the old theater is still uncertain.",
+        "ru": "Судьба старого театра пока неизвестна.",
+        "feature": "Что станет с человеком или предметом под действием внешних сил. Исход может быть и хорошим, и плохим.",
+        "tags": [
+          "существительное",
+          "the fate of"
+        ],
+        "enRanges": [],
+        "ruRanges": []
+      },
+      {
+        "word": "fortune",
+        "meaning": "удача, фортуна; состояние",
+        "en": "We had the good fortune to meet the author.",
+        "ru": "Нам посчастливилось встретить автора.",
+        "feature": "В значении удачи часто звучит формальнее luck. A fortune также означает большое состояние.",
+        "tags": [
+          "существительное",
+          "have the good fortune to"
+        ],
+        "enRanges": [],
+        "ruRanges": []
+      },
+      {
+        "word": "destiny",
+        "meaning": "предназначение, судьба",
+        "en": "She felt it was her destiny to teach.",
+        "ru": "Она чувствовала, что её призвание — учить.",
+        "feature": "Придаёт жизненному пути смысл или направление. Часто предполагает, что человек призван к определённой роли.",
+        "tags": [
+          "существительное",
+          "fulfill one's destiny"
+        ],
+        "enRanges": [],
+        "ruRanges": []
+      },
+      {
+        "word": "doom",
+        "meaning": "гибель, обречённость",
+        "en": "A sense of doom spread through the crew.",
+        "ru": "Экипаж охватило чувство обречённости.",
+        "feature": "Сильное слово с мрачным оттенком. Обычно подразумевает неизбежный тяжёлый исход.",
+        "tags": [
+          "существительное",
+          "a sense of doom"
+        ],
+        "enRanges": [],
+        "ruRanges": []
+      },
+      {
+        "word": "chance",
+        "meaning": "случай, шанс",
+        "en": "We met by chance in Seattle.",
+        "ru": "Мы случайно встретились в Сиэтле.",
+        "feature": "By chance указывает на отсутствие плана. A chance может обозначать возможность или вероятность события.",
+        "tags": [
+          "существительное",
+          "by chance"
+        ],
+        "enRanges": [],
+        "ruRanges": []
+      }
+    ],
+    "overview": "Случайность, предполагаемый жизненный путь и конечная участь — разные стороны того, как складываются события.",
+    "interchangeable": "Good luck и good fortune выражают везение. Fate и destiny близки, когда говорят о предопределённости.",
+    "notInterchangeable": "Chance допускает любой исход. Doom всегда несёт мрачный оттенок. Destiny часто подразумевает призвание.",
+    "summary": "Случайность, предполагаемый жизненный путь и конечная участь — разные стороны того, как складываются события. Good luck и good fortune выражают везение. Fate и destiny близки, когда говорят о предопределённости. Chance допускает любой исход. Doom всегда несёт мрачный оттенок. Destiny часто подразумевает призвание.",
+    "passage": {
+      "en": "By sheer luck, I caught the last train. The fate of the old theater is still uncertain. We had the good fortune to meet the author. She felt it was her destiny to teach. A sense of doom spread through the crew. We met by chance in Seattle.",
+      "ru": "Мне просто повезло успеть на последний поезд. Судьба старого театра пока неизвестна. Нам посчастливилось встретить автора. Она чувствовала, что её призвание — учить. Экипаж охватило чувство обречённости. Мы случайно встретились в Сиэтле."
+    },
+    "selectionRules": []
   }
 ];

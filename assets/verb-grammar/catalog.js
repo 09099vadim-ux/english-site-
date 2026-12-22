@@ -195,6 +195,61 @@
     logic:'В этом значении глагол описывает связь между предпосылками и результатом. Обычно используется Simple.'
   });
 
+  const readings = [
+    ["crawl","movement","ползти","The child crawled under the table.","Ребёнок прополз под столом."],
+    ["sail","movement","плыть под парусом","We sailed across the bay.","Мы переплыли залив под парусом."],
+    ["stay","properties","оставаться, останавливаться","We stayed with friends.","Мы остановились у друзей."],
+    ["travel","movement","путешествовать, ездить","We traveled by train.","Мы путешествовали на поезде."],
+    ["accuse","communication","обвинять","They accused him of cheating.","Они обвинили его в обмане."],
+    ["apologize","communication","извиняться","I apologized for the delay.","Я извинился за задержку."],
+    ["associate","thought","связывать, ассоциировать","I associate that sound with summer.","Этот звук у меня ассоциируется с летом."],
+    ["conform","properties","соответствовать","The report conforms to the guidelines.","Отчёт соответствует рекомендациям."],
+    ["contribute","daily","способствовать, вносить вклад","The grant contributed to the repairs.","Грант помог оплатить ремонт."],
+    ["substitute","daily","заменять","You can substitute yogurt for cream.","Вместо сливок можно использовать йогурт."],
+    ["approach","movement","приближаться к","The train approached the station.","Поезд приблизился к станции."],
+    ["approve","communication","одобрять","The manager approved the plan.","Руководитель одобрил план."],
+    ["attend","daily","посещать","They attended the meeting.","Они посетили собрание."],
+    ["await","daily","ожидать","We await your reply.","Мы ожидаем вашего ответа."],
+    ["boil","daily","кипятить","She boiled the water.","Она вскипятила воду."],
+    ["collapse","daily","обрушиваться","The old barn collapsed.","Старый сарай обрушился."],
+    ["cry","daily","плакать","The child cried.","Ребёнок плакал."],
+    ["damage","daily","повреждать","The storm damaged the roof.","Шторм повредил крышу."],
+    ["depart","movement","отправляться","The train departed at six.","Поезд отправился в шесть."],
+    ["describe","communication","описывать","A witness described the car.","Свидетель описал машину."],
+    ["die","daily","умирать","The plant died.","Растение погибло."],
+    ["disappear","movement","исчезать","The stain disappeared.","Пятно исчезло."],
+    ["discover","daily","обнаруживать","Scientists discovered a new species.","Учёные открыли новый вид."],
+    ["dry","daily","сушить","I dried the towels.","Я высушил полотенца."],
+    ["emerge","movement","появляться","A problem emerged.","Возникла проблема."],
+    ["happen","daily","случаться","An accident happened nearby.","Поблизости произошла авария."],
+    ["increase","daily","увеличивать","They increased the price.","Они повысили цену."],
+    ["marry","daily","жениться на, выйти замуж за","She married her college friend.","Она вышла замуж за друга по колледжу."],
+    ["melt","daily","растапливать","The sun melted the snow.","Солнце растопило снег."],
+    ["occur","daily","происходить","The error occurred twice.","Ошибка возникла дважды."],
+    ["organize","daily","организовывать","Students organized the event.","Студенты организовали мероприятие."],
+    ["publish","communication","публиковать","The journal published her article.","Журнал опубликовал её статью."],
+    ["reach","movement","достигать, добираться до","We reached the station at noon.","Мы добрались до вокзала в полдень."],
+    ["receive","daily","получать","The office received the application.","Офис получил заявление."],
+    ["remain","properties","оставаться","Two questions remain.","Остаются два вопроса."],
+    ["roll","movement","катить","He rolled the ball.","Он покатил мяч."],
+    ["sell","daily","продавать что-либо","They sell used bikes.","Они продают подержанные велосипеды."],
+    ["sneeze","daily","чихать","He sneezed twice.","Он чихнул дважды."],
+    ["stretch","daily","растягивать","She stretched the fabric.","Она растянула ткань."],
+    ["thrive","daily","процветать","These plants thrive indoors.","Эти растения хорошо растут в помещении."],
+    ["vanish","movement","исчезать","The fog vanished.","Туман рассеялся."],
+    ["yawn","daily","зевать","We yawned during the meeting.","Мы зевали на совещании."],
+  ];
+  for (const [word, category, meaning, en, ru] of readings) {
+    const state = data.stateCategories.some(item => item.id === category);
+    const logic = state
+      ? 'В этом значении описано состояние или отношение. Обычно используется Simple.'
+      : 'Здесь описано действие или событие. Simple передаёт факт, Continuous выделяет процесс.';
+    data[state ? 'stative' : 'action'].push({id:word, word, category, meaning, example:{en,ru}, logic, recent:true});
+  }
+  window.IrregularVerbs.push({
+    word:'sell',group:2,level:'A2',meaning:'продавать',forms:['sell','sold','sold'],glosses:['продавать','продал','проданный'],
+    examples:[{en:'We sell books.',ru:'Мы продаём книги.'},{en:'We sold ten copies.',ru:'Мы продали десять экземпляров.'},{en:'All copies have been sold.',ru:'Все экземпляры проданы.'}]
+  });
   const irregular = new Map(window.IrregularVerbs.map(verb=>[verb.word,verb]));
   const headwords = new Map([...irregular].map(([word,verb])=>[word,{...verb,example:verb.examples[0]}]));
   for (const entry of [...data.action,...data.stative,...data.gerundinf]) {
@@ -202,7 +257,7 @@
     if(!previous)headwords.set(entry.word,{...entry});
     else if(entry.recent)previous.recent=true;
   }
-  const doubled = new Set('admit begin bet control defer dig fit forget get hit let plan prefer put regret reset rip run set shop shut sit slit spin split stop swim upset win'.split(' '));
+  const doubled = new Set('admit occur begin bet control defer dig fit forget get hit let plan prefer put regret reset rip run set shop shut sit slit spin split stop swim upset win'.split(' '));
   function past(word) {
     if(word.endsWith('e'))return word+'d';
     if(/[^aeiou]y$/.test(word))return word.slice(0,-1)+'ied';

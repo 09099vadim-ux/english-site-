@@ -19,9 +19,10 @@ function selectedComparison(base){
  const selectedWords=new Set(columns.map(w=>norm(w.word)));
  const relevant=(base.selectionRules||[]).filter(r=>r.words.every(w=>selectedWords.has(norm(w))));
  const join=kind=>relevant.filter(r=>r.kind===kind).map(r=>r.words.join(' / ')+' — '+r.context+': '+r.text).join(' ');
+ if (!base.selectionRules?.length) return {...base,columns,title:columns.map(w=>w.word).join(' / ')};
  const overview=columns.map(w=>w.word+' — '+w.feature.split(/\s+(?=(?:Выберите|Выбирайте)(?:\s|$))/u)[0]).join(' ');
- const interchangeable=join('inter')||'Для '+columns.map(w=>w.word).join(' / ')+' в исходном материале не указан общий контекст прямой замены. Близкий русский перевод сам по себе не подтверждает взаимозаменяемость: сравните значения и конструкции в примерах выше.';
- const notInterchangeable=join('non')||columns.map(w=>w.word+' — '+w.meaning+'.').join(' ')+' Эти акценты не следует автоматически переносить с одного слова на другое. Отсутствие отдельного примера замены не означает, что слова несовместимы во всех контекстах.';
+ const interchangeable=join('inter') || base.interchangeable;
+ const notInterchangeable=join('non') || base.notInterchangeable;
  return {...base,columns,title:columns.map(w=>w.word).join(' / '),overview,interchangeable,notInterchangeable};
 }
 function selector(base,c){if(!base.choices)return '';const keys=c.columns.map(wordKey);return '<section class="lxc-word-selector" aria-label="Слова исходной группы"><h5>Выберите слова для сравнения</h5><p>От 2 до 4 слов · особенности каждого слова постоянны</p><div class="lxc-word-options">'+base.choices.map(w=>'<button type="button" data-lxc-word="'+esc(wordKey(w))+'" aria-pressed="'+keys.includes(wordKey(w))+'">'+esc(w.word)+(w.choiceKey?' · '+esc(w.pos):'')+'</button>').join('')+'</div><p class="lxc-selection-status" role="status" aria-live="polite">Выбрано: '+keys.length+' из 4</p></section>';}

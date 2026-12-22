@@ -37,7 +37,7 @@
     const recentLink = location.hash === '#verbs/irregular/new';
     let tab = recentLink ? 3 : 4;
     const groupViews=new Map();
-    host.innerHTML = `<div class="irr-app"><h4>Неправильные глаголы и общий список форм</h4><p>Общий список и карточки включают все ${verbs.length} глагола. Группы 1–4 показывают ${irregular.length} неправильных глагола.</p><nav aria-label="Группы неправильных глаголов">${labels.map((label,i)=>`<button type="button" data-irr-tab="${i}">${label}</button>`).join('')}</nav><div class="irr-content"></div></div>`;
+    host.innerHTML = `<div class="irr-app"><h4>Неправильные глаголы и общий список форм</h4><p>Общий список и карточки включают все ${verbs.length} глаголов. Группы 1–4 показывают ${irregular.length} неправильных глаголов.</p><nav aria-label="Группы неправильных глаголов">${labels.map((label,i)=>`<button type="button" data-irr-tab="${i}">${label}</button>`).join('')}</nav><div class="irr-content"></div></div>`;
     const content = host.querySelector('.irr-content');
     function render() {
       host.querySelectorAll('[data-irr-tab]').forEach((button,i)=>button.setAttribute('aria-pressed',String(i===tab)));

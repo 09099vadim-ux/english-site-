@@ -90,6 +90,13 @@
     ['intransitive','Непереходные','#167153','#eaf9f2'],
     ['both','Оба употребления','#784da0','#f6efff']
   ];
+  for (const word of ['crawl','sail','stay','apologize','conform','contribute']) {
+    const {meaning,example} = catalog.get(word);
+    intransitive.set(word,[meaning,example.en,example.ru]);
+  }
+  both.set('travel', [['проезжать','We traveled the entire route.','Мы проехали весь маршрут.'],['путешествовать','We traveled by train.','Мы путешествовали поездом.']]);
+  both.set('approach', [['приближаться к','We approached the gate.','Мы подошли к воротам.'],['приближаться','Winter approached.','Приближалась зима.']]);
+  both.set('marry', [['жениться на','He married Ann.','Он женился на Энн.'],['пожениться','They married in June.','Они поженились в июне.']]);
   const lemmata = new Set([...catalog.keys(), ...transitive.keys(), ...intransitive.keys(), ...both.keys()]);
   const entries = [...lemmata].sort(locale.compare).map(word => {
     const record = catalog.get(word);
