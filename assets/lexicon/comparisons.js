@@ -261,7 +261,7 @@ function speak(word, voiceType) {
 }
 
 // The chain always describes the whole group, even when only two columns are selected.
-function meaningChain(group) {
+function meaningChain(group, inline=false) {
   const words=group.choices || group.columns;
   const steps=group.stages.map(([label,indices],i)=>{
     const entries=indices.map(index=>{
@@ -269,15 +269,19 @@ function meaningChain(group) {
       const gloss=w.gloss || w.meaning.split(/[;(]/)[0].split(',').slice(0,2).join(',').trim() || w.meaning;
       return '<li><b lang="en">'+esc(w.word)+'</b> ('+esc(gloss)+')</li>';
     });
-    return '<li style="--step:'+((group.hue||190)+i*36)+'"><span aria-hidden="true">'+(i+1)+'</span><strong>'+esc(label)+'</strong><ul>'+entries.join('')+'</ul></li>';
+    return '<li style="--step:'+((group.hue||190)+i*36)+'"><ul>'+entries.join('')+'</ul><span aria-hidden="true">'+(i+1)+'</span><strong>'+esc(label)+'</strong></li>';
   });
-  return '<details class="lx-sequence"><summary>Цепочка значений</summary>'+
+  return (inline?'<section class="lx-sequence" hidden>':'<details class="lx-sequence"><summary>Цепочка значений</summary>')+
     '<p>Это иллюстрация для запоминания. Порядок показывает ход событий, степень или различия по смыслу. В английском языке такой порядок не закреплён.</p>'+
     '<div class="lx-track" tabindex="0" role="region" aria-label="Этапы по смыслу"><ol>'+steps.join('')+'</ol></div>'+
-    '<p>'+esc(group.overview.split(/(?<=[.!?])\s+/u).slice(0,2).join(' '))+'</p></details>';
+    '<p>'+esc(group.overview.split(/(?<=[.!?])\s+/u).slice(0,2).join(' '))+'</p>'+(inline?'</section>':'</details>');
 }
 function renderDetail(){detail.classList.remove('lxc-reading');const base=filteredGroup(data.find(c=>c.id===selected)),c=base?selectedComparison(base):null;if(!c){detail.innerHTML='<p class="lxc-empty">Совпадений нет. Измените запрос или очистите поиск.</p>';return;}
-detail.innerHTML='<button type="button" class="lxc-back" data-lxc-back>↑ К списку сравнений</button><header class="lxc-detail-header">'+sourceLink(c)+'<p class="lxc-source">'+esc(c.sourceTitle)+'</p><h4 id="lxc-title" tabindex="-1">'+esc(chosenParts.get(selected)?base.title:c.title)+'</h4><div class="lxc-text-actions"><button type="button" data-lxc-text>Общий текст</button><button type="button" data-lxc-text-close hidden aria-label="Закрыть общий текст">×</button></div></header>'+'<p class="lxc-voice-status" role="status"></p>'+meaningChain(data.find(group=>group.id===selected))+partButtons(data.find(group=>group.id===selected))+selector(base,c)+passage(base,c)+'<div class="lxc-columns" style="--lxc-columns:'+c.columns.length+'">'+c.columns.map((w,i)=>'<article class="lxc-word" style="--lxc-ink:'+colors[i][0]+';--lxc-tint:'+colors[i][1]+'"><header><h5 lang="en">'+'<span class="lxc-headword">'+esc(w.word)+'</span><span class="lxc-pronunciation">'+pronunciation(w.word)+'</span></h5>'+'<small class="lxc-pos"'+(!w.pos?' aria-hidden="true"':'')+'>'+esc(w.pos||'')+'</small>'+'<p class="lxc-meaning">'+esc(w.meaning)+'</p></header><div class="lxc-example"><p lang="en">'+marked(w.en,w.enRanges)+'</p><p lang="ru">'+marked(w.ru,w.ruRanges)+'</p></div><section class="lxc-features"><h6>Особенности</h6>'+'<p>'+esc(w.nuance)+'</p><p>'+esc(w.advice)+'</p>'+'</section><ul class="lxc-tags" aria-label="Акценты и контекст">'+w.tags.map(t=>'<li>#'+esc(t.replace(/\s+/g,'_'))+'</li>').join('')+'</ul></article>').join('')+'</div><section class="lxc-summary">'+conclusion(c)+'</section>';
+detail.innerHTML='<button type="button" class="lxc-back" data-lxc-back>↑ К списку сравнений</button><header class="lxc-detail-header">'+sourceLink(c)+'<p class="lxc-source">'+esc(c.sourceTitle)+'</p><h4 id="lxc-title" tabindex="-1">'+esc(chosenParts.get(selected)?base.title:c.title)+'</h4></header>'+
+ '<nav class="lxc-modes" aria-label="Вид сравнения">'+['Сравнение','Общий текст','Цепочка значений'].map((label,i)=>
+ '<button type="button" class="lx-btn" data-lxc-mode="'+i+'" aria-pressed="'+(i===0)+'">'+label+'</button>').join('')+'</nav>'+
+ meaningChain(data.find(group=>group.id===selected),true)+passage(base,c)+
+ '<div class="lxc-comparison-body"><p class="lxc-voice-status" role="status"></p>'+partButtons(data.find(group=>group.id===selected))+selector(base,c)+'<div class="lxc-columns" style="--lxc-columns:'+c.columns.length+'">'+c.columns.map((w,i)=>'<article class="lxc-word" style="--lxc-ink:'+colors[i][0]+';--lxc-tint:'+colors[i][1]+'"><header><h5 lang="en">'+'<span class="lxc-headword">'+esc(w.word)+'</span><span class="lxc-pronunciation">'+pronunciation(w.word)+'</span></h5>'+'<small class="lxc-pos"'+(!w.pos?' aria-hidden="true"':'')+'>'+esc(w.pos||'')+'</small>'+'<p class="lxc-meaning">'+esc(w.meaning)+'</p></header><div class="lxc-example"><p lang="en">'+marked(w.en,w.enRanges)+'</p><p lang="ru">'+marked(w.ru,w.ruRanges)+'</p></div><section class="lxc-features"><h6>Особенности</h6>'+'<p>'+esc(w.nuance)+'</p><p>'+esc(w.advice)+'</p>'+'</section><ul class="lxc-tags" aria-label="Акценты и контекст">'+w.tags.map(t=>'<li>#'+esc(t.replace(/\s+/g,'_'))+'</li>').join('')+'</ul></article>').join('')+'</div><section class="lxc-summary">'+conclusion(c)+'</section></div>';
 
 }
 function sourceLink(c){const group=sourceGroups.get(c.sourceGroup);if(!group)return '';return '<button type="button" class="lxc-source-link" data-lxc-source="'+group.n+'" style="--lxc-button-hue:'+group.hue+'" aria-label="'+esc('Открыть группу: '+group.title)+'" title="'+esc('Открыть группу: '+group.title)+'"><span aria-hidden="true">'+esc(group.icon||'↗')+'</span></button>';}
@@ -301,15 +305,13 @@ detail.addEventListener('click',event=>{
    detail.querySelector('[data-lxc-part="'+value+'"]').focus({preventScroll:true});
    return;
  }
- const openText = event.target.closest('[data-lxc-text]');
- const closeText = event.target.closest('[data-lxc-text-close]');
- if (openText || closeText) {
-   const reading = detail.querySelector('.lxc-passage-panel');
-   reading.hidden = !openText;
-   detail.querySelector('[data-lxc-text]').hidden = Boolean(openText);
-   detail.querySelector('[data-lxc-text-close]').hidden = !openText;
-   detail.classList.toggle('lxc-reading',Boolean(openText));
-   if(openText) reading.focus(); else detail.querySelector('[data-lxc-text]').focus();
+ const mode=event.target.closest('[data-lxc-mode]');
+ if(mode){
+   const active=Number(mode.dataset.lxcMode);
+   detail.querySelectorAll('[data-lxc-mode]').forEach(b=>b.setAttribute('aria-pressed',String(b===mode)));
+   ['.lxc-comparison-body','.lxc-passage-panel','.lx-sequence'].forEach((selector,i)=>{
+     detail.querySelector(selector).hidden=i!==active;
+   });
    return;
  }
 const audio=event.target.closest('[data-lxc-speak]');if(audio){speak(audio.dataset.lxcSpeak,audio.dataset.lxcVoice);return;}const choice=event.target.closest('[data-lxc-word]');if(choice){const base=filteredGroup(data.find(c=>c.id===selected)),keys=selectedComparison(base).columns.map(wordKey),key=choice.dataset.lxcWord,at=keys.indexOf(key),status=detail.querySelector('.lxc-selection-status');if(at>=0&&keys.length===2){status.textContent='Оставьте минимум два слова для сравнения.';return;}if(at<0&&keys.length===4){status.textContent='Можно сравнить максимум четыре слова. Сначала уберите одно из выбранных.';return;}if(at>=0)keys.splice(at,1);else keys.push(key);selections.set(selectionKey(base),keys);renderDetail();[...detail.querySelectorAll('[data-lxc-word]')].find(b=>b.dataset.lxcWord===key)?.focus({preventScroll:true});return;}const source=event.target.closest('[data-lxc-source]');if(source){const n=+source.dataset.lxcSource,modern=JSON.parse(document.getElementById('lv-modern-data').textContent),t=modern.themes.find(t=>t.groups.includes(n));root.querySelector('#lxViewCards').click();if(t)root.querySelector('[data-lv-theme="'+t.id+'"]')?.click();root.querySelector('[data-lv-group="'+n+'"]')?.click();const card=root.querySelector('#lx-cat-'+String(n).padStart(2,'0'));card?.scrollIntoView({block:'start',behavior:'smooth'});card?.querySelector('.lx-toggle')?.focus({preventScroll:true});return;}if(!event.target.closest('[data-lxc-back]'))return;picker.scrollIntoView({block:'start',behavior:'smooth'});picker.querySelector('[aria-pressed="true"]')?.focus({preventScroll:true});});

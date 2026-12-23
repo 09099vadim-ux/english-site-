@@ -114,11 +114,17 @@
 .lx-sequence p {margin:.8rem auto;max-width:76ch;line-height:1.55}
 .lx-track {overflow-x:auto;padding:.4rem 0 .8rem}
 .lx-sequence .lx-track ol,.lx-sequence .lx-track ul {padding:0;margin:0;list-style:none}
-.lx-track ol {display:flex}
-.lx-track ol>li {position:relative;flex:1 0 11rem;min-width:0;padding:0 .4rem;--ink:hsl(var(--step) 56% 37%);overflow-wrap:anywhere}
-.lx-track ol>li:not(:last-child)::after {content:"";position:absolute;top:1rem;left:50%;width:100%;height:2px;background:var(--ink);opacity:.5}
-.lx-track ol>li>span {position:relative;z-index:1;display:grid;place-items:center;width:2rem;height:2rem;margin:0 auto .6rem;border-radius:50%;background:var(--ink);color:white;font-weight:700}
+.lx-track ol {display:grid;grid-auto-flow:column;grid-auto-columns:minmax(11rem,1fr);grid-template-rows:auto auto auto}
+.lx-track ol>li {display:grid;grid-template-rows:subgrid;grid-row:span 3;position:relative;flex:1 0 11rem;min-width:0;padding:0 .4rem;--ink:hsl(var(--step) 56% 37%);overflow-wrap:anywhere}
+ .lx-track ol>li:not(:last-child)>span::after {content:"";position:absolute;top:1rem;left:calc(50% + 1rem);width:calc(100% - 1.2rem);height:2px;background:var(--ink);opacity:.5}
+.lx-track ol>li>span {position:relative;display:grid;place-items:center;height:2rem;margin:.75rem 0;color:white;font-weight:700;background:radial-gradient(circle at center,var(--ink) .97rem,transparent 1rem)}
 .lx-track ul li {margin:.4rem 0;font-size:.93rem;line-height:1.45}
 .lx-track b {color:var(--ink)}
 @media(prefers-color-scheme:dark){.lx-track b{color:inherit}}
 #lxCompareView .lxc-reading>.lx-sequence {display:none}
+
+.lx-sequence .lx-track ul {width:fit-content;max-width:100%;margin-inline:auto;text-align:left;align-self:end}
+.lx-sequence .lx-track {margin:2rem auto}
+#lxCompareView .lxc-modes {display:flex;justify-content:center;flex-wrap:wrap;gap:.55rem;margin:1.2rem 0}
+#lxCompareView .lxc-modes [aria-pressed=true]{color:var(--color-primary);border-color:currentColor;background:var(--color-surface-offset);box-shadow:inset 0 -3px currentColor}
+#lxCompareView #lxc-detail>[hidden]{display:none!important}
