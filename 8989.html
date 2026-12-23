@@ -2171,6 +2171,13 @@ body:has([data-section="articles"].active) xt-control-center{display:none!import
 @media(max-width:760px){#vf-root .vf-home{height:36px;width:32px}#vf-root .vf-zone-title{min-height:36px}}
 </style>
 <style id="prn-style">
+#prn-comparisons .prn-contrast {margin:1.2rem auto;padding:1rem;border:1px solid var(--color-border);border-radius:1rem}
+#prn-comparisons .prn-contrast h4 {text-align:center;margin:0}
+#prn-comparisons .prn-pair {border-top:1px solid var(--color-border);padding-top:.6rem}
+#prn-comparisons .prn-pair article {padding:.6rem 1rem}
+#prn-comparisons .prn-pair h5 {color:var(--color-primary)}
+#prn-comparisons .prn-pair p {margin:.45rem auto}
+#prn-comparisons .prn-pair p[lang] {font-weight:600}
 [data-section="pronouns"]{min-width:0;overflow-wrap:anywhere}
 [data-section="pronouns"] [hidden]{display:none!important}
 [data-section="pronouns"] :is(h4,h5,h6){line-height:1.5}
@@ -25909,6 +25916,72 @@ function pr3Models(w){const models=PR3.models[w.id];return '<p class="pr3-model-
 function wordCard(w){return '<article class="prn-indef-card" id="prn-word-'+w.id+'" data-prn-base="'+w.base+'" data-prn-ending="'+w.ending+'" style="--prn-accent:'+D.bases[w.base].color+'"><div class="pr3-indef-face"><header>'+indefiniteSVG(w)+'<h5>'+E(w.word)+'</h5><p class="prn-translation">'+E(w.ru)+'</p></header><p>'+E(D.bases[w.base].note)+'</p>'+example(w.en,w.tr)+'<div class="pr3-indef-actions"><button type="button" data-pr3-open="meaning" aria-expanded="false" aria-controls="pr3-'+w.id+'-meaning">Значение и примеры</button><button type="button" data-pr3-open="comparison" aria-expanded="false" aria-controls="pr3-'+w.id+'-comparison">Сравнения</button></div></div><section class="pr3-indef-content" id="pr3-'+w.id+'-meaning" data-pr3-view="meaning" aria-labelledby="pr3-'+w.id+'-meaning-title" hidden><button type="button" class="pr3-back" data-pr3-back aria-label="Вернуться к карточке '+E(w.word)+'">×</button><h5 id="pr3-'+w.id+'-meaning-title" tabindex="-1">Значение и примеры</h5><p class="pr3-view-word">'+E(w.word)+' · '+E(w.ru)+'</p>'+pr3Tabs(w,'meaning',[['senses','Значения'],['models','Сочетания']])+pr3Panel(w,'meaning','senses','<p>'+E(w.note)+'</p>'+example(w.en,w.tr)+w.examples.map(x=>example(x.en,x.tr)).join(''),true)+pr3Panel(w,'meaning','models',pr3Models(w),false)+'</section><section class="pr3-indef-content" id="pr3-'+w.id+'-comparison" data-pr3-view="comparison" aria-labelledby="pr3-'+w.id+'-comparison-title" hidden><button type="button" class="pr3-back" data-pr3-back aria-label="Вернуться к карточке '+E(w.word)+'">×</button><h5 id="pr3-'+w.id+'-comparison-title" tabindex="-1">Сравнения</h5><p class="pr3-view-word">'+E(w.word)+' · '+E(w.ru)+'</p>'+pr3Tabs(w,'compare',[['base','По основе'],['ending','По окончанию'],['construction','По конструкции'],['meaning','По смыслу']])+pr3Panel(w,'compare','base',baseComparison(w),true)+pr3Panel(w,'compare','ending',pr3Ending(w),false)+pr3Panel(w,'compare','construction',constructionComparison(w),false)+pr3Panel(w,'compare','meaning',meaningComparison(w),false)+'</section></article>';}
 
 root.innerHTML='<h3 class="s-title">Местоимения · Pronouns</h3><p class="s-sub">Кто участвует в действии, кому принадлежит предмет и как говорить о неопределённых людях, вещах и местах.</p><nav class="prn-main-tabs" role="tablist" aria-label="Подразделы местоимений">'+[['personal','Личные местоимения'],['indefinite','Неопределённые местоимения'],['related','Связанные конструкции']].map(([id,label],i)=>'<button type="button" role="tab" id="prn-tab-'+id+'" data-prn-main="'+id+'" aria-controls="prn-panel-'+id+'" aria-selected="'+(i===0)+'" tabindex="'+(i===0?0:-1)+'">'+label+'</button>').join('')+'</nav><div id="prn-panel-personal" role="tabpanel" aria-labelledby="prn-tab-personal"><h4>Personal Pronouns · Личные местоимения</h4>'+overview(['I','You','We','They'])+overview(['He','She','It'])+'<nav class="prn-person-tabs" role="tablist" aria-label="Личное местоимение">'+D.personal.map((p,i)=>'<button type="button" role="tab" id="prn-person-'+p.word.toLowerCase()+'" data-prn-person="'+p.word+'" aria-controls="prn-personal-detail" aria-selected="'+(i===0)+'" tabindex="'+(i===0?0:-1)+'">'+p.word+'</button>').join('')+'</nav><div id="prn-personal-detail" role="tabpanel"></div></div><div id="prn-panel-indefinite" role="tabpanel" aria-labelledby="prn-tab-indefinite" hidden><h4>Indefinite Pronouns · Неопределённые формы</h4><p>Формы на -ONE / -BODY обозначают людей, на -THING — вещи. Формы на -WHERE обозначают место и относятся к наречиям.</p><div class="prn-filter" role="group" aria-label="Выбор по основе"><span>Основа</span><button type="button" data-prn-filter="all" aria-pressed="true">Все 16</button>'+Object.keys(D.bases).map(k=>'<button type="button" data-prn-filter="base:'+k+'" aria-pressed="false" style="--prn-accent:'+D.bases[k].color+'">'+k.toUpperCase()+'</button>').join('')+'</div><div class="prn-filter" role="group" aria-label="Выбор по окончанию"><span>Окончание</span>'+['one','body','thing','where'].map(k=>'<button type="button" data-prn-filter="ending:'+k+'" aria-pressed="false">-'+k.toUpperCase()+'</button>').join('')+'</div><p id="prn-filter-status" role="status">Показано карточек: 16</p><div class="prn-indef-grid">'+D.indefinite.map(wordCard).join('')+'</div></div><div id="prn-panel-related" role="tabpanel" aria-labelledby="prn-tab-related" hidden><h4>Связанные слова и конструкции</h4><p>Эти сочетания не подходят ко всем 16 словам одинаково. Сохраняйте порядок слов и грамматическую модель.</p><div class="prn-related-grid">'+D.related.map(x=>'<article class="prn-form"><h5>'+E(x.title)+'</h5><p>'+E(x.note)+'</p>'+example(x.en,x.tr)+'</article>').join('')+'</div><p class="prn-summary"><b>Итог сравнения.</b> ELSE следует после неопределённой формы, а OTHER — перед существительным. Для части определённой группы нужны SOME OF, ANY OF, EVERY ONE OF или NONE OF, а не someone of или everyone of.</p></div>';
+const personalPanel=root.querySelector('#prn-panel-personal');
+const tables=document.createElement('div');
+tables.id='prn-tables';
+while(personalPanel.children.length>1)tables.append(personalPanel.children[1]);
+personalPanel.append(tables);
+tables.insertAdjacentHTML('beforebegin','<nav class="prn-person-tabs" role="tablist" aria-label="Вид личных местоимений">'+
+  ['Общие таблицы','Сравнение'].map((title,i)=>'<button type="button" id="prn-view-'+i+'" role="tab" data-prn-view="'+i+'" aria-controls="'+(i?'prn-comparisons':'prn-tables')+'" aria-selected="'+(!i)+'" tabindex="'+(i?-1:0)+'">'+title+'</button>').join('')+'</nav>');
+tables.setAttribute('role','tabpanel');
+tables.setAttribute('aria-labelledby','prn-view-0');
+const reflexives={
+ I:['I saw myself in the mirror.','Я увидел себя в зеркале.'],
+ You:['You can introduce yourself first.','Ты можешь представиться первым.'],
+ He:['He blamed himself for the delay.','Он винил себя в задержке.'],
+ She:['She bought herself a notebook.','Она купила себе блокнот.'],
+ It:['The cat washed itself.','Кошка умылась.'],
+ We:['We taught ourselves to swim.','Мы сами научились плавать.'],
+ They:['They saw themselves on TV.','Они увидели себя по телевизору.']
+};
+function formColumn({form,ru,en,tr},tip){
+ return '<article><h5 lang="en">'+E(form)+'</h5><b>'+E(ru)+'</b><p lang="en">'+E(en)+'</p><p>'+E(tr)+'</p><p>'+E(tip)+'</p></article>';
+}
+function formPair(left,right){return '<div class="prn-pair">'+left+right+'</div>'}
+function personalPairs({word,blocks}){
+ const [subject,object,owner,alone,emphasis]=blocks;
+ const [en,tr]=reflexives[word];
+ const single=emphasis.form.split(' / ')[0];
+ const reflexive={form:single,ru:'себя, себе',en,tr};
+ const possession=formColumn(owner,'Выберите '+owner.form+', когда хотите показать, кому принадлежит названный предмет. После этой формы идёт название предмета.');
+ const self=formColumn(reflexive,'Используйте '+single+', когда действие направлено на того же, кто его совершает.');
+ let html='<section class="prn-contrast"><h4>'+E(word)+'</h4>'+formPair(possession,self);
+ html+=formPair(formColumn(subject,'Эта форма обозначает подлежащее. С неё можно начать рассказ о том, кто выполняет действие.'),formColumn(object,'Эта форма показывает, на кого направлено действие или кому что-то передают.'));
+ if(word!=='It'){
+  const [en,tr]={
+   I:['This is my blue bag.','Это моя синяя сумка.'],
+   You:['Is this your seat?','Это ваше место?'],
+   He:['That’s his red bike.','Это его красный велосипед.'],
+   She:['This is her notebook.','Это её блокнот.'],
+   We:['It’s our choice.','Это наш выбор.'],
+   They:['That’s their house on the corner.','Это их дом на углу.']
+  }[word];
+  html+=formPair(formColumn({...owner,en,tr},'Используйте '+owner.form+', когда называете сам предмет.'),formColumn(alone,'Используйте '+alone.form+', когда понятно, о каком предмете речь, и повторять его название не нужно.'));
+ } else html+=formPair(formColumn({...owner,en:'The printer lost its connection.',tr:'Принтер потерял соединение.'},'Its пишется без апострофа. В самостоятельном значении обычно говорят of its own, например a room of its own — своя комната.'),formColumn({form:'it’s',ru:'it is или it has',en:'It’s stopped working.',tr:'Он перестал работать.'},'Здесь it’s означает it has. В It’s cold — «Холодно» — это it is. В сообщениях о погоде it не называет предмет.'));
+ if(word==='You')html+=formPair(formColumn({...reflexive,ru:'себя, сам — один человек'},'Выберите yourself при обращении к одному человеку, в том числе на «вы».'),formColumn({form:'yourselves',ru:'себя, сами — несколько человек',en:'Please introduce yourselves.',tr:'Пожалуйста, представьтесь.'},'Выберите yourselves, если обращаетесь к нескольким людям.'));
+ if(word==='It')html+=formPair(formColumn({form:'itself',ru:'сам предмет',en:'The phone itself works fine.',tr:'Сам телефон работает исправно.'},'Itself выделяет именно телефон, например при сравнении с зарядным устройством.'),formColumn({form:'by itself',ru:'само по себе',en:'The door opened by itself.',tr:'Дверь открылась сама собой.'},'Выберите by itself, когда событие произошло без посторонней помощи.'));
+ if(word==='They')html+='<p>They может обозначать и одного человека. В этом случае также встречается themselves, например Alex introduced themselves — «Алекс представился».</p>';
+ return html+'</section>';
+}
+personalPanel.insertAdjacentHTML('beforeend','<div id="prn-comparisons" role="tabpanel" aria-labelledby="prn-view-1" hidden><p>Формы на -self и -selves могут также подчёркивать самостоятельность. I made it myself — «Я сделал это сам». Отдельное существительное self означает «собственное я».</p>'+D.personal.map(personalPairs).join('')+'</div>');
+function switchPersonal(button){
+ personalPanel.querySelectorAll('[data-prn-view]').forEach(b=>{
+  const selected=b===button;
+  b.setAttribute('aria-selected',selected);
+  b.tabIndex=selected?0:-1;
+  document.getElementById(b.getAttribute('aria-controls')).hidden=!selected;
+ });
+}
+personalPanel.querySelectorAll('[data-prn-view]').forEach(b=>b.addEventListener('click',()=>switchPersonal(b)));
+function openPairs(){
+ if(location.hash!=='#pronouns-comparison')return;
+ document.querySelector('nav.tabs [data-tab="pronouns"]').click();
+ root.querySelector('[data-prn-main="personal"]').click();
+ switchPersonal(root.querySelector('#prn-view-1'));
+ personalPanel.scrollIntoView({block:'start'});
+}
+window.addEventListener('hashchange',openPairs);
+openPairs();
 renderPersonal();root.addEventListener('click',e=>{const main=e.target.closest('[data-prn-main]');if(main){root.querySelectorAll('[data-prn-main]').forEach(b=>{const on=b===main;b.setAttribute('aria-selected',on);b.tabIndex=on?0:-1;document.getElementById(b.getAttribute('aria-controls')).hidden=!on});return;}const p=e.target.closest('[data-prn-person]');if(p){personal=p.dataset.prnPerson;renderPersonal();return;}const f=e.target.closest('[data-prn-filter]');if(f){const [kind,value]=f.dataset.prnFilter.split(':');let shown=0;root.querySelectorAll('.prn-indef-card').forEach(card=>{card.hidden=kind!=='all'&&card.dataset[kind==='base'?'prnBase':'prnEnding']!==value;if(!card.hidden)shown++});root.querySelectorAll('[data-prn-filter]').forEach(b=>b.setAttribute('aria-pressed',b===f));root.querySelector('#prn-filter-status').textContent='Показано карточек: '+shown;}});
 root.addEventListener('keydown',e=>{const b=e.target.closest('[role=tab]');if(!b||!['ArrowLeft','ArrowRight','Home','End'].includes(e.key))return;const list=[...b.closest('[role=tablist]').querySelectorAll('[role=tab]')],i=list.indexOf(b),n=e.key==='Home'?0:e.key==='End'?list.length-1:(i+(e.key==='ArrowRight'?1:-1)+list.length)%list.length;e.preventDefault();list[n].click();list[n].focus({preventScroll:true});});
 root.addEventListener('click',e=>{const tab=e.target.closest('[data-pr3-card-tab]');if(tab){const scope=tab.dataset.pr3Group;root.querySelectorAll('[data-pr3-group="'+scope+'"]').forEach(b=>{const on=b===tab;b.setAttribute('aria-selected',on);b.tabIndex=on?0:-1;document.getElementById(b.getAttribute('aria-controls')).hidden=!on;});tab.scrollIntoView({block:'nearest',inline:'nearest'});return;}const open=e.target.closest('[data-pr3-open]');if(open){const card=open.closest('.prn-indef-card'),view=open.dataset.pr3Open;card.dataset.pr3Return=view;card.querySelector('.pr3-indef-face').hidden=true;card.querySelectorAll('[data-pr3-view]').forEach(p=>p.hidden=p.dataset.pr3View!==view);card.querySelectorAll('[data-pr3-open]').forEach(b=>b.setAttribute('aria-expanded',String(b===open)));card.classList.add('pr3-is-open');const panel=card.querySelector('[data-pr3-view="'+view+'"]');panel.scrollTop=0;panel.querySelector('h5').focus({preventScroll:true});return;}const back=e.target.closest('[data-pr3-back]');if(back){const card=back.closest('.prn-indef-card');card.querySelectorAll('[data-pr3-view]').forEach(p=>p.hidden=true);card.querySelector('.pr3-indef-face').hidden=false;card.querySelectorAll('[data-pr3-open]').forEach(b=>b.setAttribute('aria-expanded','false'));card.classList.remove('pr3-is-open');card.querySelector('[data-pr3-open="'+card.dataset.pr3Return+'"]').focus({preventScroll:true});}});

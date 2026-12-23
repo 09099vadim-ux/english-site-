@@ -5,6 +5,7 @@ window.LexiconComparisonThemes=[
     "title": "Действия и результаты",
     "hue": 175,
     "ids": [
+      "restart-reboot",
       "group-1",
       "group-2",
       "group-4",
@@ -34,6 +35,7 @@ window.LexiconComparisonThemes=[
     "hue": 305,
     "ids": [
       "group-3",
+      "touch-contact",
       "group-5",
       "group-6",
       "group-8",
@@ -453,7 +455,30 @@ window.LexiconComparisonData=[
     "passage": {
       "en": "I can fix the lamp, but a mechanic should repair the motor. While we wait, I’ll mend the torn cover.",
       "ru": "Я могу починить лампу, но двигатель лучше отдать в ремонт механику. Пока ждём, я зашью порванный чехол."
-    }
+    },
+    "stages": [
+      [
+        "Быстрая помощь",
+        [
+          4,
+          1
+        ]
+      ],
+      [
+        "Ремонт",
+        [
+          2,
+          3
+        ]
+      ],
+      [
+        "Обновление",
+        [
+          0,
+          5
+        ]
+      ]
+    ]
   },
   {
     "id": "group-2",
@@ -766,7 +791,30 @@ window.LexiconComparisonData=[
     "passage": {
       "en": "A fall can damage your phone or break the screen. A hammer could smash it completely.",
       "ru": "Падение может повредить телефон или разбить экран. Молоток может разбить его вдребезги."
-    }
+    },
+    "stages": [
+      [
+        "Испортить",
+        [
+          0,
+          5
+        ]
+      ],
+      [
+        "Сломать или выйти из строя",
+        [
+          1,
+          3
+        ]
+      ],
+      [
+        "Разрушить",
+        [
+          2,
+          4
+        ]
+      ]
+    ]
   },
   {
     "id": "group-3",
@@ -1215,7 +1263,44 @@ window.LexiconComparisonData=[
     "passage": {
       "en": "You can say what you saw, state the facts in writing, or claim that someone acted deliberately if you have evidence.",
       "ru": "Можно сказать, что вы видели, изложить факты письменно или заявить, что кто-то действовал намеренно, если есть доказательства."
-    }
+    },
+    "stages": [
+      [
+        "Упомянуть",
+        [
+          9,
+          0
+        ]
+      ],
+      [
+        "Передать сведения",
+        [
+          6,
+          1
+        ]
+      ],
+      [
+        "Обратить внимание",
+        [
+          3,
+          5
+        ]
+      ],
+      [
+        "Отстаивать",
+        [
+          2,
+          4
+        ]
+      ],
+      [
+        "Объявить",
+        [
+          7,
+          8
+        ]
+      ]
+    ]
   },
   {
     "id": "group-4",
@@ -1510,7 +1595,35 @@ window.LexiconComparisonData=[
     "passage": {
       "en": "We had to stop the match. The organizers decided to postpone it until Sunday rather than cancel it altogether.",
       "ru": "Пришлось остановить матч. Организаторы решили перенести его на воскресенье, а не отменять совсем."
-    }
+    },
+    "stages": [
+      [
+        "Перенести",
+        [
+          3
+        ]
+      ],
+      [
+        "Отменить планы",
+        [
+          1,
+          2
+        ]
+      ],
+      [
+        "Прервать участие",
+        [
+          5
+        ]
+      ],
+      [
+        "Прекратить действие",
+        [
+          0,
+          4
+        ]
+      ]
+    ]
   },
   {
     "id": "group-5",
@@ -1793,7 +1906,35 @@ window.LexiconComparisonData=[
     "passage": {
       "en": "I’d guess the shop closes at nine. I suppose we could call, though I suspect nobody will answer.",
       "ru": "Я бы предположил, что магазин закрывается в девять. Думаю, можно позвонить, хотя подозреваю, что никто не ответит."
-    }
+    },
+    "stages": [
+      [
+        "Догадка",
+        [
+          1,
+          0
+        ]
+      ],
+      [
+        "Подозрение",
+        [
+          4
+        ]
+      ],
+      [
+        "Мнение и вывод",
+        [
+          2,
+          3
+        ]
+      ],
+      [
+        "Склонность",
+        [
+          5
+        ]
+      ]
+    ]
   },
   {
     "id": "group-6",
@@ -2106,7 +2247,30 @@ window.LexiconComparisonData=[
     "passage": {
       "en": "Don’t assume the train is late. I presume the schedule is current, and I expect it to arrive on time.",
       "ru": "Не считай без проверки, что поезд опаздывает. Полагаю, расписание актуально, и ожидаю, что поезд прибудет вовремя."
-    }
+    },
+    "stages": [
+      [
+        "Допущение",
+        [
+          0,
+          1
+        ]
+      ],
+      [
+        "Ожидание",
+        [
+          3,
+          4
+        ]
+      ],
+      [
+        "Излишняя уверенность",
+        [
+          2,
+          5
+        ]
+      ]
+    ]
   },
   {
     "id": "group-7",
@@ -2433,7 +2597,35 @@ window.LexiconComparisonData=[
     "passage": {
       "en": "I’ll suggest a quick fix and offer to test it. If that fails, we can propose a formal redesign.",
       "ru": "Я предложу быстрый способ исправления и вызовусь его проверить. Если не выйдет, официально предложим переработку."
-    }
+    },
+    "stages": [
+      [
+        "Придумать",
+        [
+          3
+        ]
+      ],
+      [
+        "Выдвинуть",
+        [
+          0,
+          1,
+          4
+        ]
+      ],
+      [
+        "Предложить помощь",
+        [
+          2
+        ]
+      ],
+      [
+        "Посоветовать",
+        [
+          5
+        ]
+      ]
+    ]
   },
   {
     "id": "group-8",
@@ -2781,7 +2973,42 @@ window.LexiconComparisonData=[
     "passage": {
       "en": "I understand the instructions, but I didn’t realize the door was locked. Now I need to figure out how to get in.",
       "ru": "Я понимаю инструкции, но не догадался, что дверь заперта. Теперь надо разобраться, как войти."
-    }
+    },
+    "stages": [
+      [
+        "Получить сведения",
+        [
+          3
+        ]
+      ],
+      [
+        "Обдумать",
+        [
+          4
+        ]
+      ],
+      [
+        "Разобраться",
+        [
+          0,
+          6
+        ]
+      ],
+      [
+        "Понять",
+        [
+          1,
+          2,
+          5
+        ]
+      ],
+      [
+        "Осознать",
+        [
+          7
+        ]
+      ]
+    ]
   },
   {
     "id": "group-9",
@@ -3350,7 +3577,59 @@ window.LexiconComparisonData=[
     "passage": {
       "en": "Look at the sign for directions. You only need to glance at it, and there’s no need to stare at the people beside it.",
       "ru": "Посмотри на указатель. Достаточно бросить на него взгляд, а на людей рядом незачем пялиться."
-    }
+    },
+    "stages": [
+      [
+        "Заметить",
+        [
+          6,
+          7
+        ]
+      ],
+      [
+        "Посмотреть",
+        [
+          3,
+          0
+        ]
+      ],
+      [
+        "Присмотреться",
+        [
+          4,
+          5
+        ]
+      ],
+      [
+        "Наблюдать",
+        [
+          10,
+          14
+        ]
+      ],
+      [
+        "Изучить",
+        [
+          12,
+          13
+        ]
+      ],
+      [
+        "Смотреть с эмоцией",
+        [
+          1,
+          8,
+          9,
+          11
+        ]
+      ],
+      [
+        "Потерять интерес",
+        [
+          2
+        ]
+      ]
+    ]
   },
   {
     "id": "group-10",
@@ -3873,7 +4152,59 @@ window.LexiconComparisonData=[
     "passage": {
       "en": "Let’s discuss the budget first. Then we can talk about the schedule and chat over coffee.",
       "ru": "Сначала обсудим бюджет. Потом поговорим о графике и поболтаем за кофе."
-    }
+    },
+    "stages": [
+      [
+        "Заговорить",
+        [
+          0,
+          8,
+          3
+        ]
+      ],
+      [
+        "Назвать тему",
+        [
+          4,
+          6
+        ]
+      ],
+      [
+        "Передать новость",
+        [
+          7,
+          5
+        ]
+      ],
+      [
+        "Задать вопрос",
+        [
+          9
+        ]
+      ],
+      [
+        "Ответить",
+        [
+          10,
+          11
+        ]
+      ],
+      [
+        "Обсудить и решить",
+        [
+          1,
+          2
+        ]
+      ],
+      [
+        "Манера речи",
+        [
+          12,
+          13,
+          14
+        ]
+      ]
+    ]
   },
   {
     "id": "group-11",
@@ -4168,7 +4499,35 @@ window.LexiconComparisonData=[
     "passage": {
       "en": "I can handle the calls while you deal with the faulty printer. That will help us cope with the rush.",
       "ru": "Я возьму на себя звонки, пока ты разбираешься с принтером. Так нам будет легче справиться с наплывом."
-    }
+    },
+    "stages": [
+      [
+        "Взяться за дело",
+        [
+          0,
+          1
+        ]
+      ],
+      [
+        "Справляться",
+        [
+          3
+        ]
+      ],
+      [
+        "Преодолеть",
+        [
+          4
+        ]
+      ],
+      [
+        "Уступить или сдаться",
+        [
+          2,
+          5
+        ]
+      ]
+    ]
   },
   {
     "id": "group-12",
@@ -4459,7 +4818,35 @@ window.LexiconComparisonData=[
     "passage": {
       "en": "We can go to the park after lunch. Let’s walk there and then run a lap.",
       "ru": "После обеда можем пойти в парк. Дойдём пешком, а потом пробежим круг."
-    }
+    },
+    "stages": [
+      [
+        "Выбрать направление",
+        [
+          5
+        ]
+      ],
+      [
+        "Тронуться",
+        [
+          4
+        ]
+      ],
+      [
+        "Идти",
+        [
+          0,
+          1
+        ]
+      ],
+      [
+        "Ускориться",
+        [
+          3,
+          2
+        ]
+      ]
+    ]
   },
   {
     "id": "group-13",
@@ -4754,7 +5141,35 @@ window.LexiconComparisonData=[
     "passage": {
       "en": "The news may surprise you. The cost could shock you, but the result might amaze you.",
       "ru": "Новость может удивить. Цена может шокировать, а результат — восхитить."
-    }
+    },
+    "stages": [
+      [
+        "Неожиданность",
+        [
+          1
+        ]
+      ],
+      [
+        "Восхищение",
+        [
+          4,
+          3
+        ]
+      ],
+      [
+        "Испуг",
+        [
+          5
+        ]
+      ],
+      [
+        "Потрясение",
+        [
+          0,
+          2
+        ]
+      ]
+    ]
   },
   {
     "id": "group-14",
@@ -5111,7 +5526,36 @@ window.LexiconComparisonData=[
           "text": " горячий ужин."
         }
       ]
-    }
+    },
+    "stages": [
+      [
+        "Прогноз",
+        [
+          1
+        ]
+      ],
+      [
+        "Надежда и предвкушение",
+        [
+          2,
+          3
+        ]
+      ],
+      [
+        "Ожидание",
+        [
+          0,
+          6
+        ]
+      ],
+      [
+        "Просьба или предупреждение",
+        [
+          4,
+          5
+        ]
+      ]
+    ]
   },
   {
     "id": "group-15",
@@ -5392,7 +5836,35 @@ window.LexiconComparisonData=[
     "passage": {
       "en": "You can earn money by working, win it in a contest, or get it as a gift.",
       "ru": "Деньги можно заработать, выиграть в конкурсе или получить в подарок."
-    }
+    },
+    "stages": [
+      [
+        "Заработать",
+        [
+          0,
+          2
+        ]
+      ],
+      [
+        "Выиграть или унаследовать",
+        [
+          1,
+          4
+        ]
+      ],
+      [
+        "Получить",
+        [
+          3
+        ]
+      ],
+      [
+        "Принести доход",
+        [
+          5
+        ]
+      ]
+    ]
   },
   {
     "id": "group-16",
@@ -5722,7 +6194,37 @@ window.LexiconComparisonData=[
     "passage": {
       "en": "I had to turn down the invitation. I didn’t deny getting it, but I did refuse to speak at the event.",
       "ru": "Мне пришлось отклонить приглашение. Я не отрицал, что получил его, но отказался выступать на мероприятии."
-    }
+    },
+    "stages": [
+      [
+        "Отрицание",
+        [
+          0,
+          3
+        ]
+      ],
+      [
+        "Личный отказ",
+        [
+          4,
+          5
+        ]
+      ],
+      [
+        "Отклонение предложения",
+        [
+          1,
+          2
+        ]
+      ],
+      [
+        "Отказ от начатого",
+        [
+          6,
+          7
+        ]
+      ]
+    ]
   },
   {
     "id": "group-17",
@@ -6026,7 +6528,35 @@ window.LexiconComparisonData=[
     "passage": {
       "en": "We can rent a van, borrow some tools from Maya, and hire a driver if necessary.",
       "ru": "Мы можем арендовать фургон, одолжить инструменты у Майи и при необходимости нанять водителя."
-    }
+    },
+    "stages": [
+      [
+        "Аренда или наём",
+        [
+          0,
+          1
+        ]
+      ],
+      [
+        "Взять на время",
+        [
+          2,
+          3
+        ]
+      ],
+      [
+        "Забрать",
+        [
+          4
+        ]
+      ],
+      [
+        "Подтвердить получение",
+        [
+          5
+        ]
+      ]
+    ]
   },
   {
     "id": "group-18",
@@ -6321,7 +6851,35 @@ window.LexiconComparisonData=[
     "passage": {
       "en": "Don’t waste time looking for a shortcut. We might miss the train or lose our seats.",
       "ru": "Не трать время на поиск короткого пути. Мы можем опоздать на поезд или лишиться мест."
-    }
+    },
+    "stages": [
+      [
+        "Уронить",
+        [
+          3
+        ]
+      ],
+      [
+        "Потерять",
+        [
+          0
+        ]
+      ],
+      [
+        "Израсходовать",
+        [
+          2,
+          4
+        ]
+      ],
+      [
+        "Упустить",
+        [
+          1,
+          5
+        ]
+      ]
+    ]
   },
   {
     "id": "group-19",
@@ -6662,7 +7220,40 @@ window.LexiconComparisonData=[
     "passage": {
       "en": "I’ll ask about the deadline and request an extension in writing. I shouldn’t have to beg for one.",
       "ru": "Я спрошу о сроке и письменно попрошу отсрочку. Умолять об этом я не должен."
-    }
+    },
+    "stages": [
+      [
+        "Спросить",
+        [
+          2
+        ]
+      ],
+      [
+        "Официально попросить",
+        [
+          3
+        ]
+      ],
+      [
+        "Настоять",
+        [
+          4
+        ]
+      ],
+      [
+        "Умолять",
+        [
+          0,
+          1
+        ]
+      ],
+      [
+        "Жест отчаяния",
+        [
+          5
+        ]
+      ]
+    ]
   },
   {
     "id": "group-20",
@@ -7007,7 +7598,35 @@ window.LexiconComparisonData=[
     "passage": {
       "en": "I made a mistake when copying the file, but the software error wasn’t my fault.",
       "ru": "Я ошибся при копировании файла, но программный сбой произошёл не по моей вине."
-    }
+    },
+    "stages": [
+      [
+        "Ошибка",
+        [
+          1,
+          2
+        ]
+      ],
+      [
+        "Ответственность",
+        [
+          3
+        ]
+      ],
+      [
+        "Оплошность",
+        [
+          4
+        ]
+      ],
+      [
+        "Неудача",
+        [
+          0,
+          5
+        ]
+      ]
+    ]
   },
   {
     "id": "group-21",
@@ -7390,7 +8009,44 @@ window.LexiconComparisonData=[
     "passage": {
       "en": "You can stay overnight, but please remain quiet and don’t stand in the hall.",
       "ru": "Можешь остаться на ночь, но соблюдай тишину и не стой в коридоре."
-    }
+    },
+    "stages": [
+      [
+        "Оставаться",
+        [
+          0,
+          1,
+          2
+        ]
+      ],
+      [
+        "Держаться",
+        [
+          3,
+          4
+        ]
+      ],
+      [
+        "Продолжаться",
+        [
+          5,
+          6
+        ]
+      ],
+      [
+        "Выжить",
+        [
+          7
+        ]
+      ],
+      [
+        "Остановиться",
+        [
+          8,
+          9
+        ]
+      ]
+    ]
   },
   {
     "id": "group-22",
@@ -7719,7 +8375,37 @@ window.LexiconComparisonData=[
     "passage": {
       "en": "Despite the rain, we kept walking. In spite of the cold, we enjoyed it. We’ll go again regardless of the weather.",
       "ru": "Несмотря на дождь, мы шли дальше. Несмотря на холод, нам понравилось. Мы пойдём снова при любой погоде."
-    }
+    },
+    "stages": [
+      [
+        "Уступка",
+        [
+          0,
+          1,
+          5,
+          6
+        ]
+      ],
+      [
+        "Усиление",
+        [
+          4,
+          7
+        ]
+      ],
+      [
+        "Независимость",
+        [
+          2
+        ]
+      ],
+      [
+        "Официальный стиль",
+        [
+          3
+        ]
+      ]
+    ]
   },
   {
     "id": "group-23",
@@ -7955,7 +8641,29 @@ window.LexiconComparisonData=[
     "passage": {
       "en": "The room has a desk plus a closet. Besides the low rent, the location is good. On top of that, utilities are included.",
       "ru": "В комнате есть стол и ещё шкаф. Помимо низкой платы, радует расположение. Вдобавок включены коммунальные услуги."
-    }
+    },
+    "stages": [
+      [
+        "Добавить",
+        [
+          0,
+          1
+        ]
+      ],
+      [
+        "Усилить",
+        [
+          2,
+          4
+        ]
+      ],
+      [
+        "Оговориться",
+        [
+          3
+        ]
+      ]
+    ]
   },
   {
     "id": "group-24",
@@ -8239,7 +8947,31 @@ window.LexiconComparisonData=[
     "passage": {
       "en": "We left early because of the heat. The delay was due to a power outage caused by the storm.",
       "ru": "Мы уехали рано из-за жары. Задержка возникла из-за отключения электричества, вызванного бурей."
-    }
+    },
+    "stages": [
+      [
+        "Причина",
+        [
+          0,
+          1,
+          3
+        ]
+      ],
+      [
+        "Источник",
+        [
+          2,
+          4,
+          6
+        ]
+      ],
+      [
+        "Следствие",
+        [
+          5
+        ]
+      ]
+    ]
   },
   {
     "id": "group-25",
@@ -8401,7 +9133,40 @@ window.LexiconComparisonData=[
     "passage": {
       "en": "We solved the problem before lunch. She raised an issue about privacy. I had trouble opening the file. It was a struggle to keep up. He had difficulty reading the sign. Cost is the main obstacle to expansion.",
       "ru": "Мы решили проблему до обеда. Она подняла вопрос о конфиденциальности. Мне было трудно открыть файл. Не отставать было очень трудно. Ему было трудно прочитать вывеску. Стоимость — главное препятствие для расширения."
-    }
+    },
+    "stages": [
+      [
+        "Тема",
+        [
+          1
+        ]
+      ],
+      [
+        "Проблема",
+        [
+          0
+        ]
+      ],
+      [
+        "Затруднение",
+        [
+          2,
+          4
+        ]
+      ],
+      [
+        "Препятствие",
+        [
+          5
+        ]
+      ],
+      [
+        "Борьба",
+        [
+          3
+        ]
+      ]
+    ]
   },
   {
     "id": "group-26",
@@ -8644,13 +9409,39 @@ window.LexiconComparisonData=[
     "passage": {
       "en": "The motor supplies power, but the frame needs strength to withstand the force of the impact. A worker pulled the lever with all his might.",
       "ru": "Двигатель даёт мощность, но раме нужна прочность, чтобы выдержать силу удара. Рабочий потянул рычаг изо всех сил."
-    }
+    },
+    "stages": [
+      [
+        "Внутренняя сила",
+        [
+          1
+        ]
+      ],
+      [
+        "Воздействие",
+        [
+          2
+        ]
+      ],
+      [
+        "Власть",
+        [
+          0
+        ]
+      ],
+      [
+        "Могущество",
+        [
+          3
+        ]
+      ]
+    ]
   },
   {
     "id": "group-27",
     "group": 27,
-    "title": "start / begin / commence",
-    "sourceTitle": "Start / Begin / Commence",
+    "title": "start / begin / commence / launch / run / initiate",
+    "sourceTitle": "Начало действия и запуск",
     "hue": 120,
     "columns": [
       {
@@ -8727,14 +9518,39 @@ window.LexiconComparisonData=[
           "официальное объявление"
         ],
         "context": "торжественно открываете мероприятие"
+      },
+      {
+        "word": "launch",
+        "meaning": "запустить, представить публике",
+        "en": "We launched our first app in May.",
+        "ru": "В мае мы выпустили своё первое приложение.",
+        "enRanges": [
+          [
+            3,
+            11
+          ]
+        ],
+        "ruRanges": [
+          [
+            9,
+            18
+          ]
+        ],
+        "feature": "В центре внимания момент, когда продукт становится доступен или стартует кампания.",
+        "context": "объявляете о выпуске продукта или старте проекта",
+        "pos": "глагол",
+        "tags": [
+          "глагол",
+          "launch a product"
+        ]
       }
     ],
-    "summary": "Start и begin часто взаимозаменяемы при начале действия. Start обычно употребительнее в повседневной речи и нужен в ряде технических значений; commence заметно официальнее. Begin не заменяет start во всех сочетаниях. Start и begin часто взаимозаменяемы перед V-ing или to-инфинитивом, но для запуска двигателя обычно нужно start. Commence может описывать то же начало, придавая сообщению официальный оттенок.",
+    "summary": "Start и begin обозначают начало, commence звучит официально. Initiate даёт ход процессу, launch выводит проект в свет, а run описывает выполнение.",
     "theme": "actions",
     "sourceGroup": 27,
-    "overview": "Start и begin часто взаимозаменяемы при начале действия. Start обычно употребительнее в повседневной речи и нужен в ряде технических значений; commence заметно официальнее. Begin не заменяет start во всех сочетаниях.",
-    "interchangeable": "Start и begin часто взаимозаменяемы перед V-ing или to-инфинитивом; commence придаёт тому же началу официальный оттенок.",
-    "notInterchangeable": "Для запуска двигателя обычно нужно start. Begin и commence не заменяют все технические значения start.",
+    "overview": "Start и begin обозначают начало, commence звучит официально. Initiate даёт ход процессу, launch выводит проект в свет, а run описывает выполнение.",
+    "interchangeable": "Начало встречи можно передать и через start, и через begin. В официальном объявлении подойдёт commence.",
+    "notInterchangeable": "Launch выделяет момент запуска, а run — саму работу программы или проведение теста.",
     "choices": [
       {
         "word": "start",
@@ -8759,7 +9575,8 @@ window.LexiconComparisonData=[
           "различия значений",
           "запуск механизма"
         ],
-        "context": "даёте сигнал к действию"
+        "context": "даёте сигнал к действию",
+        "gloss": "начать, запустить"
       },
       {
         "word": "begin",
@@ -8784,7 +9601,8 @@ window.LexiconComparisonData=[
           "различия значений",
           "begin doing"
         ],
-        "context": "описываете начало процесса"
+        "context": "описываете начало процесса",
+        "gloss": "приступить, начаться"
       },
       {
         "word": "commence",
@@ -8809,7 +9627,86 @@ window.LexiconComparisonData=[
           "различия значений",
           "официальное объявление"
         ],
-        "context": "торжественно открываете мероприятие"
+        "context": "торжественно открываете мероприятие",
+        "gloss": "начать официально"
+      },
+      {
+        "word": "launch",
+        "meaning": "запустить, представить публике",
+        "en": "We launched our first app in May.",
+        "ru": "В мае мы выпустили своё первое приложение.",
+        "enRanges": [
+          [
+            3,
+            11
+          ]
+        ],
+        "ruRanges": [
+          [
+            9,
+            18
+          ]
+        ],
+        "feature": "В центре внимания момент, когда продукт становится доступен или стартует кампания.",
+        "context": "объявляете о выпуске продукта или старте проекта",
+        "pos": "глагол",
+        "tags": [
+          "глагол",
+          "launch a product"
+        ],
+        "gloss": "запустить, представить публике"
+      },
+      {
+        "word": "run",
+        "meaning": "выполнить, запустить программу",
+        "en": "Please run the test again.",
+        "ru": "Пожалуйста, выполните тест ещё раз.",
+        "enRanges": [
+          [
+            7,
+            10
+          ]
+        ],
+        "ruRanges": [
+          [
+            12,
+            21
+          ]
+        ],
+        "feature": "Важна работа процесса. Программа может выполняться часами после запуска.",
+        "context": "хотите выполнить команду, тест или программу",
+        "pos": "глагол",
+        "tags": [
+          "глагол",
+          "run a test"
+        ],
+        "gloss": "выполнить, запустить программу"
+      },
+      {
+        "word": "initiate",
+        "meaning": "инициировать, дать начало",
+        "en": "The board initiated a review.",
+        "ru": "Совет инициировал проверку.",
+        "enRanges": [
+          [
+            10,
+            19
+          ]
+        ],
+        "ruRanges": [
+          [
+            6,
+            17
+          ]
+        ],
+        "feature": "Слово подчёркивает первый шаг, который приводит процедуру в движение.",
+        "context": "даёте ход проверке, переговорам или официальной процедуре",
+        "pos": "глагол",
+        "tags": [
+          "глагол",
+          "initiate a review"
+        ],
+        "gloss": "инициировать, дать начало"
       }
     ],
     "selectionRules": [
@@ -8832,10 +9729,34 @@ window.LexiconComparisonData=[
         "text": "Для запуска двигателя естественно start, а не commence. Commence — не обязательное улучшение обычного start."
       }
     ],
-    "passage": {
-      "en": "We’ll start the engine before we begin the test. The official trial will commence at noon.",
-      "ru": "Мы запустим двигатель прежде, чем начнём тест. Официальное испытание начнётся в полдень."
-    }
+    "stages": [
+      [
+        "Дать ход",
+        [
+          5
+        ]
+      ],
+      [
+        "Начать",
+        [
+          0,
+          1,
+          2
+        ]
+      ],
+      [
+        "Выпустить",
+        [
+          3
+        ]
+      ],
+      [
+        "Выполнять",
+        [
+          4
+        ]
+      ]
+    ]
   },
   {
     "id": "group-28",
@@ -9086,7 +10007,35 @@ window.LexiconComparisonData=[
     "passage": {
       "en": "I’ll finish the draft tonight and complete the form tomorrow. The application period will end on Friday.",
       "ru": "Я закончу черновик вечером и заполню форму завтра. Приём заявок завершится в пятницу."
-    }
+    },
+    "stages": [
+      [
+        "Закончить",
+        [
+          0,
+          1
+        ]
+      ],
+      [
+        "Завершить задачу",
+        [
+          2,
+          3
+        ]
+      ],
+      [
+        "Выполнить обещание",
+        [
+          4
+        ]
+      ],
+      [
+        "Достичь цели",
+        [
+          5
+        ]
+      ]
+    ]
   },
   {
     "id": "group-29",
@@ -9297,7 +10246,28 @@ window.LexiconComparisonData=[
     "passage": {
       "en": "The price is low, but the cost of repairs could be high. Think about the value you’ll get over time.",
       "ru": "Цена низкая, но расходы на ремонт могут быть высокими. Подумай, какую пользу покупка принесёт со временем."
-    }
+    },
+    "stages": [
+      [
+        "Цена на витрине",
+        [
+          0
+        ]
+      ],
+      [
+        "Затраты",
+        [
+          1
+        ]
+      ],
+      [
+        "Ценность",
+        [
+          2,
+          3
+        ]
+      ]
+    ]
   },
   {
     "id": "group-30",
@@ -9438,7 +10408,21 @@ window.LexiconComparisonData=[
     "passage": {
       "en": "A tall tree grew beside a high wall, and its branches reached above the roof.",
       "ru": "У высокой стены росло высокое дерево, и его ветви поднимались над крышей."
-    }
+    },
+    "stages": [
+      [
+        "Высота и уровень",
+        [
+          0
+        ]
+      ],
+      [
+        "Рост и вертикальный размер",
+        [
+          1
+        ]
+      ]
+    ]
   },
   {
     "id": "group-31",
@@ -9669,7 +10653,34 @@ window.LexiconComparisonData=[
     "passage": {
       "en": "A fast train took us downtown for a quick meeting about the city’s rapid growth.",
       "ru": "Скоростной поезд довёз нас до центра на короткую встречу о стремительном росте города."
-    }
+    },
+    "stages": [
+      [
+        "Скорость",
+        [
+          0
+        ]
+      ],
+      [
+        "Малая длительность",
+        [
+          1
+        ]
+      ],
+      [
+        "Темп изменений",
+        [
+          2
+        ]
+      ],
+      [
+        "Оперативность",
+        [
+          3,
+          4
+        ]
+      ]
+    ]
   },
   {
     "id": "group-32",
@@ -9860,7 +10871,27 @@ window.LexiconComparisonData=[
     "passage": {
       "en": "Her job involves creative work, but her first task today is to check the invoices.",
       "ru": "Её должность предполагает творческую работу, но первое задание сегодня — проверить счета."
-    }
+    },
+    "stages": [
+      [
+        "Должность",
+        [
+          0
+        ]
+      ],
+      [
+        "Работа в целом",
+        [
+          1
+        ]
+      ],
+      [
+        "Отдельное задание",
+        [
+          2
+        ]
+      ]
+    ]
   },
   {
     "id": "group-33",
@@ -10001,7 +11032,21 @@ window.LexiconComparisonData=[
     "passage": {
       "en": "Take a taste of the soup and see if you notice the smoky flavor.",
       "ru": "Попробуй суп и скажи, чувствуешь ли копчёный привкус."
-    }
+    },
+    "stages": [
+      [
+        "Вкус на языке",
+        [
+          0
+        ]
+      ],
+      [
+        "Общее впечатление",
+        [
+          1
+        ]
+      ]
+    ]
   },
   {
     "id": "group-34",
@@ -10212,7 +11257,33 @@ window.LexiconComparisonData=[
     "passage": {
       "en": "Once we complete the survey, we can accomplish our main task and achieve the annual target.",
       "ru": "Когда закончим опрос, сможем выполнить главную задачу и достичь годовой цели."
-    }
+    },
+    "stages": [
+      [
+        "Завершить",
+        [
+          0
+        ]
+      ],
+      [
+        "Справиться",
+        [
+          1
+        ]
+      ],
+      [
+        "Выполнить обязательство",
+        [
+          3
+        ]
+      ],
+      [
+        "Достичь",
+        [
+          2
+        ]
+      ]
+    ]
   },
   {
     "id": "group-35",
@@ -10443,7 +11514,29 @@ window.LexiconComparisonData=[
     "passage": {
       "en": "A big crowd gathered in a large hall to see the huge model of the city.",
       "ru": "Большая толпа собралась в просторном зале, чтобы увидеть огромный макет города."
-    }
+    },
+    "stages": [
+      [
+        "Обычный размер",
+        [
+          0,
+          1
+        ]
+      ],
+      [
+        "Впечатляющий масштаб",
+        [
+          3
+        ]
+      ],
+      [
+        "Очень большой",
+        [
+          2,
+          4
+        ]
+      ]
+    ]
   },
   {
     "id": "group-36",
@@ -10654,7 +11747,28 @@ window.LexiconComparisonData=[
     "passage": {
       "en": "We rented a small office with a tiny kitchen and a little room for storage.",
       "ru": "Мы сняли небольшой офис с крошечной кухней и маленькой кладовой."
-    }
+    },
+    "stages": [
+      [
+        "Небольшой",
+        [
+          0,
+          1
+        ]
+      ],
+      [
+        "Крошечный",
+        [
+          2
+        ]
+      ],
+      [
+        "Малая важность",
+        [
+          3
+        ]
+      ]
+    ]
   },
   {
     "id": "group-37",
@@ -10865,7 +11979,28 @@ window.LexiconComparisonData=[
     "passage": {
       "en": "A wide road led to a broad plaza with a spacious lobby on one side.",
       "ru": "Широкая дорога вела к обширной площади, с одной стороны которой находился просторный вестибюль."
-    }
+    },
+    "stages": [
+      [
+        "Ширина",
+        [
+          0
+        ]
+      ],
+      [
+        "Охват",
+        [
+          1
+        ]
+      ],
+      [
+        "Пространство",
+        [
+          2,
+          3
+        ]
+      ]
+    ]
   },
   {
     "id": "group-38",
@@ -11076,7 +12211,33 @@ window.LexiconComparisonData=[
     "passage": {
       "en": "She felt sad after the goodbye and upset by the argument. Weeks later, she told her doctor she felt depressed.",
       "ru": "Ей было грустно после расставания, а ссора её расстроила. Спустя недели она сказала врачу, что чувствует себя подавленной."
-    }
+    },
+    "stages": [
+      [
+        "Печаль",
+        [
+          0
+        ]
+      ],
+      [
+        "Недовольство",
+        [
+          1
+        ]
+      ],
+      [
+        "Расстройство",
+        [
+          2
+        ]
+      ],
+      [
+        "Подавленность",
+        [
+          3
+        ]
+      ]
+    ]
   },
   {
     "id": "group-39",
@@ -11287,7 +12448,28 @@ window.LexiconComparisonData=[
     "passage": {
       "en": "I’m happy with my new job, glad you can visit, and pleased with how the project turned out.",
       "ru": "Я доволен новой работой, рад, что ты сможешь приехать, и доволен результатом проекта."
-    }
+    },
+    "stages": [
+      [
+        "Радость",
+        [
+          0,
+          1
+        ]
+      ],
+      [
+        "Удовлетворение",
+        [
+          2
+        ]
+      ],
+      [
+        "Восторг",
+        [
+          3
+        ]
+      ]
+    ]
   },
   {
     "id": "group-40",
@@ -11498,7 +12680,28 @@ window.LexiconComparisonData=[
     "passage": {
       "en": "We have to show ID at the entrance. You must keep your badge visible, and you should arrive early.",
       "ru": "На входе мы обязаны показать удостоверение. Пропуск обязательно должен быть на виду, а прийти лучше пораньше."
-    }
+    },
+    "stages": [
+      [
+        "Совет",
+        [
+          3
+        ]
+      ],
+      [
+        "Потребность",
+        [
+          2
+        ]
+      ],
+      [
+        "Обязанность",
+        [
+          1,
+          0
+        ]
+      ]
+    ]
   },
   {
     "id": "group-41",
@@ -11850,7 +13053,53 @@ window.LexiconComparisonData=[
           "text": " другой развилки."
         }
       ]
-    }
+    },
+    "stages": [
+      [
+        "К цели",
+        [
+          2,
+          12,
+          13
+        ]
+      ],
+      [
+        "Вперёд или назад",
+        [
+          0,
+          1
+        ]
+      ],
+      [
+        "По вертикали",
+        [
+          3,
+          4
+        ]
+      ],
+      [
+        "Относительно центра",
+        [
+          5,
+          6
+        ]
+      ],
+      [
+        "Стороны света",
+        [
+          8,
+          9,
+          10,
+          11
+        ]
+      ],
+      [
+        "Домой",
+        [
+          7
+        ]
+      ]
+    ]
   },
   {
     "id": "group-42",
@@ -12041,7 +13290,27 @@ window.LexiconComparisonData=[
     "passage": {
       "en": "There’s a chance of rain, but the festival is still an opportunity to meet people. Moving it indoors is a possibility.",
       "ru": "Есть вероятность дождя, но фестиваль всё равно даёт возможность познакомиться с людьми. Перенести его в помещение — один из вариантов."
-    }
+    },
+    "stages": [
+      [
+        "Допустимый исход",
+        [
+          2
+        ]
+      ],
+      [
+        "Шанс",
+        [
+          0
+        ]
+      ],
+      [
+        "Удобный случай",
+        [
+          1
+        ]
+      ]
+    ]
   },
   {
     "id": "group-43",
@@ -12252,7 +13521,33 @@ window.LexiconComparisonData=[
     "passage": {
       "en": "Her ability to learn quickly helped her develop the skill, and she showed a real talent for design.",
       "ru": "Способность быстро учиться помогла ей развить навык, и у неё обнаружился настоящий талант к дизайну."
-    }
+    },
+    "stages": [
+      [
+        "Задатки",
+        [
+          2
+        ]
+      ],
+      [
+        "Способность",
+        [
+          0
+        ]
+      ],
+      [
+        "Навык",
+        [
+          1
+        ]
+      ],
+      [
+        "Потенциал",
+        [
+          3
+        ]
+      ]
+    ]
   },
   {
     "id": "group-44",
@@ -12463,7 +13758,33 @@ window.LexiconComparisonData=[
     "passage": {
       "en": "We don’t have much time. Take a moment to check the duration of the video.",
       "ru": "У нас мало времени. Удели минуту и проверь продолжительность видео."
-    }
+    },
+    "stages": [
+      [
+        "Миг",
+        [
+          1
+        ]
+      ],
+      [
+        "Интервал",
+        [
+          2
+        ]
+      ],
+      [
+        "Длительность",
+        [
+          3
+        ]
+      ],
+      [
+        "Время в целом",
+        [
+          0
+        ]
+      ]
+    ]
   },
   {
     "id": "group-45",
@@ -12674,7 +13995,28 @@ window.LexiconComparisonData=[
     "passage": {
       "en": "Maybe we should leave now. Perhaps there’s a quieter route, but the main road is probably faster.",
       "ru": "Может, нам пора выйти. Возможно, есть более спокойный маршрут, но главная дорога, скорее всего, быстрее."
-    }
+    },
+    "stages": [
+      [
+        "Допускаем",
+        [
+          2
+        ]
+      ],
+      [
+        "Предполагаем",
+        [
+          0,
+          1
+        ]
+      ],
+      [
+        "Скорее ожидаем",
+        [
+          3
+        ]
+      ]
+    ]
   },
   {
     "id": "group-46",
@@ -12943,7 +14285,35 @@ window.LexiconComparisonData=[
     "passage": {
       "en": "The film starts like a thriller, then turns into horror. The final scene is terrifying.",
       "ru": "Фильм начинается как триллер, а потом превращается в ужастик. Финальная сцена по-настоящему пугает."
-    }
+    },
+    "stages": [
+      [
+        "Жанр",
+        [
+          0,
+          1
+        ]
+      ],
+      [
+        "Пугающее впечатление",
+        [
+          2,
+          3
+        ]
+      ],
+      [
+        "Сильный страх",
+        [
+          4
+        ]
+      ],
+      [
+        "Реакция человека",
+        [
+          5
+        ]
+      ]
+    ]
   },
   {
     "id": "group-47",
@@ -13192,7 +14562,29 @@ window.LexiconComparisonData=[
     "passage": {
       "en": "The crew repaired the aircraft, the rescue team helped the passengers, and the airport staff arranged new flights.",
       "ru": "Экипаж отремонтировал самолёт, спасательная команда помогла пассажирам, а персонал аэропорта организовал новые рейсы."
-    }
+    },
+    "stages": [
+      [
+        "Рабочая группа",
+        [
+          0,
+          1
+        ]
+      ],
+      [
+        "Штат",
+        [
+          2,
+          3
+        ]
+      ],
+      [
+        "Все работники",
+        [
+          4
+        ]
+      ]
+    ]
   },
   {
     "id": "quantity",
@@ -13340,7 +14732,27 @@ window.LexiconComparisonData=[
           "text": " коробок до темноты."
         }
       ]
-    }
+    },
+    "stages": [
+      [
+        "Объём",
+        [
+          0
+        ]
+      ],
+      [
+        "Число предметов",
+        [
+          1
+        ]
+      ],
+      [
+        "Оба случая",
+        [
+          2
+        ]
+      ]
+    ]
   },
   {
     "id": "waste-spend",
@@ -13661,7 +15073,41 @@ window.LexiconComparisonData=[
           "text": " время в пути на планирование маршрута."
         }
       ]
-    }
+    },
+    "stages": [
+      [
+        "Потратить",
+        [
+          6
+        ]
+      ],
+      [
+        "Израсходовать зря",
+        [
+          2
+        ]
+      ],
+      [
+        "Остаться без запаса",
+        [
+          4
+        ]
+      ],
+      [
+        "Потерять вещь",
+        [
+          3,
+          0
+        ]
+      ],
+      [
+        "Упустить возможность",
+        [
+          1,
+          5
+        ]
+      ]
+    ]
   },
   {
     "id": "waste-roles",
@@ -13990,7 +15436,36 @@ window.LexiconComparisonData=[
           "text": " времени."
         }
       ]
-    }
+    },
+    "stages": [
+      [
+        "Уронить или потерять",
+        [
+          3,
+          0
+        ]
+      ],
+      [
+        "Пропустить",
+        [
+          1,
+          5
+        ]
+      ],
+      [
+        "Растратить",
+        [
+          2,
+          4
+        ]
+      ],
+      [
+        "Оценка расхода",
+        [
+          6
+        ]
+      ]
+    ]
   },
   {
     "id": "punctuality",
@@ -14099,7 +15574,21 @@ window.LexiconComparisonData=[
           "text": " на пристань к последнему парому."
         }
       ]
-    }
+    },
+    "stages": [
+      [
+        "По расписанию",
+        [
+          0
+        ]
+      ],
+      [
+        "До крайнего срока",
+        [
+          1
+        ]
+      ]
+    ]
   },
   {
     "id": "as-like",
@@ -14202,7 +15691,21 @@ window.LexiconComparisonData=[
           "text": " мой предшественник. Команда сразу узнала подражание."
         }
       ]
-    }
+    },
+    "stages": [
+      [
+        "Реальная роль",
+        [
+          0
+        ]
+      ],
+      [
+        "Сходство",
+        [
+          1
+        ]
+      ]
+    ]
   },
   {
     "id": "chaos",
@@ -14350,7 +15853,27 @@ window.LexiconComparisonData=[
           "text": " с пропавшими делами."
         }
       ]
-    }
+    },
+    "stages": [
+      [
+        "Путаница",
+        [
+          2
+        ]
+      ],
+      [
+        "Беспорядок",
+        [
+          1
+        ]
+      ],
+      [
+        "Хаос",
+        [
+          0
+        ]
+      ]
+    ]
   },
   {
     "id": "expansion",
@@ -14651,7 +16174,30 @@ window.LexiconComparisonData=[
           "text": " дверной проём."
         }
       ]
-    }
+    },
+    "stages": [
+      [
+        "Размер и охват",
+        [
+          0,
+          1
+        ]
+      ],
+      [
+        "Простор",
+        [
+          2,
+          3
+        ]
+      ],
+      [
+        "Увеличение",
+        [
+          4,
+          5
+        ]
+      ]
+    ]
   },
   {
     "id": "attention",
@@ -14799,7 +16345,27 @@ window.LexiconComparisonData=[
           "text": " от работы."
         }
       ]
-    }
+    },
+    "stages": [
+      [
+        "Беспокойство",
+        [
+          0
+        ]
+      ],
+      [
+        "Раздражение",
+        [
+          1
+        ]
+      ],
+      [
+        "Потеря внимания",
+        [
+          2
+        ]
+      ]
+    ]
   },
   {
     "id": "demonstratives",
@@ -14912,7 +16478,21 @@ window.LexiconComparisonData=[
           "text": " у окна»."
         }
       ]
-    }
+    },
+    "stages": [
+      [
+        "Близко",
+        [
+          0
+        ]
+      ],
+      [
+        "Далеко",
+        [
+          1
+        ]
+      ]
+    ]
   },
   {
     "id": "board-staff",
@@ -15209,7 +16789,35 @@ window.LexiconComparisonData=[
           "text": " одобрил финансирование только для новых технических специалистов."
         }
       ]
-    }
+    },
+    "stages": [
+      [
+        "Команда",
+        [
+          0,
+          1
+        ]
+      ],
+      [
+        "Персонал",
+        [
+          2,
+          3
+        ]
+      ],
+      [
+        "Работники в целом",
+        [
+          4
+        ]
+      ],
+      [
+        "Руководство",
+        [
+          5
+        ]
+      ]
+    ]
   },
   {
     "id": "employment",
@@ -15451,7 +17059,33 @@ window.LexiconComparisonData=[
           "text": "."
         }
       ]
-    }
+    },
+    "stages": [
+      [
+        "Ремесло",
+        [
+          3
+        ]
+      ],
+      [
+        "Должность",
+        [
+          0
+        ]
+      ],
+      [
+        "Работа",
+        [
+          1
+        ]
+      ],
+      [
+        "Задача",
+        [
+          2
+        ]
+      ]
+    ]
   },
   {
     "id": "win-victory",
@@ -15560,7 +17194,21 @@ window.LexiconComparisonData=[
           "text": "."
         }
       ]
-    }
+    },
+    "stages": [
+      [
+        "Действие",
+        [
+          0
+        ]
+      ],
+      [
+        "Результат",
+        [
+          1
+        ]
+      ]
+    ]
   },
   {
     "id": "entire-whole-full-all",
@@ -15747,7 +17395,28 @@ window.LexiconComparisonData=[
           "text": " билеты распроданы."
         }
       ]
-    }
+    },
+    "stages": [
+      [
+        "Все элементы",
+        [
+          3
+        ]
+      ],
+      [
+        "Единое целое",
+        [
+          1,
+          0
+        ]
+      ],
+      [
+        "Наполненность",
+        [
+          2
+        ]
+      ]
+    ]
   },
   {
     "id": "belief-faith",
@@ -15908,7 +17577,35 @@ window.LexiconComparisonData=[
         "context": "подчёркиваете твёрдость убеждения"
       }
     ],
-    "selectionRules": []
+    "selectionRules": [],
+    "stages": [
+      [
+        "Принять за правду",
+        [
+          0
+        ]
+      ],
+      [
+        "Убеждение",
+        [
+          1,
+          5
+        ]
+      ],
+      [
+        "Доверие",
+        [
+          2,
+          3
+        ]
+      ],
+      [
+        "Уверенность",
+        [
+          4
+        ]
+      ]
+    ]
   },
   {
     "id": "period-dot-point",
@@ -16057,7 +17754,27 @@ window.LexiconComparisonData=[
           "text": "."
         }
       ]
-    }
+    },
+    "stages": [
+      [
+        "Видимый знак",
+        [
+          1
+        ]
+      ],
+      [
+        "Конец предложения",
+        [
+          0
+        ]
+      ],
+      [
+        "Десятичный знак",
+        [
+          2
+        ]
+      ]
+    ]
   },
   {
     "id": "jail-prison",
@@ -16166,7 +17883,21 @@ window.LexiconComparisonData=[
           "text": " штата."
         }
       ]
-    }
+    },
+    "stages": [
+      [
+        "Краткое содержание под стражей",
+        [
+          0
+        ]
+      ],
+      [
+        "Отбывание срока",
+        [
+          1
+        ]
+      ]
+    ]
   },
   {
     "id": "cure-heal-treat-remedy",
@@ -16355,7 +18086,33 @@ window.LexiconComparisonData=[
           "text": "."
         }
       ]
-    }
+    },
+    "stages": [
+      [
+        "Средство",
+        [
+          3
+        ]
+      ],
+      [
+        "Лечение",
+        [
+          2
+        ]
+      ],
+      [
+        "Заживление",
+        [
+          1
+        ]
+      ],
+      [
+        "Излечение",
+        [
+          0
+        ]
+      ]
+    ]
   },
   {
     "id": "level-stage-floor",
@@ -16504,7 +18261,27 @@ window.LexiconComparisonData=[
           "text": " шума резко упал."
         }
       ]
-    }
+    },
+    "stages": [
+      [
+        "Уровень",
+        [
+          0
+        ]
+      ],
+      [
+        "Этап процесса",
+        [
+          1
+        ]
+      ],
+      [
+        "Этаж",
+        [
+          2
+        ]
+      ]
+    ]
   },
   {
     "id": "mystery-secret-enigma",
@@ -16653,7 +18430,27 @@ window.LexiconComparisonData=[
           "text": "."
         }
       ]
-    }
+    },
+    "stages": [
+      [
+        "Скрытые сведения",
+        [
+          1
+        ]
+      ],
+      [
+        "Неразгаданное событие",
+        [
+          0
+        ]
+      ],
+      [
+        "Загадочное явление",
+        [
+          2
+        ]
+      ]
+    ]
   },
   {
     "id": "beg-pray",
@@ -16814,7 +18611,35 @@ window.LexiconComparisonData=[
         "context": "придаёте мольбе торжественное звучание"
       }
     ],
-    "selectionRules": []
+    "selectionRules": [],
+    "stages": [
+      [
+        "Призыв",
+        [
+          3
+        ]
+      ],
+      [
+        "Сильная просьба",
+        [
+          0,
+          2
+        ]
+      ],
+      [
+        "Мольба",
+        [
+          4,
+          5
+        ]
+      ],
+      [
+        "Молитва",
+        [
+          1
+        ]
+      ]
+    ]
   },
   {
     "id": "support-aid-help",
@@ -16963,7 +18788,27 @@ window.LexiconComparisonData=[
           "text": " с уборкой."
         }
       ]
-    }
+    },
+    "stages": [
+      [
+        "Помочь в деле",
+        [
+          2
+        ]
+      ],
+      [
+        "Оказать помощь",
+        [
+          1
+        ]
+      ],
+      [
+        "Поддерживать",
+        [
+          0
+        ]
+      ]
+    ]
   },
   {
     "id": "modals-obligation-possibility",
@@ -17064,7 +18909,28 @@ window.LexiconComparisonData=[
           "text": ", не будет."
         }
       ]
-    }
+    },
+    "stages": [
+      [
+        "Возможность",
+        [
+          3,
+          2
+        ]
+      ],
+      [
+        "Необходимость",
+        [
+          0
+        ]
+      ],
+      [
+        "Требование",
+        [
+          1
+        ]
+      ]
+    ]
   },
   {
     "id": "used-to-habits",
@@ -17165,7 +19031,27 @@ window.LexiconComparisonData=[
           "text": "."
         }
       ]
-    }
+    },
+    "stages": [
+      [
+        "Прежняя привычка",
+        [
+          0
+        ]
+      ],
+      [
+        "Привыкание",
+        [
+          2
+        ]
+      ],
+      [
+        "Привычное состояние",
+        [
+          1
+        ]
+      ]
+    ]
   },
   {
     "id": "level-floor-story",
@@ -17269,7 +19155,27 @@ window.LexiconComparisonData=[
           "text": "."
         }
       ]
-    }
+    },
+    "stages": [
+      [
+        "Уровень",
+        [
+          0
+        ]
+      ],
+      [
+        "Расположение",
+        [
+          1
+        ]
+      ],
+      [
+        "Этажность",
+        [
+          2
+        ]
+      ]
+    ]
   },
   {
     "id": "at-on-in",
@@ -17373,7 +19279,27 @@ window.LexiconComparisonData=[
           "text": " последнем вагоне."
         }
       ]
-    }
+    },
+    "stages": [
+      [
+        "Точка",
+        [
+          0
+        ]
+      ],
+      [
+        "Поверхность",
+        [
+          1
+        ]
+      ],
+      [
+        "Внутри",
+        [
+          2
+        ]
+      ]
+    ]
   },
   {
     "id": "on-onto-upon",
@@ -17477,7 +19403,27 @@ window.LexiconComparisonData=[
           "text": " грохот, папа прибежал в комнату."
         }
       ]
-    }
+    },
+    "stages": [
+      [
+        "Движение на поверхность",
+        [
+          1
+        ]
+      ],
+      [
+        "Положение",
+        [
+          0
+        ]
+      ],
+      [
+        "Книжный оборот",
+        [
+          2
+        ]
+      ]
+    ]
   },
   {
     "id": "locate-place-spot",
@@ -17581,7 +19527,27 @@ window.LexiconComparisonData=[
           "text": " озеро рядом с ним."
         }
       ]
-    }
+    },
+    "stages": [
+      [
+        "Заметить",
+        [
+          2
+        ]
+      ],
+      [
+        "Узнать",
+        [
+          1
+        ]
+      ],
+      [
+        "Найти точное место",
+        [
+          0
+        ]
+      ]
+    ]
   },
   {
     "id": "ground-soil-land",
@@ -17685,7 +19651,27 @@ window.LexiconComparisonData=[
           "text": "."
         }
       ]
-    }
+    },
+    "stages": [
+      [
+        "Территория",
+        [
+          2
+        ]
+      ],
+      [
+        "Поверхность",
+        [
+          0
+        ]
+      ],
+      [
+        "Почва",
+        [
+          1
+        ]
+      ]
+    ]
   },
   {
     "id": "forward-ahead",
@@ -17817,6 +19803,32 @@ window.LexiconComparisonData=[
         "ruRanges": [],
         "context": "хотите образно описать выход наружу"
       }
+    ],
+    "stages": [
+      [
+        "Впереди",
+        [
+          0
+        ]
+      ],
+      [
+        "Направление",
+        [
+          1
+        ]
+      ],
+      [
+        "Продолжение",
+        [
+          2
+        ]
+      ],
+      [
+        "Выход наружу",
+        [
+          3
+        ]
+      ]
     ]
   },
   {
@@ -17921,7 +19933,27 @@ window.LexiconComparisonData=[
           "text": "."
         }
       ]
-    }
+    },
+    "stages": [
+      [
+        "Прошлое",
+        [
+          0
+        ]
+      ],
+      [
+        "Рассказ",
+        [
+          1
+        ]
+      ],
+      [
+        "Предание",
+        [
+          2
+        ]
+      ]
+    ]
   },
   {
     "id": "hard-solid-rigid",
@@ -18025,7 +20057,27 @@ window.LexiconComparisonData=[
           "text": "."
         }
       ]
-    }
+    },
+    "stages": [
+      [
+        "Твёрдость",
+        [
+          0
+        ]
+      ],
+      [
+        "Цельность",
+        [
+          1
+        ]
+      ],
+      [
+        "Жёсткость",
+        [
+          2
+        ]
+      ]
+    ]
   },
   {
     "id": "fit-match-suit",
@@ -18129,7 +20181,27 @@ window.LexiconComparisonData=[
     "passage": {
       "en": "The jacket fits me. Its buttons match my shoes, but the pale color doesn’t suit me.",
       "ru": "Куртка мне по размеру. Пуговицы сочетаются с моими туфлями, но бледный цвет мне не идёт."
-    }
+    },
+    "stages": [
+      [
+        "Размер",
+        [
+          0
+        ]
+      ],
+      [
+        "Сочетание вещей",
+        [
+          1
+        ]
+      ],
+      [
+        "Подходит человеку",
+        [
+          2
+        ]
+      ]
+    ]
   },
   {
     "id": "similar-alike-identical",
@@ -18233,7 +20305,22 @@ window.LexiconComparisonData=[
     "passage": {
       "en": "The twins look alike. Their jackets are similar in color, but only their caps are identical.",
       "ru": "Близнецы похожи друг на друга. Их куртки близки по цвету, а вот кепки совершенно одинаковые."
-    }
+    },
+    "stages": [
+      [
+        "Общие черты",
+        [
+          0,
+          1
+        ]
+      ],
+      [
+        "Совпадение",
+        [
+          2
+        ]
+      ]
+    ]
   },
   {
     "id": "impressions-like",
@@ -18365,7 +20452,33 @@ window.LexiconComparisonData=[
     "passage": {
       "en": "From the sidewalk, it looks like the café is closed. At the door, it sounds like someone is moving chairs. It feels like we got here too early. The sign says they open at ten, so it seems like we have time for a walk.",
       "ru": "С тротуара кажется, что кафе закрыто. У двери слышно, будто кто-то двигает стулья. Такое ощущение, что мы пришли слишком рано. На табличке написано, что кафе открывается в десять, так что, похоже, у нас есть время прогуляться."
-    }
+    },
+    "stages": [
+      [
+        "По звуку",
+        [
+          0
+        ]
+      ],
+      [
+        "По ощущению",
+        [
+          1
+        ]
+      ],
+      [
+        "По виду",
+        [
+          3
+        ]
+      ],
+      [
+        "Общий вывод",
+        [
+          2
+        ]
+      ]
+    ]
   },
   {
     "id": "probability-likelihood-chance-odds",
@@ -18525,7 +20638,35 @@ window.LexiconComparisonData=[
     "passage": {
       "en": "The probability of rain is 60 percent. Clouds increase the likelihood of rain. There is a chance of rain tonight. The odds of rain are three to one. ",
       "ru": "Вероятность дождя составляет 60 процентов. Облака повышают вероятность дождя. Сегодня вечером возможен дождь. Шансы на дождь — три к одному. "
-    }
+    },
+    "stages": [
+      [
+        "Возможность",
+        [
+          1
+        ]
+      ],
+      [
+        "Шанс",
+        [
+          2
+        ]
+      ],
+      [
+        "Оценка вероятности",
+        [
+          5,
+          4,
+          3
+        ]
+      ],
+      [
+        "Ожидаемый исход",
+        [
+          0
+        ]
+      ]
+    ]
   },
   {
     "id": "type-sort-kind",
@@ -18685,7 +20826,35 @@ window.LexiconComparisonData=[
     "passage": {
       "en": "What type of test did they run? What kind of test did they run? What sort of test did they run? What was the result of the test? ",
       "ru": "Какой тип теста они провели? Какую разновидность теста они провели? Что за тест они провели? Каков был результат теста? "
-    }
+    },
+    "stages": [
+      [
+        "Общий вид",
+        [
+          2,
+          1
+        ]
+      ],
+      [
+        "Классификация",
+        [
+          0,
+          4
+        ]
+      ],
+      [
+        "Разновидность",
+        [
+          5
+        ]
+      ],
+      [
+        "Итог",
+        [
+          3
+        ]
+      ]
+    ]
   },
   {
     "id": "four-pair-couple-dozen",
@@ -18817,7 +20986,28 @@ window.LexiconComparisonData=[
     "passage": {
       "en": "We packed four gloves. We packed a pair of gloves. I packed a couple of shirts. I counted a dozen eggs. ",
       "ru": "Мы упаковали четыре перчатки. Мы упаковали пару перчаток. Я упаковал пару рубашек. Я насчитал дюжину яиц. "
-    }
+    },
+    "stages": [
+      [
+        "Два предмета",
+        [
+          1,
+          2
+        ]
+      ],
+      [
+        "Четыре",
+        [
+          0
+        ]
+      ],
+      [
+        "Двенадцать",
+        [
+          3
+        ]
+      ]
+    ]
   },
   {
     "id": "set-out-set-off",
@@ -18977,7 +21167,30 @@ window.LexiconComparisonData=[
     "passage": {
       "en": "We leave home at six. Our ferry departs at seven, and then we embark on a voyage along the coast.",
       "ru": "Мы выезжаем из дома в шесть. Паром отправляется в семь, и тогда начинается наше путешествие вдоль побережья."
-    }
+    },
+    "stages": [
+      [
+        "Покинуть место",
+        [
+          3,
+          2
+        ]
+      ],
+      [
+        "Отправиться",
+        [
+          1,
+          4
+        ]
+      ],
+      [
+        "Начать путь с целью",
+        [
+          0,
+          5
+        ]
+      ]
+    ]
   },
   {
     "id": "luck-fate",
@@ -19138,7 +21351,35 @@ window.LexiconComparisonData=[
       "en": "By sheer luck, I caught the last train. The fate of the old theater is still uncertain. We had the good fortune to meet the author. She felt it was her destiny to teach. A sense of doom spread through the crew. We met by chance in Seattle.",
       "ru": "Мне просто повезло успеть на последний поезд. Судьба старого театра пока неизвестна. Нам посчастливилось встретить автора. Она чувствовала, что её призвание — учить. Экипаж охватило чувство обречённости. Мы случайно встретились в Сиэтле."
     },
-    "selectionRules": []
+    "selectionRules": [],
+    "stages": [
+      [
+        "Случай",
+        [
+          5
+        ]
+      ],
+      [
+        "Везение",
+        [
+          0,
+          2
+        ]
+      ],
+      [
+        "Судьба",
+        [
+          1,
+          3
+        ]
+      ],
+      [
+        "Роковой исход",
+        [
+          4
+        ]
+      ]
+    ]
   },
   {
     "id": "do-does-is",
@@ -19294,7 +21535,34 @@ window.LexiconComparisonData=[
     "passage": {
       "en": "Do you get along with Sam? Does she get along with Sam? Is she free tonight? Are you free on Friday? How does Mia get along with her neighbors?",
       "ru": "Ты ладишь с Сэмом? Она ладит с Сэмом? Она свободна сегодня вечером? Ты свободен в пятницу? Как Мия ладит с соседями?"
-    }
+    },
+    "stages": [
+      [
+        "Вопрос о действии",
+        [
+          0,
+          1
+        ]
+      ],
+      [
+        "Вопрос о состоянии",
+        [
+          2
+        ]
+      ],
+      [
+        "Свободное время",
+        [
+          3
+        ]
+      ],
+      [
+        "Отношения",
+        [
+          4
+        ]
+      ]
+    ]
   },
   {
     "id": "sentence-offer",
@@ -19465,7 +21733,40 @@ window.LexiconComparisonData=[
     "passage": {
       "en": "Write a sentence using both words. Do you have a suggestion for our next trip? The board approved our proposal. I accepted their job offer. Demand for housing exceeds supply. The committee passed a motion to adjourn.",
       "ru": "Напишите предложение с обоими словами. Есть предложения насчёт нашей следующей поездки? Совет одобрил наше предложение. Я принял их предложение о работе. Спрос на жильё превышает предложение. Комитет принял предложение завершить заседание."
-    }
+    },
+    "stages": [
+      [
+        "Единица речи",
+        [
+          0
+        ]
+      ],
+      [
+        "Совет",
+        [
+          1
+        ]
+      ],
+      [
+        "План или инициатива",
+        [
+          2,
+          5
+        ]
+      ],
+      [
+        "Предложение услуги",
+        [
+          3
+        ]
+      ],
+      [
+        "Рынок",
+        [
+          4
+        ]
+      ]
+    ]
   },
   {
     "id": "recover-regain",
@@ -19636,7 +21937,35 @@ window.LexiconComparisonData=[
     "passage": {
       "en": "It took me a month to recover from the flu. The cut healed quickly. She slowly regained her strength. Crews restored power by noon. Sales bounced back in May. I’m getting better every day.",
       "ru": "Мне понадобился месяц, чтобы восстановиться после гриппа. Порез быстро зажил. Она понемногу восстанавливала силы. Бригады восстановили электроснабжение к полудню. В мае продажи быстро восстановились. Мне с каждым днём лучше."
-    }
+    },
+    "stages": [
+      [
+        "Улучшение",
+        [
+          5
+        ]
+      ],
+      [
+        "Заживление",
+        [
+          1
+        ]
+      ],
+      [
+        "Восстановление",
+        [
+          0,
+          4
+        ]
+      ],
+      [
+        "Возврат утраченного",
+        [
+          2,
+          3
+        ]
+      ]
+    ]
   },
   {
     "id": "future-markers",
@@ -19722,6 +22051,614 @@ window.LexiconComparisonData=[
     "summary": "Upcoming и coming близки для ближайших событий. Following отсчитывает время от уже упомянутого момента.",
     "overview": "Upcoming и coming близки для ближайших событий. Following отсчитывает время от уже упомянутого момента.",
     "interchangeable": "Для ближайшей встречи подойдут и upcoming, и coming.",
-    "notInterchangeable": "The following week может относиться к неделе в прошлом. The coming week отсчитывается от настоящего."
+    "notInterchangeable": "The following week может относиться к неделе в прошлом. The coming week отсчитывается от настоящего.",
+    "stages": [
+      [
+        "Ближайший период",
+        [
+          2
+        ]
+      ],
+      [
+        "Событие впереди",
+        [
+          1
+        ]
+      ],
+      [
+        "После указанной даты",
+        [
+          0
+        ]
+      ]
+    ]
+  },
+  {
+    "id": "restart-reboot",
+    "sourceGroup": 63,
+    "theme": "actions",
+    "hue": 206,
+    "choices": [
+      {
+        "word": "refresh",
+        "meaning": "обновить данные",
+        "en": "I refreshed the feed.",
+        "ru": "Я обновил ленту.",
+        "enRanges": [
+          [
+            2,
+            11
+          ]
+        ],
+        "ruRanges": [
+          [
+            2,
+            9
+          ]
+        ],
+        "feature": "На экране появляются свежие данные. Всё приложение закрывать обычно не требуется.",
+        "context": "ждёте новое сообщение или свежую сводку",
+        "pos": "глагол",
+        "tags": [
+          "глагол",
+          "refresh the feed"
+        ]
+      },
+      {
+        "word": "reload",
+        "meaning": "загрузить заново",
+        "en": "I had to reload the page.",
+        "ru": "Пришлось заново загрузить страницу.",
+        "enRanges": [
+          [
+            9,
+            15
+          ]
+        ],
+        "ruRanges": [
+          [
+            9,
+            25
+          ]
+        ],
+        "feature": "Браузер снова загружает страницу или программа повторно читает файл.",
+        "context": "страница загрузилась не полностью",
+        "pos": "глагол",
+        "tags": [
+          "глагол",
+          "reload the page"
+        ]
+      },
+      {
+        "word": "restart",
+        "meaning": "перезапустить",
+        "en": "Try to restart the app.",
+        "ru": "Попробуй перезапустить приложение.",
+        "enRanges": [
+          [
+            7,
+            14
+          ]
+        ],
+        "ruRanges": [
+          [
+            9,
+            22
+          ]
+        ],
+        "feature": "Работа прекращается и начинается снова. Это может быть отдельная программа или всё устройство.",
+        "context": "нужно заново запустить зависшее приложение",
+        "pos": "глагол",
+        "tags": [
+          "глагол",
+          "restart the app"
+        ]
+      },
+      {
+        "word": "reboot",
+        "meaning": "перезагрузить систему",
+        "en": "We had to reboot the computer.",
+        "ru": "Нам пришлось перезагрузить компьютер.",
+        "enRanges": [
+          [
+            10,
+            16
+          ]
+        ],
+        "ruRanges": [
+          [
+            13,
+            26
+          ]
+        ],
+        "feature": "Подразумевается повторный запуск системы и загрузка операционной среды.",
+        "context": "нужна перезагрузка всего устройства",
+        "pos": "глагол",
+        "tags": [
+          "глагол",
+          "reboot the computer"
+        ]
+      },
+      {
+        "word": "reset",
+        "meaning": "сбросить, установить заново",
+        "en": "I reset the settings to their defaults.",
+        "ru": "Я сбросил настройки до исходных.",
+        "enRanges": [
+          [
+            2,
+            7
+          ]
+        ],
+        "ruRanges": [
+          [
+            2,
+            9
+          ]
+        ],
+        "feature": "Можно заново задать пароль, обнулить счётчик или вернуть заводские параметры.",
+        "context": "нужно вернуть исходные настройки или задать новое значение",
+        "pos": "глагол",
+        "tags": [
+          "глагол",
+          "reset the settings"
+        ]
+      },
+      {
+        "word": "restore",
+        "meaning": "восстановить",
+        "en": "We restored the files from a backup.",
+        "ru": "Мы восстановили файлы из резервной копии.",
+        "enRanges": [
+          [
+            3,
+            11
+          ]
+        ],
+        "ruRanges": [
+          [
+            3,
+            15
+          ]
+        ],
+        "feature": "Возвращает данные или состояние, которые существовали раньше.",
+        "context": "хотите вернуть утраченную версию файла",
+        "pos": "глагол",
+        "tags": [
+          "глагол",
+          "restore a backup"
+        ]
+      }
+    ],
+    "title": "refresh / reload / restart / reboot / reset / restore",
+    "sourceTitle": "Перезапуск, обновление и сброс",
+    "columns": [
+      {
+        "word": "refresh",
+        "meaning": "обновить данные",
+        "en": "I refreshed the feed.",
+        "ru": "Я обновил ленту.",
+        "enRanges": [
+          [
+            2,
+            11
+          ]
+        ],
+        "ruRanges": [
+          [
+            2,
+            9
+          ]
+        ],
+        "feature": "На экране появляются свежие данные. Всё приложение закрывать обычно не требуется.",
+        "context": "ждёте новое сообщение или свежую сводку",
+        "pos": "глагол",
+        "tags": [
+          "глагол",
+          "refresh the feed"
+        ]
+      },
+      {
+        "word": "reload",
+        "meaning": "загрузить заново",
+        "en": "I had to reload the page.",
+        "ru": "Пришлось заново загрузить страницу.",
+        "enRanges": [
+          [
+            9,
+            15
+          ]
+        ],
+        "ruRanges": [
+          [
+            9,
+            25
+          ]
+        ],
+        "feature": "Браузер снова загружает страницу или программа повторно читает файл.",
+        "context": "страница загрузилась не полностью",
+        "pos": "глагол",
+        "tags": [
+          "глагол",
+          "reload the page"
+        ]
+      },
+      {
+        "word": "restart",
+        "meaning": "перезапустить",
+        "en": "Try to restart the app.",
+        "ru": "Попробуй перезапустить приложение.",
+        "enRanges": [
+          [
+            7,
+            14
+          ]
+        ],
+        "ruRanges": [
+          [
+            9,
+            22
+          ]
+        ],
+        "feature": "Работа прекращается и начинается снова. Это может быть отдельная программа или всё устройство.",
+        "context": "нужно заново запустить зависшее приложение",
+        "pos": "глагол",
+        "tags": [
+          "глагол",
+          "restart the app"
+        ]
+      },
+      {
+        "word": "reboot",
+        "meaning": "перезагрузить систему",
+        "en": "We had to reboot the computer.",
+        "ru": "Нам пришлось перезагрузить компьютер.",
+        "enRanges": [
+          [
+            10,
+            16
+          ]
+        ],
+        "ruRanges": [
+          [
+            13,
+            26
+          ]
+        ],
+        "feature": "Подразумевается повторный запуск системы и загрузка операционной среды.",
+        "context": "нужна перезагрузка всего устройства",
+        "pos": "глагол",
+        "tags": [
+          "глагол",
+          "reboot the computer"
+        ]
+      }
+    ],
+    "summary": "Сначала определите, что должно измениться: данные на экране, работа программы или сохранённые настройки.",
+    "overview": "Сначала определите, что должно измениться: данные на экране, работа программы или сохранённые настройки.",
+    "interchangeable": "Restart и reboot часто обозначают одну перезагрузку компьютера. Refresh и reload близки, когда речь о странице браузера.",
+    "notInterchangeable": "Restart запускает устройство заново. Reset может вернуть настройки к исходным и привести к потере данных.",
+    "stages": [
+      [
+        "Данные и страница",
+        [
+          0,
+          1
+        ]
+      ],
+      [
+        "Программа и система",
+        [
+          2,
+          3
+        ]
+      ],
+      [
+        "Сброс параметров",
+        [
+          4
+        ]
+      ],
+      [
+        "Возврат данных",
+        [
+          5
+        ]
+      ]
+    ]
+  },
+  {
+    "id": "touch-contact",
+    "sourceGroup": 64,
+    "theme": "mind",
+    "hue": 323,
+    "choices": [
+      {
+        "word": "touch",
+        "meaning": "касаться, прикасаться",
+        "en": "Please don’t touch the glass.",
+        "ru": "Пожалуйста, не трогайте стекло.",
+        "enRanges": [
+          [
+            13,
+            18
+          ]
+        ],
+        "ruRanges": [
+          [
+            15,
+            23
+          ]
+        ],
+        "feature": "Достаточно физического соприкосновения, сила и длительность не уточняются.",
+        "context": "важен сам факт прикосновения",
+        "pos": "глагол",
+        "tags": [
+          "глагол",
+          "touch the glass"
+        ]
+      },
+      {
+        "word": "contact",
+        "meaning": "связаться",
+        "en": "I contacted the clinic by email.",
+        "ru": "Я связался с клиникой по электронной почте.",
+        "enRanges": [
+          [
+            2,
+            11
+          ]
+        ],
+        "ruRanges": [
+          [
+            2,
+            10
+          ]
+        ],
+        "feature": "Нейтральное обращение к человеку или организации любым способом.",
+        "context": "нужно позвонить, написать или иным способом передать сообщение",
+        "pos": "глагол",
+        "tags": [
+          "глагол",
+          "contact someone"
+        ]
+      },
+      {
+        "word": "reach out",
+        "meaning": "обратиться, выйти на связь",
+        "en": "She reached out to a former teacher.",
+        "ru": "Она обратилась к бывшему учителю.",
+        "enRanges": [
+          [
+            4,
+            15
+          ]
+        ],
+        "ruRanges": [
+          [
+            4,
+            14
+          ]
+        ],
+        "feature": "Инициатива исходит от говорящего. Часто чувствуется желание помочь или получить поддержку.",
+        "context": "делаете первый шаг к личному разговору",
+        "pos": "фразовый глагол",
+        "tags": [
+          "фразовый глагол",
+          "reach out to someone"
+        ]
+      },
+      {
+        "word": "connect",
+        "meaning": "соединить, установить связь",
+        "en": "We connected through a mutual friend.",
+        "ru": "Мы познакомились через общего друга.",
+        "enRanges": [
+          [
+            3,
+            12
+          ]
+        ],
+        "ruRanges": [
+          [
+            3,
+            16
+          ]
+        ],
+        "feature": "Акцент на возникшей связи между людьми или соединении устройств.",
+        "context": "важно, что контакт удалось установить",
+        "pos": "глагол",
+        "tags": [
+          "глагол",
+          "connect with someone"
+        ]
+      },
+      {
+        "word": "tap",
+        "meaning": "слегка коснуться, нажать",
+        "en": "Tap the blue icon.",
+        "ru": "Нажмите на синий значок.",
+        "enRanges": [
+          [
+            0,
+            3
+          ]
+        ],
+        "ruRanges": [
+          [
+            0,
+            7
+          ]
+        ],
+        "feature": "Это короткое лёгкое касание, нередко кончиком пальца.",
+        "context": "объясняете, как нажать кнопку на экране",
+        "pos": "глагол",
+        "tags": [
+          "глагол",
+          "tap the screen"
+        ]
+      },
+      {
+        "word": "attract",
+        "meaning": "притягивать, привлекать",
+        "en": "Magnets attract iron.",
+        "ru": "Магниты притягивают железо.",
+        "enRanges": [
+          [
+            8,
+            15
+          ]
+        ],
+        "ruRanges": [
+          [
+            8,
+            19
+          ]
+        ],
+        "feature": "Объект вызывает интерес или физически притягивает другой предмет. Касание необязательно.",
+        "context": "хотите описать притяжение или интерес",
+        "pos": "глагол",
+        "tags": [
+          "глагол",
+          "attract attention"
+        ]
+      }
+    ],
+    "title": "touch / contact / reach out / connect / tap / attract",
+    "sourceTitle": "Прикосновение, контакт и связь",
+    "columns": [
+      {
+        "word": "touch",
+        "meaning": "касаться, прикасаться",
+        "en": "Please don’t touch the glass.",
+        "ru": "Пожалуйста, не трогайте стекло.",
+        "enRanges": [
+          [
+            13,
+            18
+          ]
+        ],
+        "ruRanges": [
+          [
+            15,
+            23
+          ]
+        ],
+        "feature": "Достаточно физического соприкосновения, сила и длительность не уточняются.",
+        "context": "важен сам факт прикосновения",
+        "pos": "глагол",
+        "tags": [
+          "глагол",
+          "touch the glass"
+        ]
+      },
+      {
+        "word": "contact",
+        "meaning": "связаться",
+        "en": "I contacted the clinic by email.",
+        "ru": "Я связался с клиникой по электронной почте.",
+        "enRanges": [
+          [
+            2,
+            11
+          ]
+        ],
+        "ruRanges": [
+          [
+            2,
+            10
+          ]
+        ],
+        "feature": "Нейтральное обращение к человеку или организации любым способом.",
+        "context": "нужно позвонить, написать или иным способом передать сообщение",
+        "pos": "глагол",
+        "tags": [
+          "глагол",
+          "contact someone"
+        ]
+      },
+      {
+        "word": "reach out",
+        "meaning": "обратиться, выйти на связь",
+        "en": "She reached out to a former teacher.",
+        "ru": "Она обратилась к бывшему учителю.",
+        "enRanges": [
+          [
+            4,
+            15
+          ]
+        ],
+        "ruRanges": [
+          [
+            4,
+            14
+          ]
+        ],
+        "feature": "Инициатива исходит от говорящего. Часто чувствуется желание помочь или получить поддержку.",
+        "context": "делаете первый шаг к личному разговору",
+        "pos": "фразовый глагол",
+        "tags": [
+          "фразовый глагол",
+          "reach out to someone"
+        ]
+      },
+      {
+        "word": "connect",
+        "meaning": "соединить, установить связь",
+        "en": "We connected through a mutual friend.",
+        "ru": "Мы познакомились через общего друга.",
+        "enRanges": [
+          [
+            3,
+            12
+          ]
+        ],
+        "ruRanges": [
+          [
+            3,
+            16
+          ]
+        ],
+        "feature": "Акцент на возникшей связи между людьми или соединении устройств.",
+        "context": "важно, что контакт удалось установить",
+        "pos": "глагол",
+        "tags": [
+          "глагол",
+          "connect with someone"
+        ]
+      }
+    ],
+    "summary": "Touch и tap описывают касание, attract — притяжение. Contact и reach out помогают начать общение, а connect — установить связь.",
+    "overview": "Touch и tap описывают касание, attract — притяжение. Contact и reach out помогают начать общение, а connect — установить связь.",
+    "interchangeable": "Contact и reach out to подходят для первого обращения. Второй вариант звучит более лично и часто подразумевает просьбу или предложение помощи.",
+    "notInterchangeable": "Contact the doctor — связаться с врачом. Touch the doctor означает физическое прикосновение.",
+    "stages": [
+      [
+        "Привлечь внимание",
+        [
+          5
+        ]
+      ],
+      [
+        "Физическое касание",
+        [
+          0,
+          4
+        ]
+      ],
+      [
+        "Обратиться",
+        [
+          1,
+          2
+        ]
+      ],
+      [
+        "Установить связь",
+        [
+          3
+        ]
+      ]
+    ]
   }
 ];
