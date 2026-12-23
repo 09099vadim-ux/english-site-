@@ -5,6 +5,7 @@ window.LexiconComparisonThemes=[
     "title": "Действия и результаты",
     "hue": 175,
     "ids": [
+      "continue-proceed",
       "restart-reboot",
       "group-1",
       "group-2",
@@ -86,6 +87,7 @@ window.LexiconComparisonThemes=[
     "title": "Свойства, размеры и оценка",
     "hue": 215,
     "ids": [
+      "awesome-amazing",
       "group-26",
       "group-29",
       "group-30",
@@ -22668,7 +22670,7 @@ window.LexiconComparisonData=[
     "id": "man-men",
     "theme": "work",
     "hue": 45,
-    "title": "man / men / woman / women / child / children",
+    "title": "man / men / woman / women / child / children / kid / kids",
     "sourceTitle": "Мужчины, женщины и дети",
     "columns": [
       {
@@ -22922,6 +22924,56 @@ window.LexiconComparisonData=[
           "Мужчины, женщины и дети",
           "существительное"
         ]
+      },
+      {
+        "word": "kid",
+        "meaning": "ребёнок, парнишка",
+        "en": "A kid left a backpack here.",
+        "ru": "Здесь ребёнок оставил рюкзак.",
+        "enRanges": [
+          [
+            2,
+            5
+          ]
+        ],
+        "ruRanges": [
+          [
+            6,
+            13
+          ]
+        ],
+        "feature": "Разговорное обозначение ребёнка любого пола. Child нейтральнее и чаще встречается в официальной речи.",
+        "context": "неформально рассказываете об одном ребёнке",
+        "pos": "существительное",
+        "tags": [
+          "Люди",
+          "существительное"
+        ]
+      },
+      {
+        "word": "kids",
+        "meaning": "дети, ребята",
+        "en": "The kids built a fort.",
+        "ru": "Ребята построили шалаш.",
+        "enRanges": [
+          [
+            4,
+            8
+          ]
+        ],
+        "ruRanges": [
+          [
+            0,
+            6
+          ]
+        ],
+        "feature": "Обычное разговорное множественное число от kid. Родители могут так называть и своих взрослых детей.",
+        "context": "в беседе с друзьями упоминаете детей",
+        "pos": "существительное",
+        "tags": [
+          "Люди",
+          "существительное"
+        ]
       }
     ],
     "summary": "У этих трёх пар особые формы числа. В каждой паре меняется и произношение.",
@@ -22974,6 +23026,23 @@ window.LexiconComparisonData=[
         },
         {
           "text": " joined in."
+        },
+        {
+          "text": " One "
+        },
+        {
+          "text": "kid",
+          "u": "kid"
+        },
+        {
+          "text": " even climbed onstage, and the other "
+        },
+        {
+          "text": "kids",
+          "u": "kids"
+        },
+        {
+          "text": " cheered."
         }
       ],
       "ru": [
@@ -23021,6 +23090,23 @@ window.LexiconComparisonData=[
         },
         {
           "text": "."
+        },
+        {
+          "text": " Один "
+        },
+        {
+          "text": "мальчишка",
+          "u": "kid"
+        },
+        {
+          "text": " даже забрался на сцену, и остальные "
+        },
+        {
+          "text": "ребята",
+          "u": "kids"
+        },
+        {
+          "text": " его подбодрили."
         }
       ]
     },
@@ -23030,7 +23116,8 @@ window.LexiconComparisonData=[
         [
           0,
           2,
-          4
+          4,
+          6
         ]
       ],
       [
@@ -23038,7 +23125,8 @@ window.LexiconComparisonData=[
         [
           1,
           3,
-          5
+          5,
+          7
         ]
       ]
     ]
@@ -23047,8 +23135,8 @@ window.LexiconComparisonData=[
     "id": "person-people",
     "theme": "work",
     "hue": 45,
-    "title": "person / people / human / humans / adult / adults",
-    "sourceTitle": "Человек и люди",
+    "title": "person / people / human / humans / man / humanity / humankind",
+    "sourceTitle": "Человек, люди и человечество",
     "columns": [
       {
         "word": "person",
@@ -23253,60 +23341,85 @@ window.LexiconComparisonData=[
         ]
       },
       {
-        "word": "adult",
-        "meaning": "взрослый",
-        "en": "Bring an adult with you.",
-        "ru": "Возьми с собой взрослого.",
+        "word": "man",
+        "meaning": "человек, человечество (традиц.)",
+        "en": "The book explores the origins of man.",
+        "ru": "Книга исследует происхождение человека.",
         "enRanges": [
           [
-            9,
-            14
+            33,
+            36
           ]
         ],
         "ruRanges": [
           [
-            15,
-            24
+            30,
+            38
           ]
         ],
-        "feature": "Здесь важен возраст человека.",
-        "context": "отличаете взрослого от ребёнка",
+        "feature": "Без артикля в старых научных и философских текстах man может обозначать весь человеческий род. Сегодня это звучит устарело.",
+        "context": "цитируете традиционное выражение о человеке как виде",
         "pos": "существительное",
         "tags": [
-          "Человек и люди",
+          "Люди",
           "существительное"
         ]
       },
       {
-        "word": "adults",
-        "meaning": "взрослые",
-        "en": "Only adults can vote.",
-        "ru": "Голосовать могут только взрослые.",
+        "word": "humanity",
+        "meaning": "человечество, человечность",
+        "en": "Clean water matters to all of humanity.",
+        "ru": "Чистая вода важна для всего человечества.",
         "enRanges": [
           [
-            5,
-            11
+            30,
+            38
           ]
         ],
         "ruRanges": [
           [
-            24,
-            32
+            28,
+            40
           ]
         ],
-        "feature": "Обозначает возрастную группу независимо от пола.",
-        "context": "правило касается только взрослых",
+        "feature": "Слово объединяет всех людей и часто встречается в разговорах об общей судьбе. Может также обозначать сострадание.",
+        "context": "подчёркиваете общие интересы всех людей",
         "pos": "существительное",
         "tags": [
-          "Человек и люди",
+          "Люди",
+          "существительное"
+        ]
+      },
+      {
+        "word": "humankind",
+        "meaning": "человечество, род людской",
+        "en": "Space travel changed humankind forever.",
+        "ru": "Космические полёты навсегда изменили человечество.",
+        "enRanges": [
+          [
+            21,
+            30
+          ]
+        ],
+        "ruRanges": [
+          [
+            37,
+            49
+          ]
+        ],
+        "feature": "Нейтральное по отношению к полу обозначение всего человеческого рода. Значения «доброта» у него нет.",
+        "context": "говорите о человечестве в целом в научном или историческом контексте",
+        "pos": "существительное",
+        "tags": [
+          "Люди",
           "существительное"
         ]
       }
     ],
-    "summary": "Person и people подходят для обычного рассказа о людях. Human выделяет вид, adult — возраст.",
-    "overview": "Person и people подходят для обычного рассказа о людях. Human выделяет вид, adult — возраст.",
-    "interchangeable": "People и humans возможны в рассказе о поведении людей, но humans звучит научнее.",
-    "notInterchangeable": "Adults исключает детей. People может включать людей любого возраста.",
+    "summary": "Person обозначает отдельного человека, people — людей. Human выделяет принадлежность к виду, а humanity и humankind охватывают всё человечество.",
+    "overview": "Person обозначает отдельного человека, people — людей. Human выделяет принадлежность к виду, а humanity и humankind охватывают всё человечество.",
+    "interchangeable": "Humanity и humankind близки в значении «человечество». В старых текстах так же употребляли man.",
+    "notInterchangeable": "Для подсчёта людей обычно используют person и people. Humanity может означать ещё и человечность.",
     "extension": {
       "en": [
         {
@@ -23338,21 +23451,31 @@ window.LexiconComparisonData=[
           "u": "humans"
         },
         {
-          "text": " learn. One "
+          "text": " learn."
         },
         {
-          "text": "adult",
-          "u": "adult"
+          "text": " The exhibit was once called “"
         },
         {
-          "text": " guessed right, but the other "
+          "text": "Man",
+          "u": "man"
         },
         {
-          "text": "adults",
-          "u": "adults"
+          "text": " and Machine.” Its new title, “"
         },
         {
-          "text": " were fooled."
+          "text": "Humanity",
+          "u": "humanity"
+        },
+        {
+          "text": " and Technology,” invites visitors to imagine the future of "
+        },
+        {
+          "text": "humankind",
+          "u": "humankind"
+        },
+        {
+          "text": "."
         }
       ],
       "ru": [
@@ -23385,21 +23508,31 @@ window.LexiconComparisonData=[
           "u": "humans"
         },
         {
-          "text": ". Один "
+          "text": "."
         },
         {
-          "text": "взрослый",
-          "u": "adult"
+          "text": " Раньше выставка называлась «"
         },
         {
-          "text": " угадал, а остальных "
+          "text": "Человек",
+          "u": "man"
         },
         {
-          "text": "взрослых",
-          "u": "adults"
+          "text": " и машина». Новое название «"
         },
         {
-          "text": " удалось обмануть."
+          "text": "Человечество",
+          "u": "humanity"
+        },
+        {
+          "text": " и технологии» предлагает посетителям представить будущее "
+        },
+        {
+          "text": "человеческого рода",
+          "u": "humankind"
+        },
+        {
+          "text": "."
         }
       ]
     },
@@ -23419,10 +23552,11 @@ window.LexiconComparisonData=[
         ]
       ],
       [
-        "Возраст",
+        "Человечество",
         [
           4,
-          5
+          5,
+          6
         ]
       ]
     ]
@@ -23431,7 +23565,7 @@ window.LexiconComparisonData=[
     "id": "guy-dude",
     "theme": "work",
     "hue": 45,
-    "title": "guy / dude / girl / gal / guys / nice guy",
+    "title": "guy / dude / girl / gal / guys / nice guy / boy",
     "sourceTitle": "Разговорные обозначения людей",
     "columns": [
       {
@@ -23685,6 +23819,31 @@ window.LexiconComparisonData=[
           "Разговорные обозначения людей",
           "существительное"
         ]
+      },
+      {
+        "word": "boy",
+        "meaning": "мальчик",
+        "en": "A boy dropped his glove.",
+        "ru": "Мальчик уронил перчатку.",
+        "enRanges": [
+          [
+            2,
+            5
+          ]
+        ],
+        "ruRanges": [
+          [
+            0,
+            7
+          ]
+        ],
+        "feature": "Обозначает ребёнка мужского пола. Обращение boy к взрослому мужчине может быть оскорбительным.",
+        "context": "хотите уточнить, что речь о мальчике",
+        "pos": "существительное",
+        "tags": [
+          "Люди",
+          "существительное"
+        ]
       }
     ],
     "summary": "Guy звучит разговорно, dude более фамильярно. Выбор обращения зависит от близости собеседников.",
@@ -23737,6 +23896,16 @@ window.LexiconComparisonData=[
         },
         {
           "text": ",” Grandma added."
+        },
+        {
+          "text": " A "
+        },
+        {
+          "text": "boy",
+          "u": "boy"
+        },
+        {
+          "text": " helped her wind up the string."
         }
       ],
       "ru": [
@@ -23784,6 +23953,16 @@ window.LexiconComparisonData=[
         },
         {
           "text": "», — добавила бабушка."
+        },
+        {
+          "text": " "
+        },
+        {
+          "text": "Мальчик",
+          "u": "boy"
+        },
+        {
+          "text": " помог ей смотать бечёвку."
         }
       ]
     },
@@ -23793,7 +23972,8 @@ window.LexiconComparisonData=[
         [
           0,
           2,
-          3
+          3,
+          6
         ]
       ],
       [
@@ -23805,6 +23985,784 @@ window.LexiconComparisonData=[
       ],
       [
         "Оценка",
+        [
+          5
+        ]
+      ]
+    ]
+  },
+  {
+    "id": "continue-proceed",
+    "theme": "actions",
+    "hue": 175,
+    "title": "continue / proceed / resume / go on / carry on / keep going",
+    "sourceTitle": "Продолжать",
+    "columns": [
+      {
+        "word": "continue",
+        "meaning": "продолжать",
+        "en": "Please continue your story.",
+        "ru": "Пожалуйста, продолжайте рассказ.",
+        "enRanges": [
+          [
+            7,
+            15
+          ]
+        ],
+        "ruRanges": [
+          [
+            12,
+            23
+          ]
+        ],
+        "feature": "Нейтрально описывает продолжение действия, в том числе после короткой паузы.",
+        "context": "просите продолжить начатое",
+        "pos": "глагол",
+        "tags": [
+          "Продолжать",
+          "глагол"
+        ]
+      },
+      {
+        "word": "proceed",
+        "meaning": "приступать, переходить дальше",
+        "en": "We can proceed to the vote.",
+        "ru": "Мы можем перейти к голосованию.",
+        "enRanges": [
+          [
+            7,
+            14
+          ]
+        ],
+        "ruRanges": [
+          [
+            9,
+            16
+          ]
+        ],
+        "feature": "Формальное слово для перехода к очередному этапу после решения или разрешения.",
+        "context": "объявляете следующий шаг процедуры",
+        "pos": "глагол",
+        "tags": [
+          "Продолжать",
+          "глагол"
+        ]
+      },
+      {
+        "word": "resume",
+        "meaning": "возобновлять",
+        "en": "Classes resume on Monday.",
+        "ru": "Занятия возобновятся в понедельник.",
+        "enRanges": [
+          [
+            8,
+            14
+          ]
+        ],
+        "ruRanges": [
+          [
+            8,
+            20
+          ]
+        ],
+        "feature": "Действие прервалось и теперь начинается снова.",
+        "context": "хотите подчеркнуть возвращение после перерыва",
+        "pos": "глагол",
+        "tags": [
+          "Продолжать",
+          "глагол"
+        ]
+      },
+      {
+        "word": "go on",
+        "meaning": "продолжать, говорить дальше",
+        "en": "Please go on. I’m listening.",
+        "ru": "Продолжайте, я слушаю.",
+        "enRanges": [
+          [
+            7,
+            12
+          ]
+        ],
+        "ruRanges": [
+          [
+            0,
+            11
+          ]
+        ],
+        "feature": "В диалоге даёт собеседнику понять, что вы готовы слушать дальше.",
+        "context": "побуждаете собеседника договорить",
+        "pos": "глагол",
+        "tags": [
+          "Продолжать",
+          "глагол"
+        ]
+      }
+    ],
+    "choices": [
+      {
+        "word": "continue",
+        "meaning": "продолжать",
+        "en": "Please continue your story.",
+        "ru": "Пожалуйста, продолжайте рассказ.",
+        "enRanges": [
+          [
+            7,
+            15
+          ]
+        ],
+        "ruRanges": [
+          [
+            12,
+            23
+          ]
+        ],
+        "feature": "Нейтрально описывает продолжение действия, в том числе после короткой паузы.",
+        "context": "просите продолжить начатое",
+        "pos": "глагол",
+        "tags": [
+          "Продолжать",
+          "глагол"
+        ]
+      },
+      {
+        "word": "proceed",
+        "meaning": "приступать, переходить дальше",
+        "en": "We can proceed to the vote.",
+        "ru": "Мы можем перейти к голосованию.",
+        "enRanges": [
+          [
+            7,
+            14
+          ]
+        ],
+        "ruRanges": [
+          [
+            9,
+            16
+          ]
+        ],
+        "feature": "Формальное слово для перехода к очередному этапу после решения или разрешения.",
+        "context": "объявляете следующий шаг процедуры",
+        "pos": "глагол",
+        "tags": [
+          "Продолжать",
+          "глагол"
+        ]
+      },
+      {
+        "word": "resume",
+        "meaning": "возобновлять",
+        "en": "Classes resume on Monday.",
+        "ru": "Занятия возобновятся в понедельник.",
+        "enRanges": [
+          [
+            8,
+            14
+          ]
+        ],
+        "ruRanges": [
+          [
+            8,
+            20
+          ]
+        ],
+        "feature": "Действие прервалось и теперь начинается снова.",
+        "context": "хотите подчеркнуть возвращение после перерыва",
+        "pos": "глагол",
+        "tags": [
+          "Продолжать",
+          "глагол"
+        ]
+      },
+      {
+        "word": "go on",
+        "meaning": "продолжать, говорить дальше",
+        "en": "Please go on. I’m listening.",
+        "ru": "Продолжайте, я слушаю.",
+        "enRanges": [
+          [
+            7,
+            12
+          ]
+        ],
+        "ruRanges": [
+          [
+            0,
+            11
+          ]
+        ],
+        "feature": "В диалоге даёт собеседнику понять, что вы готовы слушать дальше.",
+        "context": "побуждаете собеседника договорить",
+        "pos": "глагол",
+        "tags": [
+          "Продолжать",
+          "глагол"
+        ]
+      },
+      {
+        "word": "carry on",
+        "meaning": "продолжать своё дело",
+        "en": "We’ll carry on without a manager.",
+        "ru": "Мы продолжим работу без руководителя.",
+        "enRanges": [
+          [
+            6,
+            14
+          ]
+        ],
+        "ruRanges": [
+          [
+            3,
+            19
+          ]
+        ],
+        "feature": "Часто подразумевает, что изменение обстоятельств не остановит работу.",
+        "context": "хотите сохранить привычный ход дел",
+        "pos": "глагол",
+        "tags": [
+          "Продолжать",
+          "глагол"
+        ]
+      },
+      {
+        "word": "keep going",
+        "meaning": "не останавливаться",
+        "en": "You’re almost there. Keep going!",
+        "ru": "Ты почти у цели. Не останавливайся!",
+        "enRanges": [
+          [
+            21,
+            31
+          ]
+        ],
+        "ruRanges": [
+          [
+            17,
+            34
+          ]
+        ],
+        "feature": "Живое ободрение, особенно когда силы на исходе.",
+        "context": "поддерживаете человека на трудном этапе",
+        "pos": "глагол",
+        "tags": [
+          "Продолжать",
+          "глагол"
+        ]
+      }
+    ],
+    "summary": "Continue нейтрально. Resume указывает на паузу, а proceed — на следующий шаг.",
+    "overview": "Continue нейтрально. Resume указывает на паузу, а proceed — на следующий шаг.",
+    "interchangeable": "Continue и go on подходят для продолжения рассказа.",
+    "notInterchangeable": "Keep going подбадривает, а proceed характерно для инструкций.",
+    "extension": {
+      "en": [
+        {
+          "text": "We wanted to "
+        },
+        {
+          "text": "continue",
+          "u": "continue"
+        },
+        {
+          "text": " filming, but the director wouldn’t "
+        },
+        {
+          "text": "proceed",
+          "u": "proceed"
+        },
+        {
+          "text": " until the storm passed. When it was safe to "
+        },
+        {
+          "text": "resume",
+          "u": "resume"
+        },
+        {
+          "text": ", she told the actor, “"
+        },
+        {
+          "text": "Go on",
+          "u": "go on"
+        },
+        {
+          "text": ", finish your speech.” We managed to "
+        },
+        {
+          "text": "carry on",
+          "u": "carry on"
+        },
+        {
+          "text": " even as the sun set, and the crew encouraged us to "
+        },
+        {
+          "text": "keep going",
+          "u": "keep going"
+        },
+        {
+          "text": "."
+        }
+      ],
+      "ru": [
+        {
+          "text": "Мы хотели "
+        },
+        {
+          "text": "продолжать",
+          "u": "continue"
+        },
+        {
+          "text": " съёмку, но режиссёр не решалась "
+        },
+        {
+          "text": "перейти дальше",
+          "u": "proceed"
+        },
+        {
+          "text": ", пока не пройдёт гроза. Когда стало безопасно "
+        },
+        {
+          "text": "возобновить съёмку",
+          "u": "resume"
+        },
+        {
+          "text": ", она сказала актёру: «"
+        },
+        {
+          "text": "Продолжай",
+          "u": "go on"
+        },
+        {
+          "text": ", закончи свою речь». Мы смогли "
+        },
+        {
+          "text": "продолжить работу",
+          "u": "carry on"
+        },
+        {
+          "text": " даже на закате, а съёмочная группа призывала нас "
+        },
+        {
+          "text": "не останавливаться",
+          "u": "keep going"
+        },
+        {
+          "text": "."
+        }
+      ]
+    },
+    "stages": [
+      [
+        "Вести дело дальше",
+        [
+          0,
+          3,
+          4
+        ]
+      ],
+      [
+        "После перерыва",
+        [
+          2
+        ]
+      ],
+      [
+        "Следующий шаг",
+        [
+          1
+        ]
+      ],
+      [
+        "Преодолеть трудности",
+        [
+          5
+        ]
+      ]
+    ]
+  },
+  {
+    "id": "awesome-amazing",
+    "theme": "properties",
+    "hue": 310,
+    "title": "awesome / magnificent / amazing / stunning / incredible / outstanding",
+    "sourceTitle": "Восхищение",
+    "columns": [
+      {
+        "word": "awesome",
+        "meaning": "потрясающий, классный",
+        "en": "That was an awesome show!",
+        "ru": "Это было классное шоу!",
+        "enRanges": [
+          [
+            12,
+            19
+          ]
+        ],
+        "ruRanges": [
+          [
+            9,
+            17
+          ]
+        ],
+        "feature": "В американской разговорной речи выражает живое одобрение даже по мелкому поводу.",
+        "context": "делитесь восторгом с друзьями",
+        "pos": "прилагательное",
+        "tags": [
+          "Восхищение",
+          "прилагательное"
+        ]
+      },
+      {
+        "word": "magnificent",
+        "meaning": "великолепный, величественный",
+        "en": "The palace looked magnificent.",
+        "ru": "Дворец выглядел величественно.",
+        "enRanges": [
+          [
+            18,
+            29
+          ]
+        ],
+        "ruRanges": [
+          [
+            16,
+            29
+          ]
+        ],
+        "feature": "Подчёркивает красоту, масштаб и благородство. Звучит торжественно.",
+        "context": "восхищаетесь величием здания или пейзажа",
+        "pos": "прилагательное",
+        "tags": [
+          "Восхищение",
+          "прилагательное"
+        ]
+      },
+      {
+        "word": "amazing",
+        "meaning": "удивительный, поразительный",
+        "en": "She has an amazing memory.",
+        "ru": "У неё поразительная память.",
+        "enRanges": [
+          [
+            11,
+            18
+          ]
+        ],
+        "ruRanges": [
+          [
+            6,
+            19
+          ]
+        ],
+        "feature": "К восхищению добавляется удивление от неожиданного качества.",
+        "context": "что-то превзошло ваши ожидания",
+        "pos": "прилагательное",
+        "tags": [
+          "Восхищение",
+          "прилагательное"
+        ]
+      },
+      {
+        "word": "stunning",
+        "meaning": "ошеломляющий",
+        "en": "The view was stunning.",
+        "ru": "Вид был ошеломляющим.",
+        "enRanges": [
+          [
+            13,
+            21
+          ]
+        ],
+        "ruRanges": [
+          [
+            8,
+            20
+          ]
+        ],
+        "feature": "Часто описывает красоту, которая сразу приковывает внимание.",
+        "context": "описываете сильное зрительное впечатление",
+        "pos": "прилагательное",
+        "tags": [
+          "Восхищение",
+          "прилагательное"
+        ]
+      }
+    ],
+    "choices": [
+      {
+        "word": "awesome",
+        "meaning": "потрясающий, классный",
+        "en": "That was an awesome show!",
+        "ru": "Это было классное шоу!",
+        "enRanges": [
+          [
+            12,
+            19
+          ]
+        ],
+        "ruRanges": [
+          [
+            9,
+            17
+          ]
+        ],
+        "feature": "В американской разговорной речи выражает живое одобрение даже по мелкому поводу.",
+        "context": "делитесь восторгом с друзьями",
+        "pos": "прилагательное",
+        "tags": [
+          "Восхищение",
+          "прилагательное"
+        ]
+      },
+      {
+        "word": "magnificent",
+        "meaning": "великолепный, величественный",
+        "en": "The palace looked magnificent.",
+        "ru": "Дворец выглядел величественно.",
+        "enRanges": [
+          [
+            18,
+            29
+          ]
+        ],
+        "ruRanges": [
+          [
+            16,
+            29
+          ]
+        ],
+        "feature": "Подчёркивает красоту, масштаб и благородство. Звучит торжественно.",
+        "context": "восхищаетесь величием здания или пейзажа",
+        "pos": "прилагательное",
+        "tags": [
+          "Восхищение",
+          "прилагательное"
+        ]
+      },
+      {
+        "word": "amazing",
+        "meaning": "удивительный, поразительный",
+        "en": "She has an amazing memory.",
+        "ru": "У неё поразительная память.",
+        "enRanges": [
+          [
+            11,
+            18
+          ]
+        ],
+        "ruRanges": [
+          [
+            6,
+            19
+          ]
+        ],
+        "feature": "К восхищению добавляется удивление от неожиданного качества.",
+        "context": "что-то превзошло ваши ожидания",
+        "pos": "прилагательное",
+        "tags": [
+          "Восхищение",
+          "прилагательное"
+        ]
+      },
+      {
+        "word": "stunning",
+        "meaning": "ошеломляющий",
+        "en": "The view was stunning.",
+        "ru": "Вид был ошеломляющим.",
+        "enRanges": [
+          [
+            13,
+            21
+          ]
+        ],
+        "ruRanges": [
+          [
+            8,
+            20
+          ]
+        ],
+        "feature": "Часто описывает красоту, которая сразу приковывает внимание.",
+        "context": "описываете сильное зрительное впечатление",
+        "pos": "прилагательное",
+        "tags": [
+          "Восхищение",
+          "прилагательное"
+        ]
+      },
+      {
+        "word": "incredible",
+        "meaning": "невероятный",
+        "en": "What an incredible comeback!",
+        "ru": "Какое невероятное возвращение!",
+        "enRanges": [
+          [
+            8,
+            18
+          ]
+        ],
+        "ruRanges": [
+          [
+            6,
+            17
+          ]
+        ],
+        "feature": "Событие кажется настолько необычным, что в него трудно поверить.",
+        "context": "удивлены почти невозможным результатом",
+        "pos": "прилагательное",
+        "tags": [
+          "Восхищение",
+          "прилагательное"
+        ]
+      },
+      {
+        "word": "outstanding",
+        "meaning": "выдающийся",
+        "en": "Her performance was outstanding.",
+        "ru": "Её выступление было выдающимся.",
+        "enRanges": [
+          [
+            20,
+            31
+          ]
+        ],
+        "ruRanges": [
+          [
+            20,
+            30
+          ]
+        ],
+        "feature": "Высокая оценка качества по сравнению с обычным уровнем. Подходит для профессионального отзыва.",
+        "context": "выделяете особенно сильную работу",
+        "pos": "прилагательное",
+        "tags": [
+          "Восхищение",
+          "прилагательное"
+        ]
+      }
+    ],
+    "summary": "Awesome передаёт разговорный восторг. Magnificent выделяет величие, а outstanding — качество.",
+    "overview": "Awesome передаёт разговорный восторг. Magnificent выделяет величие, а outstanding — качество.",
+    "interchangeable": "Amazing и incredible часто взаимозаменяемы при рассказе о неожиданном успехе.",
+    "notInterchangeable": "В формальной оценке работы outstanding звучит точнее, чем awesome.",
+    "extension": {
+      "en": [
+        {
+          "text": "“What an "
+        },
+        {
+          "text": "awesome",
+          "u": "awesome"
+        },
+        {
+          "text": " night!” I told my sister as we left the "
+        },
+        {
+          "text": "magnificent",
+          "u": "magnificent"
+        },
+        {
+          "text": " theater. It was "
+        },
+        {
+          "text": "amazing",
+          "u": "amazing"
+        },
+        {
+          "text": " how quickly the crew had built a "
+        },
+        {
+          "text": "stunning",
+          "u": "stunning"
+        },
+        {
+          "text": " winter landscape onstage. The dancers pulled off some "
+        },
+        {
+          "text": "incredible",
+          "u": "incredible"
+        },
+        {
+          "text": " jumps, but the orchestra gave the most "
+        },
+        {
+          "text": "outstanding",
+          "u": "outstanding"
+        },
+        {
+          "text": " performance of all."
+        }
+      ],
+      "ru": [
+        {
+          "text": "«Какой "
+        },
+        {
+          "text": "классный",
+          "u": "awesome"
+        },
+        {
+          "text": " вечер!» — сказал я сестре, когда мы вышли из "
+        },
+        {
+          "text": "великолепного",
+          "u": "magnificent"
+        },
+        {
+          "text": " театра. Было "
+        },
+        {
+          "text": "удивительно",
+          "u": "amazing"
+        },
+        {
+          "text": ", как быстро команда создала на сцене "
+        },
+        {
+          "text": "потрясающий",
+          "u": "stunning"
+        },
+        {
+          "text": " зимний пейзаж. Танцоры исполнили "
+        },
+        {
+          "text": "невероятные",
+          "u": "incredible"
+        },
+        {
+          "text": " прыжки, но самым "
+        },
+        {
+          "text": "выдающимся",
+          "u": "outstanding"
+        },
+        {
+          "text": " стало выступление оркестра."
+        }
+      ]
+    },
+    "stages": [
+      [
+        "Одобрение",
+        [
+          0
+        ]
+      ],
+      [
+        "Удивление",
+        [
+          2,
+          4
+        ]
+      ],
+      [
+        "Красота",
+        [
+          1,
+          3
+        ]
+      ],
+      [
+        "Качество",
         [
           5
         ]

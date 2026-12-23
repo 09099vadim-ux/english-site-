@@ -3198,6 +3198,29 @@ body:has([data-section=modals].active) xt-control-center{display:none!important}
 .lw-sense-grid>.lw-modal-point{border-inline-start:2px solid var(--lw-accent);padding:.8rem}
 .lw-sense-grid>.lw-modal-point:nth-child(even){border-inline-start:1px solid var(--lw-accent);border-inline-end:2px solid var(--lw-accent)}
 @media(max-width:650px){.lw-sense-grid,.lw-example-grid{grid-template-columns:1fr}#cs-root .cs-method-parts>.cs-part:nth-child(2n){border-inline-start:0}}
+</style><style>
+body :is(.clc-preview h5,.clc-preview .clc-translation,.clc-item span[lang],.adc-card header [lang],.md1-tile>strong,.md1-tile-meaning,.md1-card-header h4,.md1-card-header p,.mc-form,.mc-ru,.lw-card-heading h5,.lw-meaning,.lw-meaning *) {
+ font-family:"Times New Roman",Times,serif!important;font-weight:400!important
+}
+#clc-root dialog.clc-dialog[open]{width:min(920px,calc(100vw - 24px));max-width:calc(100vw - 24px);max-height:92dvh;box-sizing:border-box;font-size:18px}
+#clc-root .clc-dialog .clc-dialog-content :is(p,summary,small){font-size:1.08rem}
+#clc-root .clc-dialog .clc-dialog-content h4{font-size:2.3rem}
+#clc-root .clc-dialog .clc-dialog-content h5{font-size:1.25rem}
+#clc-root .clc-dialog .clc-dialog-content>header p,#clc-root .clc-dialog .clc-dialog-content>.clc-example p{font-size:1.28rem;text-align:center}
+#cns-root nav.cni-writing-tabs{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:0;align-items:stretch}
+#cns-root nav.cni-writing-tabs .cno-writing-choice{padding:8px;min-width:0}
+#cns-root .cni-writing-tabs .cno-writing-choice+.cno-writing-choice{border-inline-start:1px solid var(--cns-accent,#9bb4c9)}
+#cns-root .cnu-face-formulas>section+section{border-inline-start:1px solid var(--cns-accent,#9bb4c9)}
+#cns-root .cnu-face-formulas>section{border-right:none}
+@media(max-width:680px){
+ #cns-root nav.cni-writing-tabs{grid-auto-flow:row;grid-template-columns:1fr}
+ #cns-root .cni-writing-tabs .cno-writing-choice+.cno-writing-choice,#cns-root .cnu-face-formulas>section+section{border-inline-start:0;border-top:1px solid var(--color-border)}
+ #cns-root .cns-face .cnu-face-formulas{grid-template-columns:1fr}
+}
+@media(min-width:901px){
+ #om-root .om-expanded:has(.om-columns .om-example-pair){width:min(132.3%,calc(100vw - 32px))}
+}
+#om-root .om-example-pair>.om-note{grid-column:1/-1;margin:0;padding:10px 14px;border-top:1px solid var(--color-border);text-align:center}
 </style></head><body data-intersub-modeplugin="2001" class="intersub-plugin-allowed">
 <header class="site">
   <div class="shell header-inner">
@@ -14955,7 +14978,7 @@ function marked(s){return esc(s).replace(/\[([^\]]+)\]/g,(_,text)=>{const hit=/^
 function ex(e){const label={ok:'✓ Правильно',wrong:'✗ Грамматическая ошибка',meaning:'↔ Смысл меняется',same:'≈ Смысл сохраняется, оттенок или построение отличается'};return '<div class="om-example" data-om-status="'+e.status+'"><small>'+label[e.status]+'</small><p lang="en">'+marked(e.en)+'</p><p lang="ru">'+marked(e.ru)+'</p>'+(e.note?'<p class="om-note">'+esc(e.note)+'</p>':'')+'</div>';}
 function fold(label,html){return '<details class="om-fold"><summary>'+esc(label)+'</summary><div>'+html+'</div></details>';}
 function level(label){return '<h5 class="om-level-label">'+esc(label)+'</h5>';}
-function exampleSet(examples){let out='';for(let i=0;i<examples.length;i+=2){const batch=examples.slice(i,i+2);out+='<div class="'+(batch.length===2?'om-example-pair':'om-example-single')+'">'+batch.map(ex).join('')+'</div>';}return '<div class="om-example-set">'+out+'</div>';}
+function exampleSet(examples){let out='';for(let i=0;i<examples.length;i+=2){const batch=examples.slice(i,i+2);out+='<div class="'+(batch.length===2?'om-example-pair':'om-example-single')+'">'+batch.map(e=>ex({...e,note:null})).join('')+batch.map((e,j)=>e.note?'<p class="om-note">'+(batch.length===2&&batch.every(x=>x.note)?(j?'Второй пример. ':'Первый пример. '):'')+esc(e.note)+'</p>':'').join('')+'</div>';}return '<div class="om-example-set">'+out+'</div>';}
 function summaryBlock(text,title='Краткий итог'){return '<section class="om-summary-block"><h5>'+esc(title)+'</h5><p class="om-summary">'+esc(text)+'</p></section>';}
 function originalCard(c){const many=c.cases.length>1;return '<article class="om-card" data-om-card="'+c.id+'"><h4>'+esc(c.title)+'</h4><h5>Наглядный пример</h5>'+c.cases.map(x=>'<section class="om-visual">'+(many||c.title!==x.term?'<h6>'+esc(x.term)+'</h6>':'')+exampleSet(x.visual)+'</section>').join('')+'<p><b>Главная тонкость.</b> '+esc(c.subtle)+'</p><p><b>Различие.</b> '+esc(c.difference)+'</p><h5>Логика</h5>'+c.cases.map(x=>'<section class="om-logic">'+(many?'<h6>'+esc(x.term)+'</h6>':'')+'<p>'+esc(x.rule)+'</p><p>'+esc(x.logic)+'</p>'+exampleSet([x.example,x.example2])+'</section>').join('')+(c.whyButton?fold('Почему?','<p>'+esc(c.whyButton)+'</p>'):'')+(c.grammar.length?fold('Грамматическое пояснение',c.grammar.map(g=>'<section><h6>'+esc(g.title)+'</h6><p>'+esc(g.text)+'</p>'+exampleSet(g.examples||[])+'</section>').join('')):'')+(c.openComparison?'<section><h5>Косвенный вопрос: причина или факт?</h5>'+exampleSet(c.openComparison)+'</section>':'')+(c.contexts?'<button type="button" class="om-context-button" aria-haspopup="dialog" aria-controls="om-word-dialog" data-om-popup="contexts">Контексты IF … NOT / UNLESS</button>':'')+fold('Ещё примеры',c.cases.map(x=>'<section class="om-extra-case">'+(many?'<h6>'+esc(x.term)+'</h6>':'')+exampleSet(x.extra)+'</section>').join(''))+summaryBlock(c.summary+' '+c.summaryDetail)+'</article>';}
 const grammarNotes = {
@@ -14993,7 +15016,8 @@ function card(c) {
     const individual = !many && c.cases[0].visual.length > 1;
     const count = individual ? c.cases[0].visual.length : c.cases.length;
     exampleLayout = '<div class="om-visual-columns" style="--om-example-cols:'+count+'">'+
-      (individual ? c.cases[0].visual.map(ex).join('') : visual)+'</div>';
+      (individual ? c.cases[0].visual.map(e=>ex({...e,note:null})).join('') : visual)+'</div>';
+    if(individual)exampleLayout+=c.cases[0].visual.map((e,i)=>e.note?'<p class="om-note">Пример '+(i+1)+'. '+esc(e.note)+'</p>':'').join('');
   }
   const sections = [{label:'Наглядный пример',html:exampleLayout},{label:'Логика',html:logic}];
   if (grammarNotes[c.id]) sections.push({label:'Грамматика',html:'<p>'+esc(grammarNotes[c.id])+'</p>'+grammar});
@@ -15624,7 +15648,7 @@ function deepLink(){if(location.hash!=='#idioms-catalog')return;document.querySe
 <script src="assets/causative/data.js?v=2"></script>
 <script src="assets/causative/app.js?v=2"></script>
 <script src="assets/collocations/data.js?v=2"></script>
-<script src="assets/collocations/app.js?v=1"></script>
+<script src="assets/collocations/app.js?v=2"></script>
 <script defer src="assets/adverbs/data.js?v=1"></script>
 <script defer src="assets/adverbs/relations.js?v=1"></script>
 <script defer src="assets/adverbs/app.js?v=20261215c"></script>
