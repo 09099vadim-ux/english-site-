@@ -4,6 +4,7 @@
     ['high','Высокая степень','#a35529'],
     ['mid','Средняя степень','#39768d'],
     ['low','Низкая степень','#4c7b5b'],
+    ['zero','Нулевая степень · полное отрицание','#7654a0'],
   ];
   const entries = [
     ['max','absolutely','абсолютно, совершенно','Усиливает предельную оценку или выражает категорическую уверенность.','You’re absolutely right.','Ты абсолютно прав.'],
@@ -108,6 +109,28 @@
   levels.imperceptibly='C2';
   comparisons.near.push([['imperceptibly','faintly','slightly'],'Слова описывают малую степень. Imperceptibly подчёркивает, что изменение почти не воспринимается.']);
   comparisons.contrast.push([['imperceptibly','remarkably'],'Imperceptibly говорит о почти незаметном изменении, remarkably — о заметном, привлекающем внимание.']);
+  entries.push(
+    ['zero','not at all','совсем не','Отрицает признак целиком. В ответе на благодарность у выражения есть отдельное значение «не за что».','The water isn’t cold at all.','Вода совсем не холодная.'],
+    ['zero','not one bit','ни капельки','Разговорное усиление отрицания, часто о чувствах и реакции.','I’m not one bit nervous.','Я ни капельки не нервничаю.'],
+    ['zero','not in the least','ничуть не','Спокойно и категорично отрицает даже малую степень признака.','I’m not in the least surprised.','Я ничуть не удивлён.'],
+    ['zero','not in the slightest','ни в малейшей степени','Подчёркивает, что нет даже слабого проявления признака.','The job was not in the slightest bit boring.','Работа ничуть не была скучной.'],
+    ['zero','absolutely no','совершенно никакого','Перед существительным подчёркивает полное отсутствие чего-либо.','There was absolutely no wind.','Ветра совершенно не было.'],
+    ['zero','no … whatsoever','никакого вообще','Whatsoever после существительного усиливает отрицание и исключает любые исключения.','We had no trouble whatsoever.','У нас не возникло вообще никаких трудностей.'],
+    ['zero','never','никогда','Нулевая частота события за весь рассматриваемый период.','I’ve never missed a game.','Я никогда не пропускал игры.'],
+    ['zero','not once','ни разу','Подчёркивает, что за конкретное время не было даже одного случая.','He didn’t call once all winter.','За всю зиму он ни разу не позвонил.']
+  );
+  Object.assign(levels,{'not at all':'A2','not one bit':'B2','not in the least':'B2','not in the slightest':'C1','absolutely no':'B1','no … whatsoever':'C1',never:'A1','not once':'B1'});
+  comparisons.near.push(
+    [['not at all','not one bit','not in the least','not in the slightest'],'Not at all нейтрально, not one bit разговорно. Последние две формы подчёркивают отсутствие даже слабого проявления.'],
+    [['absolutely no','no … whatsoever'],'Усиление ставят перед no или после всей именной группы.'],
+    [['never','not once'],'Never охватывает весь период. Not once подчёркивает отсутствие даже одного случая.']
+  );
+  comparisons.contrast.push(
+    [['not at all','not one bit','almost not at all'],'Almost оставляет возможность слабого проявления.'],
+    [['not in the least','not in the slightest','slightly'],'Slightly указывает на небольшую, но заметную степень.'],
+    [['absolutely no','no … whatsoever','barely'],'Barely может означать, что чего-то всё же чуть-чуть есть.'],
+    [['never','not once','hardly'],'Hardly означает «едва». Для очень редких событий употребляют hardly ever.']
+  );
   for (const entry of entries) entry.push(levels[entry[1]]);
   window.DegreeStudy = {groups,entries,comparisons};
 })();

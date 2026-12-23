@@ -2402,7 +2402,7 @@ section.section[data-section="pronouns"]{width:min(118%,calc(100vw - 24px));max-
 <link rel="stylesheet" href="assets/vocabulary/affixes.css?v=20261129">
 <link rel="stylesheet" href="assets/similar/views.css?v=7">
 <script src="assets/similar/pairs.js?v=1"></script>
-<link rel="stylesheet" href="assets/quantifiers/style.css?v=3">
+<link rel="stylesheet" href="assets/quantifiers/style.css?v=4">
 <link rel="stylesheet" href="assets/pronunciation/style.css?v=3">
 <link rel="stylesheet" href="assets/markers/style.css?v=20261215g">
 <link rel="stylesheet" href="assets/bookmarks/style.css?v=1">
@@ -25853,6 +25853,14 @@ PW_CMP.push.apply(PW_CMP, [
 #art1-result .art-options{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,21rem),1fr));gap:1rem}
 #art1-root #art1-result .art1-example{display:block;border:0}
 #art1-root #art1-result .art1-example-number{display:none}
+#art1-root #art1-result .art1-example-text p[lang]{font-size:1.16rem}
+[data-section="pronouns"] [data-pr4-block="formulas"]{counter-reset:formula}
+[data-section="pronouns"] [data-pr4-block] .pr4-formula{position:relative;padding:14px 1.7rem;counter-increment:formula}
+[data-section="pronouns"] [data-pr4-block] .pr4-formula::before{content:counter(formula) ".";position:absolute;left:0;top:14px;font-weight:bold}
+[data-section="pronouns"] .pr4-column .pr4-block .pr4-formula p{text-align:center}
+[data-section="pronouns"] .pr4-column .pr4-block>p+p,
+[data-section="pronouns"] .pr4-column .pr4-formula+.pr4-formula{border-top:1px solid #c5d5df;padding-top:14px}
+
 #art1-result p,.pr-guide p{margin-inline:auto}
 #pr4-word-panel.pr-guiding :is(.prn-indef-grid,#prn-filter-status,#pr5-groups){display:none!important}
 .pr-guide .pr-answer:not(:empty){border:1px solid var(--color-border);border-radius:1rem;padding:1rem;margin-top:1.25rem}
@@ -26186,7 +26194,7 @@ host.addEventListener('keydown',e=>{if(e.key!=='Escape')return;const card=e.targ
 <script src="assets/vocabulary/workspace.js?v=3"></script>
 <script src="assets/similar/views.js?v=6"></script>
 <script src="assets/quantifiers/data.js?v=1"></script>
-<script src="assets/quantifiers/app.js?v=2"></script>
+<script src="assets/quantifiers/app.js?v=3"></script>
 <script src="assets/markers/data.js?v=1"></script>
 <script src="assets/markers/app.js?v=20261215b"></script>
 <script defer src="assets/bookmarks/app.js?v=1"></script>

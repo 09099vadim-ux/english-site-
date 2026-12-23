@@ -1,14 +1,26 @@
 (() => {
   const audioURL=new URL('american-english.mp3?v=1',document.currentScript.src);
-  let audioContext,audioBuffer,audioPlayer,audioButton,playRequest=0;
+  let narration,audioContext,audioBuffer,audioPlayer,audioButton,playRequest=0;
   async function playWord(button) {
     const turn=++playRequest,old=audioButton;
+    if(narration){speechSynthesis.cancel();narration=null;}
     if(audioPlayer){audioPlayer.onended=null;audioPlayer.stop();audioPlayer=null;}
     old?.setAttribute('aria-pressed','false');
     audioButton=null;
     if(old===button)return;
     const clip=window.SemanticAudio?.[button.dataset.studySpeak];
-    if(!clip)return;
+    if(!clip){
+      if(!window.speechSynthesis)return;
+      narration=new SpeechSynthesisUtterance(button.dataset.studySpeak.replace('…',''));
+      narration.lang='en-US';
+      audioButton=button;
+      button.setAttribute('aria-pressed','true');
+      narration.onend=narration.onerror=()=>{
+        if(turn===playRequest){button.setAttribute('aria-pressed','false');audioButton=narration=null;}
+      };
+      speechSynthesis.speak(narration);
+      return;
+    }
     audioButton=button;
     button.setAttribute('aria-pressed','true');
     try{

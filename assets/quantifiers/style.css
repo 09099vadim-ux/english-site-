@@ -45,3 +45,19 @@ section.section[data-section="quantifiers"]{width:min(140%,calc(100vw - 32px));m
 .qn-modern .qn-card .qn-face header{display:grid;justify-items:center;text-align:center;gap:.3rem}
 .qn-modern .qn-card .qn-face header p{font-size:1.15rem;text-align:center;margin:0}
 .qn-modern .qn-card .qn-face header>*{max-width:100%;justify-self:center}
+
+#quantifier-cards .qn-card .qn-face header h4{justify-self:stretch;text-align:left;width:100%;margin-inline:0;padding-inline:0}
+.qn-modern.qn-guiding :is(.qn-grid,.qn-toolbar,.qn-note,.qn-status,.qn-global-help){display:none!important}
+.qn-guide{max-width:920px;margin:1rem auto;text-align:center}
+.qn-guide>div{display:flex;justify-content:center;flex-wrap:wrap;gap:.55rem;margin:1rem auto}
+.qn-guide button{font:inherit;background:white;color:#315575;border:1px solid #a4bbce;padding:.55rem .85rem;border-radius:.85rem;cursor:pointer}
+.qn-guide button:hover{background:#edf6fb}
+.qn-guide button[aria-pressed=true]{color:white;background:#315d7d}
+.qn-guide .qn-scenario{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+.qn-guide .qn-scenario button{text-align:left;overflow-wrap:anywhere}
+.qn-guide .qn-answer{background:#f1f7fa;border-radius:1rem;padding:1rem}
+.qn-answer article{flex:1 1 270px}
+.qn-answer h4{font:700 1.65rem Georgia,serif;color:#265677;margin:.4rem}
+.qn-answer p{margin:.4rem auto}
+.qn-answer p[lang=en]{font-size:1.15rem}
+.qn-answer .qn-why{flex-basis:100%;border-top:1px solid #bed3de;padding-top:.8rem}
