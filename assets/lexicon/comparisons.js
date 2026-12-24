@@ -192,7 +192,7 @@ const sourceUnits = JSON.parse(document.getElementById('lx-data').textContent).u
 const passageColors = [...colors.map(([ink]) => ink), '#85541c', '#376470', '#804563', '#4b6024', '#69482b'];
 const stories=JSON.parse(document.getElementById('lx-stories').textContent);
 function passage(base,current) {
-  const story=stories[base.sourceGroup];
+  const story=base.standalonePassage ? null : stories[base.sourceGroup];
   const keys=new Map();
   const palette=[...passageColors,'#a1361c','#306a98','#684fb6','#ad285a','#595b16','#095c52'];
   const canonical=text=>norm(text).split(' / ')[0];

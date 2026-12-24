@@ -27,7 +27,12 @@ window.LexiconComparisonThemes=[
       "locate-place-spot",
       "forward-ahead",
       "set-out-set-off",
-      "recover-regain"
+      "recover-regain",
+      "arise-emerge",
+      "happen-occur",
+      "find-search",
+      "jump-leap",
+      "arrive-reach"
     ]
   },
   {
@@ -57,7 +62,10 @@ window.LexiconComparisonThemes=[
       "history-story-tale",
       "impressions-like",
       "luck-fate",
-      "sentence-offer"
+      "sentence-offer",
+      "do-does-is",
+      "study-learn",
+      "spot-notice"
     ]
   },
   {
@@ -79,7 +87,10 @@ window.LexiconComparisonThemes=[
       "board-staff",
       "employment",
       "jail-prison",
-      "probability-likelihood-chance-odds"
+      "probability-likelihood-chance-odds",
+      "have-own",
+      "man-fellow",
+      "woman-female"
     ]
   },
   {
@@ -103,9 +114,10 @@ window.LexiconComparisonThemes=[
       "ground-soil-land",
       "hard-solid-rigid",
       "fit-match-suit",
-      "similar-alike-identical",
       "type-sort-kind",
-      "four-pair-couple-dozen"
+      "four-pair-couple-dozen",
+      "similar-alike-identical",
+      "thing-stuff"
     ]
   },
   {
@@ -129,7 +141,7 @@ window.LexiconComparisonThemes=[
       "used-to-habits",
       "at-on-in",
       "on-onto-upon",
-      "do-does-is"
+      "past-forms"
     ]
   }
 ];
@@ -20211,121 +20223,388 @@ window.LexiconComparisonData=[
   {
     "id": "similar-alike-identical",
     "theme": "properties",
-    "title": "similar / alike / identical",
-    "sourceTitle": "Сходство и полное совпадение",
-    "sourceGroup": 53,
-    "hue": 286,
+    "hue": 215,
+    "sourceTitle": "Похожий, одинаковый, идентичный",
+    "title": "similar / alike / identical / comparable / equal / the same",
     "columns": [
       {
         "word": "similar",
-        "meaning": "похожий, сходный",
-        "en": "My camera is similar to yours.",
-        "ru": "Моя камера похожа на твою.",
-        "feature": "Есть общие черты, хотя детали могут различаться. Можно назвать признак: similar in size — «похожие по размеру».",
+        "meaning": "похожий",
+        "feature": "Отдельные черты совпадают, различия допустимы.",
+        "context": "видите общее у разных вещей",
+        "pos": "прилагательное",
         "tags": [
-          "прилагательное",
-          "similar to + объект"
+          "Похожий, одинаковый, идентичный",
+          "прилагательное"
         ],
-        "enRanges": [],
-        "ruRanges": [],
-        "context": "есть общие черты и заметные различия"
+        "en": "I found two similar jackets.",
+        "enRanges": [
+          [
+            12,
+            19
+          ]
+        ],
+        "ru": "Я нашла две похожие куртки.",
+        "ruRanges": [
+          [
+            12,
+            19
+          ]
+        ]
       },
       {
         "word": "alike",
         "meaning": "похожие друг на друга",
-        "en": "The two keys look alike.",
-        "ru": "Эти два ключа выглядят одинаково.",
-        "feature": "Ставьте после look или be, когда оба участника сравнения уже названы. Перед keys подойдёт similar.",
+        "feature": "Сопоставляет сразу несколько объектов, обычно после look или be.",
+        "context": "оцениваете общее впечатление от пары",
+        "pos": "прилагательное",
         "tags": [
-          "прилагательное",
-          "look alike"
+          "Похожий, одинаковый, идентичный",
+          "прилагательное"
         ],
-        "enRanges": [],
-        "ruRanges": [],
-        "context": "описываете взаимное сходство двух людей"
+        "en": "They look alike from a distance.",
+        "enRanges": [
+          [
+            10,
+            15
+          ]
+        ],
+        "ru": "Издалека они похожи друг на друга.",
+        "ruRanges": [
+          [
+            13,
+            33
+          ]
+        ]
       },
       {
         "word": "identical",
-        "meaning": "идентичный, в точности такой же",
-        "en": "This copy is identical to the original.",
-        "ru": "Эта копия в точности совпадает с оригиналом.",
-        "feature": "У сравниваемых вещей нет различий по рассматриваемым признакам. Identical in length означает равную длину.",
+        "meaning": "идентичный",
+        "feature": "Указывает на полное совпадение сравниваемых признаков.",
+        "context": "не видите никаких различий",
+        "pos": "прилагательное",
         "tags": [
-          "прилагательное",
-          "identical to + объект"
+          "Похожий, одинаковый, идентичный",
+          "прилагательное"
         ],
-        "enRanges": [],
-        "ruRanges": [],
-        "context": "различий не видно вовсе"
-      }
-    ],
-    "choices": [
-      {
-        "word": "similar",
-        "meaning": "похожий, сходный",
-        "en": "My camera is similar to yours.",
-        "ru": "Моя камера похожа на твою.",
-        "feature": "Есть общие черты, хотя детали могут различаться. Можно назвать признак: similar in size — «похожие по размеру».",
-        "tags": [
-          "прилагательное",
-          "similar to + объект"
+        "en": "The labels are identical.",
+        "enRanges": [
+          [
+            15,
+            24
+          ]
         ],
-        "enRanges": [],
-        "ruRanges": [],
-        "context": "есть общие черты и заметные различия"
+        "ru": "Этикетки идентичны.",
+        "ruRanges": [
+          [
+            9,
+            18
+          ]
+        ]
       },
       {
-        "word": "alike",
-        "meaning": "похожие друг на друга",
-        "en": "The two keys look alike.",
-        "ru": "Эти два ключа выглядят одинаково.",
-        "feature": "Ставьте после look или be, когда оба участника сравнения уже названы. Перед keys подойдёт similar.",
+        "word": "comparable",
+        "meaning": "сопоставимый",
+        "feature": "Важна возможность содержательного сравнения по определённому признаку.",
+        "context": "оцениваете близкий уровень качества",
+        "pos": "прилагательное",
         "tags": [
-          "прилагательное",
-          "look alike"
+          "Похожий, одинаковый, идентичный",
+          "прилагательное"
         ],
-        "enRanges": [],
-        "ruRanges": [],
-        "context": "описываете взаимное сходство двух людей"
-      },
-      {
-        "word": "identical",
-        "meaning": "идентичный, в точности такой же",
-        "en": "This copy is identical to the original.",
-        "ru": "Эта копия в точности совпадает с оригиналом.",
-        "feature": "У сравниваемых вещей нет различий по рассматриваемым признакам. Identical in length означает равную длину.",
-        "tags": [
-          "прилагательное",
-          "identical to + объект"
+        "en": "The fabrics are comparable in quality.",
+        "enRanges": [
+          [
+            16,
+            26
+          ]
         ],
-        "enRanges": [],
-        "ruRanges": [],
-        "context": "различий не видно вовсе"
+        "ru": "Ткани сопоставимы по качеству.",
+        "ruRanges": [
+          [
+            6,
+            17
+          ]
+        ]
       }
     ],
-    "overview": "Выберите, хотите ли вы отметить общее впечатление, сравнить признаки или подчеркнуть полное совпадение.",
-    "interchangeable": "The houses look similar и The houses look alike описывают похожий внешний вид.",
-    "notInterchangeable": "Перед существительным можно поставить similar или identical. Alike обычно стоит после be, look или sound.",
-    "summary": "Выберите, хотите ли вы отметить общее впечатление, сравнить признаки или подчеркнуть полное совпадение. Перед существительным можно поставить similar или identical. Alike обычно стоит после be, look или sound.",
-    "passage": {
-      "en": "The twins look alike. Their jackets are similar in color, but only their caps are identical.",
-      "ru": "Близнецы похожи друг на друга. Их куртки близки по цвету, а вот кепки совершенно одинаковые."
+    "summary": "similar — похожий. alike — похожие друг на друга. identical — идентичный. comparable — сопоставимый. equal — равный. the same — тот же самый, одинаковый.",
+    "overview": "similar — похожий. alike — похожие друг на друга. identical — идентичный. comparable — сопоставимый. equal — равный. the same — тот же самый, одинаковый.",
+    "interchangeable": "Similar и alike передают сходство. Alike обычно стоит после глагола.",
+    "notInterchangeable": "The same может обозначать один и тот же объект. Identical допускает два разных экземпляра.",
+    "extension": {
+      "en": [
+        {
+          "text": "The two bikes looked "
+        },
+        {
+          "text": "similar",
+          "u": "similar"
+        },
+        {
+          "text": ", but were they really "
+        },
+        {
+          "text": "alike",
+          "u": "alike"
+        },
+        {
+          "text": "? Their frames were "
+        },
+        {
+          "text": "identical",
+          "u": "identical"
+        },
+        {
+          "text": ", the brakes were "
+        },
+        {
+          "text": "comparable",
+          "u": "comparable"
+        },
+        {
+          "text": " in quality, and the wheels were "
+        },
+        {
+          "text": "equal",
+          "u": "equal"
+        },
+        {
+          "text": " in diameter. Then I noticed they even had "
+        },
+        {
+          "text": "the same",
+          "u": "the same"
+        },
+        {
+          "text": " serial number. I was looking at two photos of one bike!"
+        }
+      ],
+      "ru": [
+        {
+          "text": "Два велосипеда выглядели "
+        },
+        {
+          "text": "похожими",
+          "u": "similar"
+        },
+        {
+          "text": ", но так ли много у них "
+        },
+        {
+          "text": "общего",
+          "u": "alike"
+        },
+        {
+          "text": "? Рамы были "
+        },
+        {
+          "text": "идентичны",
+          "u": "identical"
+        },
+        {
+          "text": ", тормоза "
+        },
+        {
+          "text": "сопоставимы",
+          "u": "comparable"
+        },
+        {
+          "text": " по качеству, а колёса "
+        },
+        {
+          "text": "равны",
+          "u": "equal"
+        },
+        {
+          "text": " по диаметру. Тут я заметил, что даже серийный номер у них "
+        },
+        {
+          "text": "один и тот же",
+          "u": "the same"
+        },
+        {
+          "text": ". Передо мной были две фотографии одного велосипеда!"
+        }
+      ]
     },
     "stages": [
       [
-        "Общие черты",
+        "Сходство",
         [
           0,
-          1
+          1,
+          3
+        ]
+      ],
+      [
+        "Равенство",
+        [
+          4
         ]
       ],
       [
         "Совпадение",
         [
-          2
+          2,
+          5
         ]
       ]
-    ]
+    ],
+    "choices": [
+      {
+        "word": "similar",
+        "meaning": "похожий",
+        "feature": "Отдельные черты совпадают, различия допустимы.",
+        "context": "видите общее у разных вещей",
+        "pos": "прилагательное",
+        "tags": [
+          "Похожий, одинаковый, идентичный",
+          "прилагательное"
+        ],
+        "en": "I found two similar jackets.",
+        "enRanges": [
+          [
+            12,
+            19
+          ]
+        ],
+        "ru": "Я нашла две похожие куртки.",
+        "ruRanges": [
+          [
+            12,
+            19
+          ]
+        ]
+      },
+      {
+        "word": "alike",
+        "meaning": "похожие друг на друга",
+        "feature": "Сопоставляет сразу несколько объектов, обычно после look или be.",
+        "context": "оцениваете общее впечатление от пары",
+        "pos": "прилагательное",
+        "tags": [
+          "Похожий, одинаковый, идентичный",
+          "прилагательное"
+        ],
+        "en": "They look alike from a distance.",
+        "enRanges": [
+          [
+            10,
+            15
+          ]
+        ],
+        "ru": "Издалека они похожи друг на друга.",
+        "ruRanges": [
+          [
+            13,
+            33
+          ]
+        ]
+      },
+      {
+        "word": "identical",
+        "meaning": "идентичный",
+        "feature": "Указывает на полное совпадение сравниваемых признаков.",
+        "context": "не видите никаких различий",
+        "pos": "прилагательное",
+        "tags": [
+          "Похожий, одинаковый, идентичный",
+          "прилагательное"
+        ],
+        "en": "The labels are identical.",
+        "enRanges": [
+          [
+            15,
+            24
+          ]
+        ],
+        "ru": "Этикетки идентичны.",
+        "ruRanges": [
+          [
+            9,
+            18
+          ]
+        ]
+      },
+      {
+        "word": "comparable",
+        "meaning": "сопоставимый",
+        "feature": "Важна возможность содержательного сравнения по определённому признаку.",
+        "context": "оцениваете близкий уровень качества",
+        "pos": "прилагательное",
+        "tags": [
+          "Похожий, одинаковый, идентичный",
+          "прилагательное"
+        ],
+        "en": "The fabrics are comparable in quality.",
+        "enRanges": [
+          [
+            16,
+            26
+          ]
+        ],
+        "ru": "Ткани сопоставимы по качеству.",
+        "ruRanges": [
+          [
+            6,
+            17
+          ]
+        ]
+      },
+      {
+        "word": "equal",
+        "meaning": "равный",
+        "feature": "Сопоставляет величину, ценность или права.",
+        "context": "совпадает измеримый параметр",
+        "pos": "прилагательное",
+        "tags": [
+          "Похожий, одинаковый, идентичный",
+          "прилагательное"
+        ],
+        "en": "The two jackets are equal in weight.",
+        "enRanges": [
+          [
+            20,
+            25
+          ]
+        ],
+        "ru": "Обе куртки равны по весу.",
+        "ruRanges": [
+          [
+            11,
+            16
+          ]
+        ]
+      },
+      {
+        "word": "the same",
+        "meaning": "тот же самый, одинаковый",
+        "feature": "Здесь речь об одном общем источнике. Identity — существительное со значениями «личность» или «тождество».",
+        "context": "имеете в виду один и тот же объект",
+        "pos": "прилагательное",
+        "tags": [
+          "Похожий, одинаковый, идентичный",
+          "прилагательное"
+        ],
+        "en": "They even came from the same factory.",
+        "enRanges": [
+          [
+            20,
+            28
+          ]
+        ],
+        "ru": "Их даже сшили на одной и той же фабрике.",
+        "ruRanges": [
+          [
+            17,
+            31
+          ]
+        ]
+      }
+    ],
+    "sourceGroup": 53,
+    "standalonePassage": true
   },
   {
     "id": "impressions-like",
@@ -20864,155 +21143,166 @@ window.LexiconComparisonData=[
   {
     "id": "four-pair-couple-dozen",
     "theme": "properties",
-    "title": "Four / Pair / Couple / Dozen",
-    "sourceTitle": "Количество и пары",
-    "sourceGroup": 50,
-    "hue": 24,
+    "hue": 215,
+    "sourceTitle": "Два предмета или человека",
+    "title": "pair / couple / duo",
     "columns": [
       {
-        "word": "Four",
-        "meaning": "четыре",
-        "en": "We packed four gloves.",
-        "ru": "Мы упаковали четыре перчатки.",
-        "feature": "Считаем отдельные предметы. Число ничего не говорит о том, составляют ли они пары.",
+        "word": "pair",
+        "meaning": "пара, комплект",
+        "feature": "Два предмета образуют комплект или рассматриваются вместе.",
+        "context": "важно точное количество два",
+        "pos": "существительное",
         "tags": [
-          "числительное",
-          "four + существительное во множественном числе"
+          "Два предмета или человека",
+          "существительное"
         ],
-        "enRanges": [],
-        "ruRanges": [],
-        "context": "важен точный счёт до четырёх"
+        "en": "I bought a pair of tickets.",
+        "enRanges": [
+          [
+            11,
+            15
+          ]
+        ],
+        "ru": "Я купил пару билетов.",
+        "ruRanges": [
+          [
+            8,
+            12
+          ]
+        ]
       },
       {
-        "word": "Pair",
-        "meaning": "пара",
-        "en": "We packed a pair of gloves.",
-        "ru": "Мы упаковали пару перчаток.",
-        "feature": "Два предмета образуют комплект, например левая и правая перчатки.",
+        "word": "couple",
+        "meaning": "пара в отношениях",
+        "feature": "Без of часто обозначает двух партнёров.",
+        "context": "говорите о романтической паре",
+        "pos": "существительное",
         "tags": [
-          "существительное",
-          "a pair of"
+          "Два предмета или человека",
+          "существительное"
         ],
-        "enRanges": [],
-        "ruRanges": [],
-        "context": "две вещи образуют комплект"
+        "en": "A young couple sat beside us.",
+        "enRanges": [
+          [
+            8,
+            14
+          ]
+        ],
+        "ru": "Рядом с нами села молодая пара.",
+        "ruRanges": [
+          [
+            26,
+            30
+          ]
+        ]
       },
       {
-        "word": "Couple",
-        "meaning": "пара, два",
-        "en": "I packed a couple of shirts.",
-        "ru": "Я упаковал пару рубашек.",
-        "feature": "Обычно речь о двух вещах. В разговоре количество иногда приблизительно. Комплект не обязателен.",
+        "word": "duo",
+        "meaning": "дуэт",
+        "feature": "Два человека выступают или действуют как команда.",
+        "context": "подчёркиваете совместную работу двоих",
+        "pos": "существительное",
         "tags": [
-          "существительное",
-          "a couple of"
+          "Два предмета или человека",
+          "существительное"
         ],
-        "enRanges": [],
-        "ruRanges": [],
-        "context": "имеете в виду пару или примерно два"
-      },
-      {
-        "word": "Dozen",
-        "meaning": "дюжина",
-        "en": "I counted a dozen eggs.",
-        "ru": "Я насчитал дюжину яиц.",
-        "feature": "Дюжина обозначает ровно двенадцать единиц.",
-        "tags": [
-          "существительное",
-          "a dozen"
+        "en": "A jazz duo opened the concert.",
+        "enRanges": [
+          [
+            7,
+            10
+          ]
         ],
-        "enRanges": [],
-        "ruRanges": [],
-        "context": "считаете предметы дюжинами"
+        "ru": "Джазовый дуэт открыл концерт.",
+        "ruRanges": [
+          [
+            9,
+            13
+          ]
+        ]
       }
     ],
-    "choices": [
-      {
-        "word": "Four",
-        "meaning": "четыре",
-        "en": "We packed four gloves.",
-        "ru": "Мы упаковали четыре перчатки.",
-        "feature": "Считаем отдельные предметы. Число ничего не говорит о том, составляют ли они пары.",
-        "tags": [
-          "числительное",
-          "four + существительное во множественном числе"
-        ],
-        "enRanges": [],
-        "ruRanges": [],
-        "context": "важен точный счёт до четырёх"
-      },
-      {
-        "word": "Pair",
-        "meaning": "пара",
-        "en": "We packed a pair of gloves.",
-        "ru": "Мы упаковали пару перчаток.",
-        "feature": "Два предмета образуют комплект, например левая и правая перчатки.",
-        "tags": [
-          "существительное",
-          "a pair of"
-        ],
-        "enRanges": [],
-        "ruRanges": [],
-        "context": "две вещи образуют комплект"
-      },
-      {
-        "word": "Couple",
-        "meaning": "пара, два",
-        "en": "I packed a couple of shirts.",
-        "ru": "Я упаковал пару рубашек.",
-        "feature": "Обычно речь о двух вещах. В разговоре количество иногда приблизительно. Комплект не обязателен.",
-        "tags": [
-          "существительное",
-          "a couple of"
-        ],
-        "enRanges": [],
-        "ruRanges": [],
-        "context": "имеете в виду пару или примерно два"
-      },
-      {
-        "word": "Dozen",
-        "meaning": "дюжина",
-        "en": "I counted a dozen eggs.",
-        "ru": "Я насчитал дюжину яиц.",
-        "feature": "Дюжина обозначает ровно двенадцать единиц.",
-        "tags": [
-          "существительное",
-          "a dozen"
-        ],
-        "enRanges": [],
-        "ruRanges": [],
-        "context": "считаете предметы дюжинами"
-      }
-    ],
-    "overview": "Считаем отдельные предметы. Число ничего не говорит о том, составляют ли они пары. Дюжина обозначает ровно двенадцать единиц.",
-    "interchangeable": "Два предмета образуют комплект, например левая и правая перчатки.",
-    "notInterchangeable": "Pair называет два связанных предмета, а dozen означает двенадцать.",
-    "summary": "Pair называет два связанных предмета, а dozen означает двенадцать.",
-    "passage": {
-      "en": "We packed four gloves. We packed a pair of gloves. I packed a couple of shirts. I counted a dozen eggs. ",
-      "ru": "Мы упаковали четыре перчатки. Мы упаковали пару перчаток. Я упаковал пару рубашек. Я насчитал дюжину яиц. "
+    "summary": "pair — пара, комплект. couple — пара в отношениях. duo — дуэт.",
+    "overview": "pair — пара, комплект. couple — пара в отношениях. duo — дуэт.",
+    "interchangeable": "Pair и couple могут обозначать двух людей.",
+    "notInterchangeable": "Duo подчёркивает совместную работу. A couple of иногда означает «несколько».",
+    "extension": {
+      "en": [
+        {
+          "text": "My sister won a "
+        },
+        {
+          "text": "pair",
+          "u": "pair"
+        },
+        {
+          "text": " of tickets to a jazz festival. The "
+        },
+        {
+          "text": "couple",
+          "u": "couple"
+        },
+        {
+          "text": " sitting next to us turned out to be the parents of the pianist in the opening "
+        },
+        {
+          "text": "duo",
+          "u": "duo"
+        },
+        {
+          "text": "."
+        }
+      ],
+      "ru": [
+        {
+          "text": "Сестра выиграла "
+        },
+        {
+          "text": "пару",
+          "u": "pair"
+        },
+        {
+          "text": " билетов на джазовый фестиваль. Сидевшая рядом "
+        },
+        {
+          "text": "пара",
+          "u": "couple"
+        },
+        {
+          "text": " оказалась родителями пианиста из "
+        },
+        {
+          "text": "дуэта",
+          "u": "duo"
+        },
+        {
+          "text": ", открывавшего концерт."
+        }
+      ]
     },
     "stages": [
       [
-        "Два предмета",
-        [
-          1,
-          2
-        ]
-      ],
-      [
-        "Четыре",
+        "Комплект",
         [
           0
         ]
       ],
       [
-        "Двенадцать",
+        "Пара",
         [
-          3
+          1
+        ]
+      ],
+      [
+        "Совместное действие",
+        [
+          2
         ]
       ]
-    ]
+    ],
+    "sourceGroup": 50,
+    "standalonePassage": true
   },
   {
     "id": "set-out-set-off",
@@ -21388,186 +21678,389 @@ window.LexiconComparisonData=[
   },
   {
     "id": "do-does-is",
-    "theme": "grammar",
-    "choices": [
-      {
-        "word": "do",
-        "meaning": "вспомогательный глагол в вопросе",
-        "en": "Do you get along with Sam?",
-        "ru": "Ты ладишь с Сэмом?",
-        "feature": "В простом настоящем времени этот помощник задаёт вопрос о действии с I, you, we или they.",
-        "tags": [
-          "обычный глагол",
-          "Do + подлежащее + V1"
-        ],
-        "pos": "обычный глагол",
-        "enRanges": [],
-        "ruRanges": [],
-        "context": "задаёте вопрос о действии собеседника"
-      },
-      {
-        "word": "does",
-        "meaning": "вспомогательный глагол для he, she, it",
-        "en": "Does she get along with Sam?",
-        "ru": "Она ладит с Сэмом?",
-        "feature": "Вопрос о действии одного лица в третьем лице требует does. Основной глагол сохраняет начальную форму.",
-        "tags": [
-          "обычный глагол",
-          "Does + подлежащее + V1"
-        ],
-        "pos": "обычный глагол",
-        "enRanges": [],
-        "ruRanges": [],
-        "context": "спрашиваете о действии другого человека"
-      },
-      {
-        "word": "is",
-        "meaning": "форма be для he, she, it",
-        "en": "Is she free tonight?",
-        "ru": "Она свободна сегодня вечером?",
-        "feature": "Форма глагола be сама открывает вопрос о состоянии, месте или признаке одного лица.",
-        "tags": [
-          "обычный глагол",
-          "Is + подлежащее + признак"
-        ],
-        "pos": "обычный глагол",
-        "enRanges": [],
-        "ruRanges": [],
-        "context": "уточняете состояние одного человека"
-      },
-      {
-        "word": "free",
-        "meaning": "свободный",
-        "en": "Are you free on Friday?",
-        "ru": "Ты свободен в пятницу?",
-        "feature": "Здесь речь о свободном времени. В разговоре о цене то же слово означает «бесплатный».",
-        "tags": [
-          "прилагательное",
-          "be free + время"
-        ],
-        "pos": "прилагательное",
-        "enRanges": [],
-        "ruRanges": [],
-        "context": "проверяете, есть ли свободное время"
-      },
-      {
-        "word": "get along with",
-        "meaning": "ладить с кем-либо",
-        "en": "How does Mia get along with her neighbors?",
-        "ru": "Как Мия ладит с соседями?",
-        "feature": "Выражение описывает, насколько легко люди находят общий язык.",
-        "tags": [
-          "фразовый глагол",
-          "get along with someone"
-        ],
-        "pos": "фразовый глагол",
-        "enRanges": [],
-        "ruRanges": [],
-        "context": "спрашиваете об отношениях между людьми"
-      }
-    ],
-    "selectionRules": [],
-    "title": "do / does / is / free / get along with",
-    "sourceTitle": "Вопросы с do, does и is",
-    "sourceGroup": 59,
-    "hue": 187,
+    "theme": "mind",
+    "hue": 305,
+    "sourceTitle": "Ладить, дружить и объединяться",
+    "title": "get along with / hit it off with / befriend / be friends with / team up with / ally with",
     "columns": [
       {
-        "word": "do",
-        "meaning": "вспомогательный глагол в вопросе",
-        "en": "Do you get along with Sam?",
-        "ru": "Ты ладишь с Сэмом?",
-        "feature": "В простом настоящем времени этот помощник задаёт вопрос о действии с I, you, we или they.",
+        "word": "get along with",
+        "meaning": "ладить с",
+        "feature": "Хорошие отношения без обязательной близкой дружбы.",
+        "context": "вам комфортно вместе",
+        "pos": "глагол",
         "tags": [
-          "обычный глагол",
-          "Do + подлежащее + V1"
+          "Ладить, дружить и объединяться",
+          "глагол"
         ],
-        "pos": "обычный глагол",
-        "enRanges": [],
-        "ruRanges": [],
-        "context": "задаёте вопрос о действии собеседника"
+        "en": "I get along with my teammates.",
+        "enRanges": [
+          [
+            2,
+            16
+          ]
+        ],
+        "ru": "Я лажу с товарищами по команде.",
+        "ruRanges": [
+          [
+            2,
+            8
+          ]
+        ]
       },
       {
-        "word": "does",
-        "meaning": "вспомогательный глагол для he, she, it",
-        "en": "Does she get along with Sam?",
-        "ru": "Она ладит с Сэмом?",
-        "feature": "Вопрос о действии одного лица в третьем лице требует does. Основной глагол сохраняет начальную форму.",
+        "word": "hit it off with",
+        "meaning": "сразу найти общий язык",
+        "feature": "Взаимная симпатия возникла при знакомстве.",
+        "context": "вспоминаете удачную первую встречу",
+        "pos": "глагол",
         "tags": [
-          "обычный глагол",
-          "Does + подлежащее + V1"
+          "Ладить, дружить и объединяться",
+          "глагол"
         ],
-        "pos": "обычный глагол",
-        "enRanges": [],
-        "ruRanges": [],
-        "context": "спрашиваете о действии другого человека"
+        "en": "I hit it off with Sam on day one.",
+        "enRanges": [
+          [
+            2,
+            17
+          ]
+        ],
+        "ru": "Я сразу нашёл общий язык с Сэмом в первый день.",
+        "ruRanges": [
+          [
+            8,
+            26
+          ]
+        ]
       },
       {
-        "word": "is",
-        "meaning": "форма be для he, she, it",
-        "en": "Is she free tonight?",
-        "ru": "Она свободна сегодня вечером?",
-        "feature": "Форма глагола be сама открывает вопрос о состоянии, месте или признаке одного лица.",
+        "word": "befriend",
+        "meaning": "подружиться с",
+        "feature": "Часто подчёркивает инициативу и доброжелательность одного человека.",
+        "context": "кто-то первым проявил дружелюбие",
+        "pos": "глагол",
         "tags": [
-          "обычный глагол",
-          "Is + подлежащее + признак"
+          "Ладить, дружить и объединяться",
+          "глагол"
         ],
-        "pos": "обычный глагол",
-        "enRanges": [],
-        "ruRanges": [],
-        "context": "уточняете состояние одного человека"
+        "en": "Sam helped me befriend the new goalie.",
+        "enRanges": [
+          [
+            14,
+            22
+          ]
+        ],
+        "ru": "Сэм помог мне подружиться с новым вратарём.",
+        "ruRanges": [
+          [
+            14,
+            27
+          ]
+        ]
       },
       {
-        "word": "free",
-        "meaning": "свободный",
-        "en": "Are you free on Friday?",
-        "ru": "Ты свободен в пятницу?",
-        "feature": "Здесь речь о свободном времени. В разговоре о цене то же слово означает «бесплатный».",
+        "word": "be friends with",
+        "meaning": "дружить с",
+        "feature": "Описывает уже сложившуюся дружбу.",
+        "context": "говорите о постоянных отношениях",
+        "pos": "глагол",
         "tags": [
-          "прилагательное",
-          "be free + время"
+          "Ладить, дружить и объединяться",
+          "глагол"
         ],
-        "pos": "прилагательное",
-        "enRanges": [],
-        "ruRanges": [],
-        "context": "проверяете, есть ли свободное время"
+        "en": "It’s fun to be friends with a rival.",
+        "enRanges": [
+          [
+            12,
+            27
+          ]
+        ],
+        "ru": "Здорово дружить с соперником.",
+        "ruRanges": [
+          [
+            8,
+            17
+          ]
+        ]
       }
     ],
-    "overview": "Сначала определите сказуемое. Для get along нужен вспомогательный do или does. В be free форму be выносят перед подлежащим.",
-    "interchangeable": "Do и does выполняют одну функцию. Выбор зависит от подлежащего.",
-    "notInterchangeable": "Does she get along with you? — «Она с тобой ладит?» Is she free? — «Она свободна?» В первом вопросе get сохраняет начальную форму.",
-    "summary": "Сначала определите сказуемое. Для get along нужен вспомогательный do или does. В be free форму be выносят перед подлежащим. Do и does выполняют одну функцию. Выбор зависит от подлежащего. Does she get along with you? — «Она с тобой ладит?» Is she free? — «Она свободна?» В первом вопросе get сохраняет начальную форму.",
-    "passage": {
-      "en": "Do you get along with Sam? Does she get along with Sam? Is she free tonight? Are you free on Friday? How does Mia get along with her neighbors?",
-      "ru": "Ты ладишь с Сэмом? Она ладит с Сэмом? Она свободна сегодня вечером? Ты свободен в пятницу? Как Мия ладит с соседями?"
+    "summary": "get along with — ладить с. hit it off with — сразу найти общий язык. befriend — подружиться с. be friends with — дружить с. team up with — объединиться с. ally with — вступить в союз с.",
+    "overview": "get along with — ладить с. hit it off with — сразу найти общий язык. befriend — подружиться с. be friends with — дружить с. team up with — объединиться с. ally with — вступить в союз с.",
+    "interchangeable": "Get along with и hit it off with говорят о хороших отношениях.",
+    "notInterchangeable": "Hit it off with выделяет первую встречу. Ally with подразумевает общую цель.",
+    "extension": {
+      "en": [
+        {
+          "text": "I "
+        },
+        {
+          "text": "get along with",
+          "u": "get along with"
+        },
+        {
+          "text": " everyone on the team, but I really "
+        },
+        {
+          "text": "hit it off with",
+          "u": "hit it off with"
+        },
+        {
+          "text": " Sam. He helped me "
+        },
+        {
+          "text": "befriend",
+          "u": "befriend"
+        },
+        {
+          "text": " the new goalie, too. I never thought I’d "
+        },
+        {
+          "text": "be friends with",
+          "u": "be friends with"
+        },
+        {
+          "text": " so many people from a rival club. Now we plan to "
+        },
+        {
+          "text": "team up with",
+          "u": "team up with"
+        },
+        {
+          "text": " their coaches and "
+        },
+        {
+          "text": "ally with",
+          "u": "ally with"
+        },
+        {
+          "text": " local schools to save our field."
+        }
+      ],
+      "ru": [
+        {
+          "text": "Я "
+        },
+        {
+          "text": "лажу со",
+          "u": "get along with"
+        },
+        {
+          "text": " всей командой, но именно с Сэмом я сразу "
+        },
+        {
+          "text": "нашёл общий язык",
+          "u": "hit it off with"
+        },
+        {
+          "text": ". Он помог мне "
+        },
+        {
+          "text": "подружиться с",
+          "u": "befriend"
+        },
+        {
+          "text": " новым вратарём. Я и не думал, что буду "
+        },
+        {
+          "text": "дружить со",
+          "u": "be friends with"
+        },
+        {
+          "text": " столькими людьми из клуба соперников. Теперь мы планируем "
+        },
+        {
+          "text": "объединиться с",
+          "u": "team up with"
+        },
+        {
+          "text": " их тренерами и "
+        },
+        {
+          "text": "заключить союз с",
+          "u": "ally with"
+        },
+        {
+          "text": " местными школами, чтобы спасти наше поле."
+        }
+      ]
     },
     "stages": [
       [
-        "Вопрос о действии",
+        "Взаимопонимание",
         [
           0,
           1
         ]
       ],
       [
-        "Вопрос о состоянии",
+        "Дружба",
         [
-          2
-        ]
-      ],
-      [
-        "Свободное время",
-        [
+          2,
           3
         ]
       ],
       [
-        "Отношения",
+        "Союз",
         [
-          4
+          4,
+          5
         ]
       ]
-    ]
+    ],
+    "choices": [
+      {
+        "word": "get along with",
+        "meaning": "ладить с",
+        "feature": "Хорошие отношения без обязательной близкой дружбы.",
+        "context": "вам комфортно вместе",
+        "pos": "глагол",
+        "tags": [
+          "Ладить, дружить и объединяться",
+          "глагол"
+        ],
+        "en": "I get along with my teammates.",
+        "enRanges": [
+          [
+            2,
+            16
+          ]
+        ],
+        "ru": "Я лажу с товарищами по команде.",
+        "ruRanges": [
+          [
+            2,
+            8
+          ]
+        ]
+      },
+      {
+        "word": "hit it off with",
+        "meaning": "сразу найти общий язык",
+        "feature": "Взаимная симпатия возникла при знакомстве.",
+        "context": "вспоминаете удачную первую встречу",
+        "pos": "глагол",
+        "tags": [
+          "Ладить, дружить и объединяться",
+          "глагол"
+        ],
+        "en": "I hit it off with Sam on day one.",
+        "enRanges": [
+          [
+            2,
+            17
+          ]
+        ],
+        "ru": "Я сразу нашёл общий язык с Сэмом в первый день.",
+        "ruRanges": [
+          [
+            8,
+            26
+          ]
+        ]
+      },
+      {
+        "word": "befriend",
+        "meaning": "подружиться с",
+        "feature": "Часто подчёркивает инициативу и доброжелательность одного человека.",
+        "context": "кто-то первым проявил дружелюбие",
+        "pos": "глагол",
+        "tags": [
+          "Ладить, дружить и объединяться",
+          "глагол"
+        ],
+        "en": "Sam helped me befriend the new goalie.",
+        "enRanges": [
+          [
+            14,
+            22
+          ]
+        ],
+        "ru": "Сэм помог мне подружиться с новым вратарём.",
+        "ruRanges": [
+          [
+            14,
+            27
+          ]
+        ]
+      },
+      {
+        "word": "be friends with",
+        "meaning": "дружить с",
+        "feature": "Описывает уже сложившуюся дружбу.",
+        "context": "говорите о постоянных отношениях",
+        "pos": "глагол",
+        "tags": [
+          "Ладить, дружить и объединяться",
+          "глагол"
+        ],
+        "en": "It’s fun to be friends with a rival.",
+        "enRanges": [
+          [
+            12,
+            27
+          ]
+        ],
+        "ru": "Здорово дружить с соперником.",
+        "ruRanges": [
+          [
+            8,
+            17
+          ]
+        ]
+      },
+      {
+        "word": "team up with",
+        "meaning": "объединиться с",
+        "feature": "Обычно речь о практической задаче или проекте.",
+        "context": "вместе работаете над делом",
+        "pos": "глагол",
+        "tags": [
+          "Ладить, дружить и объединяться",
+          "глагол"
+        ],
+        "en": "We decided to team up with another club.",
+        "enRanges": [
+          [
+            14,
+            26
+          ]
+        ],
+        "ru": "Мы решили объединиться с другим клубом.",
+        "ruRanges": [
+          [
+            10,
+            24
+          ]
+        ]
+      },
+      {
+        "word": "ally with",
+        "meaning": "вступить в союз с",
+        "feature": "Более формальное стратегическое сотрудничество.",
+        "context": "у сторон есть общая долгосрочная цель",
+        "pos": "глагол",
+        "tags": [
+          "Ладить, дружить и объединяться",
+          "глагол"
+        ],
+        "en": "Both clubs will ally with local schools to save the field.",
+        "enRanges": [
+          [
+            16,
+            25
+          ]
+        ],
+        "ru": "Оба клуба вступят в союз с местными школами, чтобы спасти поле.",
+        "ruRanges": [
+          [
+            10,
+            26
+          ]
+        ]
+      }
+    ],
+    "sourceGroup": 59,
+    "standalonePassage": true
   },
   {
     "id": "sentence-offer",
@@ -24767,6 +25260,4609 @@ window.LexiconComparisonData=[
           5
         ]
       ]
+    ]
+  },
+  {
+    "id": "arise-emerge",
+    "theme": "actions",
+    "hue": 175,
+    "sourceTitle": "Возникать и появляться",
+    "title": "arise / occur / appear / emerge / originate / origin",
+    "columns": [
+      {
+        "word": "arise",
+        "meaning": "возникать",
+        "feature": "Часто относится к вопросам, трудностям и потребностям.",
+        "context": "появилась проблема, требующая внимания",
+        "pos": "глагол",
+        "tags": [
+          "Возникать и появляться",
+          "глагол"
+        ],
+        "en": "Problems can arise without warning.",
+        "enRanges": [
+          [
+            13,
+            18
+          ]
+        ],
+        "ru": "Проблемы могут возникнуть внезапно.",
+        "ruRanges": [
+          [
+            15,
+            25
+          ]
+        ]
+      },
+      {
+        "word": "occur",
+        "meaning": "происходить",
+        "feature": "Нейтрально фиксирует факт события в отчёте.",
+        "context": "сообщаете о сбое",
+        "pos": "глагол",
+        "tags": [
+          "Возникать и появляться",
+          "глагол"
+        ],
+        "en": "Errors sometimes occur during updates.",
+        "enRanges": [
+          [
+            17,
+            22
+          ]
+        ],
+        "ru": "Во время обновлений иногда происходят ошибки.",
+        "ruRanges": [
+          [
+            27,
+            37
+          ]
+        ]
+      },
+      {
+        "word": "appear",
+        "meaning": "появляться",
+        "feature": "Что-то становится видимым или заметным.",
+        "context": "описываете то, что увидели",
+        "pos": "глагол",
+        "tags": [
+          "Возникать и появляться",
+          "глагол"
+        ],
+        "en": "Strange symbols appear on the screen.",
+        "enRanges": [
+          [
+            16,
+            22
+          ]
+        ],
+        "ru": "На экране появляются странные символы.",
+        "ruRanges": [
+          [
+            10,
+            20
+          ]
+        ]
+      },
+      {
+        "word": "emerge",
+        "meaning": "выясняться, проявляться",
+        "feature": "Скрытая картина постепенно становится ясной.",
+        "context": "делаете вывод из накопившихся данных",
+        "pos": "глагол",
+        "tags": [
+          "Возникать и появляться",
+          "глагол"
+        ],
+        "en": "Patterns emerge as we review the logs.",
+        "enRanges": [
+          [
+            9,
+            15
+          ]
+        ],
+        "ru": "При изучении журналов проявляются закономерности.",
+        "ruRanges": [
+          [
+            22,
+            33
+          ]
+        ]
+      }
+    ],
+    "summary": "arise — возникать. occur — происходить. appear — появляться. emerge — выясняться, проявляться. originate — брать начало. origin — источник, происхождение.",
+    "overview": "arise — возникать. occur — происходить. appear — появляться. emerge — выясняться, проявляться. originate — брать начало. origin — источник, происхождение.",
+    "interchangeable": "Arise и emerge близки, когда речь о новой проблеме.",
+    "notInterchangeable": "Origin — существительное. Глагол originate указывает на источник.",
+    "extension": {
+      "en": [
+        {
+          "text": "Problems rarely "
+        },
+        {
+          "text": "arise",
+          "u": "arise"
+        },
+        {
+          "text": " during testing, but when they "
+        },
+        {
+          "text": "occur",
+          "u": "occur"
+        },
+        {
+          "text": " in production, warning lights "
+        },
+        {
+          "text": "appear",
+          "u": "appear"
+        },
+        {
+          "text": " on our dashboard. As more reports come in, patterns "
+        },
+        {
+          "text": "emerge",
+          "u": "emerge"
+        },
+        {
+          "text": ". Many failures "
+        },
+        {
+          "text": "originate",
+          "u": "originate"
+        },
+        {
+          "text": " in a single service, so we trace each error back to its "
+        },
+        {
+          "text": "origin",
+          "u": "origin"
+        },
+        {
+          "text": "."
+        }
+      ],
+      "ru": [
+        {
+          "text": "При тестировании проблемы редко "
+        },
+        {
+          "text": "возникают",
+          "u": "arise"
+        },
+        {
+          "text": ", но когда они "
+        },
+        {
+          "text": "случаются",
+          "u": "occur"
+        },
+        {
+          "text": " в рабочей системе, на панели "
+        },
+        {
+          "text": "появляются",
+          "u": "appear"
+        },
+        {
+          "text": " предупреждения. По мере поступления отчётов "
+        },
+        {
+          "text": "проявляются",
+          "u": "emerge"
+        },
+        {
+          "text": " закономерности. Многие сбои "
+        },
+        {
+          "text": "берут начало",
+          "u": "originate"
+        },
+        {
+          "text": " в одном сервисе, поэтому мы прослеживаем каждую ошибку до её "
+        },
+        {
+          "text": "источника",
+          "u": "origin"
+        },
+        {
+          "text": "."
+        }
+      ]
+    },
+    "stages": [
+      [
+        "Источник",
+        [
+          4,
+          5
+        ]
+      ],
+      [
+        "Возникновение",
+        [
+          0,
+          1
+        ]
+      ],
+      [
+        "Появление",
+        [
+          2,
+          3
+        ]
+      ]
+    ],
+    "choices": [
+      {
+        "word": "arise",
+        "meaning": "возникать",
+        "feature": "Часто относится к вопросам, трудностям и потребностям.",
+        "context": "появилась проблема, требующая внимания",
+        "pos": "глагол",
+        "tags": [
+          "Возникать и появляться",
+          "глагол"
+        ],
+        "en": "Problems can arise without warning.",
+        "enRanges": [
+          [
+            13,
+            18
+          ]
+        ],
+        "ru": "Проблемы могут возникнуть внезапно.",
+        "ruRanges": [
+          [
+            15,
+            25
+          ]
+        ]
+      },
+      {
+        "word": "occur",
+        "meaning": "происходить",
+        "feature": "Нейтрально фиксирует факт события в отчёте.",
+        "context": "сообщаете о сбое",
+        "pos": "глагол",
+        "tags": [
+          "Возникать и появляться",
+          "глагол"
+        ],
+        "en": "Errors sometimes occur during updates.",
+        "enRanges": [
+          [
+            17,
+            22
+          ]
+        ],
+        "ru": "Во время обновлений иногда происходят ошибки.",
+        "ruRanges": [
+          [
+            27,
+            37
+          ]
+        ]
+      },
+      {
+        "word": "appear",
+        "meaning": "появляться",
+        "feature": "Что-то становится видимым или заметным.",
+        "context": "описываете то, что увидели",
+        "pos": "глагол",
+        "tags": [
+          "Возникать и появляться",
+          "глагол"
+        ],
+        "en": "Strange symbols appear on the screen.",
+        "enRanges": [
+          [
+            16,
+            22
+          ]
+        ],
+        "ru": "На экране появляются странные символы.",
+        "ruRanges": [
+          [
+            10,
+            20
+          ]
+        ]
+      },
+      {
+        "word": "emerge",
+        "meaning": "выясняться, проявляться",
+        "feature": "Скрытая картина постепенно становится ясной.",
+        "context": "делаете вывод из накопившихся данных",
+        "pos": "глагол",
+        "tags": [
+          "Возникать и появляться",
+          "глагол"
+        ],
+        "en": "Patterns emerge as we review the logs.",
+        "enRanges": [
+          [
+            9,
+            15
+          ]
+        ],
+        "ru": "При изучении журналов проявляются закономерности.",
+        "ruRanges": [
+          [
+            22,
+            33
+          ]
+        ]
+      },
+      {
+        "word": "originate",
+        "meaning": "брать начало",
+        "feature": "Направляет внимание на исходную точку.",
+        "context": "указываете, откуда пошла проблема",
+        "pos": "глагол",
+        "tags": [
+          "Возникать и появляться",
+          "глагол"
+        ],
+        "en": "Most errors originate in one module.",
+        "enRanges": [
+          [
+            12,
+            21
+          ]
+        ],
+        "ru": "Большинство ошибок берёт начало в одном модуле.",
+        "ruRanges": [
+          [
+            19,
+            31
+          ]
+        ]
+      },
+      {
+        "word": "origin",
+        "meaning": "источник, происхождение",
+        "feature": "Называет сам источник или начало явления.",
+        "context": "называете причину или место возникновения",
+        "pos": "существительное",
+        "tags": [
+          "Возникать и появляться",
+          "существительное"
+        ],
+        "en": "We finally traced the bug to its origin.",
+        "enRanges": [
+          [
+            33,
+            39
+          ]
+        ],
+        "ru": "Мы наконец нашли источник ошибки.",
+        "ruRanges": [
+          [
+            17,
+            25
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "id": "happen-occur",
+    "theme": "actions",
+    "hue": 175,
+    "sourceTitle": "Случаться и происходить",
+    "title": "happen / occur / take place / come about / unfold / turn out",
+    "columns": [
+      {
+        "word": "happen",
+        "meaning": "случаться",
+        "feature": "Обычное разговорное слово для событий, особенно неожиданных.",
+        "context": "рассказываете о происшествии в быту",
+        "pos": "глагол",
+        "tags": [
+          "Случаться и происходить",
+          "глагол"
+        ],
+        "en": "Anything can happen on opening night.",
+        "enRanges": [
+          [
+            13,
+            19
+          ]
+        ],
+        "ru": "В день премьеры может случиться всякое.",
+        "ruRanges": [
+          [
+            22,
+            31
+          ]
+        ]
+      },
+      {
+        "word": "occur",
+        "meaning": "происходить",
+        "feature": "Звучит сдержанно и подходит для уведомлений.",
+        "context": "предупреждаете о возможном событии",
+        "pos": "глагол",
+        "tags": [
+          "Случаться и происходить",
+          "глагол"
+        ],
+        "en": "Delays may occur during setup.",
+        "enRanges": [
+          [
+            11,
+            16
+          ]
+        ],
+        "ru": "При подготовке могут возникнуть задержки.",
+        "ruRanges": [
+          [
+            21,
+            31
+          ]
+        ]
+      },
+      {
+        "word": "take place",
+        "meaning": "состояться",
+        "feature": "Часто указывает на место и время мероприятия.",
+        "context": "сообщаете, где пройдёт выступление",
+        "pos": "глагол",
+        "tags": [
+          "Случаться и происходить",
+          "глагол"
+        ],
+        "en": "The show will take place outdoors.",
+        "enRanges": [
+          [
+            14,
+            24
+          ]
+        ],
+        "ru": "Шоу состоится на улице.",
+        "ruRanges": [
+          [
+            4,
+            13
+          ]
+        ]
+      },
+      {
+        "word": "come about",
+        "meaning": "получиться, произойти",
+        "feature": "В фокусе обстоятельства, которые привели к событию.",
+        "context": "спрашиваете о причинах перемены",
+        "pos": "глагол",
+        "tags": [
+          "Случаться и происходить",
+          "глагол"
+        ],
+        "en": "How did the change come about?",
+        "enRanges": [
+          [
+            19,
+            29
+          ]
+        ],
+        "ru": "Как получилось, что план изменился?",
+        "ruRanges": [
+          [
+            4,
+            14
+          ]
+        ]
+      }
+    ],
+    "summary": "happen — случаться. occur — происходить. take place — состояться. come about — получиться, произойти. unfold — разворачиваться. turn out — обернуться, закончиться.",
+    "overview": "happen — случаться. occur — происходить. take place — состояться. come about — получиться, произойти. unfold — разворачиваться. turn out — обернуться, закончиться.",
+    "interchangeable": "Happen и occur описывают один факт с разной степенью официальности.",
+    "notInterchangeable": "Turn out передаёт итог, а take place сообщает о самом событии.",
+    "extension": {
+      "en": [
+        {
+          "text": "Anything can "
+        },
+        {
+          "text": "happen",
+          "u": "happen"
+        },
+        {
+          "text": " at a festival. When storms "
+        },
+        {
+          "text": "occur",
+          "u": "occur"
+        },
+        {
+          "text": ", the evening concerts "
+        },
+        {
+          "text": "take place",
+          "u": "take place"
+        },
+        {
+          "text": " indoors. That policy didn’t "
+        },
+        {
+          "text": "come about",
+          "u": "come about"
+        },
+        {
+          "text": " by accident. Last year I watched a crisis "
+        },
+        {
+          "text": "unfold",
+          "u": "unfold"
+        },
+        {
+          "text": " as rain flooded the stage. Luckily, a local theater helped the night "
+        },
+        {
+          "text": "turn out",
+          "u": "turn out"
+        },
+        {
+          "text": " well."
+        }
+      ],
+      "ru": [
+        {
+          "text": "На фестивале может "
+        },
+        {
+          "text": "случиться",
+          "u": "happen"
+        },
+        {
+          "text": " всякое. Когда "
+        },
+        {
+          "text": "бывают",
+          "u": "occur"
+        },
+        {
+          "text": " грозы, вечерние концерты "
+        },
+        {
+          "text": "проходят",
+          "u": "take place"
+        },
+        {
+          "text": " в помещении. Это правило "
+        },
+        {
+          "text": "появилось",
+          "u": "come about"
+        },
+        {
+          "text": " не случайно. В прошлом году я видел, как из-за затопленной сцены "
+        },
+        {
+          "text": "разворачивалась",
+          "u": "unfold"
+        },
+        {
+          "text": " настоящая драма. К счастью, благодаря местному театру вечер "
+        },
+        {
+          "text": "закончился",
+          "u": "turn out"
+        },
+        {
+          "text": " хорошо."
+        }
+      ]
+    },
+    "stages": [
+      [
+        "Событие",
+        [
+          0,
+          1,
+          2
+        ]
+      ],
+      [
+        "Развитие",
+        [
+          3,
+          4
+        ]
+      ],
+      [
+        "Итог",
+        [
+          5
+        ]
+      ]
+    ],
+    "choices": [
+      {
+        "word": "happen",
+        "meaning": "случаться",
+        "feature": "Обычное разговорное слово для событий, особенно неожиданных.",
+        "context": "рассказываете о происшествии в быту",
+        "pos": "глагол",
+        "tags": [
+          "Случаться и происходить",
+          "глагол"
+        ],
+        "en": "Anything can happen on opening night.",
+        "enRanges": [
+          [
+            13,
+            19
+          ]
+        ],
+        "ru": "В день премьеры может случиться всякое.",
+        "ruRanges": [
+          [
+            22,
+            31
+          ]
+        ]
+      },
+      {
+        "word": "occur",
+        "meaning": "происходить",
+        "feature": "Звучит сдержанно и подходит для уведомлений.",
+        "context": "предупреждаете о возможном событии",
+        "pos": "глагол",
+        "tags": [
+          "Случаться и происходить",
+          "глагол"
+        ],
+        "en": "Delays may occur during setup.",
+        "enRanges": [
+          [
+            11,
+            16
+          ]
+        ],
+        "ru": "При подготовке могут возникнуть задержки.",
+        "ruRanges": [
+          [
+            21,
+            31
+          ]
+        ]
+      },
+      {
+        "word": "take place",
+        "meaning": "состояться",
+        "feature": "Часто указывает на место и время мероприятия.",
+        "context": "сообщаете, где пройдёт выступление",
+        "pos": "глагол",
+        "tags": [
+          "Случаться и происходить",
+          "глагол"
+        ],
+        "en": "The show will take place outdoors.",
+        "enRanges": [
+          [
+            14,
+            24
+          ]
+        ],
+        "ru": "Шоу состоится на улице.",
+        "ruRanges": [
+          [
+            4,
+            13
+          ]
+        ]
+      },
+      {
+        "word": "come about",
+        "meaning": "получиться, произойти",
+        "feature": "В фокусе обстоятельства, которые привели к событию.",
+        "context": "спрашиваете о причинах перемены",
+        "pos": "глагол",
+        "tags": [
+          "Случаться и происходить",
+          "глагол"
+        ],
+        "en": "How did the change come about?",
+        "enRanges": [
+          [
+            19,
+            29
+          ]
+        ],
+        "ru": "Как получилось, что план изменился?",
+        "ruRanges": [
+          [
+            4,
+            14
+          ]
+        ]
+      },
+      {
+        "word": "unfold",
+        "meaning": "разворачиваться",
+        "feature": "Показывает событие в развитии.",
+        "context": "описываете последовательность событий",
+        "pos": "глагол",
+        "tags": [
+          "Случаться и происходить",
+          "глагол"
+        ],
+        "en": "We watched the drama unfold backstage.",
+        "enRanges": [
+          [
+            21,
+            27
+          ]
+        ],
+        "ru": "Мы наблюдали, как за кулисами разворачивается драма.",
+        "ruRanges": [
+          [
+            30,
+            45
+          ]
+        ]
+      },
+      {
+        "word": "turn out",
+        "meaning": "обернуться, закончиться",
+        "feature": "Относится к результату или выявившемуся факту.",
+        "context": "интересуетесь тем, как всё сложилось",
+        "pos": "глагол",
+        "tags": [
+          "Случаться и происходить",
+          "глагол"
+        ],
+        "en": "How did the show turn out?",
+        "enRanges": [
+          [
+            17,
+            25
+          ]
+        ],
+        "ru": "Чем закончилось шоу?",
+        "ruRanges": [
+          [
+            4,
+            15
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "id": "have-own",
+    "theme": "work",
+    "hue": 45,
+    "sourceTitle": "Иметь, владеть и содержать",
+    "title": "have / own / possess / belong to / contain / include",
+    "columns": [
+      {
+        "word": "have",
+        "meaning": "иметь",
+        "feature": "Широкое значение наличия без уточнения юридических прав.",
+        "context": "важно, чем вы располагаете",
+        "pos": "глагол",
+        "tags": [
+          "Иметь, владеть и содержать",
+          "глагол"
+        ],
+        "en": "We have a cabin near the lake.",
+        "enRanges": [
+          [
+            3,
+            7
+          ]
+        ],
+        "ru": "У нас есть домик у озера.",
+        "ruRanges": [
+          [
+            6,
+            10
+          ]
+        ]
+      },
+      {
+        "word": "own",
+        "meaning": "владеть",
+        "feature": "Подчёркивает право собственности.",
+        "context": "уточняете, кто собственник",
+        "pos": "глагол",
+        "tags": [
+          "Иметь, владеть и содержать",
+          "глагол"
+        ],
+        "en": "My parents own the land.",
+        "enRanges": [
+          [
+            11,
+            14
+          ]
+        ],
+        "ru": "Мои родители владеют землёй.",
+        "ruRanges": [
+          [
+            13,
+            20
+          ]
+        ]
+      },
+      {
+        "word": "possess",
+        "meaning": "обладать",
+        "feature": "Формальное обозначение обладания вещью или качеством.",
+        "context": "официально подтверждаете наличие документа",
+        "pos": "глагол",
+        "tags": [
+          "Иметь, владеть и содержать",
+          "глагол"
+        ],
+        "en": "They possess the original deed.",
+        "enRanges": [
+          [
+            5,
+            12
+          ]
+        ],
+        "ru": "Они обладают оригиналом документа на землю.",
+        "ruRanges": [
+          [
+            4,
+            12
+          ]
+        ]
+      },
+      {
+        "word": "belong to",
+        "meaning": "принадлежать",
+        "feature": "В начале предложения стоит принадлежащая кому-то вещь.",
+        "context": "объясняете, чья это вещь",
+        "pos": "глагол",
+        "tags": [
+          "Иметь, владеть и содержать",
+          "глагол"
+        ],
+        "en": "The boats belong to our neighbors.",
+        "enRanges": [
+          [
+            10,
+            19
+          ]
+        ],
+        "ru": "Лодки принадлежат соседям.",
+        "ruRanges": [
+          [
+            6,
+            17
+          ]
+        ]
+      }
+    ],
+    "summary": "have — иметь. own — владеть. possess — обладать. belong to — принадлежать. contain — содержать. include — включать.",
+    "overview": "have — иметь. own — владеть. possess — обладать. belong to — принадлежать. contain — содержать. include — включать.",
+    "interchangeable": "Have и own совпадают, если вещь действительно ваша.",
+    "notInterchangeable": "Contain описывает содержимое, belong to требует владельца после to.",
+    "extension": {
+      "en": [
+        {
+          "text": "We "
+        },
+        {
+          "text": "have",
+          "u": "have"
+        },
+        {
+          "text": " a small marina. We "
+        },
+        {
+          "text": "own",
+          "u": "own"
+        },
+        {
+          "text": " the docks and "
+        },
+        {
+          "text": "possess",
+          "u": "possess"
+        },
+        {
+          "text": " a permit to rent boats, but the boats themselves "
+        },
+        {
+          "text": "belong to",
+          "u": "belong to"
+        },
+        {
+          "text": " a fishing club. The lockers "
+        },
+        {
+          "text": "contain",
+          "u": "contain"
+        },
+        {
+          "text": " life jackets, and all rentals "
+        },
+        {
+          "text": "include",
+          "u": "include"
+        },
+        {
+          "text": " a safety lesson."
+        }
+      ],
+      "ru": [
+        {
+          "text": "У нас "
+        },
+        {
+          "text": "есть",
+          "u": "have"
+        },
+        {
+          "text": " небольшая пристань. Мы "
+        },
+        {
+          "text": "владеем",
+          "u": "own"
+        },
+        {
+          "text": " причалами и "
+        },
+        {
+          "text": "имеем",
+          "u": "possess"
+        },
+        {
+          "text": " разрешение сдавать лодки напрокат, но сами лодки "
+        },
+        {
+          "text": "принадлежат",
+          "u": "belong to"
+        },
+        {
+          "text": " рыболовному клубу. В шкафчиках "
+        },
+        {
+          "text": "хранятся",
+          "u": "contain"
+        },
+        {
+          "text": " спасательные жилеты, а в стоимость проката всегда "
+        },
+        {
+          "text": "входит",
+          "u": "include"
+        },
+        {
+          "text": " инструктаж."
+        }
+      ]
+    },
+    "stages": [
+      [
+        "Наличие",
+        [
+          0
+        ]
+      ],
+      [
+        "Владение",
+        [
+          1,
+          2,
+          3
+        ]
+      ],
+      [
+        "Содержимое",
+        [
+          4,
+          5
+        ]
+      ]
+    ],
+    "choices": [
+      {
+        "word": "have",
+        "meaning": "иметь",
+        "feature": "Широкое значение наличия без уточнения юридических прав.",
+        "context": "важно, чем вы располагаете",
+        "pos": "глагол",
+        "tags": [
+          "Иметь, владеть и содержать",
+          "глагол"
+        ],
+        "en": "We have a cabin near the lake.",
+        "enRanges": [
+          [
+            3,
+            7
+          ]
+        ],
+        "ru": "У нас есть домик у озера.",
+        "ruRanges": [
+          [
+            6,
+            10
+          ]
+        ]
+      },
+      {
+        "word": "own",
+        "meaning": "владеть",
+        "feature": "Подчёркивает право собственности.",
+        "context": "уточняете, кто собственник",
+        "pos": "глагол",
+        "tags": [
+          "Иметь, владеть и содержать",
+          "глагол"
+        ],
+        "en": "My parents own the land.",
+        "enRanges": [
+          [
+            11,
+            14
+          ]
+        ],
+        "ru": "Мои родители владеют землёй.",
+        "ruRanges": [
+          [
+            13,
+            20
+          ]
+        ]
+      },
+      {
+        "word": "possess",
+        "meaning": "обладать",
+        "feature": "Формальное обозначение обладания вещью или качеством.",
+        "context": "официально подтверждаете наличие документа",
+        "pos": "глагол",
+        "tags": [
+          "Иметь, владеть и содержать",
+          "глагол"
+        ],
+        "en": "They possess the original deed.",
+        "enRanges": [
+          [
+            5,
+            12
+          ]
+        ],
+        "ru": "Они обладают оригиналом документа на землю.",
+        "ruRanges": [
+          [
+            4,
+            12
+          ]
+        ]
+      },
+      {
+        "word": "belong to",
+        "meaning": "принадлежать",
+        "feature": "В начале предложения стоит принадлежащая кому-то вещь.",
+        "context": "объясняете, чья это вещь",
+        "pos": "глагол",
+        "tags": [
+          "Иметь, владеть и содержать",
+          "глагол"
+        ],
+        "en": "The boats belong to our neighbors.",
+        "enRanges": [
+          [
+            10,
+            19
+          ]
+        ],
+        "ru": "Лодки принадлежат соседям.",
+        "ruRanges": [
+          [
+            6,
+            17
+          ]
+        ]
+      },
+      {
+        "word": "contain",
+        "meaning": "содержать",
+        "feature": "Выделяет то, что находится внутри.",
+        "context": "описываете содержимое",
+        "pos": "глагол",
+        "tags": [
+          "Иметь, владеть и содержать",
+          "глагол"
+        ],
+        "en": "The sheds contain fishing gear.",
+        "enRanges": [
+          [
+            10,
+            17
+          ]
+        ],
+        "ru": "В сараях хранятся рыболовные снасти.",
+        "ruRanges": [
+          [
+            9,
+            17
+          ]
+        ]
+      },
+      {
+        "word": "include",
+        "meaning": "включать",
+        "feature": "Называет часть набора или услуги.",
+        "context": "перечисляете, что предоставляют вместе с арендой",
+        "pos": "глагол",
+        "tags": [
+          "Иметь, владеть и содержать",
+          "глагол"
+        ],
+        "en": "Our rentals include life jackets.",
+        "enRanges": [
+          [
+            12,
+            19
+          ]
+        ],
+        "ru": "В стоимость аренды входят спасательные жилеты.",
+        "ruRanges": [
+          [
+            19,
+            25
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "id": "past-forms",
+    "theme": "grammar",
+    "hue": 265,
+    "sourceTitle": "Прошедшее время и привычки",
+    "title": "Past Simple / Past Continuous / Past Perfect / Past Perfect Continuous / used to / would",
+    "columns": [
+      {
+        "word": "Past Simple",
+        "meaning": "факт в прошлом",
+        "feature": "Завершённое событие продвигает рассказ.",
+        "context": "сообщаете, что произошло",
+        "pos": "глагольная конструкция",
+        "tags": [
+          "Прошедшее время и привычки",
+          "глагольная конструкция"
+        ],
+        "en": "We moved to Maine in June.",
+        "enRanges": [
+          [
+            3,
+            8
+          ]
+        ],
+        "ru": "В июне мы переехали в Мэн.",
+        "ruRanges": [
+          [
+            10,
+            19
+          ]
+        ]
+      },
+      {
+        "word": "Past Continuous",
+        "meaning": "процесс в прошлом",
+        "feature": "Процесс уже шёл в указанный момент.",
+        "context": "рисуете фон для события",
+        "pos": "глагольная конструкция",
+        "tags": [
+          "Прошедшее время и привычки",
+          "глагольная конструкция"
+        ],
+        "en": "It was raining when we arrived.",
+        "enRanges": [
+          [
+            3,
+            14
+          ]
+        ],
+        "ru": "Когда мы приехали, шёл дождь.",
+        "ruRanges": [
+          [
+            19,
+            28
+          ]
+        ]
+      },
+      {
+        "word": "Past Perfect",
+        "meaning": "раньше другого события",
+        "feature": "Взгляд назад из другой точки прошлого выделяет готовый результат.",
+        "context": "важно, что к тому времени дело уже было сделано",
+        "pos": "глагольная конструкция",
+        "tags": [
+          "Прошедшее время и привычки",
+          "глагольная конструкция"
+        ],
+        "en": "Dad had rented a house before we arrived.",
+        "enRanges": [
+          [
+            4,
+            14
+          ]
+        ],
+        "ru": "До нашего приезда папа уже снял дом.",
+        "ruRanges": [
+          [
+            27,
+            31
+          ]
+        ]
+      },
+      {
+        "word": "Past Perfect Continuous",
+        "meaning": "длительность до момента в прошлом",
+        "feature": "Подчёркивает накопившуюся длительность процесса.",
+        "context": "хотите показать, как долго шли поиски",
+        "pos": "глагольная конструкция",
+        "tags": [
+          "Прошедшее время и привычки",
+          "глагольная конструкция"
+        ],
+        "en": "He had been looking for months.",
+        "enRanges": [
+          [
+            3,
+            19
+          ]
+        ],
+        "ru": "До этого он месяцами искал жильё.",
+        "ruRanges": [
+          [
+            21,
+            26
+          ]
+        ]
+      }
+    ],
+    "summary": "Past Simple — факт в прошлом. Past Continuous — процесс в прошлом. Past Perfect — раньше другого события. Past Perfect Continuous — длительность до момента в прошлом. used to — раньше, бывало. would — бывало, обычно.",
+    "overview": "Past Simple — факт в прошлом. Past Continuous — процесс в прошлом. Past Perfect — раньше другого события. Past Perfect Continuous — длительность до момента в прошлом. used to — раньше, бывало. would — бывало, обычно.",
+    "interchangeable": "Used to и would подходят для повторявшихся действий в прошлом.",
+    "notInterchangeable": "Past Perfect требует точки отсчёта в прошлом. Would для привычек обычно не описывает состояния.",
+    "extension": {
+      "en": [
+        {
+          "text": "We "
+        },
+        {
+          "text": "moved",
+          "u": "Past Simple"
+        },
+        {
+          "text": " to Maine in June. It "
+        },
+        {
+          "text": "was raining",
+          "u": "Past Continuous"
+        },
+        {
+          "text": " when we pulled up to the house Dad "
+        },
+        {
+          "text": "had rented",
+          "u": "Past Perfect"
+        },
+        {
+          "text": ". He "
+        },
+        {
+          "text": "had been searching",
+          "u": "Past Perfect Continuous"
+        },
+        {
+          "text": " for months for a place near a school. We "
+        },
+        {
+          "text": "used to live",
+          "u": "used to"
+        },
+        {
+          "text": " downtown, where we "
+        },
+        {
+          "text": "would walk",
+          "u": "would"
+        },
+        {
+          "text": " to class every morning, and he wanted us to keep that routine."
+        }
+      ],
+      "ru": [
+        {
+          "text": "В июне мы "
+        },
+        {
+          "text": "переехали",
+          "u": "Past Simple"
+        },
+        {
+          "text": " в Мэн. "
+        },
+        {
+          "text": "Шёл дождь",
+          "u": "Past Continuous"
+        },
+        {
+          "text": ", когда мы подъехали к дому, который папа "
+        },
+        {
+          "text": "снял",
+          "u": "Past Perfect"
+        },
+        {
+          "text": " заранее. До этого он месяцами "
+        },
+        {
+          "text": "искал",
+          "u": "Past Perfect Continuous"
+        },
+        {
+          "text": " жильё рядом со школой. "
+        },
+        {
+          "text": "Раньше мы жили",
+          "u": "used to"
+        },
+        {
+          "text": " в центре и каждое утро "
+        },
+        {
+          "text": "ходили",
+          "u": "would"
+        },
+        {
+          "text": " на занятия пешком. Папа хотел сохранить эту привычку."
+        }
+      ]
+    },
+    "stages": [
+      [
+        "Предыстория",
+        [
+          2,
+          3
+        ]
+      ],
+      [
+        "Фон и событие",
+        [
+          1,
+          0
+        ]
+      ],
+      [
+        "Привычки",
+        [
+          4,
+          5
+        ]
+      ]
+    ],
+    "choices": [
+      {
+        "word": "Past Simple",
+        "meaning": "факт в прошлом",
+        "feature": "Завершённое событие продвигает рассказ.",
+        "context": "сообщаете, что произошло",
+        "pos": "глагольная конструкция",
+        "tags": [
+          "Прошедшее время и привычки",
+          "глагольная конструкция"
+        ],
+        "en": "We moved to Maine in June.",
+        "enRanges": [
+          [
+            3,
+            8
+          ]
+        ],
+        "ru": "В июне мы переехали в Мэн.",
+        "ruRanges": [
+          [
+            10,
+            19
+          ]
+        ]
+      },
+      {
+        "word": "Past Continuous",
+        "meaning": "процесс в прошлом",
+        "feature": "Процесс уже шёл в указанный момент.",
+        "context": "рисуете фон для события",
+        "pos": "глагольная конструкция",
+        "tags": [
+          "Прошедшее время и привычки",
+          "глагольная конструкция"
+        ],
+        "en": "It was raining when we arrived.",
+        "enRanges": [
+          [
+            3,
+            14
+          ]
+        ],
+        "ru": "Когда мы приехали, шёл дождь.",
+        "ruRanges": [
+          [
+            19,
+            28
+          ]
+        ]
+      },
+      {
+        "word": "Past Perfect",
+        "meaning": "раньше другого события",
+        "feature": "Взгляд назад из другой точки прошлого выделяет готовый результат.",
+        "context": "важно, что к тому времени дело уже было сделано",
+        "pos": "глагольная конструкция",
+        "tags": [
+          "Прошедшее время и привычки",
+          "глагольная конструкция"
+        ],
+        "en": "Dad had rented a house before we arrived.",
+        "enRanges": [
+          [
+            4,
+            14
+          ]
+        ],
+        "ru": "До нашего приезда папа уже снял дом.",
+        "ruRanges": [
+          [
+            27,
+            31
+          ]
+        ]
+      },
+      {
+        "word": "Past Perfect Continuous",
+        "meaning": "длительность до момента в прошлом",
+        "feature": "Подчёркивает накопившуюся длительность процесса.",
+        "context": "хотите показать, как долго шли поиски",
+        "pos": "глагольная конструкция",
+        "tags": [
+          "Прошедшее время и привычки",
+          "глагольная конструкция"
+        ],
+        "en": "He had been looking for months.",
+        "enRanges": [
+          [
+            3,
+            19
+          ]
+        ],
+        "ru": "До этого он месяцами искал жильё.",
+        "ruRanges": [
+          [
+            21,
+            26
+          ]
+        ]
+      },
+      {
+        "word": "used to",
+        "meaning": "раньше, бывало",
+        "feature": "Подходит для прежнего состояния или привычки с оттенком перемены.",
+        "context": "сравниваете прежнюю жизнь с нынешней",
+        "pos": "глагольная конструкция",
+        "tags": [
+          "Прошедшее время и привычки",
+          "глагольная конструкция"
+        ],
+        "en": "We used to live downtown.",
+        "enRanges": [
+          [
+            3,
+            15
+          ]
+        ],
+        "ru": "Раньше мы жили в центре города.",
+        "ruRanges": [
+          [
+            0,
+            14
+          ]
+        ]
+      },
+      {
+        "word": "would",
+        "meaning": "бывало, обычно",
+        "feature": "В рассказе с заданным прошлым описывает повторявшееся действие.",
+        "context": "вспоминаете обычный ритуал",
+        "pos": "глагольная конструкция",
+        "tags": [
+          "Прошедшее время и привычки",
+          "глагольная конструкция"
+        ],
+        "en": "Back then we would walk to school every day.",
+        "enRanges": [
+          [
+            13,
+            23
+          ]
+        ],
+        "ru": "Тогда мы каждый день ходили в школу пешком.",
+        "ruRanges": [
+          [
+            21,
+            27
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "id": "find-search",
+    "theme": "actions",
+    "hue": 175,
+    "sourceTitle": "Искать и находить",
+    "title": "look for / search / seek / explore / look up / find",
+    "columns": [
+      {
+        "word": "look for",
+        "meaning": "искать",
+        "feature": "Повседневный поиск конкретной вещи.",
+        "context": "пытаетесь найти потерю",
+        "pos": "глагол",
+        "tags": [
+          "Искать и находить",
+          "глагол"
+        ],
+        "en": "We need to look for a missing map.",
+        "enRanges": [
+          [
+            11,
+            19
+          ]
+        ],
+        "ru": "Нам нужно поискать пропавшую карту.",
+        "ruRanges": [
+          [
+            10,
+            18
+          ]
+        ]
+      },
+      {
+        "word": "search",
+        "meaning": "обыскивать, искать",
+        "feature": "Прямое дополнение часто обозначает место поиска.",
+        "context": "тщательно проверяете помещение",
+        "pos": "глагол",
+        "tags": [
+          "Искать и находить",
+          "глагол"
+        ],
+        "en": "Let’s search the attic.",
+        "enRanges": [
+          [
+            6,
+            12
+          ]
+        ],
+        "ru": "Давай обыщем чердак.",
+        "ruRanges": [
+          [
+            6,
+            12
+          ]
+        ]
+      },
+      {
+        "word": "seek",
+        "meaning": "разыскивать, добиваться",
+        "feature": "Формальнее, особенно при поиске помощи или решения.",
+        "context": "хотите получить совет или поддержку",
+        "pos": "глагол",
+        "tags": [
+          "Искать и находить",
+          "глагол"
+        ],
+        "en": "We may need to seek help.",
+        "enRanges": [
+          [
+            15,
+            19
+          ]
+        ],
+        "ru": "Возможно, нам придётся обратиться за помощью.",
+        "ruRanges": [
+          [
+            23,
+            36
+          ]
+        ]
+      },
+      {
+        "word": "explore",
+        "meaning": "исследовать",
+        "feature": "Открытое изучение без обязательной конкретной находки.",
+        "context": "знакомитесь с неизвестным местом",
+        "pos": "глагол",
+        "tags": [
+          "Искать и находить",
+          "глагол"
+        ],
+        "en": "First let’s explore the old house.",
+        "enRanges": [
+          [
+            12,
+            19
+          ]
+        ],
+        "ru": "Сначала давай исследуем старый дом.",
+        "ruRanges": [
+          [
+            14,
+            23
+          ]
+        ]
+      }
+    ],
+    "summary": "look for — искать. search — обыскивать, искать. seek — разыскивать, добиваться. explore — исследовать. look up — найти в справочнике. find — найти.",
+    "overview": "look for — искать. search — обыскивать, искать. seek — разыскивать, добиваться. explore — исследовать. look up — найти в справочнике. find — найти.",
+    "interchangeable": "Look for и seek называют цель поиска.",
+    "notInterchangeable": "Search the room значит обыскать комнату. Find сообщает об успехе.",
+    "extension": {
+      "en": [
+        {
+          "text": "We went back to "
+        },
+        {
+          "text": "look for",
+          "u": "look for"
+        },
+        {
+          "text": " Grandpa’s map. Dad offered to "
+        },
+        {
+          "text": "search",
+          "u": "search"
+        },
+        {
+          "text": " the attic while I went to "
+        },
+        {
+          "text": "seek",
+          "u": "seek"
+        },
+        {
+          "text": " advice from a local historian. She suggested we "
+        },
+        {
+          "text": "explore",
+          "u": "explore"
+        },
+        {
+          "text": " the old mill and helped me "
+        },
+        {
+          "text": "look up",
+          "u": "look up"
+        },
+        {
+          "text": " its address. Who knew we’d "
+        },
+        {
+          "text": "find",
+          "u": "find"
+        },
+        {
+          "text": " the map behind a picture there?"
+        }
+      ],
+      "ru": [
+        {
+          "text": "Мы вернулись "
+        },
+        {
+          "text": "искать",
+          "u": "look for"
+        },
+        {
+          "text": " дедушкину карту. Папа вызвался "
+        },
+        {
+          "text": "обыскать",
+          "u": "search"
+        },
+        {
+          "text": " чердак, а я решил "
+        },
+        {
+          "text": "обратиться за",
+          "u": "seek"
+        },
+        {
+          "text": " советом к местному историку. Она предложила "
+        },
+        {
+          "text": "исследовать",
+          "u": "explore"
+        },
+        {
+          "text": " старую мельницу и помогла мне "
+        },
+        {
+          "text": "найти",
+          "u": "look up"
+        },
+        {
+          "text": " её адрес в справочнике. Кто бы мог подумать, что мы "
+        },
+        {
+          "text": "обнаружим",
+          "u": "find"
+        },
+        {
+          "text": " карту там за картиной?"
+        }
+      ]
+    },
+    "stages": [
+      [
+        "Цель",
+        [
+          0,
+          2
+        ]
+      ],
+      [
+        "Поиск",
+        [
+          1,
+          3,
+          4
+        ]
+      ],
+      [
+        "Результат",
+        [
+          5
+        ]
+      ]
+    ],
+    "choices": [
+      {
+        "word": "look for",
+        "meaning": "искать",
+        "feature": "Повседневный поиск конкретной вещи.",
+        "context": "пытаетесь найти потерю",
+        "pos": "глагол",
+        "tags": [
+          "Искать и находить",
+          "глагол"
+        ],
+        "en": "We need to look for a missing map.",
+        "enRanges": [
+          [
+            11,
+            19
+          ]
+        ],
+        "ru": "Нам нужно поискать пропавшую карту.",
+        "ruRanges": [
+          [
+            10,
+            18
+          ]
+        ]
+      },
+      {
+        "word": "search",
+        "meaning": "обыскивать, искать",
+        "feature": "Прямое дополнение часто обозначает место поиска.",
+        "context": "тщательно проверяете помещение",
+        "pos": "глагол",
+        "tags": [
+          "Искать и находить",
+          "глагол"
+        ],
+        "en": "Let’s search the attic.",
+        "enRanges": [
+          [
+            6,
+            12
+          ]
+        ],
+        "ru": "Давай обыщем чердак.",
+        "ruRanges": [
+          [
+            6,
+            12
+          ]
+        ]
+      },
+      {
+        "word": "seek",
+        "meaning": "разыскивать, добиваться",
+        "feature": "Формальнее, особенно при поиске помощи или решения.",
+        "context": "хотите получить совет или поддержку",
+        "pos": "глагол",
+        "tags": [
+          "Искать и находить",
+          "глагол"
+        ],
+        "en": "We may need to seek help.",
+        "enRanges": [
+          [
+            15,
+            19
+          ]
+        ],
+        "ru": "Возможно, нам придётся обратиться за помощью.",
+        "ruRanges": [
+          [
+            23,
+            36
+          ]
+        ]
+      },
+      {
+        "word": "explore",
+        "meaning": "исследовать",
+        "feature": "Открытое изучение без обязательной конкретной находки.",
+        "context": "знакомитесь с неизвестным местом",
+        "pos": "глагол",
+        "tags": [
+          "Искать и находить",
+          "глагол"
+        ],
+        "en": "First let’s explore the old house.",
+        "enRanges": [
+          [
+            12,
+            19
+          ]
+        ],
+        "ru": "Сначала давай исследуем старый дом.",
+        "ruRanges": [
+          [
+            14,
+            23
+          ]
+        ]
+      },
+      {
+        "word": "look up",
+        "meaning": "найти в справочнике",
+        "feature": "Поиск конкретных сведений в источнике.",
+        "context": "проверяете адрес или значение слова",
+        "pos": "глагол",
+        "tags": [
+          "Искать и находить",
+          "глагол"
+        ],
+        "en": "I’ll look up the address online.",
+        "enRanges": [
+          [
+            5,
+            12
+          ]
+        ],
+        "ru": "Я поищу адрес в интернете.",
+        "ruRanges": [
+          [
+            2,
+            7
+          ]
+        ]
+      },
+      {
+        "word": "find",
+        "meaning": "найти",
+        "feature": "Выделяет результат поисков.",
+        "context": "проверяете, увенчался ли поиск успехом",
+        "pos": "глагол",
+        "tags": [
+          "Искать и находить",
+          "глагол"
+        ],
+        "en": "Did you find the map in that box?",
+        "enRanges": [
+          [
+            8,
+            12
+          ]
+        ],
+        "ru": "Ты нашёл карту в той коробке?",
+        "ruRanges": [
+          [
+            3,
+            8
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "id": "jump-leap",
+    "theme": "actions",
+    "hue": 175,
+    "sourceTitle": "Прыгать и скакать",
+    "title": "jump / hop / spring / leap / skip / bounce",
+    "columns": [
+      {
+        "word": "jump",
+        "meaning": "прыгать",
+        "feature": "Общее название прыжка.",
+        "context": "вид прыжка не важен",
+        "pos": "глагол",
+        "tags": [
+          "Прыгать и скакать",
+          "глагол"
+        ],
+        "en": "Can you jump over that log?",
+        "enRanges": [
+          [
+            8,
+            12
+          ]
+        ],
+        "ru": "Ты можешь перепрыгнуть это бревно?",
+        "ruRanges": [
+          [
+            10,
+            22
+          ]
+        ]
+      },
+      {
+        "word": "hop",
+        "meaning": "подпрыгивать на одной ноге",
+        "feature": "Короткое движение, часто на одной ноге.",
+        "context": "описываете короткие подскоки",
+        "pos": "глагол",
+        "tags": [
+          "Прыгать и скакать",
+          "глагол"
+        ],
+        "en": "Try to hop on one foot.",
+        "enRanges": [
+          [
+            7,
+            10
+          ]
+        ],
+        "ru": "Попробуй попрыгать на одной ноге.",
+        "ruRanges": [
+          [
+            9,
+            18
+          ]
+        ]
+      },
+      {
+        "word": "spring",
+        "meaning": "вскакивать",
+        "feature": "Резкое движение после толчка.",
+        "context": "важна внезапность прыжка",
+        "pos": "глагол",
+        "tags": [
+          "Прыгать и скакать",
+          "глагол"
+        ],
+        "en": "Watch the cat spring up.",
+        "enRanges": [
+          [
+            14,
+            20
+          ]
+        ],
+        "ru": "Смотри, как кот вскакивает.",
+        "ruRanges": [
+          [
+            16,
+            26
+          ]
+        ]
+      },
+      {
+        "word": "leap",
+        "meaning": "прыгнуть с размахом",
+        "feature": "Часто подразумевает большое расстояние или высоту.",
+        "context": "описываете мощный прыжок",
+        "pos": "глагол",
+        "tags": [
+          "Прыгать и скакать",
+          "глагол"
+        ],
+        "en": "I saw it leap across the creek.",
+        "enRanges": [
+          [
+            9,
+            13
+          ]
+        ],
+        "ru": "Я видел, как он перемахнул через ручей.",
+        "ruRanges": [
+          [
+            16,
+            26
+          ]
+        ]
+      }
+    ],
+    "summary": "jump — прыгать. hop — подпрыгивать на одной ноге. spring — вскакивать. leap — прыгнуть с размахом. skip — скакать вприпрыжку. bounce — отскакивать.",
+    "overview": "jump — прыгать. hop — подпрыгивать на одной ноге. spring — вскакивать. leap — прыгнуть с размахом. skip — скакать вприпрыжку. bounce — отскакивать.",
+    "interchangeable": "Jump и leap подходят для прыжка через препятствие.",
+    "notInterchangeable": "Skip передаёт шаги с подскоками, bounce — отскок.",
+    "extension": {
+      "en": [
+        {
+          "text": "We watched the kids "
+        },
+        {
+          "text": "jump",
+          "u": "jump"
+        },
+        {
+          "text": " over a log and "
+        },
+        {
+          "text": "hop",
+          "u": "hop"
+        },
+        {
+          "text": " across the stones. A splash made the dog "
+        },
+        {
+          "text": "spring",
+          "u": "spring"
+        },
+        {
+          "text": " to his feet and "
+        },
+        {
+          "text": "leap",
+          "u": "leap"
+        },
+        {
+          "text": " into the pond. The kids began to "
+        },
+        {
+          "text": "skip",
+          "u": "skip"
+        },
+        {
+          "text": " along the bank, laughing as they watched his ball "
+        },
+        {
+          "text": "bounce",
+          "u": "bounce"
+        },
+        {
+          "text": " off the dock."
+        }
+      ],
+      "ru": [
+        {
+          "text": "Мы смотрели, как дети "
+        },
+        {
+          "text": "перепрыгивают",
+          "u": "jump"
+        },
+        {
+          "text": " через бревно и "
+        },
+        {
+          "text": "скачут",
+          "u": "hop"
+        },
+        {
+          "text": " по камням. Услышав всплеск, пёс "
+        },
+        {
+          "text": "вскочил",
+          "u": "spring"
+        },
+        {
+          "text": " и "
+        },
+        {
+          "text": "прыгнул с разбега",
+          "u": "leap"
+        },
+        {
+          "text": " в пруд. Дети "
+        },
+        {
+          "text": "побежали вприпрыжку",
+          "u": "skip"
+        },
+        {
+          "text": " по берегу, смеясь над тем, как мячик "
+        },
+        {
+          "text": "отскакивает",
+          "u": "bounce"
+        },
+        {
+          "text": " от причала."
+        }
+      ]
+    },
+    "stages": [
+      [
+        "Короткий прыжок",
+        [
+          1,
+          2
+        ]
+      ],
+      [
+        "Прыжок",
+        [
+          0,
+          3
+        ]
+      ],
+      [
+        "Серия движений",
+        [
+          4,
+          5
+        ]
+      ]
+    ],
+    "choices": [
+      {
+        "word": "jump",
+        "meaning": "прыгать",
+        "feature": "Общее название прыжка.",
+        "context": "вид прыжка не важен",
+        "pos": "глагол",
+        "tags": [
+          "Прыгать и скакать",
+          "глагол"
+        ],
+        "en": "Can you jump over that log?",
+        "enRanges": [
+          [
+            8,
+            12
+          ]
+        ],
+        "ru": "Ты можешь перепрыгнуть это бревно?",
+        "ruRanges": [
+          [
+            10,
+            22
+          ]
+        ]
+      },
+      {
+        "word": "hop",
+        "meaning": "подпрыгивать на одной ноге",
+        "feature": "Короткое движение, часто на одной ноге.",
+        "context": "описываете короткие подскоки",
+        "pos": "глагол",
+        "tags": [
+          "Прыгать и скакать",
+          "глагол"
+        ],
+        "en": "Try to hop on one foot.",
+        "enRanges": [
+          [
+            7,
+            10
+          ]
+        ],
+        "ru": "Попробуй попрыгать на одной ноге.",
+        "ruRanges": [
+          [
+            9,
+            18
+          ]
+        ]
+      },
+      {
+        "word": "spring",
+        "meaning": "вскакивать",
+        "feature": "Резкое движение после толчка.",
+        "context": "важна внезапность прыжка",
+        "pos": "глагол",
+        "tags": [
+          "Прыгать и скакать",
+          "глагол"
+        ],
+        "en": "Watch the cat spring up.",
+        "enRanges": [
+          [
+            14,
+            20
+          ]
+        ],
+        "ru": "Смотри, как кот вскакивает.",
+        "ruRanges": [
+          [
+            16,
+            26
+          ]
+        ]
+      },
+      {
+        "word": "leap",
+        "meaning": "прыгнуть с размахом",
+        "feature": "Часто подразумевает большое расстояние или высоту.",
+        "context": "описываете мощный прыжок",
+        "pos": "глагол",
+        "tags": [
+          "Прыгать и скакать",
+          "глагол"
+        ],
+        "en": "I saw it leap across the creek.",
+        "enRanges": [
+          [
+            9,
+            13
+          ]
+        ],
+        "ru": "Я видел, как он перемахнул через ручей.",
+        "ruRanges": [
+          [
+            16,
+            26
+          ]
+        ]
+      },
+      {
+        "word": "skip",
+        "meaning": "скакать вприпрыжку",
+        "feature": "Шаг чередуется с лёгким подскоком.",
+        "context": "описываете лёгкую походку",
+        "pos": "глагол",
+        "tags": [
+          "Прыгать и скакать",
+          "глагол"
+        ],
+        "en": "The kids skip down the path.",
+        "enRanges": [
+          [
+            9,
+            13
+          ]
+        ],
+        "ru": "Дети бегут вприпрыжку по дорожке.",
+        "ruRanges": [
+          [
+            5,
+            21
+          ]
+        ]
+      },
+      {
+        "word": "bounce",
+        "meaning": "отскакивать",
+        "feature": "Движение вызвано ударом об упругую поверхность или упругостью предмета.",
+        "context": "предмет отскакивает после удара",
+        "pos": "глагол",
+        "tags": [
+          "Прыгать и скакать",
+          "глагол"
+        ],
+        "en": "They watch a ball bounce off a rock.",
+        "enRanges": [
+          [
+            18,
+            24
+          ]
+        ],
+        "ru": "Они смотрят, как мяч отскакивает от камня.",
+        "ruRanges": [
+          [
+            21,
+            32
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "id": "man-fellow",
+    "theme": "work",
+    "hue": 45,
+    "sourceTitle": "Как назвать мужчину",
+    "title": "man / guy / fellow / gentleman / male / boy",
+    "columns": [
+      {
+        "word": "man",
+        "meaning": "мужчина",
+        "feature": "Нейтральное название взрослого мужчины.",
+        "context": "не хотите выражать оценку",
+        "pos": "существительное",
+        "tags": [
+          "Как назвать мужчину",
+          "существительное"
+        ],
+        "en": "A man was waiting outside the gym.",
+        "enRanges": [
+          [
+            2,
+            5
+          ]
+        ],
+        "ru": "У спортзала ждал мужчина.",
+        "ruRanges": [
+          [
+            17,
+            24
+          ]
+        ]
+      },
+      {
+        "word": "guy",
+        "meaning": "парень",
+        "feature": "Обычное разговорное слово в США, возраст не обязательно молодой.",
+        "context": "говорите о знакомом в неформальной беседе",
+        "pos": "существительное",
+        "tags": [
+          "Как назвать мужчину",
+          "существительное"
+        ],
+        "en": "I knew that guy from college.",
+        "enRanges": [
+          [
+            12,
+            15
+          ]
+        ],
+        "ru": "Я знал этого парня по колледжу.",
+        "ruRanges": [
+          [
+            13,
+            18
+          ]
+        ]
+      },
+      {
+        "word": "fellow",
+        "meaning": "малый, парень",
+        "feature": "Как существительное звучит немного старомодно и часто сопровождается оценкой.",
+        "context": "даёте добродушную характеристику",
+        "pos": "существительное",
+        "tags": [
+          "Как назвать мужчину",
+          "существительное"
+        ],
+        "en": "He’s a friendly fellow.",
+        "enRanges": [
+          [
+            16,
+            22
+          ]
+        ],
+        "ru": "Он приветливый малый.",
+        "ruRanges": [
+          [
+            15,
+            20
+          ]
+        ]
+      },
+      {
+        "word": "gentleman",
+        "meaning": "господин, джентльмен",
+        "feature": "Вежливое и несколько официальное обозначение.",
+        "context": "проявляете уважение к посетителю",
+        "pos": "существительное",
+        "tags": [
+          "Как назвать мужчину",
+          "существительное"
+        ],
+        "en": "The receptionist greeted the gentleman.",
+        "enRanges": [
+          [
+            29,
+            38
+          ]
+        ],
+        "ru": "Администратор поприветствовал господина.",
+        "ruRanges": [
+          [
+            30,
+            39
+          ]
+        ]
+      }
+    ],
+    "summary": "man — мужчина. guy — парень. fellow — малый, парень. gentleman — господин, джентльмен. male — мужской, мужского пола. boy — мальчик.",
+    "overview": "man — мужчина. guy — парень. fellow — малый, парень. gentleman — господин, джентльмен. male — мужской, мужского пола. boy — мальчик.",
+    "interchangeable": "Man и guy могут обозначать одного взрослого мужчину.",
+    "notInterchangeable": "Boy указывает на возраст. Male в обычном разговоре о человеке звучит отстранённо.",
+    "extension": {
+      "en": [
+        {
+          "text": "A "
+        },
+        {
+          "text": "man",
+          "u": "man"
+        },
+        {
+          "text": " walked into the gym. “I know that "
+        },
+        {
+          "text": "guy",
+          "u": "guy"
+        },
+        {
+          "text": ",” Dad said. “He’s the "
+        },
+        {
+          "text": "fellow",
+          "u": "fellow"
+        },
+        {
+          "text": " who coached me.” The receptionist introduced the "
+        },
+        {
+          "text": "gentleman",
+          "u": "gentleman"
+        },
+        {
+          "text": " as the first "
+        },
+        {
+          "text": "male",
+          "u": "male"
+        },
+        {
+          "text": " gymnast from our town to win a national title. Dad had been just a "
+        },
+        {
+          "text": "boy",
+          "u": "boy"
+        },
+        {
+          "text": " back then."
+        }
+      ],
+      "ru": [
+        {
+          "text": "В зал вошёл "
+        },
+        {
+          "text": "мужчина",
+          "u": "man"
+        },
+        {
+          "text": ". «Я знаю этого "
+        },
+        {
+          "text": "парня",
+          "u": "guy"
+        },
+        {
+          "text": ", — сказал папа. — Это тот "
+        },
+        {
+          "text": "самый человек",
+          "u": "fellow"
+        },
+        {
+          "text": ", который меня тренировал». Администратор представил "
+        },
+        {
+          "text": "господина",
+          "u": "gentleman"
+        },
+        {
+          "text": " как первого чемпиона страны среди гимнастов нашего города в "
+        },
+        {
+          "text": "мужской",
+          "u": "male"
+        },
+        {
+          "text": " категории. Папа тогда был ещё "
+        },
+        {
+          "text": "мальчиком",
+          "u": "boy"
+        },
+        {
+          "text": "."
+        }
+      ]
+    },
+    "stages": [
+      [
+        "Возраст",
+        [
+          5,
+          0
+        ]
+      ],
+      [
+        "Регистр",
+        [
+          1,
+          2,
+          3
+        ]
+      ],
+      [
+        "Пол",
+        [
+          4
+        ]
+      ]
+    ],
+    "choices": [
+      {
+        "word": "man",
+        "meaning": "мужчина",
+        "feature": "Нейтральное название взрослого мужчины.",
+        "context": "не хотите выражать оценку",
+        "pos": "существительное",
+        "tags": [
+          "Как назвать мужчину",
+          "существительное"
+        ],
+        "en": "A man was waiting outside the gym.",
+        "enRanges": [
+          [
+            2,
+            5
+          ]
+        ],
+        "ru": "У спортзала ждал мужчина.",
+        "ruRanges": [
+          [
+            17,
+            24
+          ]
+        ]
+      },
+      {
+        "word": "guy",
+        "meaning": "парень",
+        "feature": "Обычное разговорное слово в США, возраст не обязательно молодой.",
+        "context": "говорите о знакомом в неформальной беседе",
+        "pos": "существительное",
+        "tags": [
+          "Как назвать мужчину",
+          "существительное"
+        ],
+        "en": "I knew that guy from college.",
+        "enRanges": [
+          [
+            12,
+            15
+          ]
+        ],
+        "ru": "Я знал этого парня по колледжу.",
+        "ruRanges": [
+          [
+            13,
+            18
+          ]
+        ]
+      },
+      {
+        "word": "fellow",
+        "meaning": "малый, парень",
+        "feature": "Как существительное звучит немного старомодно и часто сопровождается оценкой.",
+        "context": "даёте добродушную характеристику",
+        "pos": "существительное",
+        "tags": [
+          "Как назвать мужчину",
+          "существительное"
+        ],
+        "en": "He’s a friendly fellow.",
+        "enRanges": [
+          [
+            16,
+            22
+          ]
+        ],
+        "ru": "Он приветливый малый.",
+        "ruRanges": [
+          [
+            15,
+            20
+          ]
+        ]
+      },
+      {
+        "word": "gentleman",
+        "meaning": "господин, джентльмен",
+        "feature": "Вежливое и несколько официальное обозначение.",
+        "context": "проявляете уважение к посетителю",
+        "pos": "существительное",
+        "tags": [
+          "Как назвать мужчину",
+          "существительное"
+        ],
+        "en": "The receptionist greeted the gentleman.",
+        "enRanges": [
+          [
+            29,
+            38
+          ]
+        ],
+        "ru": "Администратор поприветствовал господина.",
+        "ruRanges": [
+          [
+            30,
+            39
+          ]
+        ]
+      },
+      {
+        "word": "male",
+        "meaning": "мужской, мужского пола",
+        "feature": "Прилагательное выделяет пол. В разговоре существительное male часто звучит обезличенно.",
+        "context": "различаете участников по полу",
+        "pos": "прилагательное",
+        "tags": [
+          "Как назвать мужчину",
+          "прилагательное"
+        ],
+        "en": "He coaches the male athletes.",
+        "enRanges": [
+          [
+            15,
+            19
+          ]
+        ],
+        "ru": "Он тренирует спортсменов мужского пола.",
+        "ruRanges": [
+          [
+            25,
+            38
+          ]
+        ]
+      },
+      {
+        "word": "boy",
+        "meaning": "мальчик",
+        "feature": "Обычно относится к ребёнку.",
+        "context": "уточняете, что перед вами ребёнок",
+        "pos": "существительное",
+        "tags": [
+          "Как назвать мужчину",
+          "существительное"
+        ],
+        "en": "A boy ran up to greet him.",
+        "enRanges": [
+          [
+            2,
+            5
+          ]
+        ],
+        "ru": "К нему подбежал мальчик и поздоровался.",
+        "ruRanges": [
+          [
+            16,
+            23
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "id": "woman-female",
+    "theme": "work",
+    "hue": 45,
+    "sourceTitle": "Как назвать женщину",
+    "title": "woman / lady / girl / gal / ma’am / female",
+    "columns": [
+      {
+        "word": "woman",
+        "meaning": "женщина",
+        "feature": "Нейтральное обозначение взрослой женщины.",
+        "context": "возраст взрослого человека важнее статуса",
+        "pos": "существительное",
+        "tags": [
+          "Как назвать женщину",
+          "существительное"
+        ],
+        "en": "A woman opened the gallery.",
+        "enRanges": [
+          [
+            2,
+            7
+          ]
+        ],
+        "ru": "Женщина открыла галерею.",
+        "ruRanges": [
+          [
+            0,
+            7
+          ]
+        ]
+      },
+      {
+        "word": "lady",
+        "meaning": "дама",
+        "feature": "Может звучать вежливо, но прямое обращение Hey, lady бывает резким.",
+        "context": "вежливо упоминаете посетительницу",
+        "pos": "существительное",
+        "tags": [
+          "Как назвать женщину",
+          "существительное"
+        ],
+        "en": "The lady at the desk offered us a map.",
+        "enRanges": [
+          [
+            4,
+            8
+          ]
+        ],
+        "ru": "Дама за стойкой предложила нам план.",
+        "ruRanges": [
+          [
+            0,
+            4
+          ]
+        ]
+      },
+      {
+        "word": "girl",
+        "meaning": "девочка, девушка",
+        "feature": "Обычно обозначает ребёнка или подростка.",
+        "context": "речь о юной посетительнице",
+        "pos": "существительное",
+        "tags": [
+          "Как назвать женщину",
+          "существительное"
+        ],
+        "en": "A girl asked about the paintings.",
+        "enRanges": [
+          [
+            2,
+            6
+          ]
+        ],
+        "ru": "Девочка спросила о картинах.",
+        "ruRanges": [
+          [
+            0,
+            7
+          ]
+        ]
+      },
+      {
+        "word": "gal",
+        "meaning": "девушка, женщина",
+        "feature": "Неформальное американское слово со старомодным оттенком.",
+        "context": "передаёте непринуждённую разговорную речь",
+        "pos": "существительное",
+        "tags": [
+          "Как назвать женщину",
+          "существительное"
+        ],
+        "en": "“My aunt is the gal who painted these,” she said.",
+        "enRanges": [
+          [
+            16,
+            19
+          ]
+        ],
+        "ru": "«Моя тётя — та женщина, которая это нарисовала», — сказала она.",
+        "ruRanges": [
+          [
+            15,
+            22
+          ]
+        ]
+      }
+    ],
+    "summary": "woman — женщина. lady — дама. girl — девочка, девушка. gal — девушка, женщина. ma’am — мэм, госпожа. female — женский, женского пола.",
+    "overview": "woman — женщина. lady — дама. girl — девочка, девушка. gal — девушка, женщина. ma’am — мэм, госпожа. female — женский, женского пола.",
+    "interchangeable": "Woman и lady могут обозначать одну взрослую женщину.",
+    "notInterchangeable": "Girl о взрослой незнакомке может звучать снисходительно.",
+    "extension": {
+      "en": [
+        {
+          "text": "A "
+        },
+        {
+          "text": "woman",
+          "u": "woman"
+        },
+        {
+          "text": " was hanging a portrait when we arrived. The "
+        },
+        {
+          "text": "lady",
+          "u": "lady"
+        },
+        {
+          "text": " at the desk asked a little "
+        },
+        {
+          "text": "girl",
+          "u": "girl"
+        },
+        {
+          "text": " if she knew the painter. “Sure! That "
+        },
+        {
+          "text": "gal",
+          "u": "gal"
+        },
+        {
+          "text": " over there is my aunt.” I walked over. “Excuse me, "
+        },
+        {
+          "text": "ma’am",
+          "u": "ma’am"
+        },
+        {
+          "text": ", were you really the first "
+        },
+        {
+          "text": "female",
+          "u": "female"
+        },
+        {
+          "text": " artist to exhibit here?”"
+        }
+      ],
+      "ru": [
+        {
+          "text": "Когда мы пришли, "
+        },
+        {
+          "text": "женщина",
+          "u": "woman"
+        },
+        {
+          "text": " вешала портрет. "
+        },
+        {
+          "text": "Дама",
+          "u": "lady"
+        },
+        {
+          "text": " за стойкой спросила маленькую "
+        },
+        {
+          "text": "девочку",
+          "u": "girl"
+        },
+        {
+          "text": ", знает ли она автора картины. «Конечно! Вон та "
+        },
+        {
+          "text": "женщина",
+          "u": "gal"
+        },
+        {
+          "text": " — моя тётя». Я подошёл к ней. «Простите, "
+        },
+        {
+          "text": "мэм",
+          "u": "ma’am"
+        },
+        {
+          "text": ", вы действительно первая "
+        },
+        {
+          "text": "женщина",
+          "u": "female"
+        },
+        {
+          "text": " среди художников, выставлявшихся здесь?»"
+        }
+      ]
+    },
+    "stages": [
+      [
+        "Возраст",
+        [
+          0,
+          2
+        ]
+      ],
+      [
+        "Регистр",
+        [
+          1,
+          3,
+          4
+        ]
+      ],
+      [
+        "Пол",
+        [
+          5
+        ]
+      ]
+    ],
+    "choices": [
+      {
+        "word": "woman",
+        "meaning": "женщина",
+        "feature": "Нейтральное обозначение взрослой женщины.",
+        "context": "возраст взрослого человека важнее статуса",
+        "pos": "существительное",
+        "tags": [
+          "Как назвать женщину",
+          "существительное"
+        ],
+        "en": "A woman opened the gallery.",
+        "enRanges": [
+          [
+            2,
+            7
+          ]
+        ],
+        "ru": "Женщина открыла галерею.",
+        "ruRanges": [
+          [
+            0,
+            7
+          ]
+        ]
+      },
+      {
+        "word": "lady",
+        "meaning": "дама",
+        "feature": "Может звучать вежливо, но прямое обращение Hey, lady бывает резким.",
+        "context": "вежливо упоминаете посетительницу",
+        "pos": "существительное",
+        "tags": [
+          "Как назвать женщину",
+          "существительное"
+        ],
+        "en": "The lady at the desk offered us a map.",
+        "enRanges": [
+          [
+            4,
+            8
+          ]
+        ],
+        "ru": "Дама за стойкой предложила нам план.",
+        "ruRanges": [
+          [
+            0,
+            4
+          ]
+        ]
+      },
+      {
+        "word": "girl",
+        "meaning": "девочка, девушка",
+        "feature": "Обычно обозначает ребёнка или подростка.",
+        "context": "речь о юной посетительнице",
+        "pos": "существительное",
+        "tags": [
+          "Как назвать женщину",
+          "существительное"
+        ],
+        "en": "A girl asked about the paintings.",
+        "enRanges": [
+          [
+            2,
+            6
+          ]
+        ],
+        "ru": "Девочка спросила о картинах.",
+        "ruRanges": [
+          [
+            0,
+            7
+          ]
+        ]
+      },
+      {
+        "word": "gal",
+        "meaning": "девушка, женщина",
+        "feature": "Неформальное американское слово со старомодным оттенком.",
+        "context": "передаёте непринуждённую разговорную речь",
+        "pos": "существительное",
+        "tags": [
+          "Как назвать женщину",
+          "существительное"
+        ],
+        "en": "“My aunt is the gal who painted these,” she said.",
+        "enRanges": [
+          [
+            16,
+            19
+          ]
+        ],
+        "ru": "«Моя тётя — та женщина, которая это нарисовала», — сказала она.",
+        "ruRanges": [
+          [
+            15,
+            22
+          ]
+        ]
+      },
+      {
+        "word": "ma’am",
+        "meaning": "мэм, госпожа",
+        "feature": "Вежливое обращение, особенно распространённое на юге США.",
+        "context": "обращаетесь напрямую к женщине",
+        "pos": "существительное",
+        "tags": [
+          "Как назвать женщину",
+          "существительное"
+        ],
+        "en": "“Excuse me, ma’am, are you the artist?” I asked.",
+        "enRanges": [
+          [
+            12,
+            17
+          ]
+        ],
+        "ru": "«Простите, мэм, это вы художница?» — спросил я.",
+        "ruRanges": [
+          [
+            11,
+            14
+          ]
+        ]
+      },
+      {
+        "word": "female",
+        "meaning": "женский, женского пола",
+        "feature": "В роли определения выделяет пол. Самостоятельное существительное female о человеке может звучать холодно.",
+        "context": "пол важен для исторического факта",
+        "pos": "прилагательное",
+        "tags": [
+          "Как назвать женщину",
+          "прилагательное"
+        ],
+        "en": "She was the first female artist to exhibit here.",
+        "enRanges": [
+          [
+            18,
+            24
+          ]
+        ],
+        "ru": "Она была первой женщиной среди художников, выставлявшихся здесь.",
+        "ruRanges": [
+          [
+            16,
+            24
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "id": "arrive-reach",
+    "theme": "actions",
+    "hue": 175,
+    "sourceTitle": "Приходить и прибывать",
+    "title": "come / arrive / get to / reach / show up / get in",
+    "columns": [
+      {
+        "word": "come",
+        "meaning": "приходить, приезжать",
+        "feature": "Движение к говорящему, собеседнику или общему месту встречи.",
+        "context": "приглашаете кого-то к себе",
+        "pos": "глагол",
+        "tags": [
+          "Приходить и прибывать",
+          "глагол"
+        ],
+        "en": "Can you come to our reunion?",
+        "enRanges": [
+          [
+            8,
+            12
+          ]
+        ],
+        "ru": "Ты можешь приехать на нашу встречу?",
+        "ruRanges": [
+          [
+            10,
+            18
+          ]
+        ]
+      },
+      {
+        "word": "arrive",
+        "meaning": "прибывать",
+        "feature": "Акцент на моменте прибытия. Для города обычно используют in, для точки — at.",
+        "context": "сообщаете время приезда",
+        "pos": "глагол",
+        "tags": [
+          "Приходить и прибывать",
+          "глагол"
+        ],
+        "en": "I’ll arrive in Boston at noon.",
+        "enRanges": [
+          [
+            5,
+            11
+          ]
+        ],
+        "ru": "Я прибуду в Бостон в полдень.",
+        "ruRanges": [
+          [
+            2,
+            9
+          ]
+        ]
+      },
+      {
+        "word": "get to",
+        "meaning": "добраться до",
+        "feature": "Естественный разговорный способ спросить о пути.",
+        "context": "интересуетесь маршрутом",
+        "pos": "глагол",
+        "tags": [
+          "Приходить и прибывать",
+          "глагол"
+        ],
+        "en": "How do I get to the hotel?",
+        "enRanges": [
+          [
+            9,
+            15
+          ]
+        ],
+        "ru": "Как мне добраться до гостиницы?",
+        "ruRanges": [
+          [
+            8,
+            20
+          ]
+        ]
+      },
+      {
+        "word": "reach",
+        "meaning": "достичь, добраться до",
+        "feature": "Выделяет конечную точку пути без предлога to.",
+        "context": "говорите о достижении цели",
+        "pos": "глагол",
+        "tags": [
+          "Приходить и прибывать",
+          "глагол"
+        ],
+        "en": "You’ll reach the hotel in ten minutes.",
+        "enRanges": [
+          [
+            7,
+            12
+          ]
+        ],
+        "ru": "Через десять минут ты доберёшься до гостиницы.",
+        "ruRanges": [
+          [
+            22,
+            35
+          ]
+        ]
+      }
+    ],
+    "summary": "come — приходить, приезжать. arrive — прибывать. get to — добраться до. reach — достичь, добраться до. show up — появиться, прийти. get in — прибыть, приехать.",
+    "overview": "come — приходить, приезжать. arrive — прибывать. get to — добраться до. reach — достичь, добраться до. show up — появиться, прийти. get in — прибыть, приехать.",
+    "interchangeable": "Arrive at the station и get to the station описывают одно событие.",
+    "notInterchangeable": "После reach место называют напрямую. Come зависит от точки зрения говорящего.",
+    "extension": {
+      "en": [
+        {
+          "text": "I promised to "
+        },
+        {
+          "text": "come",
+          "u": "come"
+        },
+        {
+          "text": " to the reunion and planned to "
+        },
+        {
+          "text": "arrive",
+          "u": "arrive"
+        },
+        {
+          "text": " early. My cousin told me how to "
+        },
+        {
+          "text": "get to",
+          "u": "get to"
+        },
+        {
+          "text": " the hotel so I could "
+        },
+        {
+          "text": "reach",
+          "u": "reach"
+        },
+        {
+          "text": " the lobby before the guests started to "
+        },
+        {
+          "text": "show up",
+          "u": "show up"
+        },
+        {
+          "text": ". Unfortunately, my train didn’t "
+        },
+        {
+          "text": "get in",
+          "u": "get in"
+        },
+        {
+          "text": " until midnight."
+        }
+      ],
+      "ru": [
+        {
+          "text": "Я обещал "
+        },
+        {
+          "text": "приехать",
+          "u": "come"
+        },
+        {
+          "text": " на встречу выпускников и планировал "
+        },
+        {
+          "text": "прибыть",
+          "u": "arrive"
+        },
+        {
+          "text": " пораньше. Двоюродный брат объяснил, как "
+        },
+        {
+          "text": "добраться до",
+          "u": "get to"
+        },
+        {
+          "text": " гостиницы, чтобы я успел "
+        },
+        {
+          "text": "дойти до",
+          "u": "reach"
+        },
+        {
+          "text": " вестибюля, прежде чем начнут "
+        },
+        {
+          "text": "собираться",
+          "u": "show up"
+        },
+        {
+          "text": " гости. К сожалению, мой поезд "
+        },
+        {
+          "text": "прибыл",
+          "u": "get in"
+        },
+        {
+          "text": " только в полночь."
+        }
+      ]
+    },
+    "stages": [
+      [
+        "Направление",
+        [
+          0
+        ]
+      ],
+      [
+        "Прибытие",
+        [
+          1,
+          2,
+          3
+        ]
+      ],
+      [
+        "Появление",
+        [
+          4,
+          5
+        ]
+      ]
+    ],
+    "choices": [
+      {
+        "word": "come",
+        "meaning": "приходить, приезжать",
+        "feature": "Движение к говорящему, собеседнику или общему месту встречи.",
+        "context": "приглашаете кого-то к себе",
+        "pos": "глагол",
+        "tags": [
+          "Приходить и прибывать",
+          "глагол"
+        ],
+        "en": "Can you come to our reunion?",
+        "enRanges": [
+          [
+            8,
+            12
+          ]
+        ],
+        "ru": "Ты можешь приехать на нашу встречу?",
+        "ruRanges": [
+          [
+            10,
+            18
+          ]
+        ]
+      },
+      {
+        "word": "arrive",
+        "meaning": "прибывать",
+        "feature": "Акцент на моменте прибытия. Для города обычно используют in, для точки — at.",
+        "context": "сообщаете время приезда",
+        "pos": "глагол",
+        "tags": [
+          "Приходить и прибывать",
+          "глагол"
+        ],
+        "en": "I’ll arrive in Boston at noon.",
+        "enRanges": [
+          [
+            5,
+            11
+          ]
+        ],
+        "ru": "Я прибуду в Бостон в полдень.",
+        "ruRanges": [
+          [
+            2,
+            9
+          ]
+        ]
+      },
+      {
+        "word": "get to",
+        "meaning": "добраться до",
+        "feature": "Естественный разговорный способ спросить о пути.",
+        "context": "интересуетесь маршрутом",
+        "pos": "глагол",
+        "tags": [
+          "Приходить и прибывать",
+          "глагол"
+        ],
+        "en": "How do I get to the hotel?",
+        "enRanges": [
+          [
+            9,
+            15
+          ]
+        ],
+        "ru": "Как мне добраться до гостиницы?",
+        "ruRanges": [
+          [
+            8,
+            20
+          ]
+        ]
+      },
+      {
+        "word": "reach",
+        "meaning": "достичь, добраться до",
+        "feature": "Выделяет конечную точку пути без предлога to.",
+        "context": "говорите о достижении цели",
+        "pos": "глагол",
+        "tags": [
+          "Приходить и прибывать",
+          "глагол"
+        ],
+        "en": "You’ll reach the hotel in ten minutes.",
+        "enRanges": [
+          [
+            7,
+            12
+          ]
+        ],
+        "ru": "Через десять минут ты доберёшься до гостиницы.",
+        "ruRanges": [
+          [
+            22,
+            35
+          ]
+        ]
+      },
+      {
+        "word": "show up",
+        "meaning": "появиться, прийти",
+        "feature": "Разговорное слово, часто о том, пришёл ли ожидаемый человек.",
+        "context": "обсуждаете явку гостей",
+        "pos": "глагол",
+        "tags": [
+          "Приходить и прибывать",
+          "глагол"
+        ],
+        "en": "Most guests will show up around six.",
+        "enRanges": [
+          [
+            17,
+            24
+          ]
+        ],
+        "ru": "Большинство гостей придёт около шести.",
+        "ruRanges": [
+          [
+            19,
+            25
+          ]
+        ]
+      },
+      {
+        "word": "get in",
+        "meaning": "прибыть, приехать",
+        "feature": "Часто относится к прибытию транспорта или возвращению домой.",
+        "context": "обсуждаете расписание в разговоре",
+        "pos": "глагол",
+        "tags": [
+          "Приходить и прибывать",
+          "глагол"
+        ],
+        "en": "My train won’t get in until seven.",
+        "enRanges": [
+          [
+            15,
+            21
+          ]
+        ],
+        "ru": "Мой поезд прибудет только в семь.",
+        "ruRanges": [
+          [
+            10,
+            18
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "id": "study-learn",
+    "theme": "mind",
+    "hue": 305,
+    "sourceTitle": "Учить, учиться и обучать",
+    "title": "study / learn / memorize / teach / train / tutor",
+    "columns": [
+      {
+        "word": "study",
+        "meaning": "изучать, заниматься",
+        "feature": "В центре внимания усилия и регулярные занятия.",
+        "context": "описываете процесс учёбы",
+        "pos": "глагол",
+        "tags": [
+          "Учить, учиться и обучать",
+          "глагол"
+        ],
+        "en": "I study Spanish every evening.",
+        "enRanges": [
+          [
+            2,
+            7
+          ]
+        ],
+        "ru": "Я занимаюсь испанским каждый вечер.",
+        "ruRanges": [
+          [
+            2,
+            11
+          ]
+        ]
+      },
+      {
+        "word": "learn",
+        "meaning": "узнавать, осваивать",
+        "feature": "Подразумевает приобретение знания или навыка.",
+        "context": "рассказываете, чему научились",
+        "pos": "глагол",
+        "tags": [
+          "Учить, учиться и обучать",
+          "глагол"
+        ],
+        "en": "I learn new words from songs.",
+        "enRanges": [
+          [
+            2,
+            7
+          ]
+        ],
+        "ru": "Я учу новые слова по песням.",
+        "ruRanges": [
+          [
+            2,
+            5
+          ]
+        ]
+      },
+      {
+        "word": "memorize",
+        "meaning": "заучивать наизусть",
+        "feature": "Цель — точное воспроизведение по памяти.",
+        "context": "важно запомнить дословно",
+        "pos": "глагол",
+        "tags": [
+          "Учить, учиться и обучать",
+          "глагол"
+        ],
+        "en": "I memorize the lyrics on the bus.",
+        "enRanges": [
+          [
+            2,
+            10
+          ]
+        ],
+        "ru": "Я заучиваю текст песни в автобусе.",
+        "ruRanges": [
+          [
+            2,
+            10
+          ]
+        ]
+      },
+      {
+        "word": "teach",
+        "meaning": "преподавать, учить",
+        "feature": "Кто-то передаёт знания другому человеку.",
+        "context": "указываете, кто объясняет материал",
+        "pos": "глагол",
+        "tags": [
+          "Учить, учиться и обучать",
+          "глагол"
+        ],
+        "en": "My friends teach me the dance steps.",
+        "enRanges": [
+          [
+            11,
+            16
+          ]
+        ],
+        "ru": "Друзья учат меня танцевальным движениям.",
+        "ruRanges": [
+          [
+            7,
+            11
+          ]
+        ]
+      }
+    ],
+    "summary": "study — изучать, заниматься. learn — узнавать, осваивать. memorize — заучивать наизусть. teach — преподавать, учить. train — тренировать, готовить. tutor — давать частные уроки.",
+    "overview": "study — изучать, заниматься. learn — узнавать, осваивать. memorize — заучивать наизусть. teach — преподавать, учить. train — тренировать, готовить. tutor — давать частные уроки.",
+    "interchangeable": "Study и learn могут относиться к одному предмету.",
+    "notInterchangeable": "Teach описывает работу преподавателя. Learn показывает освоение со стороны ученика.",
+    "extension": {
+      "en": [
+        {
+          "text": "I "
+        },
+        {
+          "text": "study",
+          "u": "study"
+        },
+        {
+          "text": " Spanish with a dance troupe. I "
+        },
+        {
+          "text": "learn",
+          "u": "learn"
+        },
+        {
+          "text": " new words from their songs and "
+        },
+        {
+          "text": "memorize",
+          "u": "memorize"
+        },
+        {
+          "text": " the lyrics on the bus. The dancers "
+        },
+        {
+          "text": "teach",
+          "u": "teach"
+        },
+        {
+          "text": " me a few steps whenever they "
+        },
+        {
+          "text": "train",
+          "u": "train"
+        },
+        {
+          "text": " new members. In return, I "
+        },
+        {
+          "text": "tutor",
+          "u": "tutor"
+        },
+        {
+          "text": " their kids in math."
+        }
+      ],
+      "ru": [
+        {
+          "text": "Я "
+        },
+        {
+          "text": "изучаю",
+          "u": "study"
+        },
+        {
+          "text": " испанский с танцевальной труппой. Из песен я "
+        },
+        {
+          "text": "узнаю",
+          "u": "learn"
+        },
+        {
+          "text": " новые слова, а в автобусе "
+        },
+        {
+          "text": "заучиваю",
+          "u": "memorize"
+        },
+        {
+          "text": " тексты. Танцоры "
+        },
+        {
+          "text": "учат",
+          "u": "teach"
+        },
+        {
+          "text": " меня нескольким движениям, когда "
+        },
+        {
+          "text": "готовят",
+          "u": "train"
+        },
+        {
+          "text": " новичков. Взамен я "
+        },
+        {
+          "text": "даю частные уроки",
+          "u": "tutor"
+        },
+        {
+          "text": " математики их детям."
+        }
+      ]
+    },
+    "stages": [
+      [
+        "Учится сам",
+        [
+          0,
+          1,
+          2
+        ]
+      ],
+      [
+        "Учит других",
+        [
+          3,
+          4,
+          5
+        ]
+      ]
+    ],
+    "choices": [
+      {
+        "word": "study",
+        "meaning": "изучать, заниматься",
+        "feature": "В центре внимания усилия и регулярные занятия.",
+        "context": "описываете процесс учёбы",
+        "pos": "глагол",
+        "tags": [
+          "Учить, учиться и обучать",
+          "глагол"
+        ],
+        "en": "I study Spanish every evening.",
+        "enRanges": [
+          [
+            2,
+            7
+          ]
+        ],
+        "ru": "Я занимаюсь испанским каждый вечер.",
+        "ruRanges": [
+          [
+            2,
+            11
+          ]
+        ]
+      },
+      {
+        "word": "learn",
+        "meaning": "узнавать, осваивать",
+        "feature": "Подразумевает приобретение знания или навыка.",
+        "context": "рассказываете, чему научились",
+        "pos": "глагол",
+        "tags": [
+          "Учить, учиться и обучать",
+          "глагол"
+        ],
+        "en": "I learn new words from songs.",
+        "enRanges": [
+          [
+            2,
+            7
+          ]
+        ],
+        "ru": "Я учу новые слова по песням.",
+        "ruRanges": [
+          [
+            2,
+            5
+          ]
+        ]
+      },
+      {
+        "word": "memorize",
+        "meaning": "заучивать наизусть",
+        "feature": "Цель — точное воспроизведение по памяти.",
+        "context": "важно запомнить дословно",
+        "pos": "глагол",
+        "tags": [
+          "Учить, учиться и обучать",
+          "глагол"
+        ],
+        "en": "I memorize the lyrics on the bus.",
+        "enRanges": [
+          [
+            2,
+            10
+          ]
+        ],
+        "ru": "Я заучиваю текст песни в автобусе.",
+        "ruRanges": [
+          [
+            2,
+            10
+          ]
+        ]
+      },
+      {
+        "word": "teach",
+        "meaning": "преподавать, учить",
+        "feature": "Кто-то передаёт знания другому человеку.",
+        "context": "указываете, кто объясняет материал",
+        "pos": "глагол",
+        "tags": [
+          "Учить, учиться и обучать",
+          "глагол"
+        ],
+        "en": "My friends teach me the dance steps.",
+        "enRanges": [
+          [
+            11,
+            16
+          ]
+        ],
+        "ru": "Друзья учат меня танцевальным движениям.",
+        "ruRanges": [
+          [
+            7,
+            11
+          ]
+        ]
+      },
+      {
+        "word": "train",
+        "meaning": "тренировать, готовить",
+        "feature": "Систематическая практика для конкретного результата.",
+        "context": "вырабатываете навык повторением",
+        "pos": "глагол",
+        "tags": [
+          "Учить, учиться и обучать",
+          "глагол"
+        ],
+        "en": "They train new dancers for the show.",
+        "enRanges": [
+          [
+            5,
+            10
+          ]
+        ],
+        "ru": "Они готовят новых танцоров к выступлению.",
+        "ruRanges": [
+          [
+            4,
+            11
+          ]
+        ]
+      },
+      {
+        "word": "tutor",
+        "meaning": "давать частные уроки",
+        "feature": "Обычно индивидуальная помощь ученику по предмету.",
+        "context": "описываете работу репетитора",
+        "pos": "глагол",
+        "tags": [
+          "Учить, учиться и обучать",
+          "глагол"
+        ],
+        "en": "In return, I tutor them in math.",
+        "enRanges": [
+          [
+            13,
+            18
+          ]
+        ],
+        "ru": "Взамен я занимаюсь с ними математикой индивидуально.",
+        "ruRanges": [
+          [
+            9,
+            25
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "id": "spot-notice",
+    "theme": "mind",
+    "hue": 305,
+    "sourceTitle": "Замечать и комментировать",
+    "title": "spot / notice / detect / realize / point out / remark",
+    "columns": [
+      {
+        "word": "spot",
+        "meaning": "разглядеть, заметить",
+        "feature": "Часто про объект, который трудно увидеть.",
+        "context": "отыскиваете что-то взглядом",
+        "pos": "глагол",
+        "tags": [
+          "Замечать и комментировать",
+          "глагол"
+        ],
+        "en": "Can you spot the fox in this photo?",
+        "enRanges": [
+          [
+            8,
+            12
+          ]
+        ],
+        "ru": "Можешь разглядеть лису на фото?",
+        "ruRanges": [
+          [
+            7,
+            17
+          ]
+        ]
+      },
+      {
+        "word": "notice",
+        "meaning": "заметить",
+        "feature": "Внимание привлекает деталь, звук или изменение.",
+        "context": "что-то привлекло ваше внимание",
+        "pos": "глагол",
+        "tags": [
+          "Замечать и комментировать",
+          "глагол"
+        ],
+        "en": "At first I only notice the snow.",
+        "enRanges": [
+          [
+            16,
+            22
+          ]
+        ],
+        "ru": "Поначалу я замечаю только снег.",
+        "ruRanges": [
+          [
+            11,
+            18
+          ]
+        ]
+      },
+      {
+        "word": "detect",
+        "meaning": "обнаружить",
+        "feature": "Нередко связано с поиском слабых признаков или измерениями.",
+        "context": "признак едва уловим",
+        "pos": "глагол",
+        "tags": [
+          "Замечать и комментировать",
+          "глагол"
+        ],
+        "en": "Now I can detect a faint outline.",
+        "enRanges": [
+          [
+            10,
+            16
+          ]
+        ],
+        "ru": "Теперь я могу различить слабый контур.",
+        "ruRanges": [
+          [
+            14,
+            23
+          ]
+        ]
+      },
+      {
+        "word": "realize",
+        "meaning": "осознать",
+        "feature": "Речь о понимании факта или значения увиденного.",
+        "context": "вы наконец поняли происходящее",
+        "pos": "глагол",
+        "tags": [
+          "Замечать и комментировать",
+          "глагол"
+        ],
+        "en": "I realize the fox is hiding behind a tree.",
+        "enRanges": [
+          [
+            2,
+            9
+          ]
+        ],
+        "ru": "Я понимаю, что лиса прячется за деревом.",
+        "ruRanges": [
+          [
+            2,
+            9
+          ]
+        ]
+      }
+    ],
+    "summary": "spot — разглядеть, заметить. notice — заметить. detect — обнаружить. realize — осознать. point out — указать на. remark — заметить вслух.",
+    "overview": "spot — разглядеть, заметить. notice — заметить. detect — обнаружить. realize — осознать. point out — указать на. remark — заметить вслух.",
+    "interchangeable": "Spot и notice подходят для замеченной детали.",
+    "notInterchangeable": "Remark обычно означает высказать замечание вслух.",
+    "extension": {
+      "en": [
+        {
+          "text": "“Can you "
+        },
+        {
+          "text": "spot",
+          "u": "spot"
+        },
+        {
+          "text": " the fox?” my sister asks. At first I only "
+        },
+        {
+          "text": "notice",
+          "u": "notice"
+        },
+        {
+          "text": " the snow. Then I "
+        },
+        {
+          "text": "detect",
+          "u": "detect"
+        },
+        {
+          "text": " a hint of red and "
+        },
+        {
+          "text": "realize",
+          "u": "realize"
+        },
+        {
+          "text": " the fox is right under the tree. I "
+        },
+        {
+          "text": "point out",
+          "u": "point out"
+        },
+        {
+          "text": " its tail and "
+        },
+        {
+          "text": "remark",
+          "u": "remark"
+        },
+        {
+          "text": " that the rest of the animal is almost invisible."
+        }
+      ],
+      "ru": [
+        {
+          "text": "«Можешь "
+        },
+        {
+          "text": "разглядеть",
+          "u": "spot"
+        },
+        {
+          "text": " лису?» — спрашивает сестра. Сначала я "
+        },
+        {
+          "text": "замечаю",
+          "u": "notice"
+        },
+        {
+          "text": " только снег. Потом "
+        },
+        {
+          "text": "различаю",
+          "u": "detect"
+        },
+        {
+          "text": " рыжее пятнышко и "
+        },
+        {
+          "text": "понимаю",
+          "u": "realize"
+        },
+        {
+          "text": ", что лиса прямо под деревом. Я "
+        },
+        {
+          "text": "показываю",
+          "u": "point out"
+        },
+        {
+          "text": " на хвост и "
+        },
+        {
+          "text": "замечаю вслух",
+          "u": "remark"
+        },
+        {
+          "text": ", что саму лису почти не видно."
+        }
+      ]
+    },
+    "stages": [
+      [
+        "Восприятие",
+        [
+          0,
+          1,
+          2
+        ]
+      ],
+      [
+        "Осознание",
+        [
+          3
+        ]
+      ],
+      [
+        "Комментарий",
+        [
+          4,
+          5
+        ]
+      ]
+    ],
+    "choices": [
+      {
+        "word": "spot",
+        "meaning": "разглядеть, заметить",
+        "feature": "Часто про объект, который трудно увидеть.",
+        "context": "отыскиваете что-то взглядом",
+        "pos": "глагол",
+        "tags": [
+          "Замечать и комментировать",
+          "глагол"
+        ],
+        "en": "Can you spot the fox in this photo?",
+        "enRanges": [
+          [
+            8,
+            12
+          ]
+        ],
+        "ru": "Можешь разглядеть лису на фото?",
+        "ruRanges": [
+          [
+            7,
+            17
+          ]
+        ]
+      },
+      {
+        "word": "notice",
+        "meaning": "заметить",
+        "feature": "Внимание привлекает деталь, звук или изменение.",
+        "context": "что-то привлекло ваше внимание",
+        "pos": "глагол",
+        "tags": [
+          "Замечать и комментировать",
+          "глагол"
+        ],
+        "en": "At first I only notice the snow.",
+        "enRanges": [
+          [
+            16,
+            22
+          ]
+        ],
+        "ru": "Поначалу я замечаю только снег.",
+        "ruRanges": [
+          [
+            11,
+            18
+          ]
+        ]
+      },
+      {
+        "word": "detect",
+        "meaning": "обнаружить",
+        "feature": "Нередко связано с поиском слабых признаков или измерениями.",
+        "context": "признак едва уловим",
+        "pos": "глагол",
+        "tags": [
+          "Замечать и комментировать",
+          "глагол"
+        ],
+        "en": "Now I can detect a faint outline.",
+        "enRanges": [
+          [
+            10,
+            16
+          ]
+        ],
+        "ru": "Теперь я могу различить слабый контур.",
+        "ruRanges": [
+          [
+            14,
+            23
+          ]
+        ]
+      },
+      {
+        "word": "realize",
+        "meaning": "осознать",
+        "feature": "Речь о понимании факта или значения увиденного.",
+        "context": "вы наконец поняли происходящее",
+        "pos": "глагол",
+        "tags": [
+          "Замечать и комментировать",
+          "глагол"
+        ],
+        "en": "I realize the fox is hiding behind a tree.",
+        "enRanges": [
+          [
+            2,
+            9
+          ]
+        ],
+        "ru": "Я понимаю, что лиса прячется за деревом.",
+        "ruRanges": [
+          [
+            2,
+            9
+          ]
+        ]
+      },
+      {
+        "word": "point out",
+        "meaning": "указать на",
+        "feature": "Привлекает внимание другого человека к детали.",
+        "context": "хотите помочь другому заметить объект",
+        "pos": "глагол",
+        "tags": [
+          "Замечать и комментировать",
+          "глагол"
+        ],
+        "en": "I point out its tail to my sister.",
+        "enRanges": [
+          [
+            2,
+            11
+          ]
+        ],
+        "ru": "Я показываю сестре хвост лисы.",
+        "ruRanges": [
+          [
+            2,
+            11
+          ]
+        ]
+      },
+      {
+        "word": "remark",
+        "meaning": "заметить вслух",
+        "feature": "Комментарий выражает наблюдение словами.",
+        "context": "делитесь наблюдением в разговоре",
+        "pos": "глагол",
+        "tags": [
+          "Замечать и комментировать",
+          "глагол"
+        ],
+        "en": "I remark on how well the fox blends in.",
+        "enRanges": [
+          [
+            2,
+            8
+          ]
+        ],
+        "ru": "Я замечаю вслух, как хорошо лиса сливается с фоном.",
+        "ruRanges": [
+          [
+            2,
+            15
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "id": "thing-stuff",
+    "theme": "properties",
+    "hue": 215,
+    "sourceTitle": "Вещи, имущество и барахло",
+    "title": "thing / stuff / item / belongings / junk / clutter",
+    "columns": [
+      {
+        "word": "thing",
+        "meaning": "вещь",
+        "feature": "Общее название отдельного предмета без точного наименования.",
+        "context": "называете одну вещь",
+        "pos": "существительное",
+        "tags": [
+          "Вещи, имущество и барахло",
+          "существительное"
+        ],
+        "en": "I found one strange thing in the attic.",
+        "enRanges": [
+          [
+            20,
+            25
+          ]
+        ],
+        "ru": "На чердаке я нашёл одну странную вещь.",
+        "ruRanges": [
+          [
+            33,
+            37
+          ]
+        ]
+      },
+      {
+        "word": "stuff",
+        "meaning": "вещи, всякое",
+        "feature": "Разговорное собирательное слово без оценки ценности.",
+        "context": "говорите о вещах в целом",
+        "pos": "существительное",
+        "tags": [
+          "Вещи, имущество и барахло",
+          "существительное"
+        ],
+        "en": "It was buried under Dad’s old stuff.",
+        "enRanges": [
+          [
+            30,
+            35
+          ]
+        ],
+        "ru": "Она лежала под старыми вещами папы.",
+        "ruRanges": [
+          [
+            23,
+            29
+          ]
+        ]
+      },
+      {
+        "word": "item",
+        "meaning": "предмет, позиция",
+        "feature": "Выделяет одну единицу в списке или наборе.",
+        "context": "описываете отдельную позицию",
+        "pos": "существительное",
+        "tags": [
+          "Вещи, имущество и барахло",
+          "существительное"
+        ],
+        "en": "The item had a number on it.",
+        "enRanges": [
+          [
+            4,
+            8
+          ]
+        ],
+        "ru": "На предмете был номер.",
+        "ruRanges": [
+          [
+            3,
+            11
+          ]
+        ]
+      },
+      {
+        "word": "belongings",
+        "meaning": "личные вещи",
+        "feature": "Всегда во множественном числе, подчёркивает принадлежность владельцу.",
+        "context": "говорите о чьём-то имуществе",
+        "pos": "существительное",
+        "tags": [
+          "Вещи, имущество и барахло",
+          "существительное"
+        ],
+        "en": "I checked the list of Dad’s belongings.",
+        "enRanges": [
+          [
+            28,
+            38
+          ]
+        ],
+        "ru": "Я проверил список папиных личных вещей.",
+        "ruRanges": [
+          [
+            26,
+            38
+          ]
+        ]
+      }
+    ],
+    "summary": "thing — вещь. stuff — вещи, всякое. item — предмет, позиция. belongings — личные вещи. junk — хлам. clutter — беспорядок, нагромождение вещей.",
+    "overview": "thing — вещь. stuff — вещи, всякое. item — предмет, позиция. belongings — личные вещи. junk — хлам. clutter — беспорядок, нагромождение вещей.",
+    "interchangeable": "Things и stuff могут обозначать одни и те же вещи.",
+    "notInterchangeable": "Stuff и junk обычно неисчисляемы. Для одной вещи подходят thing и item.",
+    "extension": {
+      "en": [
+        {
+          "text": "One "
+        },
+        {
+          "text": "thing",
+          "u": "thing"
+        },
+        {
+          "text": " caught my eye as I sorted through Dad’s "
+        },
+        {
+          "text": "stuff",
+          "u": "stuff"
+        },
+        {
+          "text": ". The little brass "
+        },
+        {
+          "text": "item",
+          "u": "item"
+        },
+        {
+          "text": " wasn’t on the list of his "
+        },
+        {
+          "text": "belongings",
+          "u": "belongings"
+        },
+        {
+          "text": ". I nearly threw it out with the "
+        },
+        {
+          "text": "junk",
+          "u": "junk"
+        },
+        {
+          "text": ", but then I spotted a lockbox under the "
+        },
+        {
+          "text": "clutter",
+          "u": "clutter"
+        },
+        {
+          "text": ". The key fit perfectly."
+        }
+      ],
+      "ru": [
+        {
+          "text": "Одна "
+        },
+        {
+          "text": "вещь",
+          "u": "thing"
+        },
+        {
+          "text": " привлекла моё внимание, когда я разбирал папины "
+        },
+        {
+          "text": "вещи",
+          "u": "stuff"
+        },
+        {
+          "text": ". Маленького латунного "
+        },
+        {
+          "text": "предмета",
+          "u": "item"
+        },
+        {
+          "text": " не было в списке его "
+        },
+        {
+          "text": "личного имущества",
+          "u": "belongings"
+        },
+        {
+          "text": ". Я чуть не выбросил его вместе с "
+        },
+        {
+          "text": "хламом",
+          "u": "junk"
+        },
+        {
+          "text": ", но тут заметил под "
+        },
+        {
+          "text": "завалами",
+          "u": "clutter"
+        },
+        {
+          "text": " шкатулку. Ключ подошёл идеально."
+        }
+      ]
+    },
+    "stages": [
+      [
+        "Одна вещь",
+        [
+          0,
+          2
+        ]
+      ],
+      [
+        "Совокупность",
+        [
+          1,
+          3
+        ]
+      ],
+      [
+        "Оценка",
+        [
+          4,
+          5
+        ]
+      ]
+    ],
+    "choices": [
+      {
+        "word": "thing",
+        "meaning": "вещь",
+        "feature": "Общее название отдельного предмета без точного наименования.",
+        "context": "называете одну вещь",
+        "pos": "существительное",
+        "tags": [
+          "Вещи, имущество и барахло",
+          "существительное"
+        ],
+        "en": "I found one strange thing in the attic.",
+        "enRanges": [
+          [
+            20,
+            25
+          ]
+        ],
+        "ru": "На чердаке я нашёл одну странную вещь.",
+        "ruRanges": [
+          [
+            33,
+            37
+          ]
+        ]
+      },
+      {
+        "word": "stuff",
+        "meaning": "вещи, всякое",
+        "feature": "Разговорное собирательное слово без оценки ценности.",
+        "context": "говорите о вещах в целом",
+        "pos": "существительное",
+        "tags": [
+          "Вещи, имущество и барахло",
+          "существительное"
+        ],
+        "en": "It was buried under Dad’s old stuff.",
+        "enRanges": [
+          [
+            30,
+            35
+          ]
+        ],
+        "ru": "Она лежала под старыми вещами папы.",
+        "ruRanges": [
+          [
+            23,
+            29
+          ]
+        ]
+      },
+      {
+        "word": "item",
+        "meaning": "предмет, позиция",
+        "feature": "Выделяет одну единицу в списке или наборе.",
+        "context": "описываете отдельную позицию",
+        "pos": "существительное",
+        "tags": [
+          "Вещи, имущество и барахло",
+          "существительное"
+        ],
+        "en": "The item had a number on it.",
+        "enRanges": [
+          [
+            4,
+            8
+          ]
+        ],
+        "ru": "На предмете был номер.",
+        "ruRanges": [
+          [
+            3,
+            11
+          ]
+        ]
+      },
+      {
+        "word": "belongings",
+        "meaning": "личные вещи",
+        "feature": "Всегда во множественном числе, подчёркивает принадлежность владельцу.",
+        "context": "говорите о чьём-то имуществе",
+        "pos": "существительное",
+        "tags": [
+          "Вещи, имущество и барахло",
+          "существительное"
+        ],
+        "en": "I checked the list of Dad’s belongings.",
+        "enRanges": [
+          [
+            28,
+            38
+          ]
+        ],
+        "ru": "Я проверил список папиных личных вещей.",
+        "ruRanges": [
+          [
+            26,
+            38
+          ]
+        ]
+      },
+      {
+        "word": "junk",
+        "meaning": "хлам",
+        "feature": "Даёт отрицательную оценку полезности вещей.",
+        "context": "считаете вещь ненужной",
+        "pos": "существительное",
+        "tags": [
+          "Вещи, имущество и барахло",
+          "существительное"
+        ],
+        "en": "What I thought was junk was a camera.",
+        "enRanges": [
+          [
+            19,
+            23
+          ]
+        ],
+        "ru": "То, что я считал хламом, оказалось фотоаппаратом.",
+        "ruRanges": [
+          [
+            17,
+            23
+          ]
+        ]
+      },
+      {
+        "word": "clutter",
+        "meaning": "беспорядок, нагромождение вещей",
+        "feature": "Акцент на захламлённости пространства, даже если предметы полезны.",
+        "context": "вещи мешают и занимают место",
+        "pos": "существительное",
+        "tags": [
+          "Вещи, имущество и барахло",
+          "существительное"
+        ],
+        "en": "I cleared the clutter and found the lens.",
+        "enRanges": [
+          [
+            14,
+            21
+          ]
+        ],
+        "ru": "Я разобрал завалы и нашёл объектив.",
+        "ruRanges": [
+          [
+            11,
+            17
+          ]
+        ]
+      }
     ]
   }
 ];
