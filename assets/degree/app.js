@@ -48,7 +48,9 @@
   const datasets = [
     ['degree','Степень',window.DegreeStudy],
     ['certainty','Вероятность и уверенность',window.CertaintyStudy],
-    ['means','Способ и инструмент',window.MeansStudy]
+    ['means','Способ и инструмент',window.MeansStudy],
+    ['frequency','Частота',window.FrequencyStudy],
+    ['similarity','Сходство и различия',window.SimilarityStudy]
   ];
   const modules = new Map();
   const esc = value => String(value??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -361,7 +363,7 @@
     return module.panel;
   };
   function deepLink() {
-    const match=/^#(degree|means|certainty)(?:\/([a-z0-9-]+)(?:\/([^/]+))?)?$/.exec(location.hash);
+    const match=/^#(degree|means|certainty|frequency|similarity)(?:\/([a-z0-9-]+)(?:\/([^/]+))?)?$/.exec(location.hash);
     const module=match&&modules.get(match[1]);
     if(!module)return;
     document.querySelector('nav.tabs [data-tab="meaning"]')?.click();

@@ -94,3 +94,5 @@ section.section[data-section="meaning"]:has(.study-topic-tabs){position:relative
 .study-card .study-card-footer .study-pin{position:static}
 .study-card .study-level{font-size:.8rem;border:1px solid currentColor;color:var(--study-group-accent,#566675);border-radius:.5rem;padding:.1rem .4rem}
 .study-audio-status:empty{display:none}
+[data-study-topic=frequency]{--study-topic-accent:#23756b;--study-topic-wash:#d8f3eb}
+[data-study-topic=similarity]{--study-topic-accent:#a14564;--study-topic-wash:#f8e4ed}
