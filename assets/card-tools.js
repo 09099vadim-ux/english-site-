@@ -1,0 +1,122 @@
+(() => {
+  const layouts = {
+    'pw-card':'.pw-word','tv-card':'.tv-card-top h4','vf-card':'.vf-card-title',
+    'vhub-card':'.vhub-face h5','vvoice-card':'h5','irr-card':'header strong','val-card':'h5',
+    'study-card':'h5','adc-card':'header h4','afx-card':'h5','clc-preview':'h5','clc-item':'[lang=en]',
+    'im-card':'header h4','qn-card':'header h4','qa-fcard':'.qa-form','prep-card':'.prep-word',
+    'prn-indef-card':'header h5','pr2-relative-card':'header h5','ix-short':'h4',
+    'ev-preview':'header h5','lw-card':'.lw-card-heading h5','modal-card':'.mc-form',
+    'md1-tile':'strong','oo-card':'.oo-form','lx-study-card':'h6','nx-word-entry':'.lv-word'
+  };
+  const selector = Object.keys(layouts).map(c=>'.'+c).join(',');
+  const managed = new WeakMap();
+  const synth = window.speechSynthesis;
+  synth?.getVoices();
+  function say(word,button) {
+    if(!synth){button.title='Браузер не поддерживает озвучку';return;}
+    const voices=synth.getVoices().filter(v=>/^en[-_]US/i.test(v.lang));
+    const female=voices.filter(v=>/female|aria|jenny|samantha|zira|ava\b|michelle|allison|susan|joanna|salli|emma|natasha|serena/i.test(v.name));
+    const utterance=new SpeechSynthesisUtterance(word);
+    utterance.lang='en-US';
+    const voice=female.find(v=>/natural|premium|neural|enhanced/i.test(v.name))||female[0]||voices.find(v=>/Google US English/.test(v.name))||voices[0];
+    if(voice)utterance.voice=voice;
+    utterance.rate=.92;
+    synth.cancel();
+    synth.speak(utterance);
+  }
+  function audio(card,head){
+    if(!head||head.querySelector('.ct-play'))return;
+    const old=card.querySelector('.mc-audio,.lw-speak,.tv-pronounce,.im-speak,.qa-speak,.pwr-audio,.study-speak');
+    const copy=head.cloneNode(true);
+    copy.querySelectorAll('.qa-speak,.im-speak,.speak-btn,small,[aria-hidden=true]').forEach(n=>n.remove());
+    const word=(old?.dataset.pwSay||old?.dataset.tvPronounce||copy.textContent).trim();
+    if(!/[a-z]/i.test(word)||/[а-яё]/i.test(word))return;
+    const link=head.closest('button,a');
+    const play=document.createElement(link?'span':'button');
+    if(link){play.tabIndex=0;play.setAttribute('role','button');}
+    else play.type='button';
+    play.className='ct-play';
+    play.title='Озвучить '+word;
+    play.setAttribute('aria-label',play.title);
+    play.innerHTML='<svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true"><path fill="currentColor" d="M3 9h4l6-5v16l-6-5H3z"/><path stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" d="M16 8q4 4 0 8M19 5q7 7 0 14"/></svg>';
+    if(old?.matches('.study-speak') && window.SemanticAudio?.[word]){
+      head.append(old);
+      old.classList.add('ct-play');
+      return;
+    }
+    if(old)old.remove();
+    head.append(play);
+    play.onclick=e=>{e.preventDefault();e.stopPropagation();say(word,play);};
+    play.onkeydown=e=>{if(['Enter',' '].includes(e.key)){e.preventDefault();e.stopPropagation();play.click();}};
+  }
+  function controls(grid,kind){
+    const key='cards-v1-'+kind;
+    let cols=innerWidth<600?1:innerWidth<950?2:4, rows=0, page=0;
+    try{[cols,rows]=JSON.parse(localStorage.getItem(key))||[cols,rows];}catch{}
+    const bar=document.createElement('div');
+    bar.className='ct-tools';
+    bar.innerHTML='<label>В ряд <select aria-label="Карточек в ряд"><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option></select></label><label>Рядов на странице <select aria-label="Рядов на странице"><option value="0">Все</option><option>1</option><option>2</option><option>3</option><option>5</option></select></label><button type="button" aria-label="Предыдущая страница">‹</button><span aria-live="polite"></span><button type="button" aria-label="Следующая страница">›</button>';
+    const [width,height]=bar.querySelectorAll('select'),[prev,next]=bar.querySelectorAll('button'),counter=bar.querySelector('span');
+    width.value=cols;height.value=rows;
+    grid.before(bar);
+    bar.dataset.kind=kind;
+    function draw(){
+      if(!grid.isConnected){bar.remove();return;}
+      const items=Array.from(grid.children).filter(el=>el.classList.contains(kind)&&!el.hidden&&el.style.display!=='none');
+      bar.hidden=!items.length||grid.hidden||grid.style.display==='none';
+      const size=cols*rows||items.length||1, pages=Math.ceil(items.length/size);
+      page=Math.max(0,Math.min(page,pages-1));
+      grid.classList.add('ct-grid');
+      if(grid.style.getPropertyValue('--ct-cols')!==String(cols))grid.style.setProperty('--ct-cols',cols);
+      items.forEach((card,i)=>card.toggleAttribute('data-ct-off',Math.floor(i/size)!==page));
+      prev.disabled=!page;next.disabled=page+1>=pages;
+      prev.hidden=next.hidden=counter.hidden=pages<=1;
+      counter.textContent=(page+1)+' / '+pages;
+    }
+    prev.onclick=()=>{page--;draw();};
+    next.onclick=()=>{page++;draw();};
+    bar.onchange=()=>{
+      cols=+width.value;rows=+height.value;page=0;
+      try{localStorage.setItem(key,JSON.stringify([cols,rows]));}catch{}
+      draw();
+    };
+    const observer=new MutationObserver(records=>{
+      if(records.some(r=>(r.target===grid && r.attributeName!=='style') || (r.type==='attributes' && r.target.parentElement===grid))){
+        page=0;
+        draw();
+      }
+    });
+    observer.observe(grid,{childList:true,attributes:true,subtree:true,attributeFilter:['hidden','style']});
+    managed.set(grid,bar);
+    draw();
+  }
+  function scan(root){
+    const grids=new Map();
+    const list=Array.from(root.querySelectorAll(selector));
+    if(root.matches(selector))list.unshift(root);
+    for(const card of list){
+      const kind=Array.from(card.classList).find(k=>Object.hasOwn(layouts,k));
+      audio(card,card.querySelector(layouts[kind]));
+      const grid=card.parentElement;
+      if(!grid||managed.has(grid)||card.closest('.study-compare-grid,.study-primary,.study-usage-grid,.val-compare,.lx-comparison'))continue;
+      if(kind==='study-card'&&!grid.matches('.study-grid'))continue;
+      if(grid.children.length>1||grid.matches('[class*="grid"],.pw-group-cards,.clc-cards'))grids.set(grid,kind);
+    }
+    grids.forEach((kind,grid)=>controls(grid,kind));
+    const titles='#lv-word-title,.uk-face-title h4,.lv-phrase-variant b[lang=en],#ev-dialog-title,#clc-dialog-title,#md1-dialog-title,#adc-dialog-title,.vf-entry strong[lang=en]';
+    if(root.matches(titles))audio(root,root);
+    for(const head of root.querySelectorAll(titles))audio(head,head);
+  }
+  scan(document.body);
+  new MutationObserver(records=>{
+    const changed=new Set();
+    for(const record of records){
+      for(const node of record.removedNodes)managed.get(node)?.remove();
+      for(const node of record.addedNodes){
+        if(node.nodeType!==1||node.matches('.ct-play,.ct-tools'))continue;
+        changed.add(node.closest(selector)||node);
+      }
+    }
+    for(const node of changed)if(node.isConnected)scan(node);
+  }).observe(document.body,{childList:true,subtree:true});
+})();
