@@ -62,3 +62,21 @@
 
 #adverb-catalog .adc-card header h4 { color: hsl(var(--adc-hue) 53% 34%); }
 #adverb-catalog .adc-card { background:color-mix(in srgb,hsl(var(--adc-hue) 38% 85%) 26%,var(--color-surface,#fff)); }
+
+#adverb-catalog .adc-search-row{display:flex;align-items:flex-end;justify-content:center;flex-wrap:wrap;gap:12px;margin:14px auto}
+#adverb-catalog .adc-search-row .adc-search{display:grid;gap:5px;flex:0 1 540px;min-width:0;font-size:.9rem}
+#adverb-catalog .adc-search-row input{min-width:0;border:1px solid var(--color-border,#bacbd4);border-radius:8px;padding:10px 13px;background:var(--color-surface,#fff)}
+.adc-switch{display:inline-flex;flex:none;border:1px solid var(--color-border,#b7c5d5);border-radius:10px;overflow:hidden}
+#adverb-catalog .adc-switch button{font-size:.87rem;background:var(--color-surface,#fff);border:none;border-radius:0;padding:10px 12px}
+#adverb-catalog .adc-switch button:focus-visible{outline-offset:-3px}
+#adverb-catalog .adc-switch [data-part=adv][aria-pressed=true]{background:#246987;color:white}
+#adverb-catalog .adc-switch [data-part=adj][aria-pressed=true]{background:#775497;color:white}
+#adverb-catalog .adc-card footer .adc-switch button{padding:7px;min-width:32px;font-weight:600}
+.adc-card footer{flex-wrap:wrap}
+#adverb-catalog .adc-card footer>[data-adv-open]{flex:1 1 115px;padding-inline:5px}
+.adc-comparison[data-size]{grid-template-columns:repeat(2,minmax(0,1fr))}
+.adc-comparison[data-size="3"]>:first-child,.adc-comparison[data-size="1"]>:first-child{grid-column:1/-1;width:calc(50% - 6px);justify-self:center}
+@media(max-width:620px){
+ .adc-comparison[data-size]{grid-template-columns:1fr}
+ .adc-comparison[data-size]>:first-child{width:100%}
+}

@@ -26,6 +26,65 @@
     mode, relations[mode].map(([words,note]) => ({words:words.split('|'),note}))
   ]));
   const state = {group:'all', mode:'list', groupFilter:'', query:'', filters:{}, selections:new Map()};
+  const adjectives = window.AdjectiveCatalog;
+  const overrides = new Map();
+  let globalPart = 'adv';
+  const meaningChanges = {
+    hardly:'Hard как наречие означает «усердно», а hardly — «едва, почти не».',
+    lately:'Late обозначает опоздание или позднее время. Lately означает «в последнее время».',
+    pretty:'Как наречие pretty означает «довольно», как прилагательное — «красивый».',
+    just:'Значение «только что» отличается от признака «справедливый».',
+    still:'Как наречие still может означать «всё ещё», как прилагательное — «неподвижный».',
+    fairly:'В этом примере fairly показывает степень, а fair описывает справедливость.',
+    closely:'Closely часто означает «внимательно». Близость в пространстве можно выразить наречием close.',
+    widely:'Widely означает «широко, повсеместно». В сочетании wide open употребляют wide.',
+    actually:'Actual значит «фактический», actually часто вводит уточнение или поправку.',
+    readily:'Ready описывает готовность, readily может означать «охотно» или «без труда».',
+    together:'В разговорной речи together о человеке означает «собранный». Наречие означает «вместе».',
+    arguably:'Arguable — «спорный». Arguably показывает, что у утверждения есть основания.',
+    practically:'Practical описывает практичность. Practically может означать «почти».',
+    incidentally:'Incidental описывает второстепенный признак. Incidentally может вводить замечание со значением «кстати».',
+    ostensibly:'Ostensible называет заявленную причину, а ostensibly намекает, что она может быть не настоящей.',
+    shortly:'Shortly часто значит «вскоре». Short описывает длину или длительность.',
+    well:'Good описывает качество предмета, well — качество действия. Well также бывает прилагательным в значении «здоровый».',
+    virtually:'Virtually в значении «практически» не связано с виртуальной средой.',
+    barely:'Barely означает «едва». Bare описывает отсутствие покрытия.',
+    nearly:'Nearly означает «почти». Near указывает на близость.',
+    highly:'Highly передаёт высокую степень. Для высоты в пространстве используют high.'
+  };
+  function adjective(word, source) {
+    const [meaning,en,ru] = adjectives.words[word];
+    return {word,meaning,en,ru,id:source?.id,group:source?.group,level:source?.level,
+      adjective:true,register:source?.register,positionLabel:'Перед существительным',
+      note:'Здесь '+word+' называет признак существительного и отвечает на вопрос «какой?».'
+    };
+  }
+  function displayCard(source) {
+    const word=adjectives.pairs[source.word];
+    return word && (overrides.get(source.id)||globalPart)==='adj' ? adjective(word,source) : source;
+  }
+  function partSwitch(card) {
+    const id=card?.id||'all';
+    if(card&&!adjectives.pairs[byId.get(id).word])return '';
+    const selected=card?(card.adjective?'adj':'adv'):globalPart;
+    return '<span class="adc-switch" role="group" aria-label="'+(card?'Форма слова '+esc(card.word):'Форма всех карточек')+'">'+
+      [['adv','Наречие'],['adj','Прилагательное']].map(([value,label])=>
+        '<button type="button" data-part="'+value+'" data-scope="'+id+'" aria-pressed="'+(value===selected)+'" title="'+label+'" aria-label="'+label+'">'+
+        (card?label[0]:label)+'</button>').join('')+'</span>';
+  }
+  function formation(source) {
+    const a=adjectives.pairs[source.word], b=source.word;
+    if(!a)return null;
+    let rule;
+    if(a===b)rule='Форма не меняется. Роль слова определяется тем, что оно описывает.';
+    else if(a+'s'===b)rule='В этой паре наречие оканчивается на -s.';
+    else if(a+'ly'===b)rule='К прилагательному добавляется -ly.';
+    else if(a.endsWith('y')&&a.slice(0,-1)+'ily'===b)rule='Конечная -y меняется на -i перед -ly.';
+    else if(a.endsWith('le')&&a.slice(0,-1)+'y'===b)rule='В конце -le буква e заменяется на y.';
+    else if(a.endsWith('ic')&&a+'ally'===b)rule='К основе на -ic добавляется -ally.';
+    else rule='Эту пару лучше запомнить целиком.';
+    return {items:[adjective(a,source),source],note:a+' → '+b+'. '+rule+' '+(meaningChanges[b]||'В первом примере описан предмет или человек, во втором уточняется действие, признак или всё высказывание.')};
+  }
   let dialogCard;
 
   const app = document.createElement('div');
@@ -49,9 +108,9 @@
   }
 
   app.innerHTML = tabs('group', [['all','Общий список · '+records.length], ...data.groups.map(g=>
-    [g.id,g.label+' · '+records.filter(card=>card.group===g.id).length])], 'all', 'Группы наречий')+
+    [g.id,g.label+' · '+records.filter(card=>card.group===g.id).length])], 'all', 'Группы слов')+
     '<div class="adc-mode" hidden>'+tabs('mode',Object.entries(views),'list','Вид тематической группы')+'</div>'+
-    '<label class="adc-search">Поиск<input type="search" placeholder="Наречие, перевод или пример"></label><div class="adc-filters">'+
+    '<div class="adc-search-row"><label class="adc-search">Поиск<input type="search" placeholder="Слово, перевод или пример"></label>'+partSwitch()+'</div><div class="adc-filters">'+
     Object.entries(dimensions).map(([key,f])=>dropdown(key,f.label,Object.entries(f.values))).join('')+
     dropdown('groupFilter','Тематическая группа',data.groups.map(g=>[g.id,g.label]))+
     '<button type="button" data-adv-reset>Сбросить</button></div>'+
@@ -84,8 +143,8 @@
   }
 
   function markers(card) {
-    if (card.adjective) return '<div class="adc-markers"><span class="adc-badge">Прилагательное</span></div>';
-    return '<div class="adc-markers">'+Object.entries(dimensions).map(([key,dimension])=>{
+    if (card.adjective) return '<div class="adc-markers">'+(card.level?'<span class="adc-badge">'+esc(card.level)+'</span>':'')+(card.register?'<span class="adc-badge" style="--adc-marker:31">'+esc(dimensions.register.values[card.register])+'</span>':'')+'<span class="adc-badge" style="--adc-marker:277">Прилагательное</span><span class="adc-badge" style="--adc-marker:172">Признак предмета</span></div>';
+    return '<div class="adc-markers"><span class="adc-badge">Наречие</span>'+Object.entries(dimensions).map(([key,dimension])=>{
       const text = key==='position'?card.positionLabel:dimension.values[card[key]];
       const hue = markerHue(key,card[key]);
       return '<span class="adc-badge" title="'+dimension.label+'" style="--adc-marker:'+hue+'">'+esc(text)+'</span>';
@@ -93,7 +152,7 @@
   }
 
   function markedExample(card) {
-    const index = card.en.toLowerCase().indexOf(card.word.toLowerCase());
+    const index = card.en.toLowerCase().search(new RegExp('\\b'+card.word.toLowerCase()+'\\b'));
     if (index < 0) return esc(card.en);
     const end = index+card.word.length;
     return esc(card.en.slice(0,index))+'<mark>'+esc(card.en.slice(index,end))+'</mark>'+esc(card.en.slice(end));
@@ -109,21 +168,21 @@
 
   function face(card, comparison = false) {
     const group = groups.get(card.group);
-    const icon = group?.icon || '◇';
+
     return '<article class="adc-card" style="--adc-hue:'+(group?.hue||210)+'"><header>'+
       '<h4 lang="en">'+esc(card.word)+'</h4><p lang="ru">'+esc(card.meaning)+'</p></header>'+
       '<div class="adc-example"><p lang="en">'+markedExample(card)+'</p><p lang="ru">'+esc(card.ru)+'</p></div>'+
       markers(card)+'<p class="adc-position"><b>Расположение</b> · '+esc(card.positionLabel || 'В примере')+'</p>'+
       (comparison?compactNote(card.note):
         '<footer><button type="button" data-adv-open="'+card.id+'">Сравнение и тонкости</button>'+
-        '<span class="adc-icon" aria-hidden="true">'+icon+'</span></footer>')+'</article>';
+        partSwitch(card)+'</footer>')+'</article>';
   }
 
   function matches(card) {
     const group = state.group==='all'?state.groupFilter:state.group;
     return (!group||card.group===group)&&
       Object.entries(state.filters).every(([key,value])=>!value||card[key]===value)&&
-      [card.word,card.meaning,card.en,card.ru].join(' ').toLowerCase().replace(/ё/g,'е')
+      [card.word,card.meaning,card.en,card.ru,adjectives.pairs[card.word],...(adjectives.words[adjectives.pairs[card.word]]||[])].join(' ').toLowerCase().replace(/ё/g,'е')
         .includes(state.query.toLowerCase().replace(/ё/g,'е').trim());
   }
 
@@ -133,28 +192,40 @@
     updateTabs('mode',state.mode);
     app.querySelector('.adc-mode').hidden = state.group==='all';
     app.querySelector('[data-adv-group-filter]').hidden = state.group!=='all';
-    const items = records.filter(matches);
-    app.querySelector('.adc-count').textContent = 'Найдено: '+items.length+' из '+records.length;
+    for(const button of app.querySelectorAll('[data-scope=all]'))button.setAttribute('aria-pressed',String(button.dataset.part===globalPart));
+    const items = records.filter(matches).map(displayCard);
+    const count=items.filter(card=>card.adjective).length;
+    app.querySelector('.adc-count').textContent = 'Найдено: '+items.length+' из '+records.length+
+      (count||globalPart==='adj'?' · Прилагательных: '+count+' · Наречий: '+(items.length-count):'');
     if (state.group==='all'||state.mode==='list') {
       main.innerHTML = items.length?'<div class="adc-grid">'+items.map(card=>face(card)).join('')+'</div>':
         '<p>По этим фильтрам ничего не найдено.</p>';
       return;
     }
     const ids = state.selections.get(state.group) || [];
-    const choices = [...new Set([...items.map(card=>card.id),...ids])].map(id=>byId.get(id));
-    main.innerHTML = '<p>Выберите от двух до четырёх наречий этой группы. Выбранные слова остаются видимыми при поиске.</p>'+
+    const choices = [...new Set([...items.map(card=>card.id),...ids])].map(id=>displayCard(byId.get(id)));
+    main.innerHTML = '<p>Выберите от двух до четырёх слов этой группы. Выбранные слова остаются видимыми при поиске.</p>'+
       '<div class="adc-choices" role="group" aria-label="Слова для сравнения">'+choices.map(card=>
         '<button type="button" data-adv-choice="'+card.id+'" aria-pressed="'+ids.includes(card.id)+'">'+esc(card.word)+'</button>').join('')+'</div>'+
       '<p class="adc-selection" role="status">Выбрано '+ids.length+' из 4</p>'+
-      (ids.length>=2?'<div class="adc-comparison">'+ids.map(id=>face(byId.get(id),true)).join('')+'</div>'+
+      (ids.length>=2?'<div class="adc-comparison" data-size="'+ids.length+'">'+ids.map(id=>face(displayCard(byId.get(id)),true)).join('')+'</div>'+
         '<div class="adc-conclusion"><strong>Что учитывать при выборе</strong>'+
-        ids.map(id=>{const c=byId.get(id);return '<p><b>'+esc(c.word)+'</b> — '+esc(c.meaning)+'. '+esc(c.positionLabel)+'.</p>';}).join('')+'</div>':'');
+        ids.map(id=>{const c=displayCard(byId.get(id));return '<p><b>'+esc(c.word)+'</b> — '+esc(c.meaning)+'. '+esc(c.positionLabel)+'.</p>';}).join('')+'</div>':'');
   }
 
   function related(card, mode) {
+    if(mode==='form'){
+      const pair=formation(byId.get(card.id));
+      if(pair)return pair;
+    }
+    if(card.adjective){
+      const peers=[...new Set(adjectives[mode].filter(row=>row.includes(card.word)).flat())]
+        .filter(word=>word!==card.word).slice(0,3).map(word=>adjective(word));
+      return peers.length?{peers,note:mode==='similar'?'Близкие признаки могут отличаться по оттенку и сочетаемости. Сравните существительные в примерах.':'Сопоставьте противоположные признаки в контексте примеров.'}:null;
+    }
     const entry = relationsByMode[mode].find(relation=>relation.words.includes(card.word));
     if (!entry) return null;
-    const peers = entry.words.filter(word=>word!==card.word).slice(0, mode==='similar'?2:1)
+    const peers = entry.words.filter(word=>word!==card.word).slice(0,3)
       .map(word=>{
         if (mode==='form'&&relations.forms[word]) {
           const [meaning,en,ru] = relations.forms[word];
@@ -174,11 +245,12 @@
     const note = comparison?.note || (mode==='similar'?
       'В справочнике пока нет подобранного близкого аналога для этого значения. Смотрите пример и позицию слова.':
       'У этого значения нет отмеченного прямого антонима. Противоположную мысль часто выражают другой конструкцией.');
+    const items=comparison?.items||[card,...(comparison?.peers||[])];
     dialog.innerHTML = '<header class="adc-dialog-head"><h4 id="adc-dialog-title">'+esc(card.word)+
       '</h4><button type="button" data-adv-close aria-label="Закрыть сравнение">×</button></header>'+
       tabs('relation',modes,mode,'Виды сравнения')+
-      '<div class="adc-dialog-body"><div class="adc-comparison">'+
-      [card,...(comparison?.peers||[])].map(item=>face(item,true)).join('')+'</div>'+
+      '<div class="adc-dialog-body"><div class="adc-comparison" data-size="'+items.length+'">'+
+      items.map(item=>face(item,true)).join('')+'</div>'+
       '<p class="adc-conclusion">'+esc(note)+'</p></div>';
     if (!dialog.open) dialog.showModal();
     else dialog.querySelector('[aria-selected="true"]').focus();
@@ -195,7 +267,18 @@
   app.addEventListener('click', event => {
     const b = event.target.closest('button');
     if (!b) return;
-    if (b.dataset.advClose!==undefined) dialog.close();
+    if (b.dataset.part) {
+      const {scope,part}=b.dataset;
+      if(scope==='all'){
+        globalPart=part;
+        overrides.clear();
+        render();
+      }else{
+        overrides.set(scope,part);
+        b.closest('.adc-card').outerHTML=face(displayCard(byId.get(scope)));
+        main.querySelector('[data-scope="'+scope+'"][data-part="'+part+'"]').focus({preventScroll:true});
+      }
+    } else if (b.dataset.advClose!==undefined) dialog.close();
     else if (b.dataset.advGroup) {
       state.group=b.dataset.advGroup;
       state.mode='list';
@@ -203,19 +286,20 @@
     } else if (b.dataset.advMode) {
       state.mode=b.dataset.advMode;
       render();
-    } else if (b.dataset.advOpen) showDialog(byId.get(b.dataset.advOpen));
+    } else if (b.dataset.advOpen) showDialog(displayCard(byId.get(b.dataset.advOpen)));
     else if (b.dataset.advRelation) showDialog(dialogCard,b.dataset.advRelation);
     else if (b.dataset.advChoice) {
       const id=b.dataset.advChoice;
       const ids=state.selections.get(state.group)||[];
       if (ids.length===4&&!ids.includes(id)) {
-        main.querySelector('.adc-selection').textContent='Можно выбрать максимум четыре наречия.';
+        main.querySelector('.adc-selection').textContent='Можно выбрать максимум четыре слова.';
         return;
       }
       state.selections.set(state.group,ids.includes(id)?ids.filter(item=>item!==id):[...ids,id]);
       render();
       main.querySelector('[data-adv-choice="'+id+'"]')?.focus({preventScroll:true});
     } else if (b.hasAttribute('data-adv-reset')) {
+      overrides.clear();globalPart='adv';
       state.query='';
       state.groupFilter='';
       state.filters={};
