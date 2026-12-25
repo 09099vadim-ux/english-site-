@@ -56,9 +56,12 @@
 #vf-root .vf-family-top > .vf-prefix{border-right:3px solid var(--vf-color)}
 #vf-root .vf-family-top > .vf-phrasal{border-left:3px solid var(--vf-color)}
 #vf-root .vf-bottom{border-top:3px solid var(--vf-color)}
-#vf-root .vf-grammar{border-top:1px solid var(--color-border);padding-top:14px;margin-top:14px}
+#vf-root .vf-grammar{border-top:2px solid var(--vf-color);padding-top:14px;margin-top:14px}
 @media(max-width:760px){
   #vf-root .vf-family-top > .vf-prefix{border-right-width:1px}
   #vf-root .vf-family-top > .vf-phrasal{border-left-width:1px}
   #vf-root .vf-family-top > :is(.vf-prefix,.vf-phrasal){border-top-color:var(--vf-color)}
 }
+
+#vf-root .vf-comparison-gloss { display:block; margin:4px 0 10px; text-align:center; }
+#vf-root .vf-sense-count { text-align:center; font-weight:600; }
