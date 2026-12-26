@@ -13,7 +13,8 @@ const labels=d=>d.keys.map(k=>btn('help',k,types[k])).join('');
 const example=d=>pair(d.ex.replace(/[{}]/g,''),d.exRu);
 const fold=(title,body,open=false)=>`<details ${open?'open':''}><summary>${esc(title)}</summary>${body}</details>`;
 const root=$('[data-section="tracker"]'),cards=$('#cards');
-let view=0,filter='all',current,main,help;
+let view=0,filter='all',current,main;
+const helpWindows=new Map();
 const guides=new Map();
 const contrasts=[
 'For задаёт цель поиска, after — заботу, into — расследование, forward to — ожидание, up to — уважение. После forward to возможна форма на -ing.',
@@ -137,7 +138,7 @@ function render(){
  if(state.sort!=='id')list.sort((a,b)=>a[state.sort].localeCompare(b[state.sort]));
  const keys=unique(DATA.flatMap(groupKeys));
  if(view<2)keys.sort();
- $('#pv-tabs').innerHTML=viewLabels.map((s,i)=>btn('view',i,s,i===view)).join('');
+ $('#pv-tabs').innerHTML=viewLabels.map((s,i)=>btn('view',i,s,i===view)).join('')+btn('train',1,'Упражнения');
  $('#pv-options').innerHTML=[btn('group','all','Все',filter==='all'),...keys.map(k=>btn('group',k,name(k),filter===k))].join('');
  $('#pv-rules').hidden=view!==3;
  $('#pv-guide').hidden=view!==1;
@@ -174,6 +175,7 @@ function init(){
  root.addEventListener('click',e=>{
   const b=e.target.closest('button');if(!b)return;
   const a=b.dataset;
+  if(a.pvTrain)$('[data-tab="exercises"]').click();
   if(a.pvView)switchTo(+a.pvView);
   if(a.pvGroup){filter=a.pvGroup;render()}
   if(a.pvOpen)openCard(+a.pvOpen,b.hasAttribute('data-compare'));
@@ -212,7 +214,9 @@ function dialog(){
 }
 const close='<button type="button" class="pv-x" data-pv-close aria-label="Закрыть">✕</button>';
 function showHelp(k){
- if(!help)help=dialog();
+ if(!helpWindows.has(k))helpWindows.set(k,dialog());
+ const help=helpWindows.get(k);
+ help.dataset.pvHelpKind=k;
  const tabs=guidesByType[k];
  function draw(i){
   const [,text,a,b,c,d]=tabs[i];
@@ -231,7 +235,7 @@ function openCard(id,compareMode=false,reset=false){
  if(!main){main=dialog();main.onclose=()=>{window.PVGrammar.stop();delete current.state.last}}
  current={all,state};
  main.setAttribute('aria-label',d.phrasal);
- main.innerHTML=close+'<h2>'+esc(d.phrasal)+' <button class="speak-btn" data-speak="'+esc(d.phrasal)+'" aria-label="Озвучить">🔊</button></h2><p>'+esc(all.map(x=>x.gloss).join(' · '))+'</p><small>'+frequency[Math.min(...all.map(x=>x.freq))]+' значения'+(unique(all.map(x=>x.mode)).length>1?' · Разделяемость зависит от значения':'')+'</small><div class="pv-row pv-nav">'+panels.map((t,i)=>i===5&&!all.some(r=>r.related.length)?'':btn('tab',i,t)).join('')+'</div><div class="pv-content"></div>';
+ main.innerHTML=close+'<h2>'+esc(d.phrasal)+' <button class="speak-btn" data-speak="'+esc(d.phrasal)+'" aria-label="Озвучить">🔊</button></h2><p>'+esc(all.map(x=>x.gloss).join(' · '))+'</p><small>'+frequency[Math.min(...all.map(x=>x.freq))]+' значения'+(unique(all.map(x=>x.mode)).length>1?' · Разделяемость зависит от значения':'')+'</small><div class="pv-row pv-nav">'+panels.map((t,i)=>i===5&&!all.some(r=>r.related.length)?'':(i===6?'<span class="pv-break"></span>':'')+btn('tab',i,t)).join('')+'</div><div class="pv-content"></div>';
  main.onclick=e=>{
   const b=e.target.closest('button');if(!b)return;
   const a=b.dataset;

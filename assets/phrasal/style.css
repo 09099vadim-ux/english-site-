@@ -55,3 +55,20 @@ dialog.pv .pv-sense{padding:10px 0;border-top:1px solid var(--pv-line)}
 .pv #pv-training select{min-width:0}
 .pv :focus-visible{outline:2px solid #599bdd;outline-offset:3px}
 @media(prefers-reduced-motion:reduce){.pv button{transition:none!important}}
+.pv #pv-tabs [data-pv-train],#pv-training [data-pv-submit],#pv-training [data-pv-next]{background:var(--pv-accent);color:white;font-weight:600}
+#pv-training{padding:clamp(8px,2vw,20px);border:1px solid var(--pv-line);border-radius:16px;margin-block:16px}
+#pv-training header{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px}
+#pv-training .pv-filters,#pv-training .pv-modes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:12px 0}
+#pv-training .pv-filters label{font-size:.875rem;min-width:0}
+#pv-training select{display:block;width:100%;margin-top:5px}
+#pv-training .pv-match,#pv-training .pv-four-fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:16px auto;max-width:740px}
+#pv-training .pv-match>div{display:grid;gap:8px;grid-template-rows:repeat(4,1fr)}
+#pv-training .pv-match button{text-align:left}
+#pv-training .pv-four-fields input{display:block;margin:6px auto;width:100%}
+#pv-training button:disabled{opacity:.55;cursor:default}
+#pv-training #pv-task{border-top:1px solid var(--pv-line);margin-top:12px}
+#pv-training .pv-question{font-size:1.2rem}
+#pv-training+details>summary{cursor:pointer;padding:12px}
+@media(max-width:650px){#pv-training .pv-modes,#pv-training .pv-filters{grid-template-columns:repeat(2,minmax(0,1fr))}#pv-training .pv-filters label:first-child{grid-column:1/-1}#pv-training button{font-size:14px;padding:8px 6px}#pv-training .pv-four-fields{grid-template-columns:1fr}}
+.pv-nav .pv-break{flex-basis:100%;height:0}
+.pv-nav button:is([data-pv-tab="6"],[data-pv-tab="7"]){flex:1 1 0;min-width:0;overflow-wrap:anywhere;align-self:stretch}
