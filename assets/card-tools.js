@@ -31,6 +31,12 @@
     copy.querySelectorAll('.qa-speak,.im-speak,.speak-btn,small,[aria-hidden=true]').forEach(n=>n.remove());
     const word=(old?.dataset.pwSay||old?.dataset.tvPronounce||copy.textContent).trim();
     if(!/[a-z]/i.test(word)||/[а-яё]/i.test(word))return;
+    // A flexible spacer mirrors the speaker until the label needs that space.
+    const label=document.createElement('span');
+    label.className='ct-label';
+    label.append(...head.childNodes);
+    head.classList.add('ct-heading');
+    head.append(label);
     const link=head.closest('button,a');
     const play=document.createElement(link?'span':'button');
     if(link){play.tabIndex=0;play.setAttribute('role','button');}
@@ -51,8 +57,8 @@
   }
   function controls(grid,kind){
     const key='cards-v1-'+kind;
-    let cols=innerWidth<600?1:innerWidth<950?2:4, rows=0, page=0;
-    try{[cols,rows]=JSON.parse(localStorage.getItem(key))||[cols,rows];}catch{}
+    let cols=1, preferred=0, rows=0, page=0;
+    try{[preferred,rows]=JSON.parse(localStorage.getItem(key))||[0,0];}catch{}
     const bar=document.createElement('div');
     bar.className='ct-tools';
     bar.innerHTML='<label>В ряд <select aria-label="Карточек в ряд"><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option></select></label><label>Рядов на странице <select aria-label="Рядов на странице"><option value="0">Все</option><option>1</option><option>2</option><option>3</option><option>5</option></select></label><button type="button" aria-label="Предыдущая страница">‹</button><span aria-live="polite"></span><button type="button" aria-label="Следующая страница">›</button>';
@@ -60,6 +66,36 @@
     width.value=cols;height.value=rows;
     grid.before(bar);
     bar.dataset.kind=kind;
+    // Read the original responsive tracks with our overrides disabled.
+    function measure(){
+      if(!grid.isConnected||!grid.clientWidth)return;
+      grid.classList.remove('ct-custom');
+      const style=getComputedStyle(grid);
+      const tracks=style.gridTemplateColumns.match(/[\d.]+px/g)?.map(parseFloat).filter(Boolean);
+      if(!tracks?.length)return;
+      const count=tracks.length, gap=parseFloat(style.columnGap)||0;
+      const normal=(tracks.reduce((a,b)=>a+b,0))/count;
+      cols=preferred||Math.min(count,5);
+      width.value=cols;
+      if(cols!==count){
+        const track=normal*(cols<count?1.06:1);
+        const box=grid.getBoundingClientRect();
+        const extra=Math.max(0,cols*track+(cols-1)*gap-count*normal-(count-1)*gap);
+        let room=Math.min(box.left,document.documentElement.clientWidth-box.right)-8;
+        for(let el=grid.parentElement;el&&el!==document.body;el=el.parentElement){
+          if(getComputedStyle(el).overflowX==='visible')continue;
+          const clip=el.getBoundingClientRect();
+          room=Math.min(room,box.left-clip.left,clip.right-box.right);
+        }
+        const grow=Math.max(0,Math.min(extra/2,room));
+        grid.style.setProperty('--ct-align',extra>2*grow?'start':'center');
+        grid.style.setProperty('--ct-tracks','repeat('+cols+', '+track+'px)');
+        grid.style.setProperty('--ct-size',box.width+2*grow+'px');
+        grid.style.setProperty('--ct-shift',-grow+'px');
+        grid.classList.add('ct-custom');
+      }
+      draw();
+    }
     function draw(){
       if(!grid.isConnected){bar.remove();return;}
       const items=Array.from(grid.children).filter(el=>el.classList.contains(kind)&&!el.hidden&&el.style.display!=='none');
@@ -67,7 +103,7 @@
       const size=cols*rows||items.length||1, pages=Math.ceil(items.length/size);
       page=Math.max(0,Math.min(page,pages-1));
       grid.classList.add('ct-grid');
-      if(grid.style.getPropertyValue('--ct-cols')!==String(cols))grid.style.setProperty('--ct-cols',cols);
+
       items.forEach((card,i)=>card.toggleAttribute('data-ct-off',Math.floor(i/size)!==page));
       prev.disabled=!page;next.disabled=page+1>=pages;
       prev.hidden=next.hidden=counter.hidden=pages<=1;
@@ -76,9 +112,10 @@
     prev.onclick=()=>{page--;draw();};
     next.onclick=()=>{page++;draw();};
     bar.onchange=()=>{
-      cols=+width.value;rows=+height.value;page=0;
-      try{localStorage.setItem(key,JSON.stringify([cols,rows]));}catch{}
-      draw();
+      if(+width.value!==cols)preferred=+width.value;
+      rows=+height.value;page=0;
+      try{localStorage.setItem(key,JSON.stringify([preferred,rows]));}catch{}
+      measure();
     };
     const observer=new MutationObserver(records=>{
       if(records.some(r=>(r.target===grid && r.attributeName!=='style') || (r.type==='attributes' && r.target.parentElement===grid))){
@@ -87,6 +124,13 @@
       }
     });
     observer.observe(grid,{childList:true,attributes:true,subtree:true,attributeFilter:['hidden','style']});
+    const sizing=new ResizeObserver(() => {
+      if(!grid.isConnected){sizing.disconnect();return;}
+      measure();
+    });
+    sizing.observe(bar);
+    // The toolbar follows the available width without observing the resized grid.
+    grid.classList.add('ct-grid');
     managed.set(grid,bar);
     draw();
   }
