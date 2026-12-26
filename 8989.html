@@ -2427,21 +2427,21 @@ section.section[data-section="pronouns"]{width:min(118%,calc(100vw - 24px));max-
 <main class="shell">
   <!-- HERO -->
   <section class="hero">
-    <p class="eyebrow">English · B2</p>
-    <h1>141 фразовый глагол для <em>повседневной речи</em></h1>
-    <p class="lead">Двадцать базовых глаголов — get, make, take, put, run, pull, go, set, fall, hold, keep, knock, pass, pick, turn, look, call, come, bring, stand — раскрываются через темы «отношения», «работа» и «повседневные дела». Отмечайте выученное, тренируйтесь в режиме карточек и угадывайте смысл по логике предлога. Справочник также покрывает все виды фразовых глаголов по частицам, квантификаторы (many/much/few/a lot of), артикли (a/an/the, выбор по звуку), неправильные глаголы, вводные слова, модальные глаголы, активный и пассивный залог и прямую/косвенную речь. К каждому разделу добавлены мини-игры (варианты, написать ответ, верно/неверно, сопоставить) с переключением между ними, а в разделах «Времена» и «Модальные глаголы» есть динамические компараторы — выбирайте 2–3 формы и сравнивайте их на одном контексте с переводом. Доступна ретро-тема «Американская классика» (кнопка-звезда в шапке).</p>
-    <div class="stat-row" id="statRow"><div class="stat"><b>141</b><span>фразовых глаголов</span></div><div class="stat"><b>20</b><span>базовых глаголов</span></div><div class="stat"><b>3</b><span>темы</span></div><div class="stat"><b>25</b><span>отношения</span></div><div class="stat"><b>62</b><span>работа</span></div><div class="stat"><b>54</b><span>повседневные</span></div></div>
+    <p class="eyebrow">American English</p>
+    <h1>Фразовые глаголы для <em>повседневной речи</em></h1>
+    <p class="lead">Выберите глагол, частицу, тему или грамматическую модель. Значения изучаются по отдельности.</p>
+    <div class="stat-row" id="statRow"></div>
     <div class="progress-wrap">
-      <div class="progress-label"><b>Общий прогресс</b><span id="progressText">0 / 141 выучено</span></div>
+      <div class="progress-label"><b>Общий прогресс</b><span id="progressText">0 / 300 выучено</span></div>
       <div class="progress-track"><div class="progress-fill" id="progressFill" style="width: 0%;"></div></div>
     </div>
   </section>
 
   <nav class="tabs" role="tablist" aria-label="Разделы">
-    <button role="tab" data-tab="tracker" aria-current="false">Трекер</button>
-    <button role="tab" data-tab="exercises" aria-current="false">Фразовые глаголы</button>
+    <button role="tab" data-tab="tracker" aria-current="false">Фразовые глаголы</button>
+    <button role="tab" data-tab="exercises" aria-current="false">Практика</button>
     <button role="tab" data-tab="flash" aria-current="false">Карточки</button>
-    <button role="tab" data-tab="particles" aria-current="false">Частицы</button>
+    <button role="tab" hidden style="display:none" data-tab="particles" aria-current="false">Частицы</button>
     <button role="tab" data-tab="prepositions" aria-current="false">Предлоги</button>
     <button type="button" role="tab" data-tab="pronouns" aria-current="false">Местоимения</button>
     <button role="tab" data-tab="quantifiers" aria-current="false">Квантификаторы</button>
@@ -5024,7 +5024,7 @@ h4.pw-blk-h.pw-blk-h-tg { display: flex; align-items: center; justify-content: s
     <h3 class="s-title">Карточки заучивания</h3>
     <p class="s-sub">Кликните по карточке, чтобы перевернуть. «Знаю» убирает карточку из колоды, «Повторить» — оставляет. Прогресс сохраняется только на сессию.</p>
     <div class="flash-bar">
-      <span class="flash-count" id="flashCount">карточка 1 / 141</span>
+      <span class="flash-count" id="flashCount">карточка 1 / 300</span>
       <button class="iq-reset" id="flashRestart">↻ заново</button>
     </div>
     <div class="flashcard-wrap" id="flashWrap">
@@ -5828,6 +5828,11 @@ h4.pw-blk-h.pw-blk-h-tg { display: flex; align-items: center; justify-content: s
   <p>Прогресс сохраняется локально в вашем браузере.</p>
 </footer>
 
+<link rel="stylesheet" href="assets/phrasal/style.css">
+<script src="assets/phrasal/bank.js"></script>
+<script src="assets/phrasal/app.js"></script>
+<script src="assets/phrasal/practice.js"></script>
+<script src="assets/phrasal/grammar.js"></script>
 <script>
 /* ================= DATA: 141 phrasal verbs ================= */
 /* ex: example sentence with the PARTICLE wrapped in {…} — it is the answer for exercises */
@@ -8447,14 +8452,14 @@ function splitSentence(item){
 }
 
 /* ================= STATS / PROGRESS ================= */
-function themeCount(t){ return DATA.filter(d=>d.theme===t).length; }
+function themeCount(t){ return DATA.filter(d=>d.topics.includes(t)).length; }
 function renderStats(){
   const el = $("#statRow");
   el.innerHTML = "";
   const stats = [
-    { b: DATA.length, s:"фразовых глаголов" },
+    { b: new Set(DATA.map(x=>x.phrasal)).size, s:"выражений" },
     { b: VERBS.length, s:"базовых глаголов" },
-    { b: 3, s:"темы" },
+    { b: THEMES.length-1, s:"тем" },
     { b: themeCount("rel"), s:"отношения" },
     { b: themeCount("work"), s:"работа" },
     { b: themeCount("daily"), s:"повседневные" }
@@ -8504,54 +8509,14 @@ unlearnedToggle.addEventListener("click", ()=>{ state.unlearned=!state.unlearned
 unlearnedToggle.addEventListener("keydown", e=>{ if(e.key===" "||e.key==="Enter"){ e.preventDefault(); unlearnedToggle.click(); } });
 
 /* ================= CARDS ================= */
-function cardHtml(d){
-  const parts = splitSentence(d);
-  const learnedNow = learned.has(d.id);
-  const exHtml = parts.before + `<span class="blank">${learnedNow ? parts.particle : "…"}</span>` + parts.after;
-  return `<article class="card" data-id="${d.id}" data-learned="${learnedNow}">
-    <div class="card-head">
-      <div class="phrasal"><span class="verb">${d.verb}</span> <span class="particle">${parts.particle}</span></div>
-      <div class="head-right"><button class="speak-btn" data-speak="${d.phrasal}" aria-label="Произнести ${d.phrasal}" title="Произнести">🔊</button><span class="theme-tag">${THEME_LABEL[d.theme]}</span></div>
-    </div>
-    <div class="meaning-ru">${d.ru}</div>
-    <div class="meaning-en">${d.en}</div>
-    <div class="example">${exHtml}</div>
-    <div class="meaning-ru" style="font-size:var(--text-xs);margin-top:2px">${d.exRu || d.ru}</div>
-    <div class="tip">${d.tip}</div>
-    <div class="card-foot">
-      <label class="check"><input type="checkbox" data-check="${d.id}" ${learnedNow?"checked":""}/> выучено</label>
-    </div>
-  </article>`;
-}
-function renderCards(){
-  let list = DATA.slice();
-  if(state.theme!=="all") list = list.filter(d=>d.theme===state.theme);
-  if(state.verb!=="all") list = list.filter(d=>d.verb===state.verb);
-  if(state.particle!=="all") list = list.filter(d=>splitSentence(d).particle===state.particle);
-  if(state.search){ list = list.filter(d=> (d.phrasal+" "+d.ru+" "+d.en).toLowerCase().includes(state.search)); }
-  if(state.unlearned) list = list.filter(d=>!learned.has(d.id));
-  if(state.sort==="verb") list.sort((a,b)=> a.verb.localeCompare(b.verb) || a.id-b.id);
-  else if(state.sort==="phrasal") list.sort((a,b)=> a.phrasal.localeCompare(b.phrasal));
-  else if(state.sort==="particle") list.sort((a,b)=>{ const pa=splitSentence(a).particle, pb=splitSentence(b).particle; return pa.localeCompare(pb) || a.id-b.id; });
-  const el = $("#cards");
-  if(!list.length){ el.innerHTML = `<div class="empty-note">Ничего не найдено. Измените фильтры или выключите «только невыученные».</div>`; return; }
-  el.innerHTML = list.map(cardHtml).join("");
-  $$("#cards [data-check]").forEach(cb=> cb.addEventListener("change", e=>{
-    const id = +e.target.dataset.check;
-    if(e.target.checked) learned.add(id); else learned.delete(id);
-    saveLearned(); updateProgress();
-    const card = e.target.closest(".card");
-    card.setAttribute("data-learned", learned.has(id));
-    const blank = card.querySelector(".blank");
-    blank.textContent = learned.has(id) ? splitSentence(DATA.find(d=>d.id===id)).particle : "…";
-  }));
-}
+function renderCards(){ window.Phrasal.render(); }
 $("#resetProgress").addEventListener("click", ()=>{
   if(confirm("Сбросить весь прогресс изучения?")){ learned.clear(); saveLearned(); updateProgress(); renderCards(); }
 });
 
 /* ================= TABS ================= */
 $$('nav.tabs button').forEach(b=> b.addEventListener("click", ()=>{
+  if(b.dataset.tab==="particles"){window.Phrasal.particles();return;}
   clearSpeedTimer();
   $$('nav.tabs button').forEach(x=>x.setAttribute("aria-current","false"));
   b.setAttribute("aria-current","true");
@@ -13406,7 +13371,7 @@ let flashFlipped = false;
 
 function flashFilteredList(){
   let list = DATA.slice();
-  if(state.theme!=="all") list = list.filter(d=>d.theme===state.theme);
+  if(state.theme!=="all") list = list.filter(d=>d.topics.includes(state.theme));
   if(state.verb!=="all") list = list.filter(d=>d.verb===state.verb);
   if(state.search){ list = list.filter(d=> (d.phrasal+" "+d.ru+" "+d.en).toLowerCase().includes(state.search)); }
   return list;
@@ -14683,6 +14648,7 @@ const EXTRA_MISTAKES = {
 COMMON_MISTAKES.push(EXTRA_MISTAKES);
 
 /* ================= INIT ================= */
+window.Phrasal.init();
 renderStats();
 if(!SPEECH_OK){ document.body.classList.add("no-speech"); }
 loadLearned();
