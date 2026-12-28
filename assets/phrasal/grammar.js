@@ -136,7 +136,7 @@ function show({target,d,s,picker,labels,esc,btn,pair}){
  const note=s.options[1]&&s.aspect===3?'Perfect Continuous Passive грамматически возможен, но крайне громоздок. В разговоре предпочтительнее активная конструкция.':'';
  target.innerHTML=bar('time',['Past (прошедшее)','Present (настоящее)','Future (будущее)'],s.time)+'<div class="pv-controls"><section><b>Аспект</b>'+bar('aspect',aspects,s.aspect)+'</section><section class="pv-extras">'+categories.map((x,i)=>'<div><b>'+x+'</b>'+bar('choice'+i,choices[i],s.options[i])+'</div>').join('')+'</section><aside>'+[meta.tense,meta.aspect,meta.voice,meta.speech,meta.causative].filter(Boolean).join(' · ')+'</aside></div><small>'+note+'</small><div class="pv-grid pv-results" aria-live="polite"></div>'+(reason?'':online);
  const results=target.querySelector('.pv-results');
- const paint=examples=>results.innerHTML=examples.map((x,i)=>'<section><h4>'+['✓ ','✕ ','? '][i]+roles[i]+'</h4>'+pair(x.en,x.ru)+'</section>').join('');
+ const paint=examples=>results.innerHTML=examples.map((x,i)=>'<section><h4>'+roles[i]+' <span>'+['✓','✕','?'][i]+'</span>'+'</h4>'+pair(x.en,x.ru,d)+'</section>').join('');
  const key=JSON.stringify(meta),cached=s.last?.key===key&&s.last.online;
  if(s.last?.key===key){paint(s.last.examples)}
  else{const examples=generate(d,s);paint(examples);s.last={key,examples}}

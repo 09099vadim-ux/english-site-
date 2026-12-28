@@ -12,9 +12,79 @@ const byTerm=new Map(),settings=new Map(),types={s:'Разделяемые',n:'�
 const frequency=['Часто','Реже','Редко'],viewLabels=['По базовому глаголу','По частице','По темам','По разделяемости'];
 const topics={clothes:'Одежда',travel:'Путешествия',study:'Учёба',tech:'Технологии',emotions:'Эмоции',service:'Сервис',quality:'Качество',process:'Процессы',talk:'Общение'};
 const btn=(a,v,title,active=false)=>`<button type="button" data-pv-${a}="${esc(v)}" aria-pressed="${active}">${esc(title)}</button>`;
-const pair=(en,ru)=>`<div class="pv-pair"><b lang="en">${esc(en)}</b><div>${esc(ru)}</div></div>`;
+const ruExamples=('лажу|пережила|встретимся|сошлись|уехали|отвечу|дозвонился|помирились|наверстаю|разобрать|направились|сбежал|похожа|присмотреть|взлетел|взялась|принял руководство|занялся|беру свои слова назад|отложим|мириться|Убери|Надень|потушил|запишите|выдвинула|случайно встретил|закончилось|переехала|сбежал|села|прогоним|прижаться|успешно провёл|вышли|выкарабкался|объединить усилия|происходит|сработала|встречались|рассмотрим|прошёл через|вернёмся|продолжать|назначил|отправились|изложила|Откладывай|задержал|установил|разваливается|отстал|влюбился|поссорились|упало|обратился|подожди|сдерживала|задержала|выжидали|отложили|Держись|продолжал|Продолжай|Держись подальше|придерживаться|снизить|ходите|сбила|нокаутировали|опрокинул|снизили|стучит|умер|потерял сознание|передай|пролетело|обошли|забрать|выбрала|придираешься|ковырялся|уловил|Включи|Выключи|опоздал|отклонили|превратилась|обернулось|Переверни|присмотреть|ищу|с нетерпением жду|Найди|рассмотрим|смотри на других свысока|перезвоню|отменили|обратился|Позвони|вызвали|наткнулся|придумала|сбылась|снизились|Заходи|выросла|Верни|привело|сбил|привлекли|встаньте|буду рядом|означает|выделяется|ушёл в отставку|сводим концы с концами|лажу|вышли|сошло с рук|воспринять|запишите|отложила|соединить|побежала за|подъехала|подойти|возьму|обойтись без|наступила|согласился|удержаться|успеваю|лягу спать|Осторожно|всплыла|удался|выявляет|заступлюсь|требует|вспоминаю').split('|');
+const quoteRE=s=>s.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');
+function marked(text,d,english,link=false){
+ if(!d||!text||text==='—')return esc(text);
+ const render=w=>link?jump(d,w):'<mark class="pv-hit">'+esc(w)+'</mark>';
+ if(english){
+  const [v,...parts]=d.phrasal.split(' ');
+  const third=/[^aeiou]y$/.test(v)?v.slice(0,-1)+'ies':v+(/(s|x|z|ch|sh|o)$/.test(v)?'es':'s');
+  const forms=unique([...PVGrammar.forms(v),third,...(v==='slip'?['slipped']:[])]).map(quoteRE);
+  const re=new RegExp('\\b('+forms.join('|')+')(\\s+(?:[a-z0-9’\x27-]+\\s+){0,9}?)('+parts.join('\\s+')+')\\b','i');
+  const m=re.exec(text);
+  if(!m)return esc(text);
+  return esc(text.slice(0,m.index))+(m[2].trim()?render(m[1])+esc(m[2])+render(m[3]):render(m[0]))+esc(text.slice(m.index+m[0].length));
+ }
+ const forms=(d.forms||'').split(' ');
+ const words=[d.ruTarget,text===d.exRu&&ruExamples[d.id-1],...forms.slice(0,3),...(d.ruForms||[]),d.gloss?.split(' ')[0],...(['take off','take after'].includes(d.phrasal)?['взлетит','взлетел','взлетает','взлетал','взлетать','похожи','сняла']:[])].filter(Boolean);
+ for(const w of words){
+  const m=new RegExp('(?<![а-яё])'+quoteRE(w)+'(?![а-яё])','i').exec(text);
+  if(m)return esc(text.slice(0,m.index))+render(m[0])+esc(text.slice(m.index+m[0].length));
+ }
+ return esc(text);
+}
+const pair=(en,ru,d,link=false)=>`<div class="pv-pair"><b lang="en">${marked(en,d,true,link)}</b><div>${marked(ru,d,false,link)}</div></div>`;
+const jump=(d,label)=>'<button type="button" class="pv-link" data-jump="'+d.id+'">'+esc(label)+'</button>';
+const relatedCards=new Map();
+function follow(id){
+ const d=DATA[id-1]||relatedCards.get(id);
+ if(!d)return;
+ if(id<0){
+  const mini=dialog();
+  mini.innerHTML=close+'<h2>'+esc(d.phrasal)+'</h2><h3>'+esc(d.gloss)+'</h3>'+example(d)+'<p>'+esc(d.en)+'</p>';
+  mini.onclose=()=>mini.remove();mini.showModal();return;
+ }
+ if(!main?.open){openCard(id,false,true);return}
+ const parent=main,previous=current,saved=settings.get(d.phrasal);
+ settings.delete(d.phrasal);
+ main=null;
+ openCard(id,false,true);
+ const child=main;
+ child.onclose=()=>{
+  PVGrammar.stop();child.remove();main=parent;current=previous;
+  if(saved)settings.set(d.phrasal,saved);
+ };
+}
+function linkedNote(text,rows){
+ const entries=new Map([...byTerm].map(([key,list])=>[key,list[0]]));
+ for(const row of rows)entries.set(row.phrasal,row);
+ const pattern=new RegExp('\\b('+[...entries.keys()].sort((a,b)=>b.length-a.length).map(quoteRE).join('|')+')\\b','gi');
+ return text.split(pattern).map((part,i)=>i%2?jump(entries.get(part.toLowerCase()),part):esc(part)).join('');
+}
+function lessonRows(html){
+ const translation={'Turn off it.':'Выключи это.','Look him after.':'Присматривай за ним.',"I can&#x27;t put it up with.":'Я не могу с этим мириться.'};
+ const chunks=html.split(/(<p>[✅❌][\s\S]*?<\/p>)/).filter(Boolean);
+ let out='',group=[];
+ function flush(){if(group.length)out+='<div class="pv-rule-row">'+group.join('')+'</div>';group=[]}
+ for(const part of chunks){
+  const m=part.match(/^<p>([✅❌]) <i>(.*?)<\/i> — (.*?)<\/p>$/);
+  if(!m){flush();out+=part;continue}
+  const en=m[2].replaceAll('&#x27;',"'");
+  const ru=translation[m[2]]||m[3];
+  const terms=[
+   ['turn off','выключи'],['calm down','успокоил'],['figure out','разобрался'],
+   ['look after','присматривай'],['put up with','мириться'],['take off','взлетел']
+  ];
+  const [phrasal,verb]=terms.find(([term])=>marked(en,{phrasal:term},true).includes('<mark'))||[];
+  const d=phrasal?{phrasal,forms:verb+' вылетел снял',gloss:'успокоился'}:null;
+  group.push('<div><b lang="en">'+m[1]+' '+marked(en,d,true)+'</b><div>'+(translation[m[2]]?'Имелось в виду «'+marked(ru,d,false)+'»':marked(ru,d,false))+'</div></div>');
+ }
+ flush();return out;
+}
+
 const labels=d=>d.keys.map(k=>btn('help',k,types[k])).join('');
-const example=d=>pair(d.ex.replace(/[{}]/g,''),d.exRu);
+const example=(d,link=false)=>pair(d.ex.replace(/[{}]/g,''),d.exRu,d,link);
 const fold=(title,body,open=false)=>`<details ${open?'open':''}><summary>${esc(title)}</summary>${body}</details>`;
 const root=$('[data-section="tracker"]'),cards=$('#cards');
 let view=0,filter='all',current,main;
@@ -288,7 +358,7 @@ function base(d){
  const v=baseInfo[d.verb],x=v?.baseSenses?.[0],meaning=x?.tr||v?.tr||baseGloss[d.verb]||PVNewBases[d.verb]?.[0];
  const simple=baseExamples[d.verb]||PVNewBases[d.verb]?.slice(1);
  const note=['rely','consist'].includes(d.verb)?'В этом значении основа обычно требует предлога. В обоих примерах он связывает глагол с дополнением.':d.verb==='account'||d.verb==='dispose'?'Самостоятельное употребление основы в этом примере книжное и редкое.':d.verb+' — '+meaning+'. В сочетании с '+d.particle+' речь идёт о другом действии или уточняется его направление.';
- return '<div class="pv-compare count2"><section><strong>'+d.verb+'</strong><p>'+esc(meaning)+'</p>'+(x?pair(x.en,x.ru):pair(...simple))+'</section><section><strong>'+d.phrasal+'</strong><p>'+esc(d.gloss)+'</p>'+example(d)+'</section></div><p class="pv-conclusion">'+ink(d.verb,0)+' — '+esc(meaning)+'. '+ink(d.phrasal,1)+' — '+esc(d.gloss)+'. '+(note.startsWith(d.verb+' —')?'Смысловой ориентир для '+d.particle+' — '+esc(shade(d))+'.':esc(note))+'</p>';
+ return '<div class="pv-compare count2"><section><strong>'+d.verb+'</strong><p>'+esc(meaning)+'</p>'+(x?pair(x.en,x.ru):pair(...simple))+'</section><section><strong>'+jump(d,d.phrasal)+'</strong><p>'+esc(d.gloss)+'</p>'+example(d,true)+'</section></div><p class="pv-conclusion">'+ink(d.verb,0)+' — '+esc(meaning)+'. '+ink(d.phrasal,1,d)+' — '+esc(d.gloss)+'. '+(note.startsWith(d.verb+' —')?'Смысловой ориентир для '+d.particle+' — '+esc(shade(d))+'.':esc(note))+'</p>';
 }
 const baseGloss={account:'считать, объяснять',adapt:'приспосабливать',comply:'подчиняться',draw:'рисовать',reach:'достигать',head:'направляться',try:'пробовать',dress:'одевать',button:'застёгивать',zip:'застёгивать молнию',fall:'падать',knock:'стучать',stand:'стоять',eat:'есть',calm:'успокаивать',switch:'переключать',deal:'раздавать',aim:'целиться',arrive:'прибывать',laugh:'смеяться',drop:'ронять',sit:'сидеть',stay:'оставаться',leave:'покидать',lag:'отставать',dispose:'располагать',consist:'состоять',remind:'напоминать',ask:'спрашивать',back:'поддерживать',log:'регистрировать',wake:'просыпаться',end:'заканчивать',depend:'зависеть',listen:'слушать',wait:'ждать',apply:'применять',agree:'соглашаться',believe:'верить',care:'заботиться',focus:'сосредоточиться',result:'проистекать',rely:'полагаться'};
 const chosen=new Map(), rank='get make go take come see give find think look work put keep call run ask turn leave bring hear set stand pay try meet feel show hold talk write sit believe lead live start stay play help move pick fall break reach happen agree listen eat wait pass grow speak check pull deal throw depend fill forget laugh wake apply hang drop beat hand shut care switch draw remind dress focus knock arrive aim rely result account adapt consist end zip calm comply dispose lag log button back head'.split(' ');
@@ -320,7 +390,7 @@ function entry(d){
  <header><button class="pv-term" data-pv-open="${d.id}">${term}</button><span class="pv-actions"><button class="speak-btn" data-speak="${d.phrasal}" aria-label="Озвучить">🔊</button></span>
  <button class="pv-info" data-pv-open="${d.id}" aria-label="Подробнее">ⓘ</button>
  <label class="pv-star"><input type="checkbox" aria-label="Выучено" data-pv-check="${d.id}" ${learned.has(d.id)?'checked':''}><span></span></label></header>
- ${badges(d)}${strip(d)}${example(d)}
+ ${strip(d)}${badges(d)}${example(d)}
  <div class="pv-row">${btn('quick','forms','Формы')+btn('quick','compare','Сравнение')}</div><div class="pv-layer" hidden></div></article>`;
 }
 let particleMode=0;
@@ -343,8 +413,8 @@ function render(){
  $('#pv-guide').hidden=true;
  if(view===1&&particleMode){
   $('#pv-options').innerHTML='';
-  const items=Object.entries(PVParticles).filter(([k,note])=>[k,shades[k],note].join(' ').toLowerCase().includes(state.search)).sort(([a],[b])=>direction*a.localeCompare(b));
-  cards.innerHTML=items.length?'<section style="--h:207"><div class="pv-grid pv-deck pv-particles">'+items.map(([k,tags])=>'<article style="--tone-card:'+partTones.get(k)+'"><h3 lang="en">'+k+'</h3><ol>'+tags.map(tag=>'<li>'+esc(tag)+'</li>').join('')+'</ol></article>').join('')+'</div></section>':'<p>Совпадений нет.</p>';
+  const items=Object.entries(PVParticleGuide).filter(([k,note])=>[k,shades[k],note].join(' ').toLowerCase().includes(state.search)).sort(([a],[b])=>direction*a.localeCompare(b));
+  cards.innerHTML=items.length?'<section style="--h:207"><div class="pv-grid pv-deck pv-particles">'+items.map(([k,[meaning,...tags]])=>'<article style="--tone-card:'+partTones.get(k)+'"><h3 lang="en">'+k+' <small lang="ru">('+esc(meaning)+')</small></h3><ol>'+tags.map(tag=>tag.split('|')).map(([name,note])=>'<li><b>'+esc(name)+'</b> <span>('+esc(note)+')</span></li>').join('')+'</ol></article>').join('')+'</div></section>':'<p>Совпадений нет.</p>';
   return;
  }
  $('#pv-options').innerHTML=(view?[btn('group','all','Все',filter==='all'),...keys.map(k=>btn('group',k,name(k),filter===k))].join(''):'');
@@ -392,6 +462,7 @@ function init(){
  root.addEventListener('click',e=>{
   const b=e.target.closest('button');if(!b)return;
   const a=b.dataset;
+  if(a.jump)return follow(+a.jump);
   if(a.pvTrain)$('[data-tab="exercises"]').click();
   if(a.pvView)switchTo(+a.pvView);
   if(a.pvPart!==undefined){particleMode=+a.pvPart;filter='all';$('#search').value='';state.search='';render();return}
@@ -447,7 +518,7 @@ function four(d){
    const gerunds={13:['Taking after your dad can be a good thing.','Быть похожим на папу иногда полезно.'],96:['Looking down on newcomers hurts the team.','Пренебрежение к новичкам вредит команде.'],114:['I remember that symbol standing for peace.','Помню, что этот символ означал мир.'],162:['I can see this rug going with the sofa.','Думаю, этот ковёр подойдёт к дивану.'],182:['We need a team consisting of four members.','Нам нужна команда из четырёх человек.'],234:['Believing in teamwork makes a difference.','Вера в командную работу многое меняет.'],235:['Caring about quality matters.','Заботиться о качестве важно.']};
    const g=gerunds[d.id];if(g)x={en:g[0],ru:g[1]};
   }
-  return '<section><small>'+['V1','V2','V3','V-ing'][i]+'</small><strong>'+esc(word)+'</strong><p>'+esc([d.gloss,d.id===15?'взлетел':past+' '+complement,d.id===15?'уже взлетел':'уже '+past+' '+complement,d.id===15?'взлетает':present+' '+complement][i])+'</p>'+pair(x.en,x.ru)+'</section>';
+  return '<section><small>'+['V1','V2','V3','V-ing'][i]+'</small><strong>'+esc(word)+'</strong><p>'+esc([d.gloss,d.id===15?'взлетел':past+' '+complement,d.id===15?'уже взлетел':'уже '+past+' '+complement,d.id===15?'взлетает':present+' '+complement][i])+'</p>'+pair(x.en,x.ru,d)+'</section>';
  }).join('')+'</div>';
 }
 const compareNames=['С базовым','Из одной группы','С похожими','Значения'];
@@ -461,7 +532,7 @@ const extraMatches={
  'быстро уйти':[['rush off','умчаться','She rushed off after lunch.','После обеда она поспешно ушла.','Подчёркнута спешка.']],
  'выключать':[['power down','отключать питание','We powered down the server.','Мы отключили питание сервера.','О технике.']]
 };
-const ink=(word,i)=>'<strong class="pv-ink c'+(i%6)+'">'+esc(word)+'</strong>';
+const ink=(word,i,d)=>'<strong class="pv-ink c'+(i%6)+'">'+(d?jump(d,word):esc(word))+'</strong>';
 const cmpState=new Map();
 function comparison(d,mode=0,compact=false){
  const nav='<div class="pv-row">'+compareNames.map((x,i)=>btn('cmp',i,x,mode===i)).join('')+'</div>';
@@ -472,7 +543,11 @@ function comparison(d,mode=0,compact=false){
  const candidates=DATA.filter(x=>all?x.phrasal===d.phrasal&&x!==d:x.phrasal!==d.phrasal&&(same?x.verb===d.verb:
   (words(x).some(w=>words(d).includes(w))||linked.includes(x.phrasal)&&x.topics.some(t=>d.topics.includes(t)))));
  if(mode===2)for(const [phrasal,gloss,ex,exRu,en] of extraMatches[d.gloss]||[]){
-  candidates.unshift({id:-candidates.length-1,phrasal,gloss,ex,exRu,en});
+  const match=byTerm.get(phrasal)?.find(x=>x.gloss===gloss)||byTerm.get(phrasal)?.at(-1);
+  const ruTarget=({"lift off":"оторвалась","slip off":"легко сняла","peel off":"стянул","catch on":"стала популярной","rush off":"поспешно ушла","power down":"отключили питание"})[phrasal];
+  const item={ruTarget,id:match?.id??(-1000*d.id-candidates.length-1),phrasal,gloss,ex,exRu,en};
+  if(!match)relatedCards.set(item.id,item);
+  candidates.unshift(item);
  }
  const key=d.id+'-'+mode+'-'+compact,limit=compact?2:5;
  const options=unique(candidates.map(x=>x.phrasal)).map(t=>candidates.find(x=>x.phrasal===t));
@@ -481,24 +556,27 @@ function comparison(d,mode=0,compact=false){
  const rows=[d,...(all?candidates:selected.map(id=>options.find(r=>r.id===id)).filter(Boolean))];
  const choose=all?'':'<div class="pv-row">'+options.map(x=>'<button data-candidate="'+x.id+'" data-key="'+key+'" aria-pressed="'+selected.includes(x.id)+'" '+(selected.length>=limit&&!selected.includes(x.id)?'disabled':'')+'>'+x.phrasal+'</button>').join('')+'</div>';
  const notes=d.related.filter(g=>rows.slice(1).some(x=>x.phrasal!==d.phrasal&&g.terms.includes(x.phrasal))).map(g=>g.note);
- const blocks=rows.map((x,i)=>'<section>'+ink(x.phrasal,i)+'<p>'+esc(same&&x!==d?byTerm.get(x.phrasal).slice(0,3).map(r=>r.gloss).join(' · '):x.gloss)+'</p>'+example(x)+'</section>');
- const summary=rows.map((x,i)=>ink(x.phrasal,i)+' — '+esc(x.gloss)+(same?' ('+esc(shade(x))+')':'')).join(' · ');
- const intro=all?'Контекст меняет смысл. ':same?'Сравните смысловые оттенки частиц при общей основе '+d.verb+'. ':'Сверьте контекст и дополнение перед заменой. ';
+ const blocks=rows.map((x,i)=>'<section>'+ink(x.phrasal,i,x)+'<p>'+esc(same&&x!==d?byTerm.get(x.phrasal).slice(0,3).map(r=>r.gloss).join(' · '):x.gloss)+'</p>'+example(x,true)+'</section>');
+ const summary=rows.map((x,i)=>{
+  const usage=x.ruTarget?x.en:x.mode==='i'?'прямое дополнение не требуется':x.mode==='s'?'местоимение ставится внутри сочетания':'дополнение следует после «'+x.particle+'»';
+  return ink(x.phrasal,i,x)+' — '+esc(x.gloss)+'. '+esc(cap(usage).replace(/\.$/,'')+'.');
+ }).join(' ');
+ const intro=all?'Посмотрите, кто выполняет действие и что стоит после глагола. По этим признакам можно понять, какой перевод подходит к предложению. ':same?'У всех выражений общая основа '+d.verb+'. При смене частицы меняется действие. Сначала определите нужный смысл, затем сверьте порядок слов с примером. ':'Здесь выражения близки по смыслу. Для замены проверьте, о ком или о чём идёт речь и где стоит дополнение. ';
  const body=rows.length===1?(options.length?'Выберите выражения выше.':'Других подходящих вариантов в словаре пока нет.'):intro+summary;
- return nav+choose+'<div class="pv-compare count'+rows.length+'">'+blocks.join('')+'</div><p class="pv-conclusion">'+body+'</p>'+notes.map(n=>'<p class="pv-conclusion">'+esc(n)+'</p>').join('');
+ return nav+choose+'<div class="pv-compare count'+rows.length+'">'+blocks.join('')+'</div><p class="pv-conclusion">'+body+'</p>'+notes.map(n=>'<p class="pv-conclusion">'+linkedNote(n,rows)+'</p>').join('');
 }
 function orderExample(d){
  const x=sample(d,1);
- if(d.mode==='i')return pair(x.en,x.ru)+'<p>В этом смысле нет объекта, который можно было бы переставить.</p>';
+ if(d.mode==='i')return pair(x.en,x.ru,d)+'<p>В этом смысле нет объекта, который можно было бы переставить.</p>';
  const pronoun=/client$|expert$|child$|friend$|person$|teacher$|man$|woman$|people$|children$/.test(d.obj)?'them':/s$/.test(d.obj)&&!/(news|tennis|business|address|us|grass)$/.test(d.obj)?'them':'it';
  const misplaced=d.mode==='s'?d.phrasal+' '+pronoun:d.verb+' '+d.obj+' '+d.particle;
  const correct=d.mode==='s'?d.verb+' '+pronoun+' '+d.particle:d.phrasal+' '+d.obj;
- if(d.phrasal==='remind of')return pair(x.en,x.ru)+'<p>Сначала ставим того, кому напомнили, затем of и предмет воспоминания.</p>';
+ if(d.phrasal==='remind of')return pair(x.en,x.ru,d)+'<p>Сначала ставим того, кому напомнили, затем of и предмет воспоминания.</p>';
  const wrong=x.en.replace(d.phrasal+' '+d.obj,misplaced);
  const right=x.en.replace(d.phrasal+' '+d.obj,correct);
- if(wrong===x.en)return pair(x.en,x.ru);
+ if(wrong===x.en)return pair(x.en,x.ru,d);
  const translation=d.mode==='s'?'По смыслу «'+x.ru+'» Объект заменён местоимением.':x.ru;
- return '<div class="pv-grid pv-two">'+pair('✕ '+wrong,'Имеется в виду «'+x.ru+'» '+(d.mode==='s'?'Личное местоимение нельзя ставить после частицы.':'Дополнение разрывает неразделяемое сочетание.'))+pair('✓ '+right,translation)+'</div>';
+ return '<div class="pv-grid pv-two">'+pair('✕ '+wrong,'Имеется в виду «'+x.ru+'» '+(d.mode==='s'?'Личное местоимение нельзя ставить после частицы.':'Дополнение разрывает неразделяемое сочетание.'),d)+pair('✓ '+right,translation,d)+'</div>';
 }
 function rules(d,k,i=0){
  const tabs=guidesByType[k], [,text,a,b,c,tr]=tabs[i];
@@ -508,7 +586,7 @@ function rules(d,k,i=0){
  const specific=i===0&&d.mode!=='i'?orderExample(d):'';
  const lesson=i<3?bank.rules[n][1].replace('<p>---</p>',''):'<p>'+text+'</p><div class="pv-grid pv-two">'+pair(a,(a.includes('❌')?'Имеется в виду «'+tr+'». ':'')+b)+pair(c,tr)+'</div>';
  const duplicate=lesson.includes(d.ex.replace(/[{}]/g,''));
- return title+nav+(specific||(duplicate?'':example(d)))+lesson;
+ return '<section class="pv-rules">'+title+nav+(specific||(duplicate?'':example(d)))+lessonRows(lesson)+'</section>';
 }
 function showHelp(k,d){
  if(!helpWindows.has(k))helpWindows.set(k,dialog());
@@ -547,7 +625,7 @@ function synonyms(d){
  if(!synSelection.has(d.id))synSelection.set(d.id,new Set(choices.slice(0,5).map((_,i)=>i)));
  const active=synSelection.get(d.id);
  const tone=i=>' style="--syn:hsl('+[212,330,162,270,24,185,349][i]+' 62% 39%)"';
- const row=(i,term,meaning,en,ru)=>'<section'+tone(i)+'><strong lang="en">'+esc(term)+'</strong><p>'+esc(meaning)+'</p>'+pair(en,ru)+'</section>';
+ const row=(i,term,meaning,en,ru)=>'<section'+tone(i)+'><strong lang="en">'+esc(term)+'</strong><p>'+esc(meaning)+'</p>'+pair(en,ru,i===0?d:null)+'</section>';
  const options=choices.map(([term],i)=>'<button data-syn="'+i+'"'+tone(i+1)+' aria-pressed="'+active.has(i)+'" '+(!active.has(i)&&active.size>=5?'disabled':'')+'>'+esc(term)+'</button>').join('');
  const rows=[row(0,d.phrasal,d.gloss,d.ex.replace(/[{}]/g,''),d.exRu)];
  const notes=[];
@@ -556,7 +634,7 @@ function synonyms(d){
   rows.push(row(i+1,term,meaning,en,ru));
   notes.push('<b'+tone(i+1)+'>'+esc(term)+'</b> — '+esc(meaning));
  });
- return '<div class="pv-syn"><div class="pv-row">'+options+'</div>'+(choices.length>5?'<p>Можно добавить пять вариантов. Снимите выделение, чтобы заменить один из них.</p>':'')+'<div class="pv-compare count'+rows.length+'">'+rows.join('')+'</div><aside aria-live="polite">'+(notes.length?'<h4>Как выбрать</h4>Здесь <b'+tone(0)+'>'+esc(d.phrasal)+'</b> означает «'+esc(d.gloss)+'». '+notes.join('. ')+'. '+esc(synAdvice(d,choices.filter((_,i)=>active.has(i)))):'Выберите синонимы для сравнения.')+'</aside></div>';
+ return '<div class="pv-syn"><div class="pv-row">'+options+'</div>'+(choices.length>5?'<p>Можно добавить пять вариантов. Снимите выделение, чтобы заменить один из них.</p>':'')+'<div class="pv-compare count'+rows.length+'">'+rows.join('')+'</div><aside aria-live="polite">'+(notes.length?'<h4>Как выбрать</h4>Здесь <b'+tone(0)+'>'+esc(d.phrasal)+'</b> означает «'+esc(d.gloss)+'». '+notes.join('. ')+'. '+esc(synAdvice(d,choices.filter((_,i)=>active.has(i))))+' '+esc('В примере «'+d.ex.replace(/[{}]/g,'')+'» попробуйте заменить выражение на «'+choices[[...active][0]][0]+'». Сравните с переводом и убедитесь, что сохранился смысл «'+d.gloss+'».'):'Выберите синонимы для сравнения.')+'</aside></div>';
 }
 const panels=['Значение','','Разделяемость','','','Сравнение','Формы глагола','Грамматические конструкции','Синонимы'];
 function openCard(id,compareMode=false,reset=false){
@@ -572,6 +650,7 @@ function openCard(id,compareMode=false,reset=false){
  main.onclick=e=>{
   const b=e.target.closest('button');if(!b)return;
   const a=b.dataset;
+  if(a.jump)return follow(+a.jump);
   if(a.pvOpen){openCard(+a.pvOpen,false,true);return}
   if(a.pvHelp)return showHelp(a.pvHelp,DATA[state.id-1]);
   if(a.syn!==undefined){
@@ -601,14 +680,15 @@ function drawPanel(){
  const target=main.querySelector('.pv-content');
  const nav=main.querySelector('.pv-nav');
  nav.setAttribute('role','tablist');nav.setAttribute('aria-label','Разделы карточки');
- target.id='pv-active-panel';target.setAttribute('role','tabpanel');
+ const prefix='pv-'+document.querySelectorAll('dialog.pv[open]').length+'-'+d.id;
+ target.id=prefix+'-active-panel';target.setAttribute('role','tabpanel');
  nav.querySelectorAll('button').forEach(b=>{
-  b.id='pv-panel-'+b.dataset.pvTab;b.setAttribute('role','tab');
+  b.id=prefix+'-panel-'+b.dataset.pvTab;b.setAttribute('role','tab');
   b.setAttribute('aria-selected',b.getAttribute('aria-pressed'));
   b.setAttribute('aria-controls',target.id);
   b.tabIndex=+b.dataset.pvTab===s.tab?0:-1;
  });
- target.setAttribute('aria-labelledby','pv-panel-'+s.tab);
+ target.setAttribute('aria-labelledby',prefix+'-panel-'+s.tab);
  window.PVGrammar.stop();
  main.querySelector('.pv-current').innerHTML=strip(d)+badges(d);
  const active=main.querySelector('.pv-strip [aria-pressed=true]');
@@ -622,7 +702,7 @@ function drawPanel(){
   if(document.querySelector('meta[name="phrasal-api"]'))dynamic(target,d,s,'comparison');
   return;
  }
- target.innerHTML='<div class="pv-meaning"><h3>'+esc(d.gloss)+' · <span class="freq'+d.freq+'" style="color:var(--tone)">'+frequency[d.freq]+'</span></h3>'+example(d)+'<p>'+esc(d.detail?.logic||d.logic)+'</p>'+(d.detail?.register?'<p>'+esc(d.detail.register)+'</p>':'')+'</div>'+(d.detail?.extra||[]).map(x=>pair(x.en,x.ru)).join('');
+ target.innerHTML='<div class="pv-meaning"><h3>'+esc(d.gloss)+'<span class="freq'+d.freq+'" style="color:var(--tone)">'+frequency[d.freq]+'</span></h3>'+example(d)+'<p>'+esc(d.detail?.logic||d.logic)+'</p>'+(d.detail?.register?'<p>'+esc(d.detail.register)+'</p>':'')+'</div>'+(d.detail?.extra||[]).map(x=>pair(x.en,x.ru,d)).join('');
  dynamic(target,d,s,'meaning');
 }
 function dynamic(target,d,s,kind){
@@ -633,7 +713,7 @@ function dynamic(target,d,s,kind){
  if(kind==='comparison'){
   payload.compare=[...target.querySelectorAll('.pv-compare strong,.pv-two section>b')].map(el=>el.textContent);
  }
- window.PVGrammar.remote(panel,payload,items=>panel.querySelector('.pv-online').innerHTML=items.map(x=>'<section><b>'+esc(x.kind)+'</b>'+pair(x.en,x.ru)+'</section>').join(''));
+ window.PVGrammar.remote(panel,payload,items=>panel.querySelector('.pv-online').innerHTML=items.map(x=>'<section><b>'+esc(x.kind)+'</b>'+pair(x.en,x.ru,d)+'</section>').join(''));
 }
 return {init,render,particles};
 })();

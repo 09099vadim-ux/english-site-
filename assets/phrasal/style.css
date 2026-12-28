@@ -247,3 +247,52 @@ dialog.pv>h2 button{justify-self:start}
 .pv button:is([data-pv-cmp],[data-pv-control]):is([aria-pressed=true],:hover){
  background:linear-gradient(115deg,var(--pv-accent),var(--end));color:white;border-color:var(--pv-accent)
 }
+.pv #cards .pv-deck article{position:relative;border-bottom-left-radius:19px;border-bottom-right-radius:19px}
+.pv #cards .pv-deck article::before,.pv #cards .pv-deck article::after{content:"";position:absolute;bottom:-1px;width:24px;height:20px;pointer-events:none;border:solid var(--tone-card);border-width:0 0 2px 2px;border-radius:0 0 0 19px;left:-1px}
+.pv #cards .pv-deck article::after{left:auto;right:-1px;transform:scaleX(-1)}
+.pv #cards .pv-deck.pv-particles{grid-template-columns:repeat(auto-fit,minmax(min(345px,100%),1fr))}
+.pv #cards .pv-particles article{padding:16px 18px 22px;background:var(--color-surface)}
+.pv #cards .pv-particles h3{font:700 34px/1.1 "Times New Roman",serif;text-align:left;margin:0 0 12px}
+.pv #cards .pv-particles small{font:normal 16px system-ui;color:var(--color-text)}
+.pv #cards .pv-particles ol{margin:0;padding-left:1.4em;max-width:none;line-height:1.45}
+.pv .pv-strip button{font-size:15px;min-height:36px}
+.pv .pv-strip button[aria-pressed=true]{box-shadow:none;background:color-mix(in srgb,var(--tone) 11%,var(--color-surface,white))!important;color:inherit!important}
+.pv #cards .pv-deck .pv-tags,dialog.pv .pv-current .pv-tags{flex-wrap:nowrap;gap:3px;overflow-x:auto;justify-content:safe center}
+.pv .pv-tags :is(button,.pv-explicit){flex:none;font-size:11px;padding:4px;white-space:nowrap}
+.pv #cards .pv-deck .pv-tags:has(:nth-child(3))>*{font-size:10px;padding:3px}
+dialog.pv:has(.pv-current){position:fixed}
+dialog.pv:has(.pv-current)>h2{max-width:calc(100% - 620px)}
+dialog.pv .pv-current .pv-tags{position:absolute;top:14px;right:72px;max-width:310px}
+dialog.pv .pv-nav button[data-pv-tab]:not([aria-pressed=true]){border-color:var(--pv-line);font-weight:normal;box-shadow:none}
+.pv .pv-meaning h3{display:grid;grid-template-columns:1fr minmax(0,auto) 1fr;align-items:center;text-align:center;gap:10px}
+.pv .pv-meaning h3::before{content:''}
+.pv .pv-meaning h3 span{justify-self:start;font:600 13px system-ui}
+.pv .pv-hit,.pv button.pv-link:not(.speak-btn){background:color-mix(in srgb,var(--tone-card,#4299dc) 14%,transparent);font:inherit;font-weight:bold;color:inherit;text-decoration:none;padding:0;border:0;border-radius:3px;display:inline}
+.pv strong button.pv-link:not(.speak-btn),.pv .pv-conclusion button.pv-link:not(.speak-btn){background:none}
+.pv button.pv-link:hover{filter:brightness(1.3)}
+.pv .pv-rules p,.pv .pv-rules .pv-pair{text-align:justify}
+.pv .pv-rule-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(235px,100%),1fr));gap:16px;padding:12px 0}
+.pv .pv-rule-row>div{border-inline-start:2px solid var(--pv-accent);padding-left:12px}
+.pv .pv-results h4 span{color:#168856;font-weight:800}
+.pv .pv-results section:nth-child(2) h4 span{color:#d83b52}
+.pv .pv-results section:nth-child(3) h4 span{color:#9153cf}
+.pv [data-pv-control="aspect-0"]{--pv-accent:#007eaa;--end:#0795af}
+.pv [data-pv-control="aspect-1"]{--pv-accent:#244fcd;--end:#393d9a}
+.pv [data-pv-control="aspect-2"]{--pv-accent:#8326be;--end:#ae2c8a}
+.pv [data-pv-control="aspect-3"]{--pv-accent:#007756;--end:#00806c}
+dialog.pv .pv-extras button[data-pv-control]:is([aria-pressed],:hover){background:transparent;color:inherit;border-color:var(--pv-line)}
+dialog.pv .pv-extras button[data-pv-control][aria-pressed=true]{background:color-mix(in srgb,currentColor 14%,transparent);font-weight:700;border-color:currentColor}
+.pv button[data-pv-cmp]{filter:saturate(1.35) brightness(1.09)}
+@media(max-width:980px){
+ dialog.pv .pv-current .pv-tags{position:static;max-width:100%;justify-content:safe end}
+ dialog.pv .pv-current{display:flex;flex-direction:column-reverse}
+ dialog.pv:has(.pv-current)>h2{max-width:calc(100% - 76px)}
+ .pv .pv-meaning h3{grid-template-columns:62px minmax(0,1fr) 62px;gap:4px}
+}
+@media(max-width:390px){
+ dialog.pv .pv-current .pv-tags>*{font-size:10px;padding:3px 2px}
+}
+.pv .pv-tags{scrollbar-width:thin}
+.pv .pv-deck .pv-tags{min-height:26px}
+.pv .pv-hit{box-decoration-break:clone}
+.pv .pv-rule-row b{display:block;margin-bottom:4px}

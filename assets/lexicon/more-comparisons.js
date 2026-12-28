@@ -251,14 +251,61 @@ n|vixen|лисица|Именно самка лисы|уточняете пол 
 n|wolf|волк|Название вида, встречается и в переносном смысле|говорите о волке|The tracks we found belonged to a [wolf].|Мы же нашли следы [волка].
 `);
 const guesses=data.find(g=>g.id==='group-5'), assumptions=data.find(g=>g.id==='group-6');
-const offset=guesses.choices.length;
-guesses.extraSource=assumptions.sourceGroup;
-guesses.choices.push(...assumptions.choices);
-guesses.selectionRules.push(...assumptions.selectionRules);
-guesses.stages.push(...assumptions.stages.map(([label,ids])=>[label,ids.map(i=>i+offset)]));
-guesses.sourceTitle='Допускать, полагать и ожидать';
-guesses.title=guesses.choices.map(w=>w.word).join(' / ');
-data.splice(data.indexOf(assumptions),1);
+const inventory=new Map([...guesses.choices,...assumptions.choices].map(w=>[w.word,w]));
+inventory.set('figure out',parse('v|figure out|разобраться, выяснить|Вывод появляется после размышления или проверки|удалось понять причину|We finally [figured out] why the door was locked.|Мы наконец [выяснили], почему дверь была заперта.'));
+function ranges(row,en,ru){
+ for(const [lang,word] of Object.entries({en,ru})){
+  const start=row[lang].indexOf(word);
+  if(start>=0)row[lang+'Ranges']=[[start,start+word.length]];
+ }
+ return row;
+}
+for(const [key,en,ru] of [
+ ['think','think','думаю'],['figure','figured','прикинул'],['lean towards','leaning towards','склоняюсь к'],
+ ['take for granted','took it for granted','считали само собой разумеющимся'],['count on','counting on','рассчитываем'],
+ ['jump to conclusions','jump to conclusions','делать поспешных выводов']
+])ranges(inventory.get(key),en,ru);
+function regroup(group,title,words,labels,overview,interchangeable,notInterchangeable){
+ const choices=words.map(w=>inventory.get(w));
+ Object.assign(group,{sourceGroup:5,linkedSources:[6],sourceTitle:title,title:words.join(' / '),
+  choices,columns:choices.slice(0,4),standalonePassage:true,extension:{en:[],ru:[]},
+  stages:labels.map((label,i)=>[label,[i]]),selectionRules:[],overview,summary:overview,interchangeable,notInterchangeable});
+ extend(group,choices);
+}
+regroup(guesses,'Допускать, предполагать и выяснять',
+ ['assume','presume','figure out','suspect','guess','suppose'],
+ ['Принять за основу','Считать вероятным','Разобраться','Заподозрить','Угадать','Допустить'],
+ 'Assume вводит исходное допущение. Presume обычно звучит формальнее и предполагает некоторое основание. Suspect указывает на косвенные признаки. Guess передаёт догадку, suppose смягчает мнение. Figure out описывает результат размышлений.',
+ 'I guess и I suppose позволяют высказать неуверенное мнение. В американской беседе I guess звучит непринуждённее.',
+ 'I assumed the door was locked означает, что я принял это за факт. I figured out why it was locked означает, что я разобрался в причине.');
+regroup(assumptions,'Считать, склоняться к мнению и рассчитывать',
+ ['think','figure','lean towards','expect','count on','take for granted','jump to conclusions'],
+ ['Мнение','Оценка','Склонность','Ожидание','Расчёт','Уверенность','Поспешный вывод'],
+ 'Think выражает мнение. Figure в американской разговорной речи часто передаёт оценку ситуации. Lean towards показывает предпочтение. Expect описывает ожидание, а count on подчёркивает, что от результата зависят планы.',
+ 'I think we have time и I figure we have time близки по смыслу. Во втором случае слышится прикидка по обстоятельствам.',
+ 'Take for granted означает принимать что-то как должное. Jump to conclusions указывает на поспешность вывода. После count on ставят существительное или форму на -ing.');
+const directions=data.find(g=>g.id==='group-41');
+const ward=directions.choices.slice(0,12).map((row,i)=>{
+ const word=row.word.split(' / ')[0];
+ const mid=row.feature.length>>1;
+ const feature=row.feature.slice(0,mid)===row.feature.slice(mid+1)?row.feature.slice(0,mid):row.feature;
+ return ranges({...row,word,feature},word,['вперёд','назад','к вокзалу','вверх','под уклон','внутрь','наружу','домой','на север','на юг','на восток','на запад'][i]);
+});
+Object.assign(directions,{choices:ward,columns:ward.slice(0,4),sourceTitle:'Направления на -ward',title:ward.map(w=>w.word).join(' / '),
+ stages:[['К цели',[2]],...directions.stages.slice(1)],standalonePassage:true,extension:{en:[],ru:[]},selectionRules:[],
+ summary:'Forward и backward задают направление относительно движения. Toward вводит цель. Остальные формы указывают ось, стороны света или путь домой.',
+ interchangeable:'В сочетании с глаголом движения forward и toward могут описывать один маршрут, если цель впереди. После toward нужно назвать ориентир.',
+ notInterchangeable:'Move forward — двигаться вперёд. Move toward the exit — двигаться к выходу. Форма homeward уже содержит идею дома.'});
+directions.overview=directions.summary;
+extend(directions,ward);
+add(`
+properties|body-position|Поза, положение и стойка|Положение/Поза/Осанка/Стойка/Пост|Position указывает, как расположено тело. Pose часто принимают намеренно, posture описывает манеру держаться, stance — постановку ног и распределение веса. Post обозначает назначенное место службы.|Для фотографии допустимы hold that pose и stay in that position. В первом случае важен вид человека в кадре.|У караульного есть post, а у боксёра stance. Осанку за столом описывают словом posture.
+n|position|положение|Нейтральное описание расположения тела или предмета|важно, как человек расположен|The coach asked me to change my [position].|Тренер попросил меня изменить [положение] тела.
+n|pose|поза|Человек сознательно принимает определённое положение|позируете перед камерой|I held the [pose] for the photo.|Я сохранил эту [позу] для снимка.
+n|posture|осанка|Важна манера держать спину, плечи и голову|обсуждаете привычное положение тела|The photo helped me notice my poor [posture].|На снимке я заметил свою плохую [осанку].
+n|stance|стойка|Положение ног помогает сохранять равновесие|говорите о готовности к движению|I tried a wider [stance].|Я попробовал более широкую [стойку].
+n|post|пост, место службы|Рабочее место, на котором человек несёт службу|важно назначенное место дежурства|The guard watched us from his [post].|Охранник наблюдал за нами со своего [поста].
+`);
 const praise = data.find(g=>g.id==='awesome-amazing');
 const extra = [
 'a|striking|бросающийся в глаза|Сразу привлекает внимание, иногда без оценки|деталь резко выделяется|The last scene had a [striking] contrast of light and shadow.|В последней сцене был [поразительный] контраст света и тени.',
