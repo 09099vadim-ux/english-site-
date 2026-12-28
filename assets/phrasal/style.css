@@ -225,3 +225,25 @@ dialog.pv>h2 button{justify-self:start}
 .pv .pv-forms section:nth-child(4){--form-tone:#8752b8}
 .pv .pv-forms section{display:grid;grid-row:span 4;grid-template-rows:subgrid;row-gap:8px}
 .pv .pv-forms .pv-pair{border-top:1px solid var(--form-tone);padding-top:10px;margin:0}
+.pv #cards .pv-deck article.card{
+ background:var(--color-surface,#fafafa)!important;
+ border-inline-color:var(--pv-line);
+ opacity:1;
+}
+.pv #cards .pv-deck .pv-term{font-size:clamp(25px,2.1vw,30px);text-wrap:balance}
+.pv .pv-explicit{font:600 11px/1.3 system-ui;border:1px solid #ce5477;color:light-dark(#a12149,#ffacbf);padding:4px 6px;border-radius:7px}
+.pv button:is([data-pv-control],[data-pv-cmp]){
+ --end:#5e51bb;
+ border-color:var(--pv-accent);
+ background:linear-gradient(115deg,color-mix(in srgb,var(--pv-accent) 9%,transparent),color-mix(in srgb,var(--end) 5%,transparent))
+}
+.pv [data-pv-cmp="0"]{--pv-accent:#1866af;--end:#5841ab}
+.pv [data-pv-cmp="1"]{--pv-accent:#823cb0;--end:#b12764}
+.pv [data-pv-cmp="2"]{--pv-accent:#007771;--end:#2362b0}
+.pv [data-pv-cmp="3"]{--pv-accent:#b62b53;--end:#8642a8}
+.pv [data-pv-control="time-0"]{--end:#a7326a}
+.pv [data-pv-control="time-2"]{--end:#0078b8}
+.pv [data-pv-control="aspect-3"]{--end:#117480}
+.pv button:is([data-pv-cmp],[data-pv-control]):is([aria-pressed=true],:hover){
+ background:linear-gradient(115deg,var(--pv-accent),var(--end));color:white;border-color:var(--pv-accent)
+}
