@@ -287,10 +287,24 @@ const shades={along:'совместность, движение рядом',over
 const shade=d=>shades[d.particle.split(' ')[0]]||'связь с объектом';
 const strip=d=>'<div class="pv-strip">'+byTerm.get(d.phrasal).map(r=>'<button class="freq'+r.freq+'" data-pv-sense="'+r.id+'" aria-pressed="'+(r===d)+'">'+esc(r.gloss)+'</button>').join('')+'</div>';
 const badges=d=>'<div class="pv-tags">'+(d.mode==='i'?'':btn('help',d.mode,'Переходный'))+labels(d)+'</div>';
+// Build the palette once from the complete inventory, independent of filters.
+const hues=[211,333,171,264,195,350,230,156,311,185,249,217,340,166,286,201,356,238,178,320,192,270,151,223,300,189,344,203,255,162,326,180];
+const stems=unique(bank.rows.map(([term])=>term.split(' ')[0])).sort();
+const initials=unique(stems.map(v=>v[0]));
+const stemTones=new Map(stems.map(v=>{
+ const family=stems.filter(w=>w[0]===v[0]);
+ const index=family.indexOf(v);
+ return [v,'hsl('+hues[initials.indexOf(v[0])]+' '+(58+index*3)+'% '+(35+(index*7)%13)+'%)'];
+}));
+const partTones=new Map(Object.keys(PVParticles).map((p,i)=>[p,'hsl('+hues[i]+' 67% '+(hues[i]<200?33:44)+'%)']));
+const components=d=>d.particle.split(' ').filter(x=>partTones.has(x));
+const particleKey=d=>components(d)[0]||d.particle;
 function entry(d){
- const term=view===0?'<em>'+d.verb+'</em> '+d.particle:view===1?d.verb+' <em>'+d.particle+'</em>':d.phrasal;
- return `<article class="card" data-id="${d.id}" data-learned="${learned.has(d.id)}">
- <header><button class="pv-term" data-pv-open="${d.id}">${term}</button><span class="pv-actions"><button class="speak-btn" data-speak="${d.phrasal}" aria-label="Озвучить">🔊</button><button data-pv-open="${d.id}" aria-label="Подробнее">ⓘ</button></span>
+ const accent=view===0?stemTones.get(d.verb):view===1?partTones.get(filter==='all'?particleKey(d):filter):null;
+ const term=view===0?'<em>'+d.verb+'</em> '+d.particle:view===1?d.verb+' '+d.particle.split(' ').map(x=>partTones.has(x)?'<em style="color:'+partTones.get(x)+'">'+x+'</em>':x).join(' '):d.phrasal;
+ return `<article class="card" ${accent?'style="--tone-card:'+accent+'"':''} data-id="${d.id}" data-learned="${learned.has(d.id)}">
+ <header><button class="pv-term" data-pv-open="${d.id}">${term}</button><span class="pv-actions"><button class="speak-btn" data-speak="${d.phrasal}" aria-label="Озвучить">🔊</button></span>
+ <button class="pv-info" data-pv-open="${d.id}" aria-label="Подробнее">ⓘ</button>
  <label class="pv-star"><input type="checkbox" aria-label="Выучено" data-pv-check="${d.id}" ${learned.has(d.id)?'checked':''}><span></span></label></header>
  ${badges(d)}${strip(d)}${example(d)}
  <div class="pv-row">${btn('quick','forms','Формы')+btn('quick','compare','Сравнение')}</div><div class="pv-layer" hidden></div></article>`;
@@ -298,12 +312,13 @@ function entry(d){
 let particleMode=0;
 let order='asc';
 const priority=v=>rank.includes(v)?rank.indexOf(v):999;
-const groupKeys=d=>[[d.verb],[d.particle.split(' ')[0]],d.topics,d.keys][view];
-const name=k=>view===2?THEME_LABEL[k]:view===3?types[k]:k;
+const groupKeys=d=>[[d.verb],components(d).length?components(d):[d.particle],d.topics,d.keys][view];
+const name=k=>view===2?THEME_LABEL[k]:view===3?types[k]:view===1&&k==='true'?'true (прилагательное)':k;
 function render(){
  const list=DATA.filter(d=>(state.theme==='all'||d.topics.includes(state.theme))&&(state.verb==='all'||d.verb===state.verb)&&(state.particle==='all'||d.particle===state.particle)&&(!state.unlearned||!learned.has(d.id))&&(byTerm.has(state.search)?d.phrasal===state.search:state.search.split(/\s+/).every(t=>d.index.includes(t))));
- const direction=order==='desc'?-1:1;
- const sort=(a,b)=>(order==='popular'?priority(a.verb)-priority(b.verb):0)||direction*a.phrasal.localeCompare(b.phrasal);
+ const direction=order.endsWith('desc')?-1:1;
+ const byParticle=order.startsWith('part-');
+ const sort=(a,b)=>(byParticle?direction*particleKey(a).localeCompare(particleKey(b)):0)||(order==='popular'?priority(a.verb)-priority(b.verb):0)||direction*a.phrasal.localeCompare(b.phrasal);
  list.sort(sort);
  const keys=unique(DATA.flatMap(groupKeys));
  if(view===1)keys.sort((a,b)=>direction*a.localeCompare(b));
@@ -315,7 +330,7 @@ function render(){
  if(view===1&&particleMode){
   $('#pv-options').innerHTML='';
   const items=Object.entries(PVParticles).filter(([k,note])=>[k,shades[k],note].join(' ').toLowerCase().includes(state.search)).sort(([a],[b])=>direction*a.localeCompare(b));
-  cards.innerHTML=items.length?'<section style="--h:207"><div class="pv-grid pv-deck pv-particles">'+items.map(([k,note])=>'<article><h3 lang="en">'+k+'</h3><b>'+esc(shades[k])+'</b><p>'+esc(note)+'</p></article>').join('')+'</div></section>':'<p>Совпадений нет.</p>';
+  cards.innerHTML=items.length?'<section style="--h:207"><div class="pv-grid pv-deck pv-particles">'+items.map(([k,tags])=>'<article style="--tone-card:'+partTones.get(k)+'"><h3 lang="en">'+k+'</h3><ol>'+tags.map(tag=>'<li>'+esc(tag)+'</li>').join('')+'</ol></article>').join('')+'</div></section>':'<p>Совпадений нет.</p>';
   return;
  }
  $('#pv-options').innerHTML=(view?[btn('group','all','Все',filter==='all'),...keys.map(k=>btn('group',k,name(k),filter===k))].join(''):'');
@@ -329,6 +344,10 @@ function render(){
  const rows=[...groups.values()].map(rs=>rs.find(r=>chosen.get(r.phrasal)===r.id)||rs[0]);
  if(view===1){
   cards.innerHTML=rows.length?'<section style="--h:207"><div class="pv-grid pv-deck">'+rows.map(entry).join('')+'</div></section>':'<p>Совпадений нет.</p>';
+  return;
+ }
+ if(!view&&!byParticle&&order!=='popular'){
+  cards.innerHTML=unique(rows.map(d=>d.verb[0])).map(k=>'<section style="--h:'+hues[initials.indexOf(k)]+'"><h3>'+k.toUpperCase()+'</h3><div class="pv-grid pv-deck">'+rows.filter(d=>d.verb[0]===k).map(entry).join('')+'</div></section>').join('')||'<p>Совпадений нет.</p>';
   return;
  }
  cards.innerHTML=(view?keys:['']).map((k,i)=>{
@@ -352,7 +371,7 @@ function init(){
  const sort=$('#sortSelect').closest('.sort-row');
  $('#pv-tabs').after(sort);
  const chooser=$('#sortSelect');
- chooser.innerHTML='<option value="asc">A → Z</option><option value="desc">Z → A</option><option value="popular">По распространённости основы (оценка)</option>';
+ chooser.innerHTML='<option value="asc">A → Z (глагол)</option><option value="desc">Z → A (глагол)</option><option value="part-asc">A → Z (частица)</option><option value="part-desc">Z → A (частица)</option><option value="popular">По распространённости основы (оценка)</option>';
  chooser.addEventListener('change',()=>{order=chooser.value;render()});
  $('#search').placeholder='Поиск по словам, переводам, примерам и правилам';
  cards.insertAdjacentHTML('beforebegin','<div id="pv-particle-tabs" class="pv-row"></div><div id="pv-options" class="pv-row"></div><details id="pv-guide"><summary>Значения частиц и задания</summary><p>Ассоциации помогают запоминать, но смысл идиомы не всегда выводится из значения частицы. Предлог вводит зависимое слово.</p></details>');
@@ -592,7 +611,7 @@ function drawPanel(){
   if(document.querySelector('meta[name="phrasal-api"]'))dynamic(target,d,s,'comparison');
   return;
  }
- target.innerHTML='<div class="pv-meaning"><h3>'+esc(d.gloss)+' · '+frequency[d.freq]+'</h3>'+example(d)+'<p>'+esc(d.detail?.logic||d.logic)+'</p>'+(d.detail?.register?'<p>'+esc(d.detail.register)+'</p>':'')+'</div>'+(d.detail?.extra||[]).map(x=>pair(x.en,x.ru)).join('');
+ target.innerHTML='<div class="pv-meaning"><h3>'+esc(d.gloss)+' · <span class="freq'+d.freq+'" style="color:var(--tone)">'+frequency[d.freq]+'</span></h3>'+example(d)+'<p>'+esc(d.detail?.logic||d.logic)+'</p>'+(d.detail?.register?'<p>'+esc(d.detail.register)+'</p>':'')+'</div>'+(d.detail?.extra||[]).map(x=>pair(x.en,x.ru)).join('');
  dynamic(target,d,s,'meaning');
 }
 function dynamic(target,d,s,kind){

@@ -192,3 +192,36 @@ dialog.pv .pv-controls .pv-extras{display:grid;grid-template-columns:1fr 1fr 1.4
 @media(min-width:950px){dialog.pv .pv-controls{grid-template-columns:3fr 5fr 1.5fr}}
 @media(max-width:600px){dialog.pv .pv-controls .pv-extras{grid-template-columns:1fr 1fr}dialog.pv .pv-extras>div:last-child{grid-column:1/-1}}
 @media(max-width:570px){.pv[data-section=tracker]{width:100%}}
+/* Keep the deck gap fixed. Expand the footprint within the viewport. */
+.pv[data-section=tracker]{width:min(127%,calc(100vw - 32px))}
+.pv #cards .pv-deck .card{min-height:clamp(336px,calc(683.2px - 26.6667vw),352px)}
+@media(max-width:570px){.pv[data-section=tracker]{width:100%}}
+.pv #cards .pv-deck>article[style*="--tone-card"]{
+ border-top:3px solid var(--tone-card);
+ border-inline-color:color-mix(in srgb,var(--tone-card) 46%,var(--pv-line));
+}
+.pv #cards .pv-term em,.pv #cards .pv-particles h3{color:var(--tone-card,var(--pv-accent))}
+.pv #cards .pv-particles h3{border:0;text-align:center;padding:0}
+.pv .pv-particles ol{padding:0 0 0 2em;margin:10px auto;max-width:16em}
+.pv .pv-particles li{padding:6px 4px}
+.pv .pv-particles li::marker{font-weight:bold;color:var(--tone-card)}
+.pv .pv-deck .pv-star,.pv #cards .pv-info{position:absolute;right:7px;top:6px;width:25px;height:25px;text-align:center}
+.pv #cards .pv-info{top:34px;padding:0}
+.pv #cards .pv-deck header{margin-inline:25px;grid-template-columns:30px minmax(0,auto) 30px;justify-content:center;min-height:36px}
+.pv #cards .pv-deck .pv-actions{min-width:0}
+.pv #cards .pv-term,dialog.pv>h2,.pv .pv-compare strong,.pv .pv-layer h4{font-family:"Times New Roman",serif!important}
+dialog.pv>h2{display:grid;grid-template-columns:1fr auto 1fr;gap:6px;max-width:calc(100% - 72px);margin-inline:auto;text-align:center}
+dialog.pv>h2::before{content:''}
+dialog.pv>h2 button{justify-self:start}
+.pv .pv-strip button{font-size:13px;padding:5px 9px;min-height:32px}
+.pv .pv-conclusion,.pv .pv-syn aside,.pv .pv-meaning>.pv-pair+p{width:100%;max-width:none;text-align:justify;box-sizing:border-box}
+.pv .pv-compare{background:color-mix(in srgb,#6887a6 65%,var(--pv-line));gap:1.5px}
+.pv .pv-compare>section{display:grid;grid-row:span 4;grid-template-rows:subgrid;text-align:center;row-gap:7px}
+.pv .pv-compare>section>.pv-pair{display:contents}
+.pv .pv-compare>section>p{margin:0}
+.pv .pv-forms section:nth-child(1){--form-tone:#2373ba}
+.pv .pv-forms section:nth-child(2){--form-tone:#ae4172}
+.pv .pv-forms section:nth-child(3){--form-tone:#188466}
+.pv .pv-forms section:nth-child(4){--form-tone:#8752b8}
+.pv .pv-forms section{display:grid;grid-row:span 4;grid-template-rows:subgrid;row-gap:8px}
+.pv .pv-forms .pv-pair{border-top:1px solid var(--form-tone);padding-top:10px;margin:0}
