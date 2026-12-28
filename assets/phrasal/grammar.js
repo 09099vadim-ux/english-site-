@@ -118,7 +118,8 @@ function remote(host,payload,paint,cached=false){
 const online='<div class="pv-row"><button type="button" class="pv-generate">Сгенерировать новые примеры</button><small class="pv-status" role="status"></small></div>';
 function change(s,b,draw){
  const [key,index]=b.dataset.pvControl.split('-'),i=+index;
- if(key==='opt'){
+ if(key.startsWith('choice'))s.group=+key.slice(-1);
+ if(key==='opt'||key.startsWith('choice')){
   s.options[s.group]=s.options[s.group]===i&&s.group!==1?-1:i;
   if(s.group===2)s.options[1]=0;
   if(s.group===1&&i===1)s.options[2]=-1;
@@ -129,17 +130,12 @@ function change(s,b,draw){
 }
 function show({target,d,s,picker,labels,esc,btn,pair}){
  request?.abort();
- if(s.tab===6){
-  const suffix=d.phrasal==='remind of'?'someone of':d.particle;
-  target.innerHTML='<div class="pv-forms">'+forms(d.verb).map((w,i)=>'<section><small>'+['V1','V2','V3','V-ing'][i]+'</small><strong lang="en">'+esc(w+' '+suffix)+'</strong><span>'+['Начальная форма','Простое прошедшее','Причастие · перевод зависит от контекста','Форма на -ing'][i]+'</span></section>').join('')+'</div>';
-  return;
- }
  const bar=(key,items,active)=>'<div class="pv-row">'+items.map((w,i)=>btn('control',key+'-'+i,w,i===active)).join('')+'</div>';
  const meta=spec(d,s),reason=restriction(d,s);
  const note=s.options[1]&&s.aspect===3?'Perfect Continuous Passive грамматически возможен, но крайне громоздок. В разговоре предпочтительнее активная конструкция.':'';
- target.innerHTML=bar('time',times,s.time)+'<div class="pv-controls"><section><b>Аспект</b>'+bar('aspect',aspects,s.aspect)+'</section><section><b>Дополнительные конструкции</b>'+bar('group',categories,s.group)+'<div class="pv-inner">'+bar('opt',choices[s.group],s.options[s.group])+'</div></section></div><p>'+[meta.tense,meta.aspect,meta.voice,meta.speech,meta.causative].filter(Boolean).join(' · ')+'</p>'+picker+'<div class="pv-tags">'+labels(d)+'</div><small>'+note+'</small><div class="pv-grid pv-results" aria-live="polite"></div>'+(reason?'':online);
+ target.innerHTML=bar('time',['Past (прошедшее)','Present (настоящее)','Future (будущее)'],s.time)+'<div class="pv-controls"><section><b>Аспект</b>'+bar('aspect',aspects,s.aspect)+'</section><section>'+categories.map((x,i)=>'<b>'+x+'</b>'+bar('choice'+i,choices[i],s.options[i])).join('')+'</section><aside>'+[meta.tense,meta.aspect,meta.voice,meta.speech,meta.causative].filter(Boolean).join(' · ')+'</aside></div><small>'+note+'</small><div class="pv-grid pv-results" aria-live="polite"></div>'+(reason?'':online);
  const results=target.querySelector('.pv-results');
- const paint=examples=>results.innerHTML=examples.map((x,i)=>'<section><h4>'+roles[i]+'</h4>'+pair(x.en,x.ru)+'</section>').join('');
+ const paint=examples=>results.innerHTML=examples.map((x,i)=>'<section><h4>'+['✓ ','✕ ','? '][i]+roles[i]+'</h4>'+pair(x.en,x.ru)+'</section>').join('');
  const key=JSON.stringify(meta),cached=s.last?.key===key&&s.last.online;
  if(s.last?.key===key){paint(s.last.examples)}
  else{const examples=generate(d,s);paint(examples);s.last={key,examples}}

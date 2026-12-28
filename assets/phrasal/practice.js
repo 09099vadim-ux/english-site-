@@ -1,4 +1,4 @@
-window.PVPractice=({root,btn,esc,pair,cap,unique})=>{
+window.PVPractice=({shade,root,btn,esc,pair,cap,unique})=>{
  const types=['EN → RU','Пропуск в предложении','RU → EN','Сопоставление','Четыре перевода','Пропущенный компонент','Верно / неверно','На скорость','Прослушивание','Диалог','Аудиодиалог','Исправление ошибки'];
  const section=document.querySelector('[data-section="exercises"]');
  const tab=document.querySelector('nav.tabs [data-tab="exercises"]');
@@ -11,8 +11,8 @@ window.PVPractice=({root,btn,esc,pair,cap,unique})=>{
  const descriptions=[
   'Выберите русский перевод или введите его в поле.',
   'Вставьте всё выражение в указанном времени.',
-  'Восстановите английское выражение по значению и началу слова.',
-  'Выберите выражение слева, затем перевод справа. Номера обозначают пары.',
+  'Восстановите английское выражение по значению.',
+  'Выберите выражение слева, затем перевод справа. Цвет стрелки обозначает пару.',
   'Введите четыре выражения или откройте подсказку и распределите варианты по полям.',
   'Введите пропущенную часть или выберите полное выражение.',
   'Соответствует ли перевод выражению в этом контексте?',
@@ -40,7 +40,7 @@ window.PVPractice=({root,btn,esc,pair,cap,unique})=>{
  subgroups();
  try{
   const saved=JSON.parse(localStorage.getItem(key));
-  if(saved&&types[saved.mode]&&saved.sets.every(([,s])=>s.items.every(q=>q.ids.every(id=>DATA.some(d=>d.id===id))))){
+  if(saved&&saved.mode<6&&types[saved.mode]&&saved.sets.every(([,s])=>s.items.every(q=>q.ids.every(id=>DATA.some(d=>d.id===id))))){
    selection=saved.selection;mode=saved.mode;
    topic.value=selection[0];subgroups();sub.value=selection[1];level.value=selection[2];
    for(const [k,v] of saved.sets)sets.set(k,v);
@@ -54,19 +54,45 @@ window.PVPractice=({root,btn,esc,pair,cap,unique})=>{
   }
   return out;
  }
+ const supplements={
+  'result from':['come from','stem from','suffer from'],
+  'reach out to':['call out to','cry out to','speak out to'],
+  'find out about':['find out','find fault with','find out from']
+ };
+ const peers=(d,m)=>DATA.filter(x=>x.phrasal!==d.phrasal&&x.gloss!==d.gloss&&(m===0?x.particle===d.particle:x.verb===d.verb));
+ const count=(d,m)=>unique(peers(d,m).map(x=>x.phrasal)).length;
+ const colors=['#377ac6','#cc6b71','#9253bf','#279b8a'];
+ function arrows(){
+  const box=task.querySelector('.pv-match');if(!box)return;
+  box.querySelector('svg')?.remove();
+  const bounds=box.getBoundingClientRect();
+  let paths='';
+  box.querySelectorAll('[data-pv-left]').forEach((left,i)=>{
+   const color=colors[i];
+   left.style.setProperty('--wire',color);
+   const right=box.querySelector('[data-wire="'+i+'"]');if(!right)return;
+   right.style.setProperty('--wire',color);
+   const a=left.getBoundingClientRect(),b=right.getBoundingClientRect();
+   const x=a.right-bounds.left,y=a.top+a.height/2-bounds.top,X=b.left-bounds.left,Y=b.top+b.height/2-bounds.top,m=(x+X)/2;
+   paths+='<path stroke="'+color+'" pathLength="1" d="M'+x+' '+y+' C'+m+' '+y+' '+m+' '+Y+' '+(X-4)+' '+Y+'"/><polygon fill="'+color+'" points="'+X+','+Y+' '+(X-8)+','+(Y-5)+' '+(X-8)+','+(Y+5)+'"/>';
+  });
+  box.insertAdjacentHTML('beforeend','<svg aria-hidden="true">'+paths+'</svg>');
+ }
+ new ResizeObserver(arrows).observe(task);
  function create(){
   const rows=pool(),grouped=mode===3||mode===4,items=[];
   const mixed=shuffle(rows);
+  if(!mixed.length){sets.set(mode,{items,i:0,score:0});return}
   for(let i=0;i<(grouped?5:10);i++){
    const choices=grouped?sample(rows,4):[mixed[i%rows.length]];
    if(grouped&&choices.length<4)break;
-   const d=choices[0],parts=d.phrasal.split(' '),missing=i%parts.length;
-   const different=x=>x.gloss!==d.gloss&&x.phrasal!==d.phrasal&&x.phrasal.split(' ')[missing]!==parts[missing]&&x.phrasal.split(' ')[missing];
+   const d=choices[0],parts=d.phrasal.split(' '),missing=count(d,i%2)>=3?i%2:count(d,1-i%2)>=3?1-i%2:count(d,0)>count(d,1)?0:1;
+   const different=x=>x.gloss!==d.gloss&&x.phrasal!==d.phrasal;
    const others=sample(rows.filter(different),3);
    if(others.length<3)others.push(...sample(DATA.filter(x=>different(x)&&!others.some(y=>y.gloss===x.gloss||y.phrasal===x.phrasal)),3-others.length));
    const options=grouped?shuffle(choices):shuffle([d,...others]);
    const bad=options.find(x=>x!==d)||DATA.find(x=>x.verb!==d.verb);
-   items.push({past:i%2===1,ids:choices.map(x=>x.id),options:options.map(x=>x.id),bad:bad.id,missing,truth:Math.random()>.5,answers:choices.map(()=>''),hint:0,checked:false});
+   items.push({past:i%2===1,ids:choices.map(x=>x.id),options:options.map(x=>x.id),bad:bad.id,missing:supplements[d.phrasal]?(d.verb==="find"?1:0):missing,truth:Math.random()>.5,answers:choices.map(()=>''),hint:0,checked:false});
   }
   sets.set(mode,{items,i:0,score:0});
  }
@@ -74,52 +100,52 @@ window.PVPractice=({root,btn,esc,pair,cap,unique})=>{
  const phrase=(d,q)=>mode!==1?d.phrasal:[q.past?PVGrammar.forms(d.verb)[1]:d.id===15?'takes':d.verb,d.phrasal==='remind of'?'us':'',d.particle].filter(Boolean).join(' ');
  const option=(d,q)=>mode===0?d.gloss:phrase(d,q);
  const correct=(d,q)=>mode===3||mode===0?d.gloss:mode===6?(q.truth?'Верно':'Неверно'):phrase(d,q);
- const match=(d,q,x)=>[correct(d,q),...(mode===5?[d.phrasal.split(' ')[q.missing]]:[]),...(mode===0?[...d.gloss.split(/[,;]+/)]:[])].map(norm).includes(norm(x));
+ const match=(d,q,x)=>[correct(d,q),...(mode===5?[q.missing?d.particle:d.verb]:[]),...(mode===0?[...d.gloss.split(/[,;]+/)]:[])].map(norm).includes(norm(x));
  const audio=text=>'<button type="button" class="speak-btn" data-speak="'+esc(text)+'" aria-label="Прослушать">🔊</button>';
  function render(){
   clearTimeout(timer);
   if(!sets.has(mode))create();
   save();
   const modes=types.map((s,i)=>btn('mode',i,s,i===mode));
-  host.querySelector('#pv-modes').innerHTML='<div class="pv-modes">'+modes.slice(0,6).join('')+'</div><details '+(mode>=6?'open':'')+'><summary>Ещё 6 режимов · аудио, диалоги и проверка ошибок</summary><div class="pv-modes">'+modes.slice(6).join('')+'</div></details>';
+  host.querySelector('#pv-modes').innerHTML='<div class="pv-modes">'+modes.slice(0,6).join('')+'</div>';
   const set=sets.get(mode),q=set.items[set.i];
-  const header='<div class="pv-row"><strong>'+types[mode]+'</strong>'+btn('new',1,'⟳ Новые '+(mode===3||mode===4?'5 заданий':'10 вопросов'))+'<span>'+Math.min(set.i+1,set.items.length)+' / '+set.items.length+' · Верно '+set.score+'</span></div>';
-  if(!q){task.innerHTML=header+(set.items.length?'Набор завершён.':'Для четырёх разных пар расширьте фильтр.');return}
+  const header='<div class="pv-head"><strong>'+types[mode]+'</strong>'+btn('new',1,'⟳ Новые '+(mode===3||mode===4?'5 заданий':'10 вопросов'))+'<span>'+Math.min(set.i+1,set.items.length)+' / '+set.items.length+' · Верно '+set.score+'</span></div>';
+  if(!q){task.innerHTML=header+(set.items.length?'Набор завершён.':'Недостаточно разных вариантов. Расширьте фильтр.');return}
   const rows=q.ids.map(get),d=rows[0],bad=get(q.bad);
   const local=PVGrammar.generate(d,{time:q.past?0:1,aspect:0,options:[-1,0,-1]})[0];
-  const text=d.ex.replace(/[{}]/g,''),ru=mode===1?local.ru:d.exRu;
-  const en=mode===1?local.en:cap(d.subject)+' '+(d.phrasal==='remind of'?'remind us of':d.phrasal)+(d.obj?' '+d.obj:'')+'.';
-  const blank=en.replace(mode!==1&&d.phrasal==='remind of'?'remind us of':phrase(d,q),'___');
-  const gapRu=local.ru.replace(new RegExp([...d.forms.split(' ').slice(0,2),'взлетел','взлетает'].join('|'),'i'),'___');
-  const prompts=[d.phrasal+' · '+d.en,blank+' · '+d.gloss+' · '+(q.past?'Past Simple':'Present Simple'),d.gloss+' · '+d.verb[0]+'…','','',d.phrasal.split(' ').map((x,i)=>i===q.missing?'___':x).join(' ')+' · '+d.gloss,text+' · '+d.phrasal+' — '+(q.truth?d.gloss:bad.gloss)+'?',d.gloss,'','A: What does “'+d.en+'” mean here? B: '+blank,'','Исправьте выбор выражения · '+blank.replace('___',bad.phrasal)+' · '+d.gloss];
-  let h=header+'<p>'+descriptions[mode]+'</p><p class="pv-question"><b>'+esc(prompts[mode])+'</b> '+([8,10].includes(mode)?audio(mode===8?text:'What do they mean by '+d.en+'? '+text):'')+'</p>';
-  const hints=mode===1?[gapRu,ru]:[mode===2?blank:mode===1?gapRu:text,mode===2?gapRu:mode===1?d.obj+' · '+d.en:d.en,mode===2?local.ru:ru];
-  if(!q.checked&&mode!==6&&mode!==3)h+=(q.hint<hints.length?btn('hint',1,'Подсказка '+q.hint+'/'+hints.length):'')+btn('explain',1,'Уточнить значение')+(q.explain?'<aside>'+esc(d.logic)+btn('explain',1,'✕')+'</aside>':'')+hints.slice(0,q.hint).map(s=>'<p>'+esc(s)+'</p>').join('');
-  const field=(r,i)=>'<div><label>'+esc(mode===3?r.phrasal:mode===4?r.gloss+' · '+r.verb[0]+'…':'Ответ')+' <input autocomplete="off" data-pv-field="'+i+'" value="'+esc(q.answers[i])+'" '+(q.checked?'disabled':'')+'></label>'+(!q.checked&&(window.SpeechRecognition||window.webkitSpeechRecognition)?btn('mic',i,'🎙'):'')+'</div>';
+  const full=[0,1,2,5].includes(mode)?local.en:d.ex.replace(/[{}]/g,'');
+  const ru=local.ru;
+  const verb=q.past?PVGrammar.forms(d.verb)[1]:d.id===15?'takes':d.verb;
+  const middle=d.phrasal==='remind of'?' us ':' ';
+  const blank=full.replace(verb+middle+d.particle,'___');
+  const partial=full.replace(verb+middle+d.particle,(q.missing?verb:'___')+middle+(q.missing?'___':d.particle));
+  const gapRu=ru.replace(d.id===13?(q.past?'были похожи':'похожи'):d.id===15?(q.past?'взлетел':'взлетает'):d.forms.split(' ')[+q.past],'___');
+  const prompts=[d.phrasal,blank+' · '+(q.past?'Past Simple':'Present Simple'),d.gloss,'','',(q.missing?d.verb+' ___':'___ '+d.particle)+' · '+d.gloss];
+  let h=header+'<p>'+descriptions[mode]+'</p><p class="pv-question"><b>'+esc(prompts[mode])+'</b></p>';
+  const hints=mode===0?[full,gapRu]:mode===1?[ru,partial]:[mode===5?partial:blank,ru];
+  const clue=(mode!==5||!q.missing?'Действие · '+esc(d.en.replace(new RegExp('\\b'+d.verb+'\\b','gi'),'…'))+'<br>':'')+(mode!==5||q.missing?'Оттенок · '+esc(shade(d)):'');
+  const field=(r,i)=>'<div><label>'+esc(mode===3?r.phrasal:mode===4?r.gloss:'Ответ')+' <input autocomplete="off" data-pv-field="'+i+'" value="'+esc(q.answers[i])+'" '+(q.checked?'disabled':'')+'></label>'+(!q.checked&&(window.SpeechRecognition||window.webkitSpeechRecognition)?btn('mic',i,'🎙'):'')+'</div>';
   if(mode===3){
    h+='<div class="pv-match"><div>'+rows.map((r,i)=>btn('left',i,(i+1)+'. '+r.phrasal,activeField===i)).join('')+'</div><div>'+
     q.options.map(get).map(r=>{
      const i=q.answers.indexOf(r.gloss);
-     return '<button data-pv-answer="'+esc(r.gloss)+'" '+(q.checked?'disabled':'')+' aria-pressed="'+(i>=0)+'">'+(i>=0?(i+1)+'. ':'')+esc(r.gloss)+'</button>';
+     return '<button data-wire="'+i+'" data-pv-answer="'+esc(r.gloss)+'" '+(q.checked?'disabled':'')+' aria-pressed="'+(i>=0)+'">'+esc(r.gloss)+'</button>';
     }).join('')+'</div></div>';
   }else if(mode!==6)h+='<div class="'+(mode===4?'pv-four-fields':'pv-row')+'">'+rows.map(field).join('')+'</div>';
-  const opts=mode===6?['Верно','Неверно']:q.options.map(get).map(r=>mode===3?r.gloss:option(r,q));
+  const opts=q.fixedOptions|| (mode===6?['Верно','Неверно']:q.options.map(get).map(r=>mode===3?r.gloss:option(r,q)));
   if(!q.checked){
-   if(mode!==3&&(mode===6||mode===5||q.hint||(+selection[2]<3&&mode!==4)))h+='<div class="pv-row">'+opts.map(x=>btn('answer',x,x)).join('')+'</div>';
-   if(mode!==6)h+=btn('submit',1,'Проверить →');
-   if(mode===7){
-    const sec=[25,18,12,8][+selection[2]]||15;
-    h+=' <span>На ответ '+sec+' с</span>';
-    if(section.classList.contains('active'))timer=setTimeout(()=>check(true),sec*1000);
-   }
+   h+=btn('submit',1,'Проверить →');
+   const variants=btn('variants',1,'Варианты ответа',q.variants)+(q.variants?'<div class="pv-row">'+opts.map(x=>btn('answer',x,x)).join('')+'</div>':'');
+   if(mode===4)h+='<div class="pv-row">'+variants+'</div>';
+   else if(mode!==3)h+='<div class="pv-hints"><div>'+btn('hint',1,'Подсказка '+q.hint+'/2')+hints.slice(0,q.hint).map(s=>'<p>'+esc(s)+'</p>').join('')+'</div><div>'+btn('explain',1,'Уточнить значение',q.explain)+(q.explain?'<p>'+clue+'</p>':'')+'</div><div>'+variants+'</div></div>';
   }else{
    h+='<div role="status">'+rows.map((r,i)=>{
     const x=q.answers[i],ok=match(r,q,x),found=DATA.find(a=>[a.gloss,a.phrasal].map(norm).includes(norm(x)));
     const full=mode===0||mode===3?r.gloss+' ('+r.phrasal+')':phrase(r,q)+' ('+r.gloss+')';
-    return '<div class="pv-feedback '+(ok?'good':'bad')+'">'+(ok?'✓ ':'Твой ответ — '+esc(x||'—')+(found?' ('+esc(norm(x)===norm(found.gloss)?found.phrasal:found.gloss)+')':'')+'<br>Правильный ответ — ')+(mode===6?correct(r,q)+' · ':'')+esc(full)+(mode===1?pair(en,ru):pair(r.ex.replace(/[{}]/g,''),r.exRu))+'</div>';
+    return '<div class="pv-feedback '+(ok?'good':'bad')+'">'+(ok?'✓ ':'Твой ответ — '+esc(x||'—')+(found?' ('+esc(norm(x)===norm(found.gloss)?found.phrasal:found.gloss)+')':'')+'<br>Правильный ответ — ')+(mode===6?correct(r,q)+' · ':'')+esc(full)+(mode===1?pair(full,ru):pair(r.ex.replace(/[{}]/g,''),r.exRu))+'</div>';
    }).join('')+'</div>'+btn('next',1,'Далее →');
   }
-  task.innerHTML=h;
+  task.innerHTML=h;if(mode===3)arrows();
   const submit=task.querySelector('[data-pv-submit]');
   if(submit&&rows.length>1)submit.disabled=q.answers.some(x=>!x.trim());
   if(mode===4&&!q.checked){
@@ -165,7 +191,19 @@ window.PVPractice=({root,btn,esc,pair,cap,unique})=>{
   if(!q)return;
   if(a.pvNext){s.i++;activeField=0;render();return}
   if(q.checked)return;
-  if(a.pvHint){q.hint=Math.min(3,q.hint+1);render()}
+  if(a.pvHint){q.hint=q.hint>=2?0:q.hint+1;render()}
+  if(a.pvVariants){
+   if(!q.frozen&&(mode===5||mode===1&&q.hint===2)){
+    const d=get(q.ids[0]);
+    const choices=shuffle(peers(d,q.missing));
+    const extra=unique(choices.map(x=>x.phrasal)).slice(0,3).map(t=>choices.find(x=>x.phrasal===t).id);
+    q.options=shuffle([d.id,...extra]);
+    if(extra.length<3&&supplements[d.phrasal]){
+     q.fixedOptions=shuffle([phrase(d,q),...supplements[d.phrasal].map(term=>mode===1&&q.past?term.replace(/^\w+/,v=>PVGrammar.forms(v)[1]):term)]);
+    }
+   }
+   q.frozen=true;q.variants=!q.variants;render();
+  }
   if(a.pvExplain){q.explain=!q.explain;render()}
   if(a.pvSubmit)check();
   if(a.pvLeft!==undefined){activeField=+a.pvLeft;render();return}
