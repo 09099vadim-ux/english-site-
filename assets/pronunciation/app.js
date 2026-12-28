@@ -40,20 +40,13 @@
   }
 
   function stressRow([word,band,first,last,noun,verb]) {
-    const versions = [noun,verb].map(([ipa,ru,en,clip],i)=>{
+    const versions = [noun,verb].map(([ipa,ru,en,clip,translation],i)=>{
       const type = i===0 ? 'существительное' : 'глагол';
       const recording = recordings[word]?.[i];
-      const credits=recording?'<small class="pron-source"><a href="'+escape(recording[1])+
-        '" target="_blank" rel="noopener">'+escape(recording[2]||'Wikimedia Commons')+'</a> · '+
-        (recording[3].startsWith('https:')?'<a href="'+escape(recording[3])+'" target="_blank" rel="noopener">'+
-          escape(recording[3].includes('/by-sa/')?'CC BY-SA '+recording[3].split('/').filter(Boolean).at(-1):'Лицензия')+'</a>':'общественное достояние')+(recording[0].endsWith('.mp3')?' · MP3 Wikimedia':'')+'</small>':
-        '<a class="pron-source" href="https://dictionary.cambridge.org/dictionary/english/'+encodeURIComponent(word)+
-          '" target="_blank" rel="noopener">Аудио в словаре</a>';
-
       const spelling = i===0?`<mark>${escape(first)}</mark>${escape(last)}`:`${escape(first)}<mark>${escape(last)}</mark>`;
       return `<section class="pron-reading"><p class="pron-role">${type}</p>
         <div class="pron-wordline"><strong lang="en">${spelling}</strong>${audioButton(clip,word+' · '+type,recording?.[0])}</div>
-        <p class="pron-ipa">/${escape(ipa)}/</p><p lang="ru">${escape(ru)}</p><p lang="en">${escape(en)}</p>${credits}</section>`;
+        <p class="pron-ipa">/${escape(ipa)}/</p><p lang="ru">${escape(ru)}</p><p lang="en">${escape(en)}</p><p class="pron-translated" lang="ru">${escape(translation)}</p></section>`;
     });
     return `<article class="pron-card" aria-label="${escape(word)}"><div class="pron-level">${band}</div><div class="pron-readings">${versions.join('')}</div></article>`;
   }
@@ -74,7 +67,7 @@
     const kind=active==='stress'?'пар':'слов';
     section.querySelector('.pron-count').textContent=`Найдено: ${rows.length} из ${data[active].length} (${kind}). Уровни ориентировочные.`;
     if(!rows.length){content.innerHTML='<p>Совпадений нет.</p>';return;}
-    if(active==='stress'){content.innerHTML=`<div class="pron-stress-grid">${rows.map(stressRow).join('')}</div>`;return;}
+    if(active==='stress'){content.innerHTML=`<div class="pron-stress-grid">${rows.map(stressRow).join('')}</div><details><summary>Авторы и лицензии аудио</summary>${rows.map(([word])=>(recordings[word]||[]).map(r=>r?'<p>'+escape([word,r[2],r[1],r[3]].join(' · '))+'</p>':'').join('')).join('')}</details>`;return;}
     const groups = new Map();
     for(const row of rows){
       if(!groups.has(row[0]))groups.set(row[0],[]);

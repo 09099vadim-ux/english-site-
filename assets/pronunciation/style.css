@@ -64,3 +64,8 @@
   .pron-groups-grid .pron-word{gap:.23rem}
   .pron-groups-grid .pron-word .pron-play{width:39px;margin-inline-start:.15rem}
 }
+.pron-stress-grid .pron-card {border:1.5px solid #879bb0}
+.pron-stress-grid .pron-reading+.pron-reading {border-left:1.5px solid #879bb0}
+.pron-stress-grid .pron-reading :is(.pron-wordline strong,p[lang=ru]) {font-family:"Times New Roman",serif!important}
+.pron-stress-grid .pron-reading .pron-translated {margin-top:4px;font-size:1rem}
+@media(max-width:520px){.pron-stress-grid .pron-reading+.pron-reading{border-top:1px solid #879bb0}}

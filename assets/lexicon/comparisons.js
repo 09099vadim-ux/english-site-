@@ -184,6 +184,11 @@ const button=document.createElement('button');button.type='button';button.id='lx
 const panel=document.createElement('div');panel.id='lxCompareView';panel.hidden=true;panel.innerHTML='<header class="lxc-heading"><h4>Сравнение</h4><p>Выберите слова: сопоставьте смысл, употребление и примеры.</p></header><label class="lxc-search" for="lxc-search">Поиск сравнения<input id="lxc-search" type="search" autocomplete="off" placeholder="Например: work, возможность, on time"></label><nav class="lxc-layout" role="tablist" aria-label="Вид тематических групп"><button type="button" role="tab" id="lxc-layout-all" data-lxc-layout="all" aria-selected="true" aria-controls="lxc-picker">Все пять тем</button><button type="button" role="tab" id="lxc-layout-theme" data-lxc-layout="theme" aria-selected="false" aria-controls="lxc-picker" tabindex="-1">По одной теме</button></nav><div class="lxc-theme-buttons" role="group" aria-label="Тема сравнений" hidden></div><p class="lxc-count" role="status" aria-live="polite"></p><div id="lxc-picker" class="lxc-picker" role="group" aria-label="Выберите сравнение"></div><section id="lxc-detail" class="lxc-detail" aria-labelledby="lxc-title"></section>';
 cards.after(panel);
 const picker=panel.querySelector('#lxc-picker'),detail=panel.querySelector('#lxc-detail'),count=panel.querySelector('.lxc-count');
+const naming=document.createElement('select');
+naming.setAttribute('aria-label','Подписи сравнений');
+naming.innerHTML='<option value="words">Слова сравнения</option><option value="topics">Названия сравнений</option>';
+panel.querySelector('.lxc-search').after(naming);
+naming.onchange=()=>renderPicker();
 const indexes=new Map(data.map(c=>[c.id,norm([c.title,c.sourceTitle,c.summary,...(c.choices||c.columns).flatMap(w=>[w.word,w.meaning,w.en,w.ru,w.feature,...w.tags])].join(' '))]));
 function matching(){const phrase=norm(query),tokens=phrase.split(/\s+/).filter(Boolean);const score=c=>norm(c.title).includes(phrase)?0:c.columns.some(w=>norm(w.meaning).includes(phrase))?1:indexes.get(c.id).includes(phrase)?2:3;return data.filter(c=>tokens.every(t=>indexes.get(c.id).includes(t))).sort((a,b)=>score(a)-score(b));}
 function marked(text,ranges){let out='',at=0;for(const [start,end] of [...ranges].sort((a,b)=>a[0]-b[0])){if(start<at||start<0||end>text.length||end<=start)continue;out+=esc(text.slice(at,start))+'<span class="lxc-highlight">'+esc(text.slice(start,end))+'</span>';at=end;}return out+esc(text.slice(at));}
@@ -193,11 +198,12 @@ const passageColors = [...colors.map(([ink]) => ink), '#85541c', '#376470', '#80
 const stories=JSON.parse(document.getElementById('lx-stories').textContent);
 function passage(base,current) {
   const story=base.standalonePassage ? null : stories[base.sourceGroup];
+  const extension=base.extraSource?stories[base.extraSource]:base.extension;
   const keys=new Map();
   const palette=[...passageColors,'#a1361c','#306a98','#684fb6','#ad285a','#595b16','#095c52'];
   const canonical=text=>norm(text).split(' / ')[0];
   const used=new Set();
-  const segments=lang=>[...(story?.[lang]||[]),...(base.extension?.[lang]||[])];
+  const segments=lang=>[...(story?.[lang]||[]),...(extension?.[lang]||[])];
   for(const {u} of segments('en')){
     if(!u||keys.has(u))continue;
     const label=canonical(base.sourceGroup && sourceUnits[u]?.w || u);
@@ -215,7 +221,7 @@ function passage(base,current) {
   return '<section class="lxc-passage-panel" hidden aria-label="Общий текст" tabindex="-1"><div class="lxc-passage-grid">'+
     [['en','English'],['ru','Русский перевод']].map(([lang,label])=>
       '<section class="lxc-passage-language" lang="'+lang+'"><h5>'+label+'</h5><p lang="'+lang+'">'+
-      [story,base.extension].filter(Boolean).map(block=>block[lang].map(render).join('')).join(' ')+'</p></section>'
+      [story,extension].filter(Boolean).map(block=>block[lang].map(render).join('')).join(' ')+'</p></section>'
     ).join('')+'</div></section>';
 }
 function conclusion(c){
@@ -289,7 +295,7 @@ function renderPicker(){const matches=matching(),available=themes.filter(t=>matc
 count.textContent=query?'Найдено: '+matches.length+' из '+data.length+'; показано в этом виде: '+visible.length:data.length+' сравнений · 5 тем · все '+sourceGroups.size+' исходных групп';
 const themeButtons=panel.querySelector('.lxc-theme-buttons');themeButtons.hidden=layout!=='theme';themeButtons.innerHTML=themes.map(t=>'<button type="button" data-lxc-theme="'+t.id+'" style="--lxc-button-hue:'+t.hue+'" aria-pressed="'+(theme===t.id)+'"'+(query&&!available.includes(t)?' disabled':'')+'>'+esc(t.title)+(query?' ('+matches.filter(c=>c.theme===t.id).length+')':'')+'</button>').join('');
 panel.querySelectorAll('[data-lxc-layout]').forEach(b=>{const on=b.dataset.lxcLayout===layout;b.setAttribute('aria-selected',String(on));b.tabIndex=on?0:-1;});picker.className='lxc-picker '+(layout==='all'?'lxc-all-topics':'lxc-one-topic');
-picker.innerHTML=(layout==='all'?themes:themes.filter(t=>t.id===theme)).map(t=>{const list=matches.filter(c=>c.theme===t.id);return '<section class="lxc-topic" style="--lxc-button-hue:'+t.hue+'"><h5>'+esc(t.title)+'</h5><div class="lxc-topic-buttons">'+list.map(c=>'<button type="button" data-lxc-id="'+esc(c.id)+'" aria-pressed="'+(c.id===selected)+'" aria-controls="lxc-detail" style="--lxc-button-hue:'+t.hue+'">'+esc(c.title)+'</button>').join('')+(list.length?'':'<p class="lxc-topic-empty">Нет совпадений</p>')+'</div></section>';}).join('');renderDetail();}
+picker.innerHTML=(layout==='all'?themes:themes.filter(t=>t.id===theme)).map(t=>{const list=matches.filter(c=>c.theme===t.id);return '<section class="lxc-topic" style="--lxc-button-hue:'+t.hue+'"><h5>'+esc(t.title)+'</h5><div class="lxc-topic-buttons">'+list.map(c=>'<button type="button" data-lxc-id="'+esc(c.id)+'" aria-pressed="'+(c.id===selected)+'" aria-controls="lxc-detail" style="--lxc-button-hue:'+t.hue+'">'+esc(naming.value==='topics'?c.sourceTitle:(c.choices||c.columns).map(w=>w.word).join(' / '))+'</button>').join('')+(list.length?'':'<p class="lxc-topic-empty">Нет совпадений</p>')+'</div></section>';}).join('');renderDetail();}
 function activate(){cards.hidden=true;training.hidden=true;panel.hidden=false;for(const b of nav.querySelectorAll('button'))b.setAttribute('aria-pressed',String(b===button));}
 function updateHash(){history.replaceState(null,'','#lexicon-comparison'+(selected?'/'+encodeURIComponent(selected):''));}
 nav.addEventListener('click',event=>{const b=event.target.closest('button');if(b===button){activate();updateHash();}else if(b?.id==='lxViewCards'||b?.id==='lxViewTrain'){panel.hidden=true;button.setAttribute('aria-pressed','false');if(location.hash.startsWith('#lexicon-comparison'))history.replaceState(null,'','#lexicon-study');}});
@@ -317,9 +323,9 @@ detail.addEventListener('click',event=>{
 const audio=event.target.closest('[data-lxc-speak]');if(audio){speak(audio.dataset.lxcSpeak,audio.dataset.lxcVoice);return;}const choice=event.target.closest('[data-lxc-word]');if(choice){const base=filteredGroup(data.find(c=>c.id===selected)),keys=selectedComparison(base).columns.map(wordKey),key=choice.dataset.lxcWord,at=keys.indexOf(key),status=detail.querySelector('.lxc-selection-status');if(at>=0&&keys.length===2){status.textContent='Оставьте минимум два слова для сравнения.';return;}if(at<0&&keys.length===4){status.textContent='Можно сравнить максимум четыре слова. Сначала уберите одно из выбранных.';return;}if(at>=0)keys.splice(at,1);else keys.push(key);selections.set(selectionKey(base),keys);renderDetail();[...detail.querySelectorAll('[data-lxc-word]')].find(b=>b.dataset.lxcWord===key)?.focus({preventScroll:true});return;}const source=event.target.closest('[data-lxc-source]');if(source){const n=+source.dataset.lxcSource,modern=JSON.parse(document.getElementById('lv-modern-data').textContent),t=modern.themes.find(t=>t.groups.includes(n));root.querySelector('#lxViewCards').click();if(t)root.querySelector('[data-lv-theme="'+t.id+'"]')?.click();root.querySelector('[data-lv-group="'+n+'"]')?.click();const card=root.querySelector('#lx-cat-'+String(n).padStart(2,'0'));card?.scrollIntoView({block:'start',behavior:'smooth'});card?.querySelector('.lx-toggle')?.focus({preventScroll:true});return;}if(!event.target.closest('[data-lxc-back]'))return;picker.scrollIntoView({block:'start',behavior:'smooth'});picker.querySelector('[aria-pressed="true"]')?.focus({preventScroll:true});});
 panel.addEventListener('click',event=>{const view=event.target.closest('[data-lxc-layout]'),topic=event.target.closest('[data-lxc-theme]');if(view){layout=view.dataset.lxcLayout;if(layout==='theme'&&selected)theme=data.find(c=>c.id===selected).theme;renderPicker();view.focus({preventScroll:true});}else if(topic){theme=topic.dataset.lxcTheme;selected=null;renderPicker();panel.querySelector('[data-lxc-theme="'+theme+'"]').focus({preventScroll:true});}});
 panel.addEventListener('keydown',event=>{if(!['ArrowLeft','ArrowRight','Home','End'].includes(event.key))return;const b=event.target.closest('[data-lxc-layout]');if(!b)return;event.preventDefault();const buttons=[...panel.querySelectorAll('[data-lxc-layout]')],at=buttons.indexOf(b),next=event.key==='Home'?0:event.key==='End'?buttons.length-1:(at+(event.key==='ArrowRight'?1:-1)+buttons.length)%buttons.length;buttons[next].click();});
-function deepLink(){if(!location.hash.startsWith('#lexicon-comparison'))return;const id=decodeURIComponent(location.hash.split('/')[1]||'');if(data.some(c=>c.id===id)){selected=id;theme=data.find(c=>c.id===id).theme;query='';panel.querySelector('#lxc-search').value='';renderPicker();}document.querySelector('nav.tabs [data-tab="lexicon"]')?.click();activate();requestAnimationFrame(()=>{(id?detail:root).scrollIntoView({block:'start',behavior:'instant'});});}
+function deepLink(){if(!location.hash.startsWith('#lexicon-comparison'))return;const id=decodeURIComponent(location.hash.split('/')[1]||'').replace(/^group-6$/,'group-5');if(data.some(c=>c.id===id)){selected=id;theme=data.find(c=>c.id===id).theme;query='';panel.querySelector('#lxc-search').value='';renderPicker();}document.querySelector('nav.tabs [data-tab="lexicon"]')?.click();activate();requestAnimationFrame(()=>{(id?detail:root).scrollIntoView({block:'start',behavior:'instant'});});}
 for (const [id] of sourceGroups) {
-  const comparisons = data.filter(comparison => comparison.sourceGroup === id);
+  const comparisons = data.filter(comparison => comparison.sourceGroup === id || comparison.extraSource === id);
   const groupCard = root.querySelector('#lx-cat-' + String(id).padStart(2,'0'));
   if (!groupCard || !comparisons.length) continue;
   const actions = document.createElement('div');

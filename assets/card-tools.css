@@ -8,9 +8,17 @@ body .ct-grid.ct-custom {
   box-sizing:border-box;
   width:var(--ct-size)!important;
   max-width:none!important;
-  margin-inline:var(--ct-shift)!important;
-  justify-content:var(--ct-align)!important;
-  overflow-x:auto;
+  margin-left:var(--ct-shift)!important;
+  margin-right:var(--ct-right)!important;
+  justify-content:center!important;
+  column-gap:var(--ct-gap)!important;
+}
+body .ct-grid.ct-custom > :not(.bookmark-tools) {
+  zoom:var(--ct-scale);
+  box-sizing:border-box;
+  max-width:100%!important;
+  justify-self:stretch;
+  width:100%!important;
 }
 body .ct-grid>* {min-width:0;overflow-wrap:anywhere}
 body .ct-play.ct-play {display:inline-flex!important;vertical-align:middle;align-items:center;justify-content:center;box-sizing:border-box;cursor:pointer;border:1px solid #bad1e2;background:#f1f8fe;color:#30678a;border-radius:50%;width:27px;height:27px;min-width:27px;min-height:27px;flex-shrink:0;margin:0 0 0 8px;padding:0;line-height:1}

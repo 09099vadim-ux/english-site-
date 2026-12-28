@@ -50,13 +50,15 @@ v|clear|очистить|Контейнер остаётся пустым|очи
 v|wipe|стереть всё|В технике подразумевает полную очистку устройства|готовите устройство к передаче|Finally, [wipe] the laptop before you sell it.|Наконец, [сотрите все данные] с ноутбука перед продажей.
 `);
 add(`
-mind|predict-forecast|Предсказывать и прогнозировать|Прогноз/Данные/Риск/Подготовка/Ожидание/Признак|Прогноз может опираться на данные, личную оценку или ранний признак события.|Predict и forecast подходят для погоды.|Anticipate часто предполагает подготовку, а expect выражает ожидание.
+mind|predict-forecast|Предсказывать и прогнозировать|Прогноз/Данные/Риск/Подготовка/Ожидание/Признак/Предсказание/Предвестие|Прогноз может опираться на данные, личную оценку или ранний признак события.|Predict и forecast подходят для погоды.|Anticipate часто предполагает подготовку, а expect выражает ожидание.
 v|predict|предсказывать|Нейтральное слово для будущего исхода|называете вероятный результат|Can we [predict] when the river will rise?|Можно [предсказать], когда поднимется вода?
 v|forecast|прогнозировать|Часто относится к моделям и измерениям|даёте прогноз погоды или спроса|Models [forecast] heavy rain tonight.|Модели [прогнозируют] сильный дождь ночью.
 v|foresee|предвидеть|Важна способность заранее увидеть последствия|замечаете будущий риск|I [foresee] trouble near the bridge.|Я [предвижу] проблемы у моста.
 v|anticipate|предвидеть, ожидать|Часто связано с заблаговременными действиями|готовитесь к вероятному событию|We [anticipate] delays, so we booked a hotel.|Мы [ожидаем] задержек и поэтому забронировали отель.
 v|expect|ожидать|Передаёт личную оценку вероятности|считаете событие вероятным|We [expect] the road to reopen by noon.|Мы [рассчитываем], что к полудню дорогу откроют.
 v|foreshadow|предвещать|Признак намекает на дальнейшее развитие событий|описываете тревожный сигнал|But those cracks may [foreshadow] a bigger problem.|Но эти трещины могут [предвещать] более серьёзную проблему.
+v|foretell|предсказывать, пророчить|Книжное слово, часто о судьбе или пророчестве|говорите о предсказании будущего|No one could [foretell] how high the water would rise.|Никто не мог [предсказать], как высоко поднимется вода.
+v|forebode|предвещать недоброе|Книжное слово с тревожным оттенком|признак указывает на грядущую беду|Those dark clouds [forebode] more trouble.|Эти тёмные тучи [предвещают] новые неприятности.
 `);
 add(`
 actions|redo-remake|Переделать, сделать заново|Повтор/Новая версия/Правки/Переработка/Запись|Можно повторить работу, создать новую версию или улучшить оригинальную запись.|Redo и rework пересекаются при исправлении работы.|Remaster сохраняет исходное исполнение, remake создаёт новое произведение.
@@ -248,6 +250,15 @@ n|huntress|охотница|Женская форма с литературны�
 n|vixen|лисица|Именно самка лисы|уточняете пол животного|She once tracked a [vixen] through these woods.|Однажды она выслеживала [лисицу] в этом лесу.
 n|wolf|волк|Название вида, встречается и в переносном смысле|говорите о волке|The tracks we found belonged to a [wolf].|Мы же нашли следы [волка].
 `);
+const guesses=data.find(g=>g.id==='group-5'), assumptions=data.find(g=>g.id==='group-6');
+const offset=guesses.choices.length;
+guesses.extraSource=assumptions.sourceGroup;
+guesses.choices.push(...assumptions.choices);
+guesses.selectionRules.push(...assumptions.selectionRules);
+guesses.stages.push(...assumptions.stages.map(([label,ids])=>[label,ids.map(i=>i+offset)]));
+guesses.sourceTitle='Допускать, полагать и ожидать';
+guesses.title=guesses.choices.map(w=>w.word).join(' / ');
+data.splice(data.indexOf(assumptions),1);
 const praise = data.find(g=>g.id==='awesome-amazing');
 const extra = [
 'a|striking|бросающийся в глаза|Сразу привлекает внимание, иногда без оценки|деталь резко выделяется|The last scene had a [striking] contrast of light and shadow.|В последней сцене был [поразительный] контраст света и тени.',

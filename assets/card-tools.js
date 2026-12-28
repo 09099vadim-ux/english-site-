@@ -77,10 +77,11 @@
       const normal=(tracks.reduce((a,b)=>a+b,0))/count;
       cols=preferred||Math.min(count,5);
       width.value=cols;
-      if(cols!==count){
+      const box=grid.getBoundingClientRect();
+      const inset=box.width-grid.clientWidth+parseFloat(style.paddingLeft)+parseFloat(style.paddingRight);
+      if(cols!==count||count*normal+(count-1)*gap+inset>box.width+1){
         const track=normal*(cols<count?1.06:1);
-        const box=grid.getBoundingClientRect();
-        const extra=Math.max(0,cols*track+(cols-1)*gap-count*normal-(count-1)*gap);
+        const extra=Math.max(0,cols*track+(cols-1)*gap+inset-box.width);
         let room=Math.min(box.left,document.documentElement.clientWidth-box.right)-8;
         for(let el=grid.parentElement;el&&el!==document.body;el=el.parentElement){
           if(getComputedStyle(el).overflowX==='visible')continue;
@@ -88,10 +89,16 @@
           room=Math.min(room,box.left-clip.left,clip.right-box.right);
         }
         const grow=Math.max(0,Math.min(extra/2,room));
-        grid.style.setProperty('--ct-align',extra>2*grow?'start':'center');
-        grid.style.setProperty('--ct-tracks','repeat('+cols+', '+track+'px)');
+        const shift=style.transform==="none"?grow:0;
+        const available=box.width+2*grow-inset;
+        // Scale the card, its typography and the gaps together when space runs out.
+        const scale=Math.min(1,available/(cols*track+(cols-1)*gap));
+        grid.style.setProperty('--ct-scale',scale);
+        grid.style.setProperty('--ct-gap',gap*scale+'px');
+        grid.style.setProperty('--ct-tracks','repeat('+cols+', minmax(0,'+track*scale+'px))');
         grid.style.setProperty('--ct-size',box.width+2*grow+'px');
-        grid.style.setProperty('--ct-shift',-grow+'px');
+        grid.style.setProperty('--ct-shift',parseFloat(style.marginLeft)-shift+'px');
+        grid.style.setProperty('--ct-right',parseFloat(style.marginRight)-shift+'px');
         grid.classList.add('ct-custom');
       }
       draw();
