@@ -499,3 +499,21 @@ dialog.pv .pv-extras button[data-pv-control][aria-pressed=true]{box-shadow:inset
 #pv-training .pv-syn-summary b{color:var(--pv-accent)}
 @media(max-width:850px){#pv-training .pv-four-fields .pv-guides{grid-template-columns:1fr}}
 @media(max-width:480px){#pv-training .pv-guides{grid-template-columns:1fr}}
+
+/* Each open explanation shares the height of its neighbour. */
+#pv-training .pv-guides{align-items:stretch}
+#pv-training .pv-guides details[open]{display:grid;grid-template-rows:auto 1fr}
+#pv-training .pv-guides details[open]::details-content{display:grid}
+#pv-training .pv-guides .pv-reason{box-sizing:border-box;height:100%;margin:0}
+#pv-training .pv-logic p{margin:.65em 0;line-height:1.45}
+#pv-training .pv-parts{display:flex;align-items:center;gap:4px;flex-wrap:wrap}
+#pv-training .pv-role{display:inline-block;background:color-mix(in srgb,var(--pv-accent) 9%,transparent);border:1px solid color-mix(in srgb,var(--pv-accent) 36%,transparent);border-radius:8px;padding:1px 6px;font-size:.9em}
+#pv-training .pv-matched>.pv-result strong,#pv-training .pv-matched>.pv-pair .pv-hit{
+ color:var(--row-tone)!important;background:var(--color-surface,Canvas)!important;
+ border-radius:4px;padding:1px 4px!important;box-decoration-break:clone
+}
+#pv-training .pv-four-fields .pv-feedback>.pv-result strong{
+ color:#fff;background:#354964;border-radius:6px;padding:2px 6px;box-decoration-break:clone
+}
+#pv-training .pv-other-sense{padding:10px 0;border-top:1px solid var(--pv-line);margin-top:8px;text-align:center}
+#pv-training .pv-other-sense>.pv-pair{margin:5px 0 0}

@@ -212,15 +212,33 @@ window.PVPractice=({shade,btn,esc,pair,unique,noteFor,alternatives,baseMeaning,b
   const labels=mode===5?[['random','Случайно'],['verb','Пропущен глагол'],['particle','Пропущена частица']]:mode===FLASH?[['random','Случайно'],['en','Сначала английский'],['ru','Сначала русский']]:[['en','Сначала английский'],['ru','Сначала русский']];
   return '<div class="pv-row">'+labels.map(([lang,label])=>btn('direction',lang,label,starts[mode]===lang)).join('')+'</div>';
  }
+ const particleHints={
+  'for:Адресат':'для кого', 'for:Объект поиска':'что ищут', 'for:Цена':'за сколько',
+  'off:Старт':'от исходной точки', 'off:Отделение':'прочь, с поверхности', 'off:Перерыв в работе':'вне работы',
+  'up:Подъём':'выше', 'up:Усиление':'сильнее', 'up:Завершение':'до конца',
+  'down:Снижение':'меньше, слабее', 'down:Направление':'вниз', 'down:Запись':'на бумаге или в файле',
+  'out:Выход':'наружу', 'out:Обнаружение':'становится явным', 'out:Исчерпание':'без остатка',
+  'on:Продолжение':'дальше', 'on:Опора':'на кого или на что', 'in:Вход':'внутрь',
+  'along:Взаимопонимание':'вместе, в согласии', 'along:Ход дела':'вперёд, по ходу дела',
+  'with:Совместность':'с кем, с чем', 'to:Адресат':'к кому', 'from:Источник':'откуда, от кого'
+ };
  function logic(d){
-  const pieces=d.particle.split(' ').map(part=>{
-   const meaning=PVParticleGuide[part]?.[0]||({care:'забота',question:'сомнение'})[part];
-   return english(part)+(meaning?' — '+esc(meaning):'');
+  const roles=PVParticleRoles.get(d.id);
+  const parts=d.particle.split(' ').map(part=>{
+   const guide=PVParticleGuide[part];
+   const role=roles?.get(part);
+   const detail=guide?.slice(1).find(x=>x.startsWith(role+'|'))?.split('|')[1];
+   const label=role||guide?.[0]||'';
+   const hint=d.id===250?'о ком заботятся':particleHints[part+':'+role];
+   return '<span class="pv-part"><b lang="en">'+esc(part)+'</b> — '+(hint?esc(hint)+' ':'')+
+    '<span class="pv-role"'+(detail?' title="'+esc(detail)+'"':'')+'>'+esc(label)+'</span></span>';
   });
-  const formula='<b lang="en">'+esc(d.verb)+'</b> («'+esc(baseMeaning(d))+'») + <b>'+pieces.join(' + ')+'</b>';
-  const bridge=d.id===63?'On подчёркивает, что человек продолжает говорить, хотя мог бы уже остановиться.':noteFor(d);
-  return '<div class="pv-reason"><p>'+formula+'</p><p>'+english(bridge)+'</p>'+
-   '<p class="pv-result">→ <b lang="en">'+esc(d.phrasal)+'</b> — <strong>'+esc(d.gloss)+'</strong></p></div>';
+  const bridge=d.id===63?'On подчёркивает, что человек продолжает говорить, хотя мог бы уже остановиться.':
+   d.id===250?'Здесь забота выражается в действии — человеку регулярно помогают в повседневных делах.':noteFor(d);
+  return '<div class="pv-reason pv-logic"><p><b lang="en">'+esc(d.verb)+'</b> — '+esc(baseMeaning(d))+'</p>'+
+   '<p class="pv-parts">'+parts.join(' + ')+'</p>'+
+   '<p><b lang="en">'+esc(d.phrasal)+'</b> — '+english(bridge)+'</p>'+
+   '<p class="pv-result">→ <strong>'+esc(d.gloss)+'</strong></p></div>';
  }
  function feedback(d,q,i,local){
   const answer=q.answers[i],ok=match(d,q,answer);
@@ -233,15 +251,16 @@ window.PVPractice=({shade,btn,esc,pair,unique,noteFor,alternatives,baseMeaning,b
    const lines=PVDialogues.get(d.id),at=lines.en.findIndex(x=>x.includes('{'));
    ex.en=lines.en[at].replace(/[{}]/g,'');ex.ru=lines.ru[at].replace(/[{}]/g,'');
   }
-  return '<div class="pv-feedback '+(ok?'good':'bad')+'" role="status"><b>'+(ok?'✓ Верно':'✕ Неверно')+'</b>'+
+  const tone=mode===3?' style="--row-tone:'+colors[i]+'"':'';
+  return '<div class="pv-feedback '+(ok?'good':'bad')+(mode===3?' pv-matched':'')+'"'+tone+' role="status"><b>'+(ok?'✓ Верно':'✕ Неверно')+'</b>'+
    (!ok?'<div>Ваш ответ — '+esc(answer)+other+'</div>':'')+'<p class="pv-result"><strong lang="en">'+esc(title)+'</strong> — '+esc(d.gloss)+'</p>'+
    '<div class="pv-guides"><details data-reason="'+i+'" '+(q.open?.[i]?'open':'')+'><summary>Логика выражения</summary>'+logic(d)+'</details><details data-reason="form-'+i+'" '+(q.open?.['form-'+i]?'open':'')+'><summary>Формы</summary>'+formHelp(d,q)+'</details></div>'+pair(ex.en,ex.ru,d)+'</div>';
  }
  const synonymMeanings=new Map();
  for(const rows of Object.values(PVSynonyms)){
-  for(const [term,gloss] of rows){
-   if(!synonymMeanings.has(term))synonymMeanings.set(term,new Set());
-   synonymMeanings.get(term).add(gloss);
+  for(const [term,gloss,en,ru] of rows){
+   if(!synonymMeanings.has(term))synonymMeanings.set(term,new Map());
+   synonymMeanings.get(term).set(gloss,[en,ru]);
   }
  }
  // Compare the actual example frames. Matching frames show a grammatical
@@ -318,9 +337,17 @@ window.PVPractice=({shade,btn,esc,pair,unique,noteFor,alternatives,baseMeaning,b
    return '<button type="button" lang="en" data-pv-synonym="'+i+'" aria-pressed="'+on+'" '+(!on&&rows.length===4?'disabled':'')+'>'+esc(term)+'</button>';
   }).join('');
   const columns=rows.map(([t,g,en,ru])=>{
-   const meanings=unique([g,...(byTerm.get(t)||[]).map(x=>x.gloss),...(baseInfo[t]?.baseSenses||[]).map(x=>x.tr),...(synonymMeanings.get(t)||[])]);
+   const senses=new Map();
+   const add=(gloss,en,ru)=>{
+    if(gloss&&en&&ru&&norm(gloss)!==norm(g)&&!senses.has(norm(gloss)))senses.set(norm(gloss),[gloss,en,ru]);
+   };
+   for(const x of byTerm.get(t)||[])add(x.gloss,x.ex.replace(/[{}]/g,''),x.exRu);
+   for(const x of baseInfo[t]?.baseSenses||[])add(x.tr,x.en,x.ru);
+   for(const [gloss,example] of synonymMeanings.get(t)||[])add(gloss,...example);
+   const extra=[...senses.values()].map(([gloss,en,ru])=>
+    '<div class="pv-other-sense"><b>'+esc(gloss)+'</b>'+pair(en,ru)+'</div>').join('');
    return '<section><strong lang="en">'+esc(t)+'</strong><p>'+esc(g)+'</p>'+pair(en,ru)+
-    (meanings.length>1?'<details><summary>Другие значения</summary>'+meanings.slice(1).map(m=>'<p>'+esc(m)+'</p>').join('')+'</details>':'')+'</section>';
+    (extra?'<details><summary>Другие значения</summary>'+extra+'</details>':'')+'</section>';
   }).join('');
   return '<div class="pv-syn-picker">'+picker+'</div><small>Выбрано '+(rows.length-1)+' из 3. Снимите выделение, чтобы заменить слово.</small>'+
    '<div class="pv-near" style="--columns:'+rows.length+'">'+columns+'</div>'+synopsis(d,rows);
