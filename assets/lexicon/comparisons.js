@@ -98,10 +98,1174 @@ const alternateContexts = {
   "eastward": "маршрут ведёт на восток",
   "westward": "территория расширяется на запад"
 };
+const usage={
+ "figure out": [
+  "figure out why",
+  "выяснить причину"
+ ],
+ "run": [
+  "run a business",
+  "управлять предприятием"
+ ],
+ "initiate": [
+  "initiate talks",
+  "начать переговоры"
+ ],
+ "forward": [
+  "move forward",
+  "двигаться вперёд"
+ ],
+ "backward": [
+  "a step backward",
+  "шаг назад"
+ ],
+ "toward": [
+  "walk toward the station",
+  "идти к станции"
+ ],
+ "upward": [
+  "an upward trend",
+  "тенденция к росту"
+ ],
+ "downward": [
+  "point downward",
+  "показывать вниз"
+ ],
+ "inward": [
+  "open inward",
+  "открываться внутрь"
+ ],
+ "outward": [
+  "face outward",
+  "быть повёрнутым наружу"
+ ],
+ "homeward": [
+  "head homeward",
+  "направляться домой"
+ ],
+ "northward": [
+  "move northward",
+  "двигаться на север"
+ ],
+ "southward": [
+  "fly southward",
+  "лететь на юг"
+ ],
+ "eastward": [
+  "travel eastward",
+  "ехать на восток"
+ ],
+ "westward": [
+  "stretch westward",
+  "простираться на запад"
+ ],
+ "implore": [
+  "implore someone to stay",
+  "умолять кого-то остаться"
+ ],
+ "have to": [
+  "don’t have to",
+  "можно не делать"
+ ],
+ "must": [
+  "must not",
+  "запрещено"
+ ],
+ "may": [
+  "may well happen",
+  "вполне может произойти"
+ ],
+ "used to": [
+  "used to live here",
+  "раньше жить здесь"
+ ],
+ "get used to": [
+  "get used to driving",
+  "привыкнуть к вождению"
+ ],
+ "level": [
+  "at street level",
+  "на уровне улицы"
+ ],
+ "story": [
+  "a three-story house",
+  "трёхэтажный дом"
+ ],
+ "at": [
+  "at the entrance",
+  "у входа"
+ ],
+ "on": [
+  "on the wall",
+  "на стене"
+ ],
+ "in": [
+  "in the room",
+  "в комнате"
+ ],
+ "onto": [
+  "step onto the stage",
+  "выйти на сцену"
+ ],
+ "upon": [
+  "upon arrival",
+  "по прибытии"
+ ],
+ "locate": [
+  "locate the source",
+  "установить местонахождение источника"
+ ],
+ "place": [
+  "place a vase on a shelf",
+  "поставить вазу на полку"
+ ],
+ "spot": [
+  "spot an error",
+  "заметить ошибку"
+ ],
+ "ground": [
+  "on the ground",
+  "на земле"
+ ],
+ "soil": [
+  "fertile soil",
+  "плодородная почва"
+ ],
+ "land": [
+  "a plot of land",
+  "участок земли"
+ ],
+ "similar": [
+  "similar to mine",
+  "похожий на мой"
+ ],
+ "alike": [
+  "look alike",
+  "выглядеть похоже"
+ ],
+ "identical": [
+  "identical to the original",
+  "в точности как оригинал"
+ ],
+ "comparable": [
+  "comparable in size",
+  "сопоставимый по размеру"
+ ],
+ "equal": [
+  "equal in value",
+  "равный по стоимости"
+ ],
+ "probability": [
+  "the probability of rain",
+  "вероятность дождя"
+ ],
+ "likelihood": [
+  "in all likelihood",
+  "по всей вероятности"
+ ],
+ "type": [
+  "a type of engine",
+  "тип двигателя"
+ ],
+ "kind": [
+  "a kind of fruit",
+  "разновидность фрукта"
+ ],
+ "pair": [
+  "a pair of shoes",
+  "пара туфель"
+ ],
+ "couple": [
+  "a couple of days",
+  "пара дней"
+ ],
+ "duo": [
+  "a comedy duo",
+  "комедийный дуэт"
+ ],
+ "set off": [
+  "set off at dawn",
+  "отправиться на рассвете"
+ ],
+ "head out": [
+  "head out for lunch",
+  "выйти на обед"
+ ],
+ "get along with": [
+  "get along with coworkers",
+  "ладить с коллегами"
+ ],
+ "hit it off with": [
+  "hit it off with a neighbor",
+  "сразу найти общий язык с соседом"
+ ],
+ "befriend": [
+  "befriend a newcomer",
+  "подружиться с новичком"
+ ],
+ "be friends with": [
+  "be friends with both",
+  "дружить с обоими"
+ ],
+ "team up with": [
+  "team up with a colleague",
+  "объединить усилия с коллегой"
+ ],
+ "ally with": [
+  "ally with a rival",
+  "заключить союз с соперником"
+ ],
+ "offer": [
+  "a job offer",
+  "предложение о работе"
+ ],
+ "following": [
+  "the following day",
+  "на следующий день"
+ ],
+ "coming": [
+  "this coming Friday",
+  "в ближайшую пятницу"
+ ],
+ "reload": [
+  "reload the page",
+  "заново загрузить страницу"
+ ],
+ "reboot": [
+  "reboot the server",
+  "перезапустить сервер"
+ ],
+ "restore": [
+  "restore a backup",
+  "восстановить данные из копии"
+ ],
+ "touch": [
+  "a light touch",
+  "лёгкое прикосновение"
+ ],
+ "contact": [
+  "make contact with",
+  "связаться с кем-либо"
+ ],
+ "connect": [
+  "connect to Wi-Fi",
+  "подключиться к Wi-Fi"
+ ],
+ "tap": [
+  "tap the screen",
+  "коснуться экрана"
+ ],
+ "man": [
+  "one man",
+  "один мужчина"
+ ],
+ "men": [
+  "two men",
+  "двое мужчин"
+ ],
+ "woman": [
+  "a young woman",
+  "молодая женщина"
+ ],
+ "child": [
+  "an only child",
+  "единственный ребёнок в семье"
+ ],
+ "children": [
+  "young children",
+  "маленькие дети"
+ ],
+ "person": [
+  "in person",
+  "лично"
+ ],
+ "human": [
+  "a human being",
+  "человек"
+ ],
+ "humans": [
+  "humans and animals",
+  "люди и животные"
+ ],
+ "guy": [
+  "a friendly guy",
+  "приветливый парень"
+ ],
+ "dude": [
+  "hey, dude",
+  "привет, приятель"
+ ],
+ "girl": [
+  "a teenage girl",
+  "девочка-подросток"
+ ],
+ "gal": [
+  "a local gal",
+  "местная девушка"
+ ],
+ "nice guy": [
+  "a really nice guy",
+  "очень приятный парень"
+ ],
+ "resume": [
+  "resume work",
+  "возобновить работу"
+ ],
+ "go on": [
+  "go on talking",
+  "продолжать говорить"
+ ],
+ "carry on": [
+  "carry on with the task",
+  "продолжить выполнение задания"
+ ],
+ "keep going": [
+  "keep going despite setbacks",
+  "продолжать несмотря на неудачи"
+ ],
+ "magnificent": [
+  "a magnificent building",
+  "величественное здание"
+ ],
+ "amazing": [
+  "an amazing discovery",
+  "удивительное открытие"
+ ],
+ "stunning": [
+  "a stunning view",
+  "потрясающий вид"
+ ],
+ "incredible": [
+  "an incredible story",
+  "невероятная история"
+ ],
+ "striking": [
+  "a striking resemblance",
+  "поразительное сходство"
+ ],
+ "fabulous": [
+  "a fabulous evening",
+  "великолепный вечер"
+ ],
+ "spectacular": [
+  "a spectacular display",
+  "зрелищное представление"
+ ],
+ "arise": [
+  "if a problem arises",
+  "если возникнет проблема"
+ ],
+ "occur": [
+  "an accident occurred",
+  "произошёл несчастный случай"
+ ],
+ "appear": [
+  "appear on screen",
+  "появиться на экране"
+ ],
+ "emerge": [
+  "new facts emerged",
+  "выяснились новые факты"
+ ],
+ "originate": [
+  "originate in Italy",
+  "брать начало в Италии"
+ ],
+ "origin": [
+  "of unknown origin",
+  "неизвестного происхождения"
+ ],
+ "happen": [
+  "what happened to him",
+  "что с ним случилось"
+ ],
+ "take place": [
+  "take place in June",
+  "состояться в июне"
+ ],
+ "come about": [
+  "how did it come about",
+  "как это произошло"
+ ],
+ "unfold": [
+  "as events unfold",
+  "по мере развития событий"
+ ],
+ "turn out": [
+  "turn out to be true",
+  "оказаться правдой"
+ ],
+ "have": [
+  "have a car",
+  "иметь машину"
+ ],
+ "own": [
+  "own a house",
+  "владеть домом"
+ ],
+ "possess": [
+  "possess rare skills",
+  "обладать редкими навыками"
+ ],
+ "belong to": [
+  "belong to a friend",
+  "принадлежать другу"
+ ],
+ "contain": [
+  "contain sugar",
+  "содержать сахар"
+ ],
+ "include": [
+  "include breakfast",
+  "включать завтрак"
+ ],
+ "past simple": [
+  "I called at six",
+  "я позвонил в шесть"
+ ],
+ "past continuous": [
+  "I was driving at six",
+  "в шесть я был за рулём"
+ ],
+ "past perfect": [
+  "I had left by six",
+  "к шести я уже ушёл"
+ ],
+ "past perfect continuous": [
+  "I had been waiting for an hour",
+  "к тому моменту я ждал уже час"
+ ],
+ "would": [
+  "we would often walk there",
+  "мы часто ходили туда пешком"
+ ],
+ "look for": [
+  "look for a key",
+  "искать ключ"
+ ],
+ "search": [
+  "search the room",
+  "обыскать комнату"
+ ],
+ "seek": [
+  "seek advice",
+  "обратиться за советом"
+ ],
+ "explore": [
+  "explore the options",
+  "изучить варианты"
+ ],
+ "look up": [
+  "look up a word",
+  "найти слово в словаре"
+ ],
+ "find": [
+  "find the answer",
+  "найти ответ"
+ ],
+ "jump": [
+  "jump over a fence",
+  "перепрыгнуть через забор"
+ ],
+ "hop": [
+  "hop on one foot",
+  "прыгать на одной ноге"
+ ],
+ "spring": [
+  "spring to your feet",
+  "вскочить на ноги"
+ ],
+ "leap": [
+  "leap across a gap",
+  "перепрыгнуть через расселину"
+ ],
+ "skip": [
+  "skip down the street",
+  "идти по улице вприпрыжку"
+ ],
+ "bounce": [
+  "bounce off the wall",
+  "отскочить от стены"
+ ],
+ "gentleman": [
+  "the gentleman in blue",
+  "господин в синем"
+ ],
+ "boy": [
+  "a school-age boy",
+  "мальчик школьного возраста"
+ ],
+ "lady": [
+  "the lady at the desk",
+  "женщина за стойкой"
+ ],
+ "ma’am": [
+  "yes, ma’am",
+  "да, мэм"
+ ],
+ "come": [
+  "come here",
+  "подойти сюда"
+ ],
+ "get to": [
+  "get to work",
+  "добраться до работы"
+ ],
+ "reach": [
+  "reach the airport",
+  "добраться до аэропорта"
+ ],
+ "show up": [
+  "show up late",
+  "явиться с опозданием"
+ ],
+ "get in": [
+  "what time did you get in",
+  "во сколько ты приехал"
+ ],
+ "study": [
+  "study medicine",
+  "изучать медицину"
+ ],
+ "learn": [
+  "learn to swim",
+  "научиться плавать"
+ ],
+ "memorize": [
+  "memorize a poem",
+  "выучить стихотворение наизусть"
+ ],
+ "teach": [
+  "teach someone to read",
+  "научить кого-то читать"
+ ],
+ "train": [
+  "train for a race",
+  "готовиться к забегу"
+ ],
+ "tutor": [
+  "tutor a student in math",
+  "заниматься с учеником математикой"
+ ],
+ "notice": [
+  "notice a change",
+  "заметить перемену"
+ ],
+ "detect": [
+  "detect a leak",
+  "обнаружить утечку"
+ ],
+ "realize": [
+  "realize a mistake",
+  "осознать ошибку"
+ ],
+ "point out": [
+  "point out a mistake",
+  "указать на ошибку"
+ ],
+ "remark": [
+  "remark on the weather",
+  "высказаться о погоде"
+ ],
+ "thing": [
+  "one more thing",
+  "ещё одна вещь"
+ ],
+ "stuff": [
+  "all my stuff",
+  "все мои вещи"
+ ],
+ "item": [
+  "an item of clothing",
+  "предмет одежды"
+ ],
+ "belongings": [
+  "personal belongings",
+  "личные вещи"
+ ],
+ "junk": [
+  "a pile of junk",
+  "куча хлама"
+ ],
+ "clutter": [
+  "clear the clutter",
+  "разобрать завалы"
+ ],
+ "light": [
+  "light a candle",
+  "зажечь свечу"
+ ],
+ "light up": [
+  "light up the room",
+  "осветить комнату"
+ ],
+ "illuminate": [
+  "illuminate a path",
+  "осветить дорожку"
+ ],
+ "highlight": [
+  "highlight a detail",
+  "подчеркнуть деталь"
+ ],
+ "shine": [
+  "shine a flashlight",
+  "посветить фонариком"
+ ],
+ "remove": [
+  "remove a stain",
+  "вывести пятно"
+ ],
+ "delete": [
+  "delete a message",
+  "удалить сообщение"
+ ],
+ "erase": [
+  "erase a pencil mark",
+  "стереть след карандаша"
+ ],
+ "clear": [
+  "clear the table",
+  "убрать со стола"
+ ],
+ "wipe": [
+  "wipe the screen",
+  "протереть экран"
+ ],
+ "predict": [
+  "predict the winner",
+  "предсказать победителя"
+ ],
+ "forecast": [
+  "forecast sales",
+  "прогнозировать продажи"
+ ],
+ "foresee": [
+  "foresee problems",
+  "предвидеть трудности"
+ ],
+ "anticipate": [
+  "anticipate a delay",
+  "заранее учесть возможную задержку"
+ ],
+ "expect": [
+  "expect a reply",
+  "ожидать ответа"
+ ],
+ "foreshadow": [
+  "foreshadow a tragedy",
+  "предвещать трагедию"
+ ],
+ "foretell": [
+  "foretell the future",
+  "предсказывать будущее"
+ ],
+ "forebode": [
+  "forebode disaster",
+  "предвещать беду"
+ ],
+ "redo": [
+  "redo the work",
+  "переделать работу"
+ ],
+ "remake": [
+  "remake a film",
+  "снять фильм заново"
+ ],
+ "revise": [
+  "revise a draft",
+  "внести правки в черновик"
+ ],
+ "rework": [
+  "rework the ending",
+  "переработать концовку"
+ ],
+ "remaster": [
+  "remaster a recording",
+  "заново обработать запись"
+ ],
+ "throw": [
+  "throw a ball",
+  "бросить мяч"
+ ],
+ "toss": [
+  "toss a coin",
+  "подбросить монету"
+ ],
+ "pitch": [
+  "pitch a baseball",
+  "подать бейсбольный мяч"
+ ],
+ "hurl": [
+  "hurl a rock",
+  "с силой швырнуть камень"
+ ],
+ "catch": [
+  "catch a ball",
+  "поймать мяч"
+ ],
+ "clean": [
+  "clean hands",
+  "чистые руки"
+ ],
+ "pure": [
+  "pure water",
+  "вода без примесей"
+ ],
+ "spotless": [
+  "a spotless kitchen",
+  "безупречно чистая кухня"
+ ],
+ "sheer": [
+  "sheer luck",
+  "чистое везение"
+ ],
+ "variety": [
+  "a variety of options",
+  "разнообразие вариантов"
+ ],
+ "diversity": [
+  "cultural diversity",
+  "культурное многообразие"
+ ],
+ "range": [
+  "a wide range of prices",
+  "широкий диапазон цен"
+ ],
+ "assortment": [
+  "an assortment of chocolates",
+  "набор разных шоколадных конфет"
+ ],
+ "get": [
+  "get a ticket",
+  "достать билет"
+ ],
+ "receive": [
+  "receive a letter",
+  "получить письмо"
+ ],
+ "obtain": [
+  "obtain permission",
+  "получить разрешение"
+ ],
+ "acquire": [
+  "acquire experience",
+  "приобрести опыт"
+ ],
+ "gain": [
+  "gain confidence",
+  "обрести уверенность"
+ ],
+ "secure": [
+  "secure funding",
+  "добиться финансирования"
+ ],
+ "conversation": [
+  "have a conversation",
+  "поговорить"
+ ],
+ "discussion": [
+  "a discussion about costs",
+  "обсуждение затрат"
+ ],
+ "debate": [
+  "a public debate",
+  "публичные дебаты"
+ ],
+ "dispute": [
+  "a legal dispute",
+  "судебный спор"
+ ],
+ "controversy": [
+  "cause controversy",
+  "вызвать полемику"
+ ],
+ "discourse": [
+  "political discourse",
+  "политический дискурс"
+ ],
+ "describe": [
+  "describe a person",
+  "описать человека"
+ ],
+ "picture": [
+  "picture the scene",
+  "представить себе сцену"
+ ],
+ "depict": [
+  "depict a battle",
+  "изобразить сражение"
+ ],
+ "portray": [
+  "portray a hero",
+  "сыграть героя"
+ ],
+ "feature": [
+  "feature a guest",
+  "представить приглашённого участника"
+ ],
+ "hip": [
+  "a hip joint",
+  "тазобедренный сустав"
+ ],
+ "thigh": [
+  "a thigh muscle",
+  "мышца бедра"
+ ],
+ "step": [
+  "the top step",
+  "верхняя ступенька"
+ ],
+ "stairs": [
+  "climb the stairs",
+  "подняться по лестнице"
+ ],
+ "staircase": [
+  "a spiral staircase",
+  "винтовая лестница"
+ ],
+ "flight of stairs": [
+  "one flight of stairs",
+  "один лестничный пролёт"
+ ],
+ "ladder": [
+  "climb a ladder",
+  "подняться по приставной лестнице"
+ ],
+ "stepladder": [
+  "a folding stepladder",
+  "складная стремянка"
+ ],
+ "wage": [
+  "an hourly wage",
+  "почасовая оплата"
+ ],
+ "salary": [
+  "an annual salary",
+  "годовой оклад"
+ ],
+ "income": [
+  "household income",
+  "доход семьи"
+ ],
+ "earn": [
+  "earn a living",
+  "зарабатывать на жизнь"
+ ],
+ "yield": [
+  "bond yield",
+  "доходность облигации"
+ ],
+ "return": [
+  "return on investment",
+  "отдача от инвестиций"
+ ],
+ "collect": [
+  "collect stamps",
+  "коллекционировать марки"
+ ],
+ "gather": [
+  "gather evidence",
+  "собирать доказательства"
+ ],
+ "compile": [
+  "compile a list",
+  "составить список"
+ ],
+ "accumulate": [
+  "accumulate dust",
+  "накапливать пыль"
+ ],
+ "amass": [
+  "amass a fortune",
+  "сколотить состояние"
+ ],
+ "feel": [
+  "feel pain",
+  "чувствовать боль"
+ ],
+ "sense": [
+  "sense danger",
+  "чуять опасность"
+ ],
+ "perceive": [
+  "perceive a difference",
+  "уловить различие"
+ ],
+ "answer": [
+  "answer a question",
+  "ответить на вопрос"
+ ],
+ "reply": [
+  "reply to an email",
+  "ответить на письмо"
+ ],
+ "respond": [
+  "respond to criticism",
+  "ответить на критику"
+ ],
+ "response": [
+  "a quick response",
+  "быстрый ответ"
+ ],
+ "retort": [
+  "a sharp retort",
+  "резкая отповедь"
+ ],
+ "result": [
+  "test results",
+  "результаты теста"
+ ],
+ "outcome": [
+  "the outcome of a vote",
+  "итог голосования"
+ ],
+ "effect": [
+  "a side effect",
+  "побочный эффект"
+ ],
+ "consequence": [
+  "a direct consequence",
+  "прямое следствие"
+ ],
+ "aftermath": [
+  "in the aftermath of a storm",
+  "после разрушительной бури"
+ ],
+ "weapon": [
+  "a weapon of choice",
+  "предпочитаемое оружие"
+ ],
+ "arms": [
+  "lay down arms",
+  "сложить оружие"
+ ],
+ "firearm": [
+  "carry a firearm",
+  "носить огнестрельное оружие"
+ ],
+ "arsenal": [
+  "an arsenal of weapons",
+  "арсенал оружия"
+ ],
+ "close": [
+  "close to home",
+  "близко к дому"
+ ],
+ "near": [
+  "near the river",
+  "у реки"
+ ],
+ "nearby": [
+  "a nearby café",
+  "кафе неподалёку"
+ ],
+ "next to": [
+  "sit next to me",
+  "сесть рядом со мной"
+ ],
+ "beside": [
+  "stand beside the door",
+  "стоять у самой двери"
+ ],
+ "recruit": [
+  "recruit volunteers",
+  "привлечь добровольцев"
+ ],
+ "hire": [
+  "hire a driver",
+  "нанять водителя"
+ ],
+ "employ": [
+  "employ fifty people",
+  "давать работу пятидесяти людям"
+ ],
+ "take on": [
+  "take on new staff",
+  "принять новых сотрудников"
+ ],
+ "retain": [
+  "retain a lawyer",
+  "нанять адвоката для представления интересов"
+ ],
+ "between": [
+  "between the two houses",
+  "между двумя домами"
+ ],
+ "among": [
+  "among friends",
+  "среди друзей"
+ ],
+ "amid": [
+  "amid the chaos",
+  "посреди хаоса"
+ ],
+ "amidst": [
+  "amidst loud applause",
+  "под громкие аплодисменты"
+ ],
+ "affect": [
+  "affect the outcome",
+  "повлиять на результат"
+ ],
+ "influence": [
+  "influence a decision",
+  "повлиять на решение"
+ ],
+ "impact": [
+  "an impact on health",
+  "влияние на здоровье"
+ ],
+ "shape": [
+  "shape public opinion",
+  "формировать общественное мнение"
+ ],
+ "alter": [
+  "alter the plan",
+  "изменить план"
+ ],
+ "sway": [
+  "sway voters",
+  "склонить избирателей на свою сторону"
+ ],
+ "drive": [
+  "drive growth",
+  "стимулировать рост"
+ ],
+ "convince": [
+  "convince someone that it works",
+  "убедить кого-то в том, что это работает"
+ ],
+ "persuade": [
+  "persuade someone to try",
+  "уговорить кого-то попробовать"
+ ],
+ "win over": [
+  "win over the audience",
+  "завоевать расположение публики"
+ ],
+ "talk into": [
+  "talk someone into going",
+  "уговорить кого-то поехать"
+ ],
+ "bring around": [
+  "bring someone around to an idea",
+  "склонить кого-то к мысли"
+ ],
+ "assure": [
+  "assure someone that it is safe",
+  "заверить кого-то в безопасности"
+ ],
+ "ensure": [
+  "ensure safety",
+  "обеспечить безопасность"
+ ],
+ "issue a guarantee": [
+  "issue a written guarantee",
+  "выдать письменную гарантию"
+ ],
+ "tired": [
+  "tired after work",
+  "уставший после работы"
+ ],
+ "weary": [
+  "weary of waiting",
+  "утомлённый ожиданием"
+ ],
+ "worn out": [
+  "worn out after a long shift",
+  "измотанный после долгой смены"
+ ],
+ "exhausted": [
+  "too exhausted to move",
+  "настолько измотанный, что нет сил двигаться"
+ ],
+ "drained": [
+  "emotionally drained",
+  "эмоционально опустошённый"
+ ],
+ "beat": [
+  "I’m beat",
+  "я выжат как лимон"
+ ],
+ "smart": [
+  "a smart decision",
+  "умное решение"
+ ],
+ "sharp": [
+  "a sharp mind",
+  "острый ум"
+ ],
+ "savvy": [
+  "tech-savvy",
+  "хорошо разбирающийся в технике"
+ ],
+ "clever": [
+  "a clever trick",
+  "хитрый приём"
+ ],
+ "bright": [
+  "a bright student",
+  "способный ученик"
+ ],
+ "intelligent": [
+  "an intelligent question",
+  "умный вопрос"
+ ],
+ "predator": [
+  "an apex predator",
+  "высший хищник"
+ ],
+ "carnivore": [
+  "a strict carnivore",
+  "строго плотоядное животное"
+ ],
+ "hunter": [
+  "a skilled hunter",
+  "умелый охотник"
+ ],
+ "huntress": [
+  "a legendary huntress",
+  "легендарная охотница"
+ ],
+ "vixen": [
+  "a red fox vixen",
+  "самка рыжей лисицы"
+ ],
+ "wolf": [
+  "a pack of wolves",
+  "стая волков"
+ ],
+ "position": [
+  "a seated position",
+  "сидячее положение"
+ ],
+ "pose": [
+  "strike a pose",
+  "принять позу"
+ ],
+ "posture": [
+  "good posture",
+  "правильная осанка"
+ ],
+ "stance": [
+  "a boxing stance",
+  "боксёрская стойка"
+ ],
+ "post": [
+  "leave your post",
+  "покинуть свой пост"
+ ]
+};
 function explain(w){
-  const detail=w.feature.split(/(?=(?:Выберите|Выбирайте|Используйте)\s)/u)[0].trim();
-  w.nuance=detail;
-  w.advice='Выберите '+w.word+', если '+w.context+'.';
+  const detail=w.feature.replace('suggest that…','suggest that + придаточное предложение.').split(/(?=(?:Выберите|Выбирайте|Используйте)\s)/u)[0].trim();
+  const hint=usage[norm(w.word)];
+  const lines=[...new Set(detail.split(/(?<=[.!?])\s+/).filter(Boolean))];
+  if(lines.length<2){
+    if(hint)lines.push('В сочетании «'+hint[0]+'» это означает «'+hint[1]+'».');
+    else lines.push('В примере «'+w.en.replace(/[.?!]$/,'')+'» слово передаёт значение «'+w.meaning+'».');
+  }
+  w.nuance=lines.slice(0,3).join(' ');
+  w.advice=w.context?'Выберите '+w.word+', если '+w.context+'.':'';
   return w;
 }
 for(const group of data){
@@ -189,6 +1353,18 @@ naming.setAttribute('aria-label','Подписи сравнений');
 naming.innerHTML='<option value="words">Слова сравнения</option><option value="topics">Названия сравнений</option>';
 panel.querySelector('.lxc-search').after(naming);
 naming.onchange=()=>renderPicker();
+const density=document.createElement('label');
+density.className='lxc-density';
+density.innerHTML='Кнопок в ряд <select aria-label="Кнопок в ряду темы"><option>2</option><option selected>3</option></select>';
+naming.after(density);
+const cols=density.querySelector('select');
+try{if(localStorage.getItem('lx-width')==='2')cols.value='2'}catch{}
+function sizePicker(){
+ picker.style.setProperty('--lxc-items',cols.value);
+ try{localStorage.setItem('lx-width',cols.value)}catch{}
+}
+cols.onchange=sizePicker;
+sizePicker();
 const indexes=new Map(data.map(c=>[c.id,norm([c.title,c.sourceTitle,c.summary,...(c.choices||c.columns).flatMap(w=>[w.word,w.meaning,w.en,w.ru,w.feature,...w.tags])].join(' '))]));
 function matching(){const phrase=norm(query),tokens=phrase.split(/\s+/).filter(Boolean);const score=c=>norm(c.title).includes(phrase)?0:c.columns.some(w=>norm(w.meaning).includes(phrase))?1:indexes.get(c.id).includes(phrase)?2:3;return data.filter(c=>tokens.every(t=>indexes.get(c.id).includes(t))).sort((a,b)=>score(a)-score(b));}
 function marked(text,ranges){let out='',at=0;for(const [start,end] of [...ranges].sort((a,b)=>a[0]-b[0])){if(start<at||start<0||end>text.length||end<=start)continue;out+=esc(text.slice(at,start))+'<span class="lxc-highlight">'+esc(text.slice(start,end))+'</span>';at=end;}return out+esc(text.slice(at));}
@@ -224,47 +1400,77 @@ function passage(base,current) {
       [story,extension].filter(Boolean).map(block=>block[lang].map(render).join('')).join(' ')+'</p></section>'
     ).join('')+'</div></section>';
 }
+function breakdown(c,model){
+ return '<h5>Итог сравнения</h5><p>'+summary(c,model.overview)+'</p><p><b>Взаимозаменяемость.</b> '+summary(c,model.interchangeable)+'</p><p><b>Невзаимозаменяемость.</b> '+summary(c,model.notInterchangeable)+'</p>';
+}
+const sentence=t=>t.trim().replace(/[.?!]+$/,'')+'.';
+const pairNotes=[
+ ['assume','presume','I assume you know и I presume you know выражают ожидание, что собеседник уже в курсе. Второй вариант звучит формальнее и часто подразумевает основания для вывода.','В задаче Assume x is positive вводит условие. Presume звучало бы так, будто положительное значение уже вероятно по имеющимся данным.'],
+ ['expect','count on','I expect her to come и I count on her coming допускают перевод «Я рассчитываю, что она придёт». Во втором случае её приход важен для моих планов.','После expect можно поставить дополнение и инфинитив. После count on в таком примере нужна форма с -ing.'],
+ ['guess','suppose','I guess so и I suppose so передают неуверенное согласие. Первый вариант особенно привычен в разговорном американском английском.','В Guess my age нужно угадать число. Suppose my age не подходит для такой просьбы.'],
+ ['presume','suspect','I presume he left и I suspect he left передают предположение об уходе. Во втором случае слышится догадка по косвенным признакам.','В юридическом контексте presume innocence означает исходить из невиновности. Suspect не выражает такой принцип.'],
+ ['figure out','guess','Оба глагола можно употребить с the answer, если важно лишь получить ответ. Способ поиска при этом меняется.','Guess the answer предлагает угадать ответ, а figure out the answer предполагает, что до него нужно додуматься.'],
+ ['figure out','suspect','Оба выражения сочетаются с that и вводят версию событий. Степень уверенности при замене меняется.','I suspect that he lied передаёт подозрение. I figured out that he lied означает, что говорящий уже разобрался в ситуации.'],
+ ['think','figure','I think we have time и I figure we have time передают мнение о запасе времени. Второй вариант звучит как разговорная оценка обстоятельств.','В Think about it речь о процессе обдумывания. Figure about it для такой просьбы не подходит.']
+];
+function localAnalysis(c,base){
+ const selected=c.columns,has=word=>selected.some(w=>norm(w.word)===norm(word));
+ const omitted=(base.choices||base.columns).filter(w=>!has(w.word));
+ const allowed=text=>!omitted.some(w=>new RegExp('(?<![a-z])'+w.word.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+'(?![a-z])','i').test(text));
+ const rules=(base.selectionRules||[]).filter(rule=>rule.words.every(has)&&allowed(rule.text));
+ const useRule=(kind,text)=>{
+  const matches=pairNotes.filter(([a,b])=>has(a)&&has(b));
+  if(matches.length)return matches.slice(0,2).map(row=>row[kind==='inter'?2:3]).join(' ');
+  const choices=rules.filter(r=>r.kind===kind).map(r=>r.words.join(' / ')+' — '+r.text);
+  if(choices.length)return choices.slice(0,2).join(' ');
+  return (text||'').split(/(?<=[.!?])\s+/).filter(t=>allowed(t)&&selected.some(w=>norm(t).includes(norm(w.word)))).join(' ');
+ };
+ const examples=selected.map(w=>usage[norm(w.word)]?.[0]||w.en).map(t=>'«'+t.replace(/[.!?]$/,'')+'»');
+ const gloss=w=>w.meaning.split(/[;(]/)[0].trim();
+ const distinctions=selected.map(w=>sentence(w.word+' — '+(w.context?'когда '+w.context:gloss(w)))).join(' ');
+ const samePart=new Set(selected.map(w=>w.pos)).size===1;
+ const shared=selected.filter(w=>selected.some(o=>w!==o&&norm(gloss(w))===norm(gloss(o))));
+ let inter=useRule('inter',base.interchangeable);
+ if(!inter)inter=shared.length?'Общий перевод «'+gloss(shared[0])+'» есть у '+shared.filter(w=>gloss(w)===gloss(shared[0])).map(w=>w.word).join(' и ')+'. Проверьте оттенок в конкретной фразе.':samePart?'Прямая замена в этих примерах не подтверждена. Сопоставьте смысл сочетаний '+examples.join(', ')+'.':'Среди выбранных слов есть разные части речи. Для передачи одной мысли может понадобиться перестроить предложение.';
+ const limits=useRule('non',base.notInterchangeable);
+ const patterns=selected.map((w,i)=>examples[i]+' — '+(usage[norm(w.word)]?.[1]||w.ru).replace(/[.!?]$/,'')).join('; ');
+ return {overview:distinctions,interchangeable:inter,notInterchangeable:(limits?limits+' ':'')+'При замене обратите внимание, что именно названо в каждой фразе. '+patterns+'.'};
+}
 function conclusion(c){
-  if(chosenParts.get(c.id)||selections.has(selectionKey(c))){
-    const contrasts=c.columns.map(w=>'<p>'+summary(c,w.word)+' — '+esc(w.meaning)+'. '+esc(w.nuance)+'</p>').join('');
-    const part=chosenParts.get(c.id);
-    const heading=part ? 'Итог сравнения · '+esc(part) : 'Итог сравнения';
-    return '<h5>'+heading+'</h5>'+contrasts;
+ const base=data.find(g=>g.id===c.id);
+ const full=base.choices||base.columns;
+ const allWords=full.map(w=>esc(w.word)+' — '+esc(w.meaning)).join(' · ');
+ return '<div class="lxc-selected-result" aria-live="polite">'+breakdown(c,localAnalysis(c,base))+'</div>'+
+ '<details class="lxc-whole" '+(!navigator.onLine?'open':'')+'><summary>Справка по всей группе · '+full.length+'</summary><p>'+allWords+'</p>'+breakdown(base,base)+'</details>';
+}
+let pending;
+const reports=new Map();
+async function requestAnalysis(c){
+ pending?.abort();
+ const endpoint=window.LexiconGeneratorConfig?.endpoint;
+ if(!endpoint||!navigator.onLine||!panel.isConnected)return;
+ const target=detail.querySelector('.lxc-selected-result');
+ const words=c.columns.map(({word,meaning,pos,en,ru})=>({word,meaning,pos,en,ru}));
+ const body=JSON.stringify({words});
+ const controller=pending=new AbortController();
+ const timeout=setTimeout(()=>controller.abort(),20000);
+ try{
+  let report=reports.get(body);
+  if(!report){
+   const response=await fetch(endpoint,{method:'POST',headers:{'Content-Type':'application/json'},body,signal:controller.signal});
+   if(!response.ok)throw Error('offline');
+   report=await response.json();
+   if(!['overview','interchangeable','notInterchangeable'].every(k=>typeof report[k]==='string'&&report[k].trim()))throw Error('bad response');
+   reports.set(body,report);
   }
-  return '<h5>Итог сравнения</h5><p>'+summary(c,c.overview)+'</p><p><b>Взаимозаменяемость.</b> '+summary(c,c.interchangeable)+'</p><p><b>Невзаимозаменяемость.</b> '+summary(c,c.notInterchangeable)+'</p>';
+  if(target.isConnected&&!controller.signal.aborted)target.innerHTML=breakdown(c,report);
+ }catch{if(target.isConnected)target.nextElementSibling.open=true}
+ finally{clearTimeout(timeout)}
 }
-function pronunciation(word) {
-  if (!('speechSynthesis' in window)) return '';
-  return [['female','Ж','женский'],['male','М','мужской']].map(([key,label,description]) =>
-    '<button class="lxc-speak" type="button" data-lxc-voice="'+key+'" data-lxc-speak="'+esc(word)+'" aria-label="Озвучить '+esc(word)+', '+description+' голос">'+label+'</button>'
-  ).join('');
+function pronunciation(word){
+ return '<button class="lxc-speak" type="button" data-lxc-speak="'+esc(word)+'" aria-label="Озвучить '+esc(word)+', женский голос">🔊</button>';
 }
-
-function speak(word, voiceType) {
-  const synth = window.speechSynthesis;
-  const voices = synth.getVoices().filter(voice => /^en(?:-|_)/i.test(voice.lang));
-  const names = voiceType === 'female' ? /\bfemale\b|samantha|jenny|aria|zira|ava|emma|allison|susan|victoria/i : /\bmale\b|alex|guy|davis|david|mark|tom|fred|brian|daniel|andrew/i;
-  const matched = voices.filter(voice => names.test(voice.name));
-  const ranked = matched.map(voice => ({
-    voice,
-    score: (/^en-US$/i.test(voice.lang)?10:0) +
-      (/natural|neural|premium|enhanced/i.test(voice.name)?20:0) +
-      ((voiceType==='female'?/jenny|aria|ava|emma/i:/guy|andrew|davis|brian/i).test(voice.name)?4:0)
-  })).sort((a,b)=>b.score-a.score);
-  const voice = ranked[0]?.voice;
-  const status = detail.querySelector('.lxc-voice-status');
-  if (!voice) {
-    status.textContent = 'Голос этого типа недоступен в браузере или ещё загружается.';
-    return;
-  }
-  status.textContent = '';
-  const utterance = new SpeechSynthesisUtterance(word);
-  utterance.lang = voice.lang;
-  utterance.rate = 0.94;
-  utterance.voice = voice;
-  synth.cancel();
-  synth.speak(utterance);
-}
+function speak(word){window.EnglishVoice.say(word)}
 
 // The chain always describes the whole group, even when only two columns are selected.
 function meaningChain(group, inline=false) {
@@ -288,6 +1494,7 @@ detail.innerHTML='<button type="button" class="lxc-back" data-lxc-back>↑ К с
  '<button type="button" class="lx-btn" data-lxc-mode="'+i+'" aria-pressed="'+(i===0)+'">'+label+'</button>').join('')+'</nav>'+
  meaningChain(data.find(group=>group.id===selected),true)+passage(base,c)+
  '<div class="lxc-comparison-body"><p class="lxc-voice-status" role="status"></p>'+partButtons(data.find(group=>group.id===selected))+selector(base,c)+'<div class="lxc-columns" style="--lxc-columns:'+c.columns.length+'">'+c.columns.map((w,i)=>'<article class="lxc-word" style="--lxc-ink:'+colors[i][0]+';--lxc-tint:'+colors[i][1]+'"><header><h5 lang="en">'+'<span class="lxc-headword">'+esc(w.word)+'</span><span class="lxc-pronunciation">'+pronunciation(w.word)+'</span></h5>'+'<small class="lxc-pos"'+(!w.pos?' aria-hidden="true"':'')+'>'+esc(w.pos||'')+'</small>'+'<p class="lxc-meaning">'+esc(w.meaning)+'</p></header><div class="lxc-example"><p lang="en">'+marked(w.en,w.enRanges)+'</p><p lang="ru">'+marked(w.ru,w.ruRanges)+'</p></div><section class="lxc-features"><h6>Особенности</h6>'+'<p>'+esc(w.nuance)+'</p><p>'+esc(w.advice)+'</p>'+'</section><ul class="lxc-tags" aria-label="Акценты и контекст">'+w.tags.map(t=>'<li>#'+esc(t.replace(/\s+/g,'_'))+'</li>').join('')+'</ul></article>').join('')+'</div><section class="lxc-summary">'+conclusion(c)+'</section></div>';
+requestAnalysis(c);
 
 }
 function sourceLink(c){const group=sourceGroups.get(c.sourceGroup);if(!group)return '';return '<button type="button" class="lxc-source-link" data-lxc-source="'+group.n+'" style="--lxc-button-hue:'+group.hue+'" aria-label="'+esc('Открыть группу: '+group.title)+'" title="'+esc('Открыть группу: '+group.title)+'"><span aria-hidden="true">'+esc(group.icon||'↗')+'</span></button>';}

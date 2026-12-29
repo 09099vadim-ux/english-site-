@@ -2406,6 +2406,7 @@ section.section[data-section="pronouns"]{width:min(118%,calc(100vw - 24px));max-
 <link rel="stylesheet" href="assets/pronunciation/style.css?v=layout4">
 <link rel="stylesheet" href="assets/markers/style.css?v=20261215g">
 <link rel="stylesheet" href="assets/bookmarks/style.css?v=1">
+<script src="assets/voice-us.js?v=1"></script>
 </head><body data-intersub-modeplugin="2001" class="intersub-plugin-allowed">
 <header class="site">
   <div class="shell header-inner">
@@ -5828,12 +5829,13 @@ h4.pw-blk-h.pw-blk-h-tg { display: flex; align-items: center; justify-content: s
   <p>Прогресс сохраняется локально в вашем браузере.</p>
 </footer>
 
-<link rel="stylesheet" href="assets/phrasal/style.css?v=8">
+<link rel="stylesheet" href="assets/phrasal/style.css?v=voice10">
 <script src="assets/phrasal/bank.js?v=4"></script>
 <script src="assets/phrasal/alternatives.js?v=6"></script>
 <script src="assets/phrasal/more.js?v=7"></script>
 <script src="assets/phrasal/particles.js?v=8"></script>
-<script src="assets/phrasal/app.js?v=8"></script>
+<script src="assets/phrasal/sense-notes.js?v=1"></script>
+<script src="assets/phrasal/app.js?v=voice10"></script>
 <script src="assets/phrasal/practice.js?v=4"></script>
 <script src="assets/phrasal/grammar.js?v=8"></script>
 <script>
@@ -11485,6 +11487,7 @@ const LDA_AUDIO = {
       if(s.who==="B" && this.vB && this.vB===this.vA) u.pitch = 0.8;
       u.onend = ()=> ldaSetState(lhost, "");
       u.onerror = ()=> ldaSetState(lhost, "");
+      if(/^en/i.test(u.lang) && window.EnglishVoice?.choose())u.voice=EnglishVoice.choose();
       window.speechSynthesis.speak(u);
     });
   },
@@ -11759,6 +11762,7 @@ document.addEventListener("click", function(e){
           try{
             const u = new SpeechSynthesisUtterance(segs[li].t);
             u.lang = "en-US"; u.rate = 0.92;
+            if(/^en/i.test(u.lang) && window.EnglishVoice?.choose())u.voice=EnglishVoice.choose();
             window.speechSynthesis.speak(u);
           }catch(err){}
         }
@@ -13342,6 +13346,7 @@ function speak(text){
     window.speechSynthesis.cancel();
     const u = new SpeechSynthesisUtterance(text);
     u.lang = "en-US"; u.rate = 0.92; u.pitch = 1;
+    if(/^en/i.test(u.lang) && window.EnglishVoice?.choose())u.voice=EnglishVoice.choose();
     window.speechSynthesis.speak(u);
   }catch(e){ /* ignore */ }
 }
@@ -13352,6 +13357,7 @@ function speakSlow(text){
     window.speechSynthesis.cancel();
     const u = new SpeechSynthesisUtterance(text);
     u.lang = "en-US"; u.rate = 0.5; u.pitch = 1;
+    if(/^en/i.test(u.lang) && window.EnglishVoice?.choose())u.voice=EnglishVoice.choose();
     window.speechSynthesis.speak(u);
   }catch(e){ /* ignore */ }
 }
@@ -13755,6 +13761,7 @@ function speakText(text){
   u.lang = "en-US";
   u.rate = 0.9;
   speechSynthesis.cancel();
+  if(/^en/i.test(u.lang) && window.EnglishVoice?.choose())u.voice=EnglishVoice.choose();
   speechSynthesis.speak(u);
   return true;
 }
@@ -18559,6 +18566,7 @@ function PW_LOCAL_SAY(text, slow) {
     if (best) { u.voice = best; u.lang = best.lang; } else { u.lang = 'en-US'; }
     u.rate = slow ? 0.6 : 0.9;
     u.pitch = 1.05;
+    if(/^en/i.test(u.lang) && window.EnglishVoice?.choose())u.voice=EnglishVoice.choose();
     window.speechSynthesis.speak(u);
   } catch (e) {}
 }
@@ -25636,6 +25644,7 @@ PW_CMP.push.apply(PW_CMP, [
       u.rate = slow ? 0.6 : 0.9;
       u.pitch = 1.05;
       u.volume = 1;
+      if(/^en/i.test(u.lang) && window.EnglishVoice?.choose())u.voice=EnglishVoice.choose();
       window.speechSynthesis.speak(u);
     } catch (e) {}
   }

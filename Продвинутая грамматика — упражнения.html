@@ -2913,7 +2913,7 @@ section.section[data-section="lexicon"]{width:min(110%,calc(100vw - 32px));max-w
 </style>
 <link rel="stylesheet" href="assets/polite/style.css?v=2">
 <link rel="stylesheet" href="assets/lexicon/groups.css?v=sequence65">
-<link rel="stylesheet" href="assets/lexicon/comparisons.css?v=catalog396">
+<link rel="stylesheet" href="assets/lexicon/comparisons.css?v=voice10">
 <link rel="stylesheet" href="assets/verb-grammar/style.css?v=catalog396">
 <link rel="stylesheet" href="assets/valency/style.css?v=3">
 <link rel="stylesheet" href="assets/verb-voice/style.css?v=catalog396">
@@ -2921,6 +2921,7 @@ section.section[data-section="lexicon"]{width:min(110%,calc(100vw - 32px));max-w
 <link rel="stylesheet" href="assets/irregular/style.css?v=catalog396">
 <link rel="stylesheet" href="assets/word-order/style.css?v=5">
 <link rel="stylesheet" href="assets/bookmarks/style.css?v=1">
+<script src="assets/voice-us.js?v=1"></script>
 </head><link rel="stylesheet" asset="eduser.css" href="chrome-extension://mjdbhokoopacimoekfgkcoogikbfgngb/assets/eduser.css"><body data-intersub-modeplugin="2001" class="intersub-plugin-allowed">
 <header class="site">
   <div class="shell header-inner">
@@ -12523,10 +12524,10 @@ var AUDIO=(function(){
     var v=selEl.value;
     cur=(v!==''&&voices[+v])?voices[+v]:(voices.length?voices[0]:null);
   }
-  function stop(){if(ok){try{window.speechSynthesis.cancel();}catch(e){}}root.querySelectorAll('.lx-say[aria-pressed="true"]').forEach(function(b){b.setAttribute('aria-pressed','false');});}
+  function stop(){window.EnglishVoice?.stop();if(ok){try{window.speechSynthesis.cancel();}catch(e){}}root.querySelectorAll('.lx-say[aria-pressed="true"]').forEach(function(b){b.setAttribute('aria-pressed','false');});}
   function play(uid,btn){
     var un=units[uid];if(!un){return;}
-    if(!ok){statusEl.textContent='В этом браузере озвучивание недоступно.';return;}
+    if(window.EnglishVoice){const prev=btn?.getAttribute('aria-pressed')==='true';stop();if(!prev){btn?.setAttribute('aria-pressed','true');EnglishVoice.say(un.sp||un.w,()=>btn?.setAttribute('aria-pressed','false'));}return;}
     var wasOn=btn&&btn.getAttribute('aria-pressed')==='true';
     stop();
     if(wasOn){return;}
@@ -12539,6 +12540,13 @@ var AUDIO=(function(){
     try{window.speechSynthesis.speak(u);}catch(e){done();}
   }
   function init(){
+    if(window.EnglishVoice){
+      selEl.innerHTML='<option>Женский голос · США</option>';selEl.disabled=true;
+      noteEl.textContent='Американское произношение · LJ Speech';
+      tests.addEventListener('click',()=>play('repair',null));
+      window.addEventListener('pagehide',stop);
+      return;
+    }
     if(!ok){
       selEl.innerHTML='<option value="">Озвучивание недоступно</option>';selEl.disabled=true;tests.disabled=true;
       noteEl.textContent='В этом браузере нет синтеза речи, поэтому кнопки озвучивания отключены. Остальные функции раздела работают.';
@@ -13192,7 +13200,7 @@ function deepLink(){if(location.hash!=='#english-contractions')return;document.q
 <script src="assets/polite/app.js?v=2b"></script>
 <script src="assets/lexicon/comparisons-data.js?v=sequence67"></script>
 <script src="assets/lexicon/more-comparisons.js?v=layout5"></script>
-<script src="assets/lexicon/comparisons.js?v=layout5"></script>
+<script src="assets/lexicon/comparisons.js?v=voice10"></script>
 <script src="assets/verb-grammar/data.js?v=catalog396"></script>
 <script src="assets/irregular/data.js?v=catalog396"></script>
 <script src="assets/irregular/extension.js?v=catalog396"></script>
