@@ -379,9 +379,9 @@ dialog.pv .pv-extras button[data-pv-control][aria-pressed=true]{box-shadow:inset
 .pv .pv-forms section>:is(strong,p){box-sizing:border-box}
 .pv .pv-compare>section{grid-template-columns:minmax(0,1fr)}
 .pv #cards .pv-deck .card>.pv-pair,.pv .pv-forms .pv-pair{align-self:stretch;width:100%;box-sizing:border-box}
-.pv #cards .pv-deck .card>.pv-pair>b+div,.pv .pv-forms .pv-pair>b+div{
- border-top:1px dotted color-mix(in srgb,currentColor 48%,transparent);
- margin-top:5px;padding-top:5px
+.pv #cards .pv-deck .card>.pv-pair>b+div::before,.pv .pv-forms .pv-pair>b+div::before{
+ content:"";display:block;width:33.333%;height:1px;margin:5px auto;
+ background:currentColor;opacity:.48;transform:scaleY(.75)
 }
 @container (max-width:330px){
  .pv .pv-layer .pv-compare section:nth-child(n){grid-column:1/-1}
@@ -394,3 +394,11 @@ dialog.pv .pv-extras button[data-pv-control][aria-pressed=true]{box-shadow:inset
  dialog.pv .pv-meaning h3{display:flex;flex-direction:column;gap:4px}
  dialog.pv .pv-meaning h3::before{display:none}
 }
+
+.pv .pv-compare.count1>section{
+ grid-column:1/-1;display:flex;flex-direction:column;align-items:center;text-align:center;gap:7px
+}
+.pv .pv-compare.count1>section>.pv-pair{display:block;width:100%;margin:4px 0}
+.pv .pv-base-more{margin-top:12px;padding:10px;border-top:1px solid var(--pv-line)}
+.pv .pv-base-more summary{cursor:pointer}
+.pv .pv-base-more section{margin-top:12px;text-align:center}
