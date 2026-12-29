@@ -252,7 +252,6 @@ dialog.pv>h2 button{justify-self:start}
 .pv .pv-strip button[aria-pressed=true]{box-shadow:none;background:color-mix(in srgb,var(--tone) 11%,var(--color-surface,white))!important;color:inherit!important}
 .pv #cards .pv-deck .pv-tags,dialog.pv .pv-current .pv-tags{flex-wrap:nowrap;gap:3px;overflow-x:auto;justify-content:safe center}
 .pv .pv-tags :is(button,.pv-explicit){flex:none;font-size:11px;padding:4px;white-space:nowrap}
-.pv #cards .pv-deck .pv-tags:has(:nth-child(3))>*{font-size:10px;padding:3px}
 dialog.pv:has(.pv-current){position:fixed}
 dialog.pv:has(.pv-current)>h2{max-width:calc(100% - 620px)}
 dialog.pv .pv-current .pv-tags{position:absolute;top:14px;right:72px;max-width:310px}
@@ -283,9 +282,25 @@ dialog.pv .pv-extras button[data-pv-control][aria-pressed=true]{background:color
  .pv .pv-meaning h3{grid-template-columns:62px minmax(0,1fr) 62px;gap:4px}
 }
 @media(max-width:390px){
- dialog.pv .pv-current .pv-tags>*{font-size:10px;padding:3px 2px}
 }
-.pv .pv-tags{scrollbar-width:thin}
+.pv .pv-tags{
+ min-width:0;overflow-y:hidden;overscroll-behavior-x:contain;
+ scrollbar-width:thin;scrollbar-color:transparent transparent
+}
+.pv .pv-tags:hover{scrollbar-color:#91a5b8 transparent}
+.pv .pv-tags > :is(button[data-pv-help],.pv-explicit){
+ box-sizing:border-box;flex:0 0 auto;width:max-content;max-width:none;
+ height:26px;min-height:26px;font-size:12px;line-height:16px;padding:4px 7px
+}
+@supports selector(::-webkit-scrollbar){
+ .pv .pv-tags,.pv .pv-tags:hover{scrollbar-width:auto;scrollbar-color:auto}
+}
+.pv .pv-tags::-webkit-scrollbar{height:6px}
+.pv .pv-tags::-webkit-scrollbar-thumb{
+ background:transparent;border-block:2px solid transparent;
+ background-clip:padding-box;border-radius:8px
+}
+.pv .pv-tags:hover::-webkit-scrollbar-thumb{background-color:#91a5b8}
 .pv .pv-deck .pv-tags{min-height:26px}
 .pv .pv-hit{box-decoration-break:clone}
 .pv .pv-rule-row b{display:block;margin-bottom:4px}

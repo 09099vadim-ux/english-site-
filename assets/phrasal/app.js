@@ -12,7 +12,7 @@ const byTerm=new Map(),settings=new Map(),types={s:'Разделяемые',n:'�
 const frequency=['Часто','Реже','Редко'],viewLabels=['По базовому глаголу','По частице','По темам','По разделяемости'];
 const topics={clothes:'Одежда',travel:'Путешествия',study:'Учёба',tech:'Технологии',emotions:'Эмоции',service:'Сервис',quality:'Качество',process:'Процессы',talk:'Общение'};
 const btn=(a,v,title,active=false)=>`<button type="button" data-pv-${a}="${esc(v)}" aria-pressed="${active}">${esc(title)}</button>`;
-const ruExamples=('лажу|пережила|встретимся|сошлись|уехали|отвечу|дозвонился|помирились|наверстаю|разобрать|направились|сбежал|похожа|присмотреть|взлетел|взялась|принял руководство|занялся|беру свои слова назад|отложим|мириться|Убери|Надень|потушил|запишите|выдвинула|случайно встретил|закончилось|переехала|сбежал|села|прогоним|прижаться|успешно провёл|вышли|выкарабкался|объединить усилия|происходит|сработала|встречались|рассмотрим|прошёл через|вернёмся|продолжать|назначил|отправились|изложила|Откладывай|задержал|установил|разваливается|отстал|влюбился|поссорились|упало|обратился|подожди|сдерживала|задержала|выжидали|отложили|Держись|продолжал|Продолжай|Держись подальше|придерживаться|снизить|ходите|сбила|нокаутировали|опрокинул|снизили|стучит|умер|потерял сознание|передай|пролетело|обошли|забрать|выбрала|придираешься|ковырялся|уловил|Включи|Выключи|опоздал|отклонили|превратилась|обернулось|Переверни|присмотреть|ищу|с нетерпением жду|Найди|рассмотрим|смотри на других свысока|перезвоню|отменили|обратился|Позвони|вызвали|наткнулся|придумала|сбылась|снизились|Заходи|выросла|Верни|привело|сбил|привлекли|встаньте|буду рядом|означает|выделяется|ушёл в отставку|сводим концы с концами|лажу|вышли|сошло с рук|воспринять|запишите|отложила|соединить|побежала за|подъехала|подойти|возьму|обойтись без|наступила|согласился|удержаться|успеваю|лягу спать|Осторожно|всплыла|удался|выявляет|заступлюсь|требует|вспоминаю').split('|');
+const ruExamples=('ладим|пережила|встретимся|сошлись|уехали|отвечу|дозвонился|помирились|наверстаю|разобрать|направились|сбежал|похожа|присмотреть|взлетел|взялась|принял руководство|занялся|беру свои слова назад|отложим|мириться|Убери|Надень|потушил|запишите|выдвинула|случайно встретил|закончилось|переехала|сбежал|села|прогоним|прижаться|успешно провёл|вышли|выкарабкался|объединить усилия|происходит|сработала|встречались|рассмотрим|прошёл через|вернёмся|продолжать|назначил|отправились|изложила|Откладывай|задержал|установил|разваливается|отстал|влюбился|поссорились|упало|обратился|подожди|сдерживала|задержала|выжидали|отложили|Держись|продолжал|Продолжай|Держись подальше|придерживаться|снизить|ходите|сбила|нокаутировали|опрокинул|снизили|стучит|умер|потерял сознание|передай|пролетело|обошли|забрать|выбрала|придираешься|ковырялся|уловил|Включи|Выключи|опоздал|отклонили|превратилась|обернулось|Переверни|присмотреть|ищу|с нетерпением жду|Найди|рассмотрим|смотри на других свысока|перезвоню|отменили|обратился|Позвони|вызвали|наткнулся|придумала|сбылась|снизились|Заходи|выросла|Верни|привело|сбил|привлекли|встаньте|буду рядом|означает|выделяется|ушёл в отставку|сводим концы с концами|лажу|вышли|сошло с рук|воспринять|запишите|отложила|соединить|побежала за|подъехала|подойти|возьму|обойтись без|наступила|согласился|удержаться|успеваю|лягу спать|Осторожно|всплыла|удался|выявляет|заступлюсь|требует|вспоминаю').split('|');
 const quoteRE=s=>s.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');
 function marked(text,d,english,link=false){
  if(!d||!text||text==='—')return esc(text);
@@ -153,6 +153,8 @@ function prepare(){
   el.querySelectorAll('li').forEach(li=>hints.set(li.querySelector('.en')?.textContent,el.querySelector('.logic').textContent));
  });
  bank.rows.forEach(([term,ru,en,topic,mode,obj,forms,subject,rsub,freq,ruForms,explicit=false],i)=>{
+  // The key includes every particle, in order, even when two glosses coincide.
+  term=term.trim().toLowerCase().replace(/\s+/g,' ');
   const [verb,...tail]=term.split(' '),particle=tail.join(' '),old=DATA[i];
   const d=old||{id:i+1,verb,phrasal:term,theme:topic,en,ru,ex:cap(subject)+' '+verb+(term==='remind of'?' us':'')+' {'+particle+'}'+(obj?' '+obj:'')+'.',exRu:cap(rsub)+' '+forms.split(' ')[0]+' '+forms.split(' ').slice(3).join(' ')+'.'};
   if(!old)DATA.push(d);
@@ -163,7 +165,7 @@ function prepare(){
   const keys=mode==='n'&&tail.length>1&&!['call into question','take care of'].includes(term)?['t','n']:[mode];
   const pattern=mode==='s'?term+' + noun / '+verb+' + it + '+particle:mode==='i'?term+' · без прямого дополнения':term==='remind of'?'remind someone of something':term+' + объект';
   const meaningId='pv-'+d.id;
-  Object.assign(d,{ruForms,meaningId,phrasalVerbId:term.replaceAll(' ','-'),gloss:ru,particle,keys,mode,obj,forms,subject,rsub,freq,pattern,topics:unique([topic||d.theme,d.theme])});
+  Object.assign(d,{verb,phrasal:term,ruForms,meaningId,phrasalVerbId:term.replaceAll(' ','-'),gloss:ru,particle,keys,mode,obj,forms,subject,rsub,freq,pattern,topics:unique([topic||d.theme,d.theme])});
   if(!byTerm.has(term))byTerm.set(term,[]);
   byTerm.get(term).push(d);
   const related=groups.filter(g=>g.terms.includes(term));
@@ -194,7 +196,8 @@ function prepare(){
   if(d.id===13)d.logic='Сходство с родственником выражается через take after + человек. В этом значении обычно используется Simple.';
   if(d.id===15)d.logic='Самолёт отрывается от земли. В этом значении глагол не требует дополнения.';
   if(d.id===184)d.logic='Здесь off передаёт отделение одежды от тела. С местоимением говорите take it off.';
-  d.index=[d.explicit?"нецензурная лексика мат":"",term,d.ru,ru,d.en,d.ex,d.exRu,d.logic,d.pattern,...d.topics.map(k=>THEME_LABEL[k]),...keys.map(k=>types[k]),...related.map(g=>g.terms.join(' ')+' '+g.note)].join(' ').toLowerCase().replace(/[{}]/g,'');
+  const extra=PVExtraExamples.get(d.id);
+  d.index=[extra?.en,extra?.ru,d.explicit?"нецензурная лексика мат":"",term,d.ru,ru,d.en,d.ex,d.exRu,d.logic,d.pattern,...d.topics.map(k=>THEME_LABEL[k]),...keys.map(k=>types[k]),...related.map(g=>g.terms.join(' ')+' '+g.note)].join(' ').toLowerCase().replace(/[{}]/g,'');
  });
 }
 const baseExamples={
@@ -611,7 +614,7 @@ function baseMeaning(d){
 }
 function choiceReason(d,meaning){
  const specific={
-  1:'В примере well оценивает отношения с сестрой, поэтому нужен оборот get along with.',
+  1:'В примере well показывает, насколько хорошо люди ладят друг с другом.',
   2:'В сочетании got over the breakup разрыв — это то, с чем она справилась, а не её новое состояние.',
   15:'Время on time относится именно к взлёту, а не к посадке пассажира в самолёт.',
   184:'Здесь куртка уже на человеке, поэтому take off описывает снятие, а take могло бы означать «взять с собой».',
@@ -819,7 +822,7 @@ function watchPairs(container){
   }
  }).observe(container,{childList:true,subtree:true});
  container.addEventListener('wheel',e=>{
-  const strip=e.target.closest('.pv-strip');
+  const strip=e.target.closest('.pv-strip, .pv-tags');
   if(!strip||e.ctrlKey)return;
   // Capture the wheel even at either end. Keep native horizontal gestures.
   e.preventDefault();
@@ -934,7 +937,6 @@ function reference([phrasal,gloss,ex,exRu,en='']){
  return row;
 }
 const familyReferences=PVContrasts.family.map(reference);
-const otherMeanings=PVContrasts.meanings.map(reference);
 const extraMatches={
  'взлетать':[['lift off','оторваться от земли','The rocket lifted off at dawn.','Ракета оторвалась от земли на рассвете.','Часто о ракетах и вертикальном взлёте.']],
  'снять одежду':[['slip off','легко снять','She slipped off her shoes.','Она легко сняла туфли.','Без усилия, часто незаметно.'],['peel off','стянуть с себя','He peeled off his wet socks.','Он стянул мокрые носки.','О тесной или прилипшей одежде.']],
@@ -947,7 +949,7 @@ for(const [gloss,list] of Object.entries(extraMatches))extraMatches[gloss]=list.
  return item;
 });
 function alternatives(d,mode){
- if(mode===3)return [...byTerm.get(d.phrasal),...otherMeanings.filter(x=>x.phrasal===d.phrasal)].filter(x=>x!==d);
+ if(mode===3)return byTerm.get(d.phrasal).filter(x=>x!==d);
  const ids=near.get(d.id)||new Set();
  if(mode===2)return [...(extraMatches[d.gloss]||[]),...Array.from(ids,id=>DATA[id-1])].filter(x=>x.phrasal!==d.phrasal);
  const rank=x=>ids.has(x.id)?0:x.topics?.some(t=>d.topics.includes(t))?1:2;
@@ -1118,7 +1120,8 @@ function drawPanel(){
   if(document.querySelector('meta[name="phrasal-api"]'))dynamic(target,d,s,'comparison');
   return;
  }
- target.innerHTML='<div class="pv-meaning"><h3>'+esc(d.gloss)+'<span class="freq'+d.freq+'" style="color:var(--tone)">'+frequency[d.freq]+'</span></h3>'+example(d)+'<p>'+esc(noteFor(d))+' '+esc(d.detail?.logic||d.pattern)+'</p>'+(d.detail?.register?'<p>'+esc(d.detail.register)+'</p>':'')+'</div>'+(d.detail?.extra||[]).map(x=>pair(x.en,x.ru,d)).join('');
+ const extra=PVExtraExamples.get(d.id);
+ target.innerHTML='<div class="pv-meaning"><h3>'+esc(d.gloss)+'<span class="freq'+d.freq+'" style="color:var(--tone)">'+frequency[d.freq]+'</span></h3>'+example(d)+'<p>'+esc(noteFor(d))+' '+esc(d.detail?.logic||d.pattern)+'</p>'+(d.detail?.register?'<p>'+esc(d.detail.register)+'</p>':'')+'</div>'+(extra?pair(extra.en,extra.ru,{...d,ruTarget:extra.ruTarget}):'')+(d.detail?.extra||[]).map(x=>pair(x.en,x.ru,d)).join('');
  dynamic(target,d,s,'meaning');
 }
 function dynamic(target,d,s,kind){
