@@ -368,10 +368,14 @@ for(const [index,ids] of [
  [2,[5,6,7,119,188,190,191,248,253,270,360,401,402,403,405,407,409,412,417,600,687]],
  [3,[418]]
 ])for(const id of ids)baseIndex.set(id,index);
+function baseMeaning(d){
+ const v=baseInfo[d.verb],senses=v?.baseSenses||[];
+ return (senses[baseIndex.get(d.id)]||senses[0])?.tr||v?.tr||baseGloss[d.verb]||PVNewBases[d.verb]?.[0];
+}
 function base(d){
  const v=baseInfo[d.verb],senses=v?.baseSenses||[];
  const x=senses[baseIndex.get(d.id)]||senses[0];
- const meaning=x?.tr||v?.tr||baseGloss[d.verb]||PVNewBases[d.verb]?.[0];
+ const meaning=baseMeaning(d);
  const simple=baseExamples[d.verb]||PVNewBases[d.verb]?.slice(1);
  const other=senses.filter(y=>y!==x).map(y=>'<section><b>'+esc(y.tr)+'</b>'+pair(y.en,y.ru)+'</section>');
  const more=other.length?'<details class="pv-base-more"><summary>Другие значения '+esc(d.verb)+'</summary>'+other.join('')+'</details>':'';
@@ -611,7 +615,7 @@ function init(){
   if(a.pvSense){chosen.set(d.phrasal,+a.pvSense);if(savedOnly){favorites.set(d.phrasal,+a.pvSense);savePreferences()}const holder=card.parentElement;card.outerHTML=entry(DATA[+a.pvSense-1]);holder.querySelector('[data-id="'+a.pvSense+'"] [aria-pressed=true]')?.scrollIntoView({block:'nearest',inline:'nearest'})}
   if(a.pvQuick||a.quit||a.pvCmp||a.candidate)quick(card,b,d);
  });
- window.PVPractice({shade,root,btn,esc,pair,cap,unique});
+ window.PVPractice({shade,btn,esc,pair,unique,noteFor,alternatives,baseMeaning});
  window.addEventListener('hashchange',()=>{if(location.hash==='#particles')particles();else if(location.hash==='#phrasal')$('[data-tab="tracker"]').click()});
  if(['#particles','#phrasal','#tracker'].includes(location.hash))setTimeout(()=>location.hash==='#particles'?particles():$('[data-tab="tracker"]').click());
 }
