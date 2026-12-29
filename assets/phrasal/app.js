@@ -165,7 +165,7 @@ function prepare(){
   byTerm.get(term).push(d);
   const related=groups.filter(g=>g.terms.includes(term));
   d.related=related;
-  if(term==='take off'&&mode==='s')d.topics=['clothes'];
+  if(d.id===184)d.topics=['clothes'];
   if(d.id===15)d.topics=['travel'];
   if(d.id===184)d.topics=['clothes'];
   if(d.id===45)d.en='arrange a meeting';
@@ -184,7 +184,7 @@ function prepare(){
   if(d.id===134)d.en='go to bed';
   if(!old)d.exRu=d.exRu.replace(' .','.');
   if(d.id===45)d.gloss='организовать';
-  if(!old&&term==='take off'&&mode==='s'){d.ex='She took {off} her jacket.';d.exRu='Она сняла куртку.'}
+  if(d.id===184){d.ex='She took {off} her jacket.';d.exRu='Она сняла куртку.'}
   d.tip ||= hints.has(term)?'Ассоциация частицы по справочнику — '+hints.get(term)+'.':related[0]?.note||'Ориентир в контексте — '+d.exRu;
   d.logic=d.tip+' '+(mode==='i'?'Здесь действие описывает само подлежащее, без прямого дополнения.':mode==='s'?'Короткое личное местоимение ставится между глаголом и частицей.':term==='remind of'?'Сначала укажите, кому напомнили, затем о чём.':'Зависимое слово ставится после всей конструкции.');
   if(d.id===293)d.logic='В США об испортившейся еде чаще говорят go bad. Вариант go off характернее для британской речи.';
@@ -483,9 +483,10 @@ function render(){
  const byParticle=order.startsWith('part-');
  const sort=(a,b)=>(byParticle?direction*particleKey(a).localeCompare(particleKey(b)):0)||(order==='popular'?priority(a.verb)-priority(b.verb):0)||direction*a.phrasal.localeCompare(b.phrasal);
  list.sort((a,b)=>scores.get(a.id)-scores.get(b.id)||sort(a,b));
+ const training=root.classList.contains('pv-training-open');
  const keys=unique(DATA.flatMap(groupKeys));
  if(view===1)keys.sort((a,b)=>direction*a.localeCompare(b));
- $('#pv-tabs').innerHTML=viewLabels.map((s,i)=>btn('view',i,s,i===view)).join('')+btn('train',1,'Упражнения')+btn('saved',1,'★ Закладки · '+favorites.size,savedOnly);
+ $('#pv-tabs').innerHTML=viewLabels.map((s,i)=>btn('view',i,s,!training&&!savedOnly&&i===view)).join('')+btn('train',1,'Упражнения',training)+btn('saved',1,'★ Закладки · '+favorites.size,!training&&savedOnly);
  const particleTabs=$('#pv-particle-tabs');
  particleTabs.hidden=view!==1||savedOnly;
  particleTabs.innerHTML=['Фразовые глаголы','Частицы и предлоги'].map((t,i)=>btn('part',i,t,i===particleMode)).join('');
@@ -604,7 +605,7 @@ function init(){
    }
    return;
   }
-  if(a.pvTrain)$('[data-tab="exercises"]').click();
+  if(a.pvTrain)return;
   if(a.pvView)switchTo(+a.pvView);
   if(a.pvPart!==undefined){particleMode=+a.pvPart;filter='all';$('#search').value='';state.search='';render();return}
   if(a.pvGroup){filter=a.pvGroup;render()}
@@ -615,7 +616,7 @@ function init(){
   if(a.pvSense){chosen.set(d.phrasal,+a.pvSense);if(savedOnly){favorites.set(d.phrasal,+a.pvSense);savePreferences()}const holder=card.parentElement;card.outerHTML=entry(DATA[+a.pvSense-1]);holder.querySelector('[data-id="'+a.pvSense+'"] [aria-pressed=true]')?.scrollIntoView({block:'nearest',inline:'nearest'})}
   if(a.pvQuick||a.quit||a.pvCmp||a.candidate)quick(card,b,d);
  });
- window.PVPractice({shade,btn,esc,pair,unique,noteFor,alternatives,baseMeaning});
+ window.PVPractice({shade,btn,esc,pair,unique,noteFor,alternatives,baseMeaning,baseInfo,byTerm,root});
  window.addEventListener('hashchange',()=>{if(location.hash==='#particles')particles();else if(location.hash==='#phrasal')$('[data-tab="tracker"]').click()});
  if(['#particles','#phrasal','#tracker'].includes(location.hash))setTimeout(()=>location.hash==='#particles'?particles():$('[data-tab="tracker"]').click());
 }

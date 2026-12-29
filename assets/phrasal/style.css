@@ -445,3 +445,25 @@ dialog.pv .pv-extras button[data-pv-control][aria-pressed=true]{box-shadow:inset
  #pv-training .pv-four-fields .pv-feedback{padding:6px;font-size:14px}
  #pv-training .pv-four-fields .pv-reason{padding:4px}
 }
+
+/* Training shares the phrasal-verb navigation and uses the dictionary width. */
+.pv-training-open > :not(h3,#pv-tabs,.pv-practice-panel){display:none!important}
+.pv-practice-panel{width:100%;min-width:0}
+.pv #pv-tabs [data-pv-train][aria-pressed=false]{background:var(--color-surface,Canvas);color:inherit;border-color:var(--pv-line)}
+#pv-training .pv-flash{box-sizing:border-box;max-width:none;width:100%;padding:clamp(10px,1.3vw,20px)}
+#pv-training button.pv-face{min-height:clamp(360px,46vh,460px)}
+#pv-training .pv-face strong{font-size:clamp(30px,3.8vw,52px)}
+#pv-training .pv-card-panel{min-height:340px}
+#pv-training .pv-card-panel h4{font-size:1.35rem}
+#pv-training .pv-reason [lang=en],#pv-training .pv-card-panel [lang=en],#pv-training .pv-face[lang=en] span{font-family:"Times New Roman",Times,serif}
+#pv-training .pv-form-help [lang=en]{font-size:1.12em}
+#pv-training .pv-card-panel .pv-reason{font-size:1.14rem;line-height:1.65}
+#pv-training .pv-syn-picker{display:flex;gap:7px;overflow-x:auto;justify-content:safe center;padding:8px 2px;scrollbar-width:thin;clear:both}
+#pv-training .pv-syn-picker button{white-space:nowrap;flex:none;max-width:none;font-size:1.1rem}
+#pv-training .pv-near{grid-template-columns:repeat(var(--columns),minmax(0,1fr));margin-top:14px}
+#pv-training .pv-near section{padding:14px 10px}
+#pv-training .pv-near section:first-child{border-color:var(--pv-accent);background:color-mix(in srgb,var(--pv-accent) 4%,transparent)}
+#pv-training .pv-near details{font-size:.9rem}
+#pv-training .pv-fallback{color:var(--pv-accent);font-size:.92em}
+@media(max-width:850px){#pv-training .pv-near{grid-template-columns:repeat(min(2,var(--columns)),minmax(0,1fr))}}
+@media(max-width:540px){#pv-training .pv-near{grid-template-columns:1fr}}
