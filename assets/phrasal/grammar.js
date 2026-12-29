@@ -20,6 +20,8 @@ function spec(d,s){
 const prepositionalPassive=/^(look after|look into|look at|look down on|look up to|pick on|call on|deal with|laugh at|talk about|speak about|rely on|pay for|care for|agree on|agree to|listen to|go over|put up with|run through|call for)$/;
 function restriction(d,s){
  const [,pass,c]=s.options;
+ if(d.chunk&&pass)return 'В этом примере используется раздельная конструкция в активном залоге.';
+ if(d.phrasal==='cut out for'&&(s.aspect%2||pass||c>=0))return 'В этом значении используется оборот be cut out for без длительной формы.';
  if(pass&&d.mode==='i')return 'В этом значении нет прямого дополнения, которое могло бы стать подлежащим пассива.';
  if(pass&&d.mode==='n'&&!prepositionalPassive.test(d.phrasal))return 'В этом значении у конструкции нет естественного пассива с данным дополнением.';
  if(pass&&['hold down','give up','take up','make out','bring out','take back'].includes(d.phrasal)&&['steady jobs','smoking','tennis','the sign','the best in us','their words'].includes(d.obj))return 'С этим дополнением пассив меняет смысл идиомы или звучит неестественно.';
@@ -51,7 +53,11 @@ function generate(d,s){
   aux=t===2?'will':have;
   verb=(t===2?'have ':'')+(a===3?'been '+(pass?'being '+v3:ing):pass?'been '+v3:v3);
  }
- const tail=[causal?'us'+(c===1?' to':'')+' '+d.verb:'',d.phrasal==='remind of'?'us':'',d.particle,pass?'':d.obj].filter(Boolean).join(' ');
+ if(d.phrasal==='cut out for'){
+  aux=a===2?have:t===2?'will':be;
+  verb=(a===2?(t===2?'have been ':'been '):t===2?'be ':'')+'cut';
+ }
+ const tail=[causal?'us'+(c===1?' to':'')+' '+d.verb:'',d.phrasal==='remind of'?'us':'',d.chunk||d.particle,pass?'':d.obj].filter(Boolean).join(' ');
  const [present,past,inf,...rest]=d.forms.split(' ');
  const ruObj=rest.join(' '),perfect=a>=2;
  const [impf,pastImpf,future]=d.ruForms;

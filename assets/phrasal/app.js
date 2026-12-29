@@ -19,6 +19,7 @@ function marked(text,d,english,link=false){
  const render=w=>link&&english?jump(d,w):'<mark class="pv-hit">'+esc(w)+'</mark>';
  if(english){
   const [v,...parts]=d.phrasal.split(' ');
+  if(d.chunk)parts.splice(0,parts.length,...d.chunk.split(' '));
   const third=/[^aeiou]y$/.test(v)?v.slice(0,-1)+'ies':v+(/(s|x|z|ch|sh|o)$/.test(v)?'es':'s');
   const forms=unique([...PVGrammar.forms(v),third,...(v==='slip'?['slipped']:v==='fit'?['fitted']:[])]).map(quoteRE);
   if(!parts.length){
@@ -158,12 +159,15 @@ function prepare(){
   const [verb,...tail]=term.split(' '),particle=tail.join(' '),old=DATA[i];
   const d=old||{id:i+1,verb,phrasal:term,theme:topic,en,ru,ex:cap(subject)+' '+verb+(term==='remind of'?' us':'')+' {'+particle+'}'+(obj?' '+obj:'')+'.',exRu:cap(rsub)+' '+forms.split(' ')[0]+' '+forms.split(' ').slice(3).join(' ')+'.'};
   if(!old)DATA.push(d);
+  d.chunk=PVPatterns.get(d.id);
+  if(d.chunk)d.ex=d.ex.replace('{'+particle+'}','{'+d.chunk+'}');
+  if(term==='cut out for')d.ex='They are cut {out for} this job.';
   d.explicit=explicit;
   if(term==='hold up'&&obj==='traffic')ru='задерживать движение';
   if(term==='keep up'&&mode==='i')ru='поспевать за группой';
   if(!VERBS.includes(verb))VERBS.push(verb);
   const keys=mode==='n'&&tail.length>1&&!['call into question','take care of'].includes(term)?['t','n']:[mode];
-  const pattern=mode==='s'?term+' + noun / '+verb+' + it + '+particle:mode==='i'?term+' · без прямого дополнения':term==='remind of'?'remind someone of something':term+' + объект';
+  const pattern=d.chunk?verb+' '+d.chunk+' '+obj:mode==='s'?term+' + noun / '+verb+' + it + '+particle:mode==='i'?term+' · без прямого дополнения':term==='remind of'?'remind someone of something':term+' + объект';
   const meaningId='pv-'+d.id;
   Object.assign(d,{verb,phrasal:term,ruForms,meaningId,phrasalVerbId:term.replaceAll(' ','-'),gloss:ru,particle,keys,mode,obj,forms,subject,rsub,freq,pattern,topics:unique([topic||d.theme,d.theme])});
   if(!byTerm.has(term))byTerm.set(term,[]);
@@ -368,6 +372,8 @@ const baseExamples={
 };
 // Russian equivalents keyed by the sentence, including nonliteral translations.
 const baseTargets={
+ "Они играют в теннис.":"играют",
+ "Они толкают тележку.":"толкают",
  "Я получил твоё сообщение сегодня утром.": "получил",
  "Становится холодно.": "становится",
  "Во сколько ты добрался домой?": "добрался",
@@ -672,7 +678,7 @@ const stemTones=new Map(stems.map(v=>{
  const index=family.indexOf(v);
  return [v,'hsl('+hues[initials.indexOf(v[0])]+' '+(58+index*3)+'% '+(35+(index*7)%13)+'%)'];
 }));
-const partTones=new Map(Object.keys(PVParticles).map((p,i)=>[p,'hsl('+hues[i]+' 67% '+(hues[i]<200?33:44)+'%)']));
+const partTones=new Map(Object.keys(PVParticles).map((p,i)=>[p,'hsl('+hues[i%hues.length]+' 67% '+(hues[i]<200?33:44)+'%)']));
 const components=d=>d.particle.split(' ').filter(x=>partTones.has(x));
 const particleKey=d=>components(d)[0]||d.particle;
 const themeHues=new Map(),modeColors={s:'#097f96',n:'#9956bc',t:'#c44975',i:'#3374c4'};
@@ -681,13 +687,37 @@ function themeColor(k){
  return 'hsl('+themeHues.get(k)+' 62% 40%)';
 }
 
+// Editorial bands apply to the expression as a whole, independently of sense frequency.
+const usageLabels=['Самые частые','Распространённые','Редкие'];
+const usage={enabled:true,sync:false,band:'all'};
+const bandOf=d=>PVUsage.get(d.phrasal)??1;
+function usageOrder(a,b,sort,byParticle,direction){
+ if(!usage.enabled)return sort(a,b);
+ if(usage.sync){
+  const key=d=>byParticle?particleKey(d)[0]:d.verb[0];
+  const primary=order==='popular'?priority(a.verb)-priority(b.verb)||a.verb.localeCompare(b.verb):direction*key(a).localeCompare(key(b));
+  if(primary)return primary;
+ }
+ return bandOf(a)-bandOf(b)||sort(a,b);
+}
+function drawUsage(){
+ const box=$('#pv-usage');
+ box.hidden=view===1&&particleMode===1&&!savedOnly;
+ box.innerHTML='<span>Частота</span>'+btn('usage','power',usage.enabled?'Вкл':'Выкл',usage.enabled)+
+  btn('usage','sync','Синхронизация',usage.sync)+btn('usage','all','Все',usage.band==='all')+
+  usageLabels.map((s,i)=>btn('usage',String(i),s,usage.band===String(i))).join('');
+ box.querySelector('[data-pv-usage="sync"]').title='Сначала первая буква или базовый глагол, затем частота выражения';
+ box.querySelectorAll('button:not([data-pv-usage="power"])').forEach(b=>b.disabled=!usage.enabled);
+}
 const storageKey='pv-bookmarks-v1';
 let favorites=new Map(),savedOnly=false,priorSearch='',columns=4;
 function savePreferences(){
- try{localStorage.setItem(storageKey,JSON.stringify([...favorites]));localStorage.setItem('pv-columns',columns)}catch{}
+ try{localStorage.setItem('pv-usage',JSON.stringify(usage));localStorage.setItem(storageKey,JSON.stringify([...favorites]));localStorage.setItem('pv-columns',columns)}catch{}
 }
 function loadPreferences(){
  try{
+  const prefs=JSON.parse(localStorage.getItem('pv-usage'));
+  if(prefs&&['all','0','1','2'].includes(prefs.band))Object.assign(usage,prefs);
   columns=[1,2,3,4,5].includes(+localStorage.getItem('pv-columns'))?+localStorage.getItem('pv-columns'):4;
   const stored=localStorage.getItem(storageKey);
   favorites=new Map(stored?JSON.parse(stored):DATA.filter(d=>learned.has(d.id)).map(d=>[d.phrasal,d.id]));
@@ -733,7 +763,7 @@ function entry(d){
  const accent=view===0?stemTones.get(d.verb):view===1?partTones.get(filter==='all'?particleKey(d):filter)||'#7284a0':view===2?themeColor(filter==='all'?d.topics[0]:filter):modeColors[filter==='all'?d.keys[0]:filter];
  const term=view===0?'<em>'+d.verb+'</em> '+d.particle:view===1?d.verb+' '+d.particle.split(' ').map(x=>partTones.has(x)?'<em style="color:'+partTones.get(x)+'">'+x+'</em>':x).join(' '):view===2?'<em>'+d.phrasal+'</em>':d.phrasal;
  return `<article class="card" ${accent?'style="--tone-card:'+accent+'"':''} data-id="${d.id}">
- <i class="pv-crown" aria-hidden="true"></i><header><button class="pv-term" style="--term-em:${titleWidth(d.phrasal)}" data-pv-open="${d.id}">${term}</button><span class="pv-actions"><button class="speak-btn" data-speak="${d.phrasal}" aria-label="Озвучить">🔊</button></span>
+ <i class="pv-crown" aria-hidden="true"></i><span class="pv-band band${bandOf(d)}" title="Частота выражения · ${usageLabels[bandOf(d)]}" aria-label="Частота выражения · ${usageLabels[bandOf(d)]}">${['◆◆◆','◆◆','◆'][bandOf(d)]}</span><header><button class="pv-term" style="--term-em:${titleWidth(d.phrasal)}" data-pv-open="${d.id}">${term}</button><span class="pv-actions"><button class="speak-btn" data-speak="${d.phrasal}" aria-label="Озвучить">🔊</button></span>
  <button class="pv-info" data-pv-open="${d.id}" aria-label="Подробнее">ⓘ</button>
  ${star(d.phrasal)}</header>
  ${strip(d)}${badges(d)}${example(d)}
@@ -745,13 +775,14 @@ const priority=v=>rank.includes(v)?rank.indexOf(v):999;
 const groupKeys=d=>[[d.verb],components(d).length?components(d):[d.particle],d.topics,d.keys][view];
 const name=k=>view===2?THEME_LABEL[k]:view===3?types[k]:view===1&&k==='true'?'true (прилагательное)':k;
 function render(){
+ drawUsage();
  const q=normalize(state.search);
  const scores=new Map(DATA.map(d=>[d.id,score(d,q)]));
- const list=DATA.filter(d=>(!savedOnly||favorites.has(d.phrasal))&&(state.theme==='all'||d.topics.includes(state.theme))&&(state.verb==='all'||d.verb===state.verb)&&(state.particle==='all'||d.particle===state.particle)&&Number.isFinite(scores.get(d.id)));
+ const list=DATA.filter(d=>(!usage.enabled||usage.band==="all"||bandOf(d)===+usage.band)&&(!savedOnly||favorites.has(d.phrasal))&&(state.theme==='all'||d.topics.includes(state.theme))&&(state.verb==='all'||d.verb===state.verb)&&(state.particle==='all'||d.particle===state.particle)&&Number.isFinite(scores.get(d.id)));
  const direction=order.endsWith('desc')?-1:1;
  const byParticle=order.startsWith('part-');
  const sort=(a,b)=>(byParticle?direction*particleKey(a).localeCompare(particleKey(b)):0)||(order==='popular'?priority(a.verb)-priority(b.verb):0)||direction*a.phrasal.localeCompare(b.phrasal);
- list.sort((a,b)=>scores.get(a.id)-scores.get(b.id)||sort(a,b));
+ list.sort((a,b)=>scores.get(a.id)-scores.get(b.id)||usageOrder(a,b,sort,byParticle,direction));
  const training=root.classList.contains('pv-training-open');
  const keys=unique(DATA.flatMap(groupKeys));
  if(view===1)keys.sort((a,b)=>direction*a.localeCompare(b));
@@ -847,7 +878,7 @@ function init(){
  $('#pv-tabs').after(sort);
  loadPreferences();
  const chooser=$('#sortSelect');
- chooser.insertAdjacentHTML('afterend','<output id="pv-total" aria-live="polite"></output><label class="pv-count">В ряд <select id="pv-columns" class="sort-select">'+[1,2,3,4,5].map(i=>'<option>'+i+'</option>').join('')+'</select></label>');
+ chooser.insertAdjacentHTML('afterend','<div id="pv-usage" role="group" aria-label="Частота выражений"></div><output id="pv-total"  aria-live="polite"></output><label class="pv-count">В ряд <select id="pv-columns" class="sort-select">'+[1,2,3,4,5].map(i=>'<option>'+i+'</option>').join('')+'</select></label>');
  $('#pv-columns').value=columns;
  $('#pv-columns').onchange=e=>{columns=+e.target.value;savePreferences();fit()};
  new ResizeObserver(fit).observe(cards);
@@ -863,6 +894,12 @@ function init(){
   const b=e.target.closest('button');if(!b)return;
   const a=b.dataset;
   if(a.jump)return follow(+a.jump);
+  if(a.pvUsage){
+   if(a.pvUsage==='power')usage.enabled=!usage.enabled;
+   else if(a.pvUsage==='sync')usage.sync=!usage.sync;
+   else usage.band=a.pvUsage;
+   savePreferences();render();return;
+  }
   if(a.pvSaved){toggleSaved();return}
   if(a.save){
    const key=a.save;
@@ -885,7 +922,7 @@ function init(){
   if(a.pvSense){chosen.set(d.phrasal,+a.pvSense);if(savedOnly){favorites.set(d.phrasal,+a.pvSense);savePreferences()}const holder=card.parentElement;card.outerHTML=entry(DATA[+a.pvSense-1]);holder.querySelector('[data-id="'+a.pvSense+'"] [aria-pressed=true]')?.scrollIntoView({block:'nearest',inline:'nearest'})}
   if(a.pvQuick||a.quit||a.pvCmp||a.candidate)quick(card,b,d);
  });
- window.PVPractice({shade,btn,esc,pair,unique,noteFor,alternatives,baseMeaning,baseInfo,byTerm,root});
+ window.PVPractice({bandOf,usageLabels,shade,btn,esc,pair,unique,noteFor,alternatives,baseMeaning,baseInfo,byTerm,root});
  window.addEventListener('hashchange',()=>{if(location.hash==='#particles')particles();else if(location.hash==='#phrasal')$('[data-tab="tracker"]').click()});
  if(['#particles','#phrasal','#tracker'].includes(location.hash))setTimeout(()=>location.hash==='#particles'?particles():$('[data-tab="tracker"]').click());
 }
@@ -912,6 +949,7 @@ function dialog(){
 const close='<button type="button" class="pv-x" data-pv-close aria-label="Закрыть">✕</button>';
 const sample=(d,time,aspect=0)=>PVGrammar.generate(d,{time,aspect,options:[-1,0,-1]})[0];
 function four(d){
+ if(d.phrasal==='cut out for')return '<p>Здесь cut — причастие в устойчивом обороте be cut out for. Меняется форма be.</p>'+example(d);
  const examples=[sample(d,1),sample(d,0),sample(d,1,2),sample(d,1,1)];
  return '<div class="pv-forms">'+PVGrammar.forms(d.verb).map((w,i)=>{
   let x=examples[i];
@@ -981,6 +1019,7 @@ function comparison(d,mode=0,compact=false){
 }
 function orderExample(d){
  const x=sample(d,1);
+ if(d.chunk)return pair(x.en,x.ru,d)+'<p>Порядок слов в этом примере — '+esc(d.pattern)+'.</p>';
  if(d.mode==='i')return pair(x.en,x.ru,d)+'<p>В этом смысле нет объекта, который можно было бы переставить.</p>';
  const pronoun=/client$|expert$|child$|friend$|person$|teacher$|man$|woman$|people$|children$/.test(d.obj)?'them':/s$/.test(d.obj)&&!/(news|tennis|business|address|us|grass)$/.test(d.obj)?'them':'it';
  const misplaced=d.mode==='s'?d.phrasal+' '+pronoun:d.verb+' '+d.obj+' '+d.particle;

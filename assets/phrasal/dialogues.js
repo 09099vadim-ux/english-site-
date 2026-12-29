@@ -43,3 +43,23 @@ window.PVDialogues=new Map([
  [394, {"en": ["Who's covering my shift?", "Leo will {fill in for} you.", "Does he know the routine?", "He's worked here before.", "Can I thank him in person?", "He'll be here at noon."], "ru": ["Кто выйдет в мою смену?", "Лео {подменит} тебя.", "Он знает порядок работы?", "Он уже работал здесь.", "Могу я поблагодарить его лично?", "Он будет здесь в полдень."], "clue": "Один сотрудник временно занимает место другого."}],
  [720, {"en": ["Can we leave a little early?", "Let's {wrap up} the lesson first.", "One last question?"], "ru": ["Можно уйти чуть раньше?", "Давайте сначала {завершим} урок.", "Последний вопрос?"], "clue": "Осталось подвести итог и закончить занятие."}],
 ]);
+PVDialogues.set(903,{
+ en:["Will you be near my parents' house?","Yes, I can {call in on} them after lunch."],
+ ru:["Ты будешь рядом с домом моих родителей?","Да, я могу {заглянуть к} ним после обеда."],
+ clue:"Речь о коротком визите по пути."
+});
+PVDialogues.set(848,{
+ en:["What does the agreement cover?","It will {set forth} the rules for both teams.","Good, everyone needs a written copy."],
+ ru:["Что охватывает соглашение?","В нём {изложат} правила для обеих команд.","Хорошо, каждому нужен письменный экземпляр."],
+ clue:"Нужно официально изложить условия."
+});
+PVDialogues.set(875,{
+ en:["Did the rescue go well?","Yes, they managed to {bring off} a difficult landing."],
+ ru:["Спасательная операция прошла хорошо?","Да, им удалось {успешно выполнить} сложную посадку."],
+ clue:"Подчеркните, что непростое дело удалось."
+});
+PVDialogues.set(1122,{
+ en:["Why is the team upset?","Some managers {speak down to} the trainees.","They deserve more respect."],
+ ru:["Почему команда расстроена?","Некоторые руководители {разговаривают свысока с} новичками.","Они заслуживают большего уважения."],
+ clue:"Говорящий демонстрирует превосходство над собеседниками."
+});
