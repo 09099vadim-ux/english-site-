@@ -427,13 +427,23 @@ function fit(){
  cards.style.setProperty('--pv-scale',n===1?Math.max(1,scale):n===4?Math.min(1,scale):scale);
  cards.style.setProperty('--pv-limit',(n*(326+Math.max(0,4-n)*35)+(n-1)*12)+'px');
 }
+// Measure once per expression. Only long titles need to shrink.
+const titleWidths=new Map();
+const measure=document.createElement('canvas').getContext('2d');
+function titleWidth(term){
+ if(!titleWidths.has(term)){
+  measure.font='bold 100px "Times New Roman",serif';
+  titleWidths.set(term,(measure.measureText(term).width/100+.2).toFixed(3));
+ }
+ return titleWidths.get(term);
+}
 function entry(d){
  const accent=view===0?stemTones.get(d.verb):view===1?partTones.get(filter==='all'?particleKey(d):filter)||'#7284a0':view===2?themeColor(filter==='all'?d.topics[0]:filter):modeColors[filter==='all'?d.keys[0]:filter];
  const term=view===0?'<em>'+d.verb+'</em> '+d.particle:view===1?d.verb+' '+d.particle.split(' ').map(x=>partTones.has(x)?'<em style="color:'+partTones.get(x)+'">'+x+'</em>':x).join(' '):view===2?'<em>'+d.phrasal+'</em>':d.phrasal;
- return `<article class="card" ${accent?'style="--tone-card:'+accent+'"':''} data-id="${d.id}" data-learned="${learned.has(d.id)}">
- <i class="pv-crown" aria-hidden="true"></i><header><button class="pv-term" data-pv-open="${d.id}">${term}</button><span class="pv-actions"><button class="speak-btn" data-speak="${d.phrasal}" aria-label="Озвучить">🔊</button></span>
+ return `<article class="card" ${accent?'style="--tone-card:'+accent+'"':''} data-id="${d.id}">
+ <i class="pv-crown" aria-hidden="true"></i><header><button class="pv-term" style="--term-em:${titleWidth(d.phrasal)}" data-pv-open="${d.id}">${term}</button><span class="pv-actions"><button class="speak-btn" data-speak="${d.phrasal}" aria-label="Озвучить">🔊</button></span>
  <button class="pv-info" data-pv-open="${d.id}" aria-label="Подробнее">ⓘ</button>
- ${star(d.phrasal)}<label class="pv-star" title="Выучено"><input type="checkbox" aria-label="Выучено" data-pv-check="${d.id}" ${learned.has(d.id)?'checked':''}><span></span></label></header>
+ ${star(d.phrasal)}</header>
  ${strip(d)}${badges(d)}${example(d)}
  <div class="pv-row">${btn('quick','forms','Формы')+btn('quick','compare','Сравнение')}</div><div class="pv-layer" hidden></div></article>`;
 }
@@ -445,7 +455,7 @@ const name=k=>view===2?THEME_LABEL[k]:view===3?types[k]:view===1&&k==='true'?'tr
 function render(){
  const q=normalize(state.search);
  const scores=new Map(DATA.map(d=>[d.id,score(d,q)]));
- const list=DATA.filter(d=>(!savedOnly||favorites.has(d.phrasal))&&(state.theme==='all'||d.topics.includes(state.theme))&&(state.verb==='all'||d.verb===state.verb)&&(state.particle==='all'||d.particle===state.particle)&&(!state.unlearned||!learned.has(d.id))&&Number.isFinite(scores.get(d.id)));
+ const list=DATA.filter(d=>(!savedOnly||favorites.has(d.phrasal))&&(state.theme==='all'||d.topics.includes(state.theme))&&(state.verb==='all'||d.verb===state.verb)&&(state.particle==='all'||d.particle===state.particle)&&Number.isFinite(scores.get(d.id)));
  const direction=order.endsWith('desc')?-1:1;
  const byParticle=order.startsWith('part-');
  const sort=(a,b)=>(byParticle?direction*particleKey(a).localeCompare(particleKey(b)):0)||(order==='popular'?priority(a.verb)-priority(b.verb):0)||direction*a.phrasal.localeCompare(b.phrasal);
@@ -498,7 +508,40 @@ function toggleSaved(){
 }
 function switchTo(i){if(savedOnly){savedOnly=false;$('#search').value=state.search=priorSearch}view=i;particleMode=0;filter='all';render()}
 function particles(){$('[data-tab="tracker"]').click();switchTo(1)}
+// The English line sets the alignment of the whole translation pair.
+const lineObserver=new ResizeObserver(entries=>{
+ for(const {target,contentRect} of entries){
+  if(contentRect.width)target.parentElement.classList.toggle('pv-wrap',contentRect.height>parseFloat(getComputedStyle(target).lineHeight)*1.45);
+ }
+});
+function watchPairs(container){
+ const selector='.pv-pair>b[lang=en]';
+ const watch=(node,add)=>{
+  if(node.nodeType!==1)return;
+  const update=b=>add?lineObserver.observe(b):lineObserver.unobserve(b);
+  if(node.matches(selector))update(node);
+  node.querySelectorAll(selector).forEach(update);
+ };
+ new MutationObserver(records=>{
+  for(const record of records){
+   record.removedNodes.forEach(n=>watch(n,false));
+   record.addedNodes.forEach(n=>watch(n,true));
+  }
+ }).observe(container,{childList:true,subtree:true});
+ container.addEventListener('wheel',e=>{
+  const strip=e.target.closest('.pv-strip');
+  if(!strip||e.ctrlKey||e.shiftKey||!e.deltaY||Math.abs(e.deltaX)>Math.abs(e.deltaY))return;
+  const max=strip.scrollWidth-strip.clientWidth;
+  if(max<=0)return;
+  const step=e.deltaMode===1?32:e.deltaMode===2?strip.clientWidth:1;
+  const left=Math.max(0,Math.min(max,strip.scrollLeft-e.deltaY*step));
+  if(left===strip.scrollLeft)return;
+  e.preventDefault();
+  strip.scrollLeft=left;
+ },{passive:false});
+}
 function init(){
+ watchPairs(cards);
  prepare();
  document.getElementById('pv-expression-count').textContent=byTerm.size;
  root.classList.add('pv');
@@ -551,13 +594,6 @@ function init(){
   if(a.pvSense){chosen.set(d.phrasal,+a.pvSense);if(savedOnly){favorites.set(d.phrasal,+a.pvSense);savePreferences()}const holder=card.parentElement;card.outerHTML=entry(DATA[+a.pvSense-1]);holder.querySelector('[data-id="'+a.pvSense+'"] [aria-pressed=true]')?.scrollIntoView({block:'nearest',inline:'nearest'})}
   if(a.pvQuick||a.quit||a.pvCmp||a.candidate)quick(card,b,d);
  });
- root.addEventListener('change',e=>{
-  const id=+e.target.dataset.pvCheck;if(!id)return;
-  if(e.target.checked)learned.add(id);else learned.delete(id);
-  saveLearned();updateProgress();
-  if(state.unlearned)render();
-  else root.querySelectorAll('[data-pv-check="'+id+'"]').forEach(x=>{x.checked=learned.has(id);x.closest('article').dataset.learned=x.checked});
- });
  window.PVPractice({shade,root,btn,esc,pair,cap,unique});
  window.addEventListener('hashchange',()=>{if(location.hash==='#particles')particles();else if(location.hash==='#phrasal')$('[data-tab="tracker"]').click()});
  if(['#particles','#phrasal','#tracker'].includes(location.hash))setTimeout(()=>location.hash==='#particles'?particles():$('[data-tab="tracker"]').click());
@@ -575,7 +611,7 @@ const guidesByType={
  i:[['Без прямого дополнения','Разделять нечего. He woke up — «Он проснулся». Сравните с переходным wake him up — «разбудить его».','✅ The plane took off.','Самолёт взлетел.','✅ She took her jacket off.','Она сняла куртку. Здесь уже есть дополнение.']]
 };
 function dialog(){
- const el=document.createElement('dialog');el.className='pv';document.body.append(el);
+ const el=document.createElement('dialog');el.className='pv';watchPairs(el);document.body.append(el);
  el.addEventListener('click',e=>{
   if(e.target.closest('[data-pv-close]'))el.close();
   if(e.target===el){const r=el.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)el.close()}
@@ -585,7 +621,6 @@ function dialog(){
 const close='<button type="button" class="pv-x" data-pv-close aria-label="Закрыть">✕</button>';
 const sample=(d,time,aspect=0)=>PVGrammar.generate(d,{time,aspect,options:[-1,0,-1]})[0];
 function four(d){
- const [present,past,...obj]=d.forms.split(' ');obj.shift();const complement=obj.join(' ');
  const examples=[sample(d,1),sample(d,0),sample(d,1,2),sample(d,1,1)];
  return '<div class="pv-forms">'+PVGrammar.forms(d.verb).map((w,i)=>{
   let x=examples[i];
@@ -595,7 +630,7 @@ function four(d){
    const gerunds={13:['Taking after your dad can be a good thing.','Быть похожим на папу иногда полезно.'],96:['Looking down on newcomers hurts the team.','Пренебрежение к новичкам вредит команде.'],114:['I remember that symbol standing for peace.','Помню, что этот символ означал мир.'],162:['I can see this rug going with the sofa.','Думаю, этот ковёр подойдёт к дивану.'],182:['We need a team consisting of four members.','Нам нужна команда из четырёх человек.'],234:['Believing in teamwork makes a difference.','Вера в командную работу многое меняет.'],235:['Caring about quality matters.','Заботиться о качестве важно.']};
    const g=gerunds[d.id];if(g)x={en:g[0],ru:g[1]};
   }
-  return '<section><small>'+['V1','V2','V3','V-ing'][i]+'</small><strong>'+esc(word)+'</strong><p>'+esc([d.gloss,d.id===15?'взлетел':past+' '+complement,d.id===15?'уже взлетел':'уже '+past+' '+complement,d.id===15?'взлетает':present+' '+complement][i])+'</p>'+pair(x.en,x.ru,d)+'</section>';
+  return '<section><small>'+['V1','V2','V3','V-ing'][i]+'</small><strong>'+esc(word)+'</strong><p>'+esc(d.gloss)+'</p>'+pair(x.en,x.ru,d)+'</section>';
  }).join('')+'</div>';
 }
 const compareNames=['С базовым','Из одной группы','С похожими','Значения'];
