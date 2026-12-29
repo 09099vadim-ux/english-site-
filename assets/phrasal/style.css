@@ -82,7 +82,7 @@ dialog.pv .pv-sense{padding:10px 0;border-top:1px solid var(--pv-line)}
 .pv .pv-deck .pv-tags{margin:0;justify-content:flex-end;gap:4px}
 .pv .pv-deck .pv-tags button{font-size:11px;padding:4px}
 .pv .pv-strip{display:flex;overflow:auto;align-items:center;gap:6px;padding:6px 0;scrollbar-width:thin;justify-content:safe center}
-.pv .pv-strip button{flex:none;max-width:95%;font-size:14px;min-height:36px;border:1px solid var(--tone)!important;background:transparent;color:inherit}
+.pv .pv-strip button{flex:none;max-width:none;white-space:nowrap;font-size:14px;min-height:36px;border:1px solid var(--tone)!important;background:transparent;color:inherit}
 .pv .freq0,.pv .pv-dot.f0{--tone:#3183ce}
 .pv .freq1,.pv .pv-dot.f1{--tone:#8751c9}
 .pv .freq2,.pv .pv-dot.f2{--tone:#d85595}
@@ -90,9 +90,9 @@ dialog.pv .pv-sense{padding:10px 0;border-top:1px solid var(--pv-line)}
 .pv .pv-strip .pv-dot,.pv .pv-dot[class]{background:var(--tone)}
 .pv .pv-deck .card>.pv-row{margin:auto 0 0}
 .pv .pv-deck .card>.pv-row button{font-size:13px;padding:7px}
-.pv .pv-layer{position:absolute;inset:0;overflow:auto;z-index:3;background:var(--color-surface,Canvas);padding:10px;font-size:14px}
+.pv .pv-layer{position:absolute;inset:2px;border-radius:17px;container-type:inline-size;overflow:auto;z-index:3;background:var(--color-surface,Canvas);padding:10px;font-size:14px}
 .pv .pv-layer .pv-x{float:right;position:sticky;top:0;z-index:2;background:var(--color-surface,Canvas)}
-.pv .pv-layer .pv-forms{grid-template-columns:repeat(2,minmax(0,1fr));gap:4px}
+.pv .pv-layer .pv-forms{grid-template-columns:repeat(auto-fit,minmax(min(100%,165px),1fr));gap:6px;clear:both}
 .pv .pv-layer .pv-forms strong{font-size:16px}
 .pv .pv-mini{border-inline-start:3px solid var(--pv-accent);padding:12px;background:color-mix(in srgb,var(--pv-accent) 6%,transparent)}
 .pv .pv-compare{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px;text-align:center}
@@ -361,9 +361,36 @@ dialog.pv .pv-extras button[data-pv-control][aria-pressed=true]{box-shadow:inset
 .pv .pv-pair.pv-wrap{--pair-align:left}
 .pv .pv-forms section>:is(strong,p,small){text-align:center;justify-self:center;align-self:center;margin:0}
 .pv .pv-meaning>p,.pv .pv-conclusion,.pv .pv-syn aside{width:fit-content;max-width:100%;margin-inline:auto;text-align:justify}
-.pv .pv-strip{overflow-y:hidden;scrollbar-color:transparent transparent}
+.pv .pv-strip{overscroll-behavior:contain;overflow-y:hidden;scrollbar-color:transparent transparent}
 .pv .pv-strip:hover{scrollbar-color:#91a5b8 transparent}
 @supports selector(::-webkit-scrollbar){.pv .pv-strip,.pv .pv-strip:hover{scrollbar-width:auto;scrollbar-color:auto}}
-.pv .pv-strip::-webkit-scrollbar{height:4px}
-.pv .pv-strip::-webkit-scrollbar-thumb{background:transparent;border-radius:8px}
-.pv .pv-strip:hover::-webkit-scrollbar-thumb{background:#91a5b8}
+.pv .pv-strip::-webkit-scrollbar{height:6px}
+.pv .pv-strip::-webkit-scrollbar-thumb{background:transparent;border-block:1px solid transparent;background-clip:padding-box;border-radius:8px}
+.pv .pv-strip:hover::-webkit-scrollbar-thumb{background-color:#91a5b8}
+
+
+/* Keep the frame visible over both quick panels. */
+.pv .pv-crown{z-index:4}
+.pv .pv-layer .pv-forms section{padding:9px 5px}
+.pv .pv-layer .pv-forms .pv-pair{width:100%;min-width:0}
+.pv .pv-forms section>:is(strong,p,small),.pv .pv-compare section>:is(strong,p){
+ width:100%;min-width:0;writing-mode:horizontal-tb;word-break:normal;overflow-wrap:break-word
+}
+.pv .pv-forms section>:is(strong,p){box-sizing:border-box}
+.pv .pv-compare>section{grid-template-columns:minmax(0,1fr)}
+.pv #cards .pv-deck .card>.pv-pair,.pv .pv-forms .pv-pair{align-self:stretch;width:100%;box-sizing:border-box}
+.pv #cards .pv-deck .card>.pv-pair>b+div,.pv .pv-forms .pv-pair>b+div{
+ border-top:1px dotted color-mix(in srgb,currentColor 48%,transparent);
+ margin-top:5px;padding-top:5px
+}
+@container (max-width:330px){
+ .pv .pv-layer .pv-compare section:nth-child(n){grid-column:1/-1}
+}
+@media(max-width:850px){
+ dialog.pv .pv-forms{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:490px){
+ dialog.pv .pv-forms{grid-template-columns:minmax(0,1fr)}
+ dialog.pv .pv-meaning h3{display:flex;flex-direction:column;gap:4px}
+ dialog.pv .pv-meaning h3::before{display:none}
+}

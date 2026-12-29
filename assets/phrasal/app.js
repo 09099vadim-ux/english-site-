@@ -530,14 +530,12 @@ function watchPairs(container){
  }).observe(container,{childList:true,subtree:true});
  container.addEventListener('wheel',e=>{
   const strip=e.target.closest('.pv-strip');
-  if(!strip||e.ctrlKey||e.shiftKey||!e.deltaY||Math.abs(e.deltaX)>Math.abs(e.deltaY))return;
-  const max=strip.scrollWidth-strip.clientWidth;
-  if(max<=0)return;
-  const step=e.deltaMode===1?32:e.deltaMode===2?strip.clientWidth:1;
-  const left=Math.max(0,Math.min(max,strip.scrollLeft-e.deltaY*step));
-  if(left===strip.scrollLeft)return;
+  if(!strip||e.ctrlKey)return;
+  // Capture the wheel even at either end. Keep native horizontal gestures.
   e.preventDefault();
-  strip.scrollLeft=left;
+  const step=e.deltaMode===1?32:e.deltaMode===2?strip.clientWidth:1;
+  const delta=Math.abs(e.deltaX)>Math.abs(e.deltaY)?e.deltaX:e.shiftKey?e.deltaY:-e.deltaY;
+  strip.scrollLeft+=delta*step;
  },{passive:false});
 }
 function init(){
