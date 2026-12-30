@@ -15989,8 +15989,10 @@ function deepLink(){if(location.hash!=='#idioms-catalog')return;document.querySe
 <link rel="stylesheet" href="assets/card-tools.css?v=3">
 <script src="assets/card-tools.js?v=3" defer></script>
 <style>
-#aux-do {--aux-line:var(--color-border); color:var(--color-text); container-type:inline-size}
+#aux-do {--aux-line:color-mix(in srgb,var(--color-text) 24%,var(--color-surface));--ink-lightness:.43; color:var(--color-text); container-type:inline-size}
 #aux-do header{text-align:center}
+@media(min-width:1060px){#aux-do{position:relative;left:50%;transform:translateX(-50%);width:min(1230px,calc(100vw - 56px));max-width:none}}
+:is([data-theme=dark],[data-theme=noir],[data-theme=space],[data-theme=luna],[data-theme=celtic]) #aux-do{--ink-lightness:.81}
 #aux-do h3.s-title{font:700 clamp(22px,3cqw,34px)/1.2 var(--font-display)}
 #aux-do header p[lang=en]{font:clamp(16px,4cqw,20px) Georgia,serif;color:var(--color-text-muted);margin:10px auto 22px}
 #aux-do .aux-tabs{display:flex;justify-content:center;flex-wrap:wrap;gap:7px;margin:12px auto}
@@ -16002,29 +16004,21 @@ function deepLink(){if(location.hash!=='#idioms-catalog')return;document.querySe
 #aux-do .aux-inner button{padding:8px 13px;border-radius:22px}
 #aux-do .aux-inner button[aria-pressed=true]{color:inherit;background:linear-gradient(115deg,color-mix(in srgb,var(--start) 40%,transparent),color-mix(in srgb,var(--end) 38%,transparent));border-color:var(--start)}
 #aux-do .aux-wheel{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));position:relative;isolation:isolate;border:1px solid var(--aux-line);border-radius:22px;overflow:hidden;background:var(--color-surface)}
-#aux-do article{min-width:0;padding:clamp(20px,3.2cqw,44px);font-size:16px;line-height:1.53;background:linear-gradient(165deg,color-mix(in srgb,var(--tone) 14%,transparent),transparent 52%)}
+#aux-do article{min-width:0;padding:clamp(16px,2.1cqw,28px);font-size:16px;line-height:1.53;background:linear-gradient(165deg,color-mix(in srgb,var(--tone) 14%,transparent),transparent 52%)}
 #aux-do article:first-child{border-right:1px solid var(--aux-line)}
 @container(min-width:761px){#aux-do article:nth-child(-n+2){display:grid;grid-row:span 4;grid-template-rows:subgrid;align-items:start}}
-#aux-do .aux-hub{grid-column:1/-1;position:relative;height:min(12cqw,128px);pointer-events:none}
-#aux-do .aux-hub:before,#aux-do .aux-hub:after{content:"";position:absolute;left:50%;top:0;width:24cqw;height:1px;background:linear-gradient(90deg,var(--aux-line) 55%,transparent);transform-origin:left;transform:rotate(30deg)}
-#aux-do .aux-hub:after{transform:rotate(150deg)}
-#aux-do .aux-hub span{position:absolute;background:var(--color-text-muted);width:7px;height:7px;top:-3px;left:calc(50% - 3.5px);border-radius:50%}
-#aux-do article:last-child{grid-column:1/-1;width:100%;padding:0 15% 34px;background:linear-gradient(0deg,color-mix(in srgb,var(--tone) 12%,transparent),transparent)}
-#aux-do h4{display:flex;align-items:center;font-size:clamp(18px,2cqw,23px);line-height:1.25;gap:10px;margin:0 0 14px}
+#aux-do article:last-child{grid-column:1/-1;width:100%;padding:24px 6%;border-top:1px solid var(--aux-line);background:linear-gradient(0deg,color-mix(in srgb,var(--tone) 12%,transparent),transparent)}
+#aux-do h4{justify-content:center;text-align:center;display:flex;align-items:center;font-size:clamp(18px,2cqw,23px);line-height:1.25;gap:10px;margin:0 0 14px}
 #aux-do h4 span{background:var(--tone);color:#182639;border-radius:50%;width:34px;height:34px;display:grid;place-items:center;flex:none;font:700 17px Georgia,serif}
-#aux-do mark{background:color-mix(in srgb,var(--tone) 47%,transparent);color:inherit;border-radius:4px;padding:.03em .15em;font-weight:600;box-decoration-break:clone}
-#aux-do h4 mark{background:linear-gradient(transparent 62%,color-mix(in srgb,var(--tone) 67%,transparent) 62%)}
 #aux-do p{margin:0;max-width:none}
 #aux-do .aux-example{text-align:center;padding:15px 6px;margin:15px 0;border-block:1px solid color-mix(in srgb,var(--tone) 72%,transparent)}
 #aux-do [lang=en]{font:normal clamp(21px,2.4cqw,28px)/1.32 "Times New Roman",serif}
-#aux-do [lang=en] mark{background:var(--tone);color:#172331}
 #aux-do .aux-ru{margin-top:5px;color:var(--color-text-muted)}
 #aux-do .aux-extra{font-size:15px;margin-top:14px;padding-left:13px;border-left:3px solid var(--tone)}
 #aux-do .aux-extra p+p{margin-top:5px}
 #aux-do .aux-duo{display:grid;grid-template-columns:1fr 1fr;gap:24px}
 @container(max-width:760px){
  #aux-do .aux-wheel,#aux-do .aux-duo{display:block}
- #aux-do .aux-hub{display:none}
  #aux-do article,#aux-do article:last-child{padding:21px 17px}
  #aux-do article:first-child{border-right:0}
  #aux-do article+article,#aux-do article:last-child{border-top:1px solid var(--aux-line)}
@@ -16077,6 +16071,14 @@ function deepLink(){if(location.hash!=='#idioms-catalog')return;document.querySe
 }
 #aux-do .aux-column{display:flex;align-items:center;justify-content:flex-end;flex-wrap:wrap;gap:8px;margin:12px auto;font-size:14px;color:var(--color-text-muted)}
 #aux-do .aux-column select{background:var(--color-surface);border:1px solid var(--aux-line);border-radius:8px;font:inherit;color:var(--color-text);max-width:100%;padding:7px}
+
+#aux-do mark{background:transparent;padding:0;color:var(--color-primary);color:oklch(from var(--tone) var(--ink-lightness) .135 h);font-weight:700}
+#aux-do h4 span{background:none;color:inherit;border:1px solid var(--tone)}
+#aux-do .aux-subjects h4{text-align:center;flex-wrap:wrap}
+@container(min-width:761px){
+ #aux-do :is(.aux-duo,.aux-pairs)>div+div{border-left:1px solid var(--aux-line);padding-left:22px}
+ #aux-do article:not(:last-child) .aux-pairs>div+div{border-left:0;padding-left:0;border-top:1px solid var(--aux-line)}
+}
 </style>
 <script>
 (()=>{
@@ -16161,7 +16163,7 @@ function deepLink(){if(location.hash!=='#idioms-catalog')return;document.querySe
  ['Can you tell me what *did* she buy?','Can you tell me what *she bought*?','Можешь сказать мне, что она купила?','Можешь сказать мне, что купила ли она?','Внешний вопрос уже образован с помощью *can*. Внутри нужен прямой порядок, поэтому did перед she исчезает, а прошедшее время выражает bought.']],
  extra:['Отрицание и усиление внутри косвенной речи сохраняются.','I don’t know why she *didn’t* come. — Я не знаю, почему она не пришла. Здесь didn’t отрицает действие.','He says he *did* call. — Он говорит, что всё-таки звонил. Ударное did подтверждает факт звонка.']}
  ];
- const wheel=cards=>'<div class="aux-wheel">'+cards[0]+cards[1]+'<div class="aux-hub" aria-hidden="true"><span></span></div>'+cards[2]+'</div>';
+ const wheel=cards=>'<div class="aux-wheel">'+cards.join('')+'</div>';
  const bilingual=(en,ru)=>'<p lang="en">'+format(en)+'</p><p class="aux-ru">'+ru+'</p>';
  function subjectView(){
   return '<p class="aux-guide">Кто выполняет действие? Если вопросительное слово само занимает место подлежащего, в нейтральном вопросе вспомогательный do не нужен. В каждой паре верны оба варианта.</p><div class="aux-subjects">'+subjects.map(([name,ru,rule,a,b,c,d,why])=>

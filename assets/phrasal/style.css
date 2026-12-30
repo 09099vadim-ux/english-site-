@@ -546,3 +546,15 @@ dialog.pv .pv-logic [lang=en]{font-family:"Times New Roman",Times,serif}
 :is(#pv-training,dialog.pv) .pv-final{color:var(--pv-accent,var(--color-primary,#127a70));font-size:1.05em}
 dialog.pv .pv-logic .pv-combined{text-wrap:balance}
 #pv-training .pv-logic .pv-combined{text-wrap:pretty}
+
+.pv .pv-conclusion.pv-verdict{width:100%;margin:1rem auto;text-align:left;overflow-wrap:anywhere;line-height:1.55}
+.pv .pv-verdict h4{text-align:center;font-size:1.08em}
+.pv .pv-verdict section{padding:.75rem .4rem;border-top:1px solid var(--pv-line)}
+.pv .pv-verdict p,.pv .pv-verdict ul{max-width:none;width:auto;margin:.35em 0 0;text-align:left}
+.pv .pv-verdict ul{padding-inline-start:1.35em}
+.pv .pv-verdict .pv-kind{display:inline-block;font-size:.85em;border:1px solid var(--pv-line);border-radius:.5em;padding:.1em .55em;margin-right:.45em}
+.pv .pv-kind.close{border-color:#309779}
+.pv .pv-kind.shift,.pv .pv-kind.syntax{border-color:#749ed3}
+.pv .pv-kind.distinct{border-color:#c66785}
+.pv .pv-verdict :is(.pv-ink,[lang=en]){font-family:"Times New Roman",serif;font-size:1.1em}
+.pv .pv-verdict .pv-cues{font-size:.92em;margin-top:.25em;font-style:italic}

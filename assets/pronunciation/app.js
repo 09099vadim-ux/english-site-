@@ -62,13 +62,14 @@
   const extra=window.PronunciationLessons;
   const topics={
     numbers:[['numbers','Числа'],['dates','Даты и годы']],
-    sounds:[['consonants','CH · SH · ZH · KH'],['compare','W · V · WH · TH · F · PH']]
+    sounds:[['consonants','CH · SH · ZH · KH'],['compare','W · V · WH · TH · F · PH'],['vowels','Две гласные рядом']]
   };
   const selected={numbers:'numbers',sounds:'consonants'};
   const guides={
     numbers:'При отдельном чтении 13–19 выделяйте последний слог и произносите конечный /n/. У десятков ударение падает на первый слог, а на конце слышно /i/. В связной речи ударение может сместиться. Слово twelve запоминайте целиком.',
     dates:'Годы часто делят на две пары цифр. В 1905 ноль читается oh /oʊ/, а в 1900 два нуля передают словом hundred. В 2001–2009 обычно говорят two thousand и единицы. В 2010-х и 2020-х возможны оба способа. Саму цифру 0 называют zero. В американской дате сначала называют месяц, потом день порядковым числительным. Начальные нули в 07/04 не читают.',
     consonants:'Слушайте звук в разных словах. В CH и SH две буквы обычно передают один согласный. ZH и KH встречаются преимущественно в именах и заимствованиях.',
+    vowels:'Сравните разные чтения одного сочетания. Две соседние буквы могут обозначать один звук, скольжение между звуками или два разных слога.',
     compare:'Сравните, где проходит воздух и включается ли голос. Прослушайте пары west и vest, wine и vine, wet и vet. У TH есть глухой и звонкий варианты.'
   };
   function recording(text){
@@ -77,7 +78,7 @@
   }
   function reading([num,word,ru,en,tr,tip],date=false){
     const split=word.endsWith('teen')?word.length-4:word.endsWith('ty')?({seventy:3,twenty:4}[word]||word.length-2):word.length;
-    const spelling=date?escape(word):num<12?escape(word):word.endsWith('teen')?word.slice(0,split)+'<mark>teen</mark>':'<mark>'+word.slice(0,split)+'</mark>'+word.slice(split);
+    const spelling=date||!(num>=12&&num<=90&&typeof num==='number')?escape(word):num<12?escape(word):word.endsWith('teen')?word.slice(0,split)+'<mark>teen</mark>':'<mark>'+word.slice(0,split)+'</mark>'+word.slice(split);
     return '<section class="pron-reading"><p class="pron-index">'+escape(num)+'</p><div class="pron-wordline"><strong lang="en">'+spelling+'</strong>'+recording(word)+'</div><p class="pron-ipa">'+escape(date?tip:'/'+tip+'/')+'</p><p lang="ru">'+escape(ru)+'</p><div class="pron-sentence"><span lang="en">'+escape(en)+'</span>'+recording(en)+'</div><p class="pron-translated">'+escape(tr)+'</p></section>';
   }
   function renderExtra(text){
@@ -89,36 +90,38 @@
       if(date){
         const list=extra.dates.filter(match);
         total=list.length;
-        html='<div class="pron-dates">'+list.map(row=>reading(row,true)).join('')+'</div>';
+        const groups=[...new Set(list.map(row=>row[6]))];
+        html=groups.map(name=>'<h4 class="pron-heading">'+name+'</h4><div class="pron-dates">'+list.filter(row=>row[6]===name).map(row=>reading(row,true)).join('')+'</div>').join('');
       }else{
         const pairs=[];
         for(let i=0;i<extra.numbers.length;i+=2){
           const pair=extra.numbers.slice(i,i+2);
           if(pair.some(match))pairs.push(pair);
         }
-        const basics=extra.digits.filter(match);
-        total=pairs.length*2+basics.length;
+        const basics=extra.digits.filter(match),values=extra.values.filter(match);
+        total=pairs.length*2+basics.length+values.length;
         if(pairs.length)html='<div class="pron-pairs"><h4>12 и числа на -teen</h4><h4>Десятки на -ty</h4>'+pairs.flat().map(row=>reading(row)).join('')+'</div>';
         if(basics.length)html+='<h4 class="pron-heading">Цифры и числа от 0 до 11</h4><div class="pron-dates">'+basics.map(row=>reading(row)).join('')+'</div>';
+        if(values.length)html+='<h4 class="pron-heading">Составные числа, дроби и проценты</h4><div class="pron-dates">'+values.map(row=>reading(row)).join('')+'</div>';
       }
     }else{
-      function columns(rows){
-        return rows.map(([group,ipa,rule,words])=>{
-          const visible=match([group,ipa,rule])?words:words.filter(match);
+      const groups=extra[key].map(([group,rule,readings])=>{
+        const columns=readings.map(([ipa,tip,words])=>{
+          const visible=match([group,rule,ipa,tip])?words:words.filter(match);
           if(!visible.length)return '';
           total+=visible.length;
-          return '<section class="pron-letter"><h4>'+group+'</h4><b class="pron-ipa">'+ipa+'</b><p>'+escape(rule)+'</p><ul>'+visible.map(([word,ru,sound])=>'<li><div class="pron-wordline"><strong lang="en">'+escape(word)+'</strong>'+recording(word)+'</div><span class="pron-ipa">/'+sound+'/</span><p>'+escape(ru)+'</p></li>').join('')+'</ul></section>';
-        }).join('');
-      }
-      const main=columns(extra[key]);
-      if(main)html='<div class="pron-columns">'+main+'</div>';
-      if(key==='consonants'){
-        const vowels=columns(extra.vowels);
-        if(vowels)html+='<h4 class="pron-heading">Две гласные рядом</h4><div class="pron-columns">'+vowels+'</div>';
-      }
+          const items=visible.map(([word,ru,sound,hint])=>
+            '<li><div class="pron-wordline"><strong lang="en">'+escape(word)+'</strong>'+recording(word)+'</div><span class="pron-ipa">/'+escape(sound)+'/</span><div class="pron-rus">≈ '+escape(hint)+'</div><p>'+escape(ru)+'</p></li>');
+          return '<section class="pron-variant"><header><b>'+(ipa==='∅'?'Не читается':escape(ipa))+'</b><p>'+escape(tip)+'</p></header><ul>'+items.join('')+'</ul></section>';
+        }).filter(Boolean);
+        if(!columns.length)return '';
+        return '<article class="pron-letter" data-size="'+columns.length+'"><h4>'+escape(group)+'</h4><p>'+escape(rule)+'</p><div class="pron-variants">'+columns.join('')+'</div></article>';
+      });
+      html='<div class="pron-columns pron-'+key+'">'+groups.join('')+'</div>';
     }
-    section.querySelector('.pron-count').textContent=text?'Показано с учётом пар: '+total:'';
-    content.innerHTML=header+(total?html:'<p class="pron-caption">Совпадений нет.</p>');
+    section.querySelector('.pron-count').textContent=text?'Показано — '+total:'';
+    const note=active==='sounds'?'<p class="pron-key">≈ Приблизительно русскими буквами. Ударение отмечено знаком ´, удвоенная гласная подсказывает долготу. Точное звучание слушайте по кнопке рядом со словом.</p>':'';
+    content.innerHTML=header+note+(total?html:'<p class="pron-caption">Совпадений нет.</p>');
   }
 
   function render() {

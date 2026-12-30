@@ -66,12 +66,6 @@ function follow(id){
   if(saved)settings.set(d.phrasal,saved);
  };
 }
-function linkedNote(text,rows){
- const entries=new Map([...byTerm].map(([key,list])=>[key,list[0]]));
- for(const row of rows)entries.set(row.phrasal,row);
- const pattern=new RegExp('\\b('+[...entries.keys()].sort((a,b)=>b.length-a.length).map(quoteRE).join('|')+')\\b','gi');
- return text.split(pattern).map((part,i)=>i%2?jump(entries.get(part.toLowerCase()),part):esc(part)).join('');
-}
 function lessonRows(html){
  const translation={'Turn off it.':'Выключи это.','Look him after.':'Присматривай за ним.',"I can&#x27;t put it up with.":'Я не могу с этим мириться.'};
  const chunks=html.split(/(<p>[✅❌][\s\S]*?<\/p>)/).filter(Boolean);
@@ -1225,11 +1219,110 @@ function alternatives(d,mode){
  return [...DATA,...familyReferences].filter(x=>x.verb===d.verb&&x.phrasal!==d.phrasal).sort((a,b)=>rank(a)-rank(b));
 }
 const ink=(word,i,d)=>'<strong class="pv-ink c'+(i%6)+'">'+(d?jump(d,word):esc(word))+'</strong>';
+// A pair is keyed by meaning, since the same spelling can describe unrelated events.
+const pairKey=(a,b)=>a<b?a+':'+b:b+':'+a;
+const verdicts=new Map();
+for(const [ids,kind,note,...tips] of PVSubstitutions){
+ const rule={ids,kind,note,tips};
+ for(let i=0;i<ids.length;i++)for(let j=i+1;j<ids.length;j++){
+  const key=pairKey(ids[i],ids[j]);
+  if(!verdicts.has(key)||verdicts.get(key).ids.length>ids.length)verdicts.set(key,rule);
+ }
+}
+const labelsByKind={
+ close:'Можно заменить',shift:'Меняется оттенок',syntax:'Нужна другая конструкция',
+ distinct:'Разный смысл',context:'Проверьте контекст'
+};
+const referenceNotes={
+ 'lift off':['shift','Для отрыва от земли подходят оба. У самолёта обычно описывают весь взлёт, у ракеты — момент, когда она покидает стартовую площадку.'],
+ 'slip off':['shift','О туфлях подойдут оба выражения, если их легко сбросить с ног. Для тяжёлой куртки нейтральнее take off.'],
+ 'peel off':['shift','Мокрую одежду приходится стягивать с кожи. Peel off передаёт это усилие, take off оставляет способ открытым.'],
+ 'rush off':['shift','Оба описывают быстрый уход. Rush off дополнительно указывает, что человек спешит по делам.'],
+ 'power down':['shift','У сервера можно отключить питание или завершить работу по процедуре. Для простой команды выключить телевизор естественнее turn off.']
+};
+const senseCues={
+ 1:'Два человека уже названы вместе. Well описывает их отношения.',
+ 15:'Подлежащее the plane указывает на взлёт. Время относится к моменту отрыва от земли.',
+ 20:'Встреча уже назначена, а until Monday указывает новый срок.',
+ 85:'Объект — прибор, который перестаёт работать по команде.',
+ 118:'Слова well with my colleagues описывают отношения с людьми.',
+ 184:'Куртка — прямое дополнение. С местоимением получится take it off.',
+ 185:'У видео растёт аудитория. Быстрый старт здесь понимается образно.',
+ 190:'После on стоит название транспорта, на который садятся.',
+ 204:'На месте объекта стоят люди. У них пропадает интерес к покупке.',
+ 279:'Without saying goodbye указывает на внезапный уход человека.',
+ 519:'Покупатели теряют желание покупать. Здесь нет события, которое перенесли на другой день.',
+ 680:'Процент обозначает величину скидки, которую вычитают из цены.',
+ 719:'After вводит того, за кем бросились в погоню.',
+ 723:'Актёр служит образцом для пародии. В этом смысле оборот чаще встречается в Британии.',
+ 790:'Промежуток времени обозначает дни, свободные от работы.',
+ 793:'On their own указывает, что люди справляются самостоятельно.'
+};
+function senseCue(x){
+ if(senseCues[x.id])return esc(senseCues[x.id]);
+ if(x.id<0)return esc(x.en||x.exRu);
+ if(senseBridge[x.id])return esc(cap(senseBridge[x.id])+'.');
+ if(x.id<=793&&PVSenseNotes.has(x.id))return esc(firstLine(PVSenseNotes.get(x.id)));
+ const roles=[...new Set(PVParticleRoles.get(x.id)?.values()||[])];
+ const ref=x.obj&&x.ex.includes(x.obj)?x.obj:x.ex.replace(/[{}]/g,'').replace(/[.!?]$/,'');
+ return '<span lang="en">'+esc(ref)+'</span> — '+esc(roles.length?roles.join(', '):x.exRu)+'.';
+}
+function comparisonSummary(rows,mode,hasOptions){
+ const [main]=rows;
+ const label=x=>ink(x.phrasal,rows.indexOf(x),x);
+ const entry=x=>label(x)+' — «'+esc(x.gloss)+'»';
+ const wrap=(title,body)=>'<div class="pv-conclusion pv-verdict"><h4>'+title+'</h4>'+body+'</div>';
+ if(rows.length===1){
+  const help=hasOptions?'Выберите выражение выше, чтобы проверить замену.':mode===3?'В словаре указано одно значение.':mode===1?'Других сочетаний с этой основой пока нет.':'Для этого значения близкая пара пока не подобрана.';
+  return wrap('В этом примере','<p>'+entry(main)+'. '+senseCue(main)+'</p><p>'+help+'</p>');
+ }
+ const sections=[];
+ const add=(kind,heading,note)=>sections.push('<section><div><b class="pv-kind '+kind+'">'+labelsByKind[kind]+'</b> '+heading+'</div>'+note+'</section>');
+ // Combine only selected members of the same rule. A narrower pair can refine a larger set.
+ const groups=new Map(),unpaired=[];
+ for(const [i,x] of rows.entries())for(const y of rows.slice(i+1)){
+  const rule=verdicts.get(pairKey(x.id,y.id));
+  if(rule){
+   if(!groups.has(rule))groups.set(rule,new Set());
+   groups.get(rule).add(x).add(y);
+  }else if(!i&&mode!==3)unpaired.push(y);
+ }
+ if(mode===3){
+  const guidance=PVSenseContrasts[main.phrasal];
+  if(guidance)sections.push('<p>'+esc(guidance)+'</p>');
+  for(const x of rows){
+   const cue=guidance&&!senseCues[x.id]?'<span lang="en">'+esc(x.ex.replace(/[{}]/g,''))+'</span>':senseCue(x);
+   sections.push('<section>'+entry(x)+'. '+cue+'</section>');
+  }
+ }
+ for(const [rule,members] of groups){
+  const list=[...members];
+  const title=list.map(mode===3?entry:label).join(' · ');
+  const tips=rule.tips.length?list.map(x=>'<li>'+label(x)+' — '+esc(rule.tips[rule.ids.indexOf(x.id)])+'</li>').join(''):'';
+  add(rule.kind,title,'<p>'+esc(rule.note)+'</p>'+(tips?'<ul>'+tips+'</ul>':''));
+ }
+ for(const x of unpaired){
+  const ref=x.id<0&&referenceNotes[x.phrasal];
+  if(ref){add(ref[0],label(main)+' · '+label(x),'<p>'+esc(ref[1])+'</p>');continue}
+  const syntax=main.mode==='i'&&x.mode==='s'?'Чтобы употребить второе выражение в этом смысле, укажите, на что направлено действие.':
+   main.mode==='s'&&x.mode==='i'?'Прямое дополнение первого выражения во вторую конструкцию перенести нельзя.':'';
+  const different=syntax||(main.mode==='n'&&x.mode==='n'&&!x.chunk&&!main.chunk
+    ?'Перед дополнением здесь требуется '+esc(x.particle)+', а в исходном сочетании — '+esc(main.particle)+'.':'');
+  const focus=PVParticleRoles.get(x.id)?.get(x.particle);
+  const old=PVParticleRoles.get(main.id)?.get(main.particle);
+  const contrast=old&&focus&&old!==focus?'<div class="pv-cues">'+esc(main.particle)+' — '+esc(old.toLowerCase())+' · '+esc(x.particle)+' — '+esc(focus.toLowerCase())+'</div>':'';
+  add('context',entry(x),contrast+'<p>'+senseCue(x)+(different?' '+different:'')+'</p>');
+ }
+ if(unpaired.some(x=>x.id>0||!referenceNotes[x.phrasal])){
+  sections.unshift('<p>'+entry(main)+'. '+senseCue(main)+' Для вариантов с пометкой «Проверьте контекст» совпадения основы недостаточно для замены.</p>');
+ }
+ return wrap(mode===3?'Как различить значения в контексте':'Когда возможна замена',sections.join(''));
+}
 const cmpState=new Map();
 function comparison(d,mode=0,compact=false){
  const nav='<div class="pv-row">'+compareNames.map((x,i)=>btn('cmp',i,x,mode===i)).join('')+'</div>';
  if(!mode)return nav+base(d);
- const same=mode===1,all=mode===3;
+ const all=mode===3;
  const candidates=alternatives(d,mode);
  const key=d.id+'-'+mode+'-'+compact,limit=compact?2:5;
  const options=all?[]:unique(candidates.map(x=>x.phrasal)).map(t=>candidates.find(x=>x.phrasal===t));
@@ -1237,16 +1330,8 @@ function comparison(d,mode=0,compact=false){
  const selected=cmpState.get(key);
  const rows=[d,...(all?candidates:selected.map(id=>options.find(r=>r.id===id)).filter(Boolean))];
  const choose=all?'':'<div class="pv-row">'+options.map(x=>'<button data-candidate="'+x.id+'" data-key="'+key+'" aria-pressed="'+selected.includes(x.id)+'" '+(selected.length>=limit&&!selected.includes(x.id)?'disabled':'')+'>'+x.phrasal+'</button>').join('')+'</div>';
- const notes=d.related.filter(g=>!all&&rows.length>1&&g.terms.every(term=>rows.some(x=>x.phrasal===term))).map(g=>g.note);
- const blocks=rows.map((x,i)=>'<section class="tone'+(i%6)+'">'+ink(x.phrasal,i,x)+'<p>'+esc(same&&x!==d&&x.id>0?unique([x.gloss,...byTerm.get(x.phrasal).map(r=>r.gloss)]).slice(0,3).join(' · '):x.gloss)+'</p>'+example(x,true)+'</section>');
- const focus=ink(d.phrasal,0,d)+' — «'+esc(d.gloss)+'». '+esc(firstLine(noteFor(d)));
- const contrasts=rows.slice(1).map((x,i)=>ink(x.phrasal,i+1,x)+' — «'+esc(x.gloss)+'»').join(', ');
- const intro=all?'В других ситуациях меняется перевод':same?'Та же основа с другими частицами':'Близкие варианты для этого контекста';
- const empty=all?'В словаре пока указано одно значение этого выражения.':same?'В этой группе пока нет других сочетаний с той же основой.':'Для этого значения нет достаточно близкой пары в подборке.';
- const contrast=contrasts?' '+intro+' — '+contrasts+'.':' '+(options.length?'Выберите выражения выше.':empty);
- const detail=notes.length?linkedNote(firstLine(notes[0]),rows):rows.length===2&&noteFor(rows[1])!==noteFor(d)?esc(firstLine(noteFor(rows[1]))):'';
- return nav+choose+'<div class="pv-compare count'+rows.length+'">'+blocks.join('')+'</div><p class="pv-conclusion">'+focus+contrast+' '+detail+'</p>';
-
+ const blocks=rows.map((x,i)=>'<section class="tone'+(i%6)+'">'+ink(x.phrasal,i,x)+'<p>'+esc(x.gloss)+'</p>'+example(x,true)+'</section>');
+ return nav+choose+'<div class="pv-compare count'+rows.length+'">'+blocks.join('')+'</div>'+comparisonSummary(rows,mode,options.length);
 }
 function orderExample(d){
  const x=sample(d,1);
