@@ -16031,6 +16031,52 @@ function deepLink(){if(location.hash!=='#idioms-catalog')return;document.querySe
  #aux-do button,#aux-do .aux-inner button{flex:1 1 100%;font-size:14px;padding:8px 6px}
  #aux-do .aux-inner{margin:16px auto}
 }
+#aux-do .aux-inner[hidden]{display:none}
+#aux-do .aux-guide{margin:18px auto;padding:13px 17px;border-radius:12px;background:var(--color-surface-offset);line-height:1.55}
+#aux-do .aux-subjects{--tone:#F3B9BE;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+#aux-do .aux-subjects section{padding:clamp(16px,2.4cqw,26px);border:1px solid var(--tone);border-radius:18px;line-height:1.55;background:linear-gradient(155deg,color-mix(in srgb,var(--tone) 15%,transparent),transparent 50%)}
+#aux-do .aux-example small{display:block;font:600 13px/1.5 system-ui;color:var(--color-text-muted);margin-bottom:4px}
+#aux-do .aux-example p+small{margin-top:16px}
+#aux-do .aux-example .aux-bad,#aux-do .aux-example .aux-good{display:inline-block;padding:2px 9px;border-radius:10px;background:#ffe5e2;color:#8f2f28}
+#aux-do .aux-example .aux-good{background:#d6f5e4;color:#165e41}
+#aux-do .aux-hint{font-size:14px;color:var(--color-text-muted)}
+#aux-do .aux-pairs [lang=en]{font-size:22px}
+#aux-do .aux-pairs>div+div{margin-top:28px}
+#aux-do .aux-wheel:has(.aux-pairs) article:last-child{padding-inline:5%}
+#aux-do article:last-child .aux-pairs{display:grid;grid-template-columns:1fr 1fr;gap:26px}
+#aux-do article:last-child .aux-pairs>div+div{margin-top:0}
+@container(max-width:760px){
+ #aux-do .aux-subjects,#aux-do article:last-child .aux-pairs{grid-template-columns:1fr}
+}
+#aux-do .aux-legend{display:flex;flex-wrap:wrap;gap:6px 24px;font-weight:600;margin-bottom:8px}
+#aux-do .aux-legend b{font:22px Georgia,serif;vertical-align:middle}
+#aux-do .aux-guide p+p{margin-top:8px}
+#aux-do .aux-periods button{flex:1;min-width:0;background:color-mix(in srgb,var(--tone) 24%,transparent);border-color:var(--tone);font:bold 16px Georgia,serif;padding:10px 3px}
+#aux-do .aux-scroll{position:relative;isolation:isolate;overflow:auto;max-height:72vh;max-height:72dvh;border:1px solid var(--aux-line);border-radius:16px;scrollbar-color:var(--color-text-muted) var(--color-surface-offset)}
+#aux-do table{--side:146px;--cell:277px;width:calc(var(--side) + 6 * var(--cell));table-layout:fixed;border-collapse:separate;border-spacing:0;font-family:inherit;color:var(--color-text);background:var(--color-surface)}
+#aux-do :is(td,th){box-sizing:border-box;width:var(--cell);border:0;border-bottom:1px solid var(--aux-line);border-right:1px solid var(--aux-line);line-height:1.45;white-space:normal;text-align:center;padding:13px;font-size:15px}
+#aux-do th{position:sticky;z-index:2;background:var(--color-surface-offset);vertical-align:middle;font-weight:700}
+#aux-do thead th{top:0;background:var(--color-surface-offset)}
+#aux-do thead th:first-child{z-index:3}
+#aux-do tr th:first-child{left:0;width:var(--side);min-width:var(--side)}
+#aux-do tbody th{z-index:1;background:color-mix(in srgb,var(--tone) 44%,var(--color-surface));font:700 18px/1.3 Georgia,serif;border-left:4px solid var(--tone)}
+#aux-do tbody tr:first-child>*{border-top:3px solid var(--tone)}
+#aux-do td{vertical-align:top;background:color-mix(in srgb,var(--tone) 7%,var(--color-surface))}
+#aux-do tr:hover td{background:color-mix(in srgb,var(--tone) 15%,var(--color-surface))}
+#aux-do td [lang=en]{font-size:21px;line-height:1.3}
+#aux-do .aux-symbol{display:block;font:24px/1.2 Georgia,serif;margin-bottom:7px}
+#aux-do .aux-case+.aux-case{border-top:1px solid var(--tone);margin-top:15px;padding-top:14px}
+#aux-do .aux-case small{display:block;margin-bottom:6px;font-weight:600;font-size:13px}
+#aux-do .aux-why{font-size:14px;text-align:left;margin-top:10px}
+@container(max-width:600px){
+ #aux-do table{--side:92px;--cell:clamp(188px,calc(100cqw - 96px),270px)}
+ #aux-do :is(td,th){padding:9px 7px;font-size:14px}
+ #aux-do tbody th{font-size:14px;padding:8px 2px}
+ #aux-do td [lang=en]{font-size:19px}
+ #aux-do .aux-legend{display:grid}
+}
+#aux-do .aux-column{display:flex;align-items:center;justify-content:flex-end;flex-wrap:wrap;gap:8px;margin:12px auto;font-size:14px;color:var(--color-text-muted)}
+#aux-do .aux-column select{background:var(--color-surface);border:1px solid var(--aux-line);border-radius:8px;font:inherit;color:var(--color-text);max-width:100%;padding:7px}
 </style>
 <script>
 (()=>{
@@ -16080,20 +16126,225 @@ function deepLink(){if(location.hash!=='#idioms-catalog')return;document.querySe
   const example=([en,ru,why])=>'<div><div class="aux-example"><p lang="en">'+format(en)+'</p><p class="aux-ru">'+format(ru)+'</p></div><p>'+format(why)+'</p></div>';
   return '<article style="--tone:'+item.color+'"><h4><span>'+number+'</span><mark>'+item.title+'</mark></h4><p>'+format(item.rule)+'</p><div class="'+(item.examples.length>1?'aux-duo':'')+'">'+item.examples.map(example).join('')+'</div>'+(item.extra?'<div class="aux-extra">'+item.extra.map(s=>'<p>'+format(s)+'</p>').join('')+'</div>':'')+'</article>';
  }
+  const subjects=[
+ ['WHO','кто, кого, кому','Спросите себя, кто звонит. Если это неизвестный человек, *who* занимает место подлежащего.',
+ 'Who called you?','Кто тебе позвонил?','Who *did* you call?','Кому ты позвонил?',
+ 'В первом вопросе звонит *who*, и прошедшее время выражено в called. Во втором звоните вы. *You* уже занимает место подлежащего, а who обозначает адресата звонка. Время переходит к did.'],
+ ['WHAT','что','Слово *what* может называть и причину события, и предмет, на который направлено действие.',
+ 'What caused the problem?','Что вызвало проблему?','What *did* you fix?','Что ты починил?',
+ 'В первом вопросе *what* само вызвало проблему. Во втором действие выполнил человек, обозначенный словом *you*. Мы ищем объект ремонта, поэтому перед you появляется did, а fix сохраняет начальную форму.'],
+ ['WHICH','какой, который','Когда выбирают из знакомой группы, *which* вместе с существительным образует единое целое. Найдите роль всей группы.',
+ 'Which student helps you?','Какой ученик тебе помогает?','Which student *do* you help?','Какому ученику ты помогаешь?',
+ 'Сначала ученик сам помогает вам. Подлежащее *which student* стоит в единственном числе, отсюда helps. Затем помогаете вы. Вопрос о получателе помощи требует *do* перед you.'],
+ ['WHOSE','чей, чья, чьё, чьи','Мы спрашиваем о владельце. Выбор вспомогательного глагола зависит от роли всего сочетания *whose car*.',
+ 'Whose car blocks the driveway?','Чья машина перекрывает въезд?','Whose car *does* he drive?','Чью машину он водит?',
+ 'В первом случае въезд перекрывает сама машина. Во втором за рулём *he*, а машина служит дополнением. *Does* согласуется с he, поэтому drive остаётся без -s.']
+ ];
+ const exceptions=[
+ {title:'TO BE',color:'#F4ABA7',forms:'Am · Is · Are · Was · Were · Will be',
+ rule:'В вопросе с *be* поставьте его личную форму перед подлежащим. Если перед be уже стоит *will*, вперёд выходит will.',
+ pairs:[
+ ['*Do* you are ready?','*Are* you ready?','Ты готов?','Делаешь ли ты являешься готовым?','Форма *are* уже согласована с you и сама открывает вопрос. В ошибочном варианте do дублирует эту функцию. После do нельзя оставить личную форму are.'],
+ ['*Do* you will be there?','*Will* you be there?','Ты там будешь?','Делаешь ли ты будешь там?','Будущее передаёт *will*. Он занимает место перед you, а be сохраняет начальную форму. Добавление do создало бы второй показатель вопроса перед will.']],
+ extra:['В запрете это правило меняется. *Don’t be late!* — Не опаздывай!']},
+ {title:'Вспомогательные и модальные глаголы',color:'#A9BBE9',forms:'Have · Has · Had · Will · Can · Could · May · Might · Must · Should · Would',
+ rule:'Если уже есть *вспомогательный или модальный глагол*, для вопроса перенесите первый из них перед подлежащим.',
+ pairs:[
+ ['*Do* you can help me?','*Can* you help me?','Ты можешь мне помочь?','Делаешь ли ты можешь мне помочь?','*Can* выражает возможность и сам образует вопрос. Do занял бы его место, оставив can после подлежащего. В правильном порядке за you следует help без to.'],
+ ['*Does* she have finished the work?','*Has* she finished the work?','Она закончила работу?','Делает ли она имеет законченной работу?','В Present Perfect *has* согласуется с she и ставится перед she. Does ошибочно забирает эту функцию. Причастие finished остаётся на месте.']],
+ extra:['*Can you leave?* — Ты можешь уйти?','*Do you have to leave?* — Тебе нужно уйти?','Have to обозначает необходимость. В простых временах для вопросов и отрицаний ему нужны do, does или did, как и смысловому have и сочетанию need to.','Do you have a car? — У тебя есть машина?','Do you need to go? — Тебе нужно идти?','В *be able to* и *be supposed to* вопрос образует be.','Are you able to go? — Ты можешь пойти?','Are you supposed to go? — Тебе полагается идти?']},
+ {title:'Косвенные вопросы',color:'#D8C3E5',forms:'Where + he + lives · What + she + bought',
+ rule:'Во вложенном вопросе сначала идёт *подлежащее*, затем *сказуемое*. Для такого порядка отдельный вопросительный do не нужен.',
+ pairs:[
+ ['I don’t know where *does* he live.','I don’t know where *he lives*.','Я не знаю, где он живёт.','Я не знаю, где живёт ли он?','Внутри фразы ошибочно сохранён прямой вопрос Where does he live? В сочетании *where he lives* окончание -s возвращается к глаголу. Don’t остаётся в главной части, поскольку отрицает know.'],
+ ['Can you tell me what *did* she buy?','Can you tell me what *she bought*?','Можешь сказать мне, что она купила?','Можешь сказать мне, что купила ли она?','Внешний вопрос уже образован с помощью *can*. Внутри нужен прямой порядок, поэтому did перед she исчезает, а прошедшее время выражает bought.']],
+ extra:['Отрицание и усиление внутри косвенной речи сохраняются.','I don’t know why she *didn’t* come. — Я не знаю, почему она не пришла. Здесь didn’t отрицает действие.','He says he *did* call. — Он говорит, что всё-таки звонил. Ударное did подтверждает факт звонка.']}
+ ];
+ const wheel=cards=>'<div class="aux-wheel">'+cards[0]+cards[1]+'<div class="aux-hub" aria-hidden="true"><span></span></div>'+cards[2]+'</div>';
+ const bilingual=(en,ru)=>'<p lang="en">'+format(en)+'</p><p class="aux-ru">'+ru+'</p>';
+ function subjectView(){
+  return '<p class="aux-guide">Кто выполняет действие? Если вопросительное слово само занимает место подлежащего, в нейтральном вопросе вспомогательный do не нужен. В каждой паре верны оба варианта.</p><div class="aux-subjects">'+subjects.map(([name,ru,rule,a,b,c,d,why])=>
+   '<section><h4><mark>'+name+'</mark> '+ru+'</h4><p>'+format(rule)+'</p><div class="aux-example"><small>Вопрос к подлежащему</small>'+bilingual(a,b)+'<small>Вопрос к дополнению</small>'+bilingual(c,d)+'</div><p>'+format(why)+'</p></section>').join('')+
+   '</div><div class="aux-guide"><b>А если есть отрицание или усиление?</b><p>Who <b>didn’t</b> call? — Кто не позвонил? Здесь didn’t выражает отрицание.</p><p>Who <b>did</b> call? — Так кто же всё-таки позвонил? Здесь на did падает ударение.</p></div>';
+ }
+ function grammarView(){
+  return '<p class="aux-guide">Сначала прочитайте перевод. Фраза в скобках условно передаёт, как устроена ошибка по-английски. Это намеренно неестественная русская фраза.</p>'+wheel(exceptions.map((x,i)=>
+   '<article style="--tone:'+x.color+'"><h4><span>'+(i+1)+'</span><mark>'+x.title+'</mark></h4><div><b>'+x.forms+'</b><p>'+format(x.rule)+'</p></div><div class="aux-pairs">'+x.pairs.map(([wrong,right,ru,hint,why])=>
+   '<div><div class="aux-example"><small class="aux-bad">× Ошибка</small>'+bilingual(wrong,ru)+'<p class="aux-hint">(Условно — «'+hint+'»)</p><small class="aux-good">✓ Верно</small>'+bilingual(right,ru)+'</div><p>'+format(why)+'</p></div>').join('')+'</div><div class="aux-extra">'+x.extra.map(l=>'<p>'+format(l)+'</p>').join('')+'</div></article>'));
+ }
+ // Each example contains the sentence, its translation and the reason for the verb form.
+ const columns=['Утверждение','Отрицание','Вопрос','Прямая речь','Косвенная речь','Модальные глаголы и конструкции'];
+ const periods=['Present','Past','Future'];
+ const aspects=['Simple','Continuous','Perfect','Perfect Continuous'];
+ const simpleRows={
+ Present:[
+ [['I *do* understand you.','Я действительно тебя понимаю.','Ударное do подтверждает понимание вопреки сомнению.'],['I understand you.','Я тебя понимаю.','Обычное утверждение с I обходится одной формой understand.']],
+ [['She *doesn’t* work here.','Она здесь не работает.','Doesn’t выражает отрицание и согласуется с she. У work нет окончания -s.']],
+ [['Who *do* you help?','Кому ты помогаешь?','Действие выполняет you. В вопросе о получателе помощи нужен do.'],['Who helps you?','Кто тебе помогает?','Who занимает место подлежащего. Окончание -s остаётся у helps.']],
+ [['He asks, “*Do* you work here?”','Он спрашивает: «Ты здесь работаешь?»','Цитата сохраняет порядок прямого вопроса с do перед you.'],['He says, “I work here.”','Он говорит: «Я здесь работаю».','Внутри кавычек нейтральное утверждение с work.']],
+ [['He says that she *doesn’t* work here.','Он говорит, что она здесь не работает.','Отрицание в передаваемом сообщении остаётся при doesn’t.'],['He asks where she works.','Он спрашивает, где она работает.','Во вложенном вопросе сначала идёт she, затем works. Инверсии нет.']],
+ [['*Do* you have to work today?','Тебе сегодня нужно работать?','Have to обозначает обязанность, но вопрос в Present Simple требует do.'],['Can you work today?','Ты можешь сегодня работать?','Модальный can сам выходит перед you.']]
+ ],
+ Past:[
+ [['I *did* call you.','Я действительно тебе звонил.','Ударное did подтверждает факт звонка и выражает прошедшее время.'],['I called you.','Я тебе звонил.','В нейтральной фразе прошедшее время выражено окончанием -ed.']],
+ [['They *didn’t* see the sign.','Они не заметили знак.','Didn’t несёт отрицание и прошедшее время. После него нужна форма see.']],
+ [['Who *did* you call?','Кому ты позвонил?','Подлежащее — you. Для вопроса об адресате перед ним ставят did.'],['Who called you?','Кто тебе позвонил?','Ищем того, кто звонил. Форма called сама выражает время.']],
+ [['She asked, “*Did* you sleep well?”','Она спросила: «Ты хорошо спал?»','Внутри цитаты did открывает вопрос о прошедшей ночи.'],['She said, “I slept well.”','Она сказала: «Я хорошо спала».','В цитате утверждение, поэтому достаточно прошедшей формы slept.']],
+ [['She said that he *didn’t* reply.','Она сказала, что он не ответил.','Отрицание относится к ответу, поэтому didn’t сохраняется после he.'],['She asked what he bought.','Она спросила, что он купил.','Внутри вопроса стоит прямой порядок he bought. Время выражает bought.']],
+ [['*Did* you need to leave early?','Тебе нужно было уйти пораньше?','Need to образует вопрос с did. Сам need остаётся в начальной форме.'],['Could you swim at five?','Ты умел плавать в пять лет?','Способность в прошлом выражает could. Он сам занимает место перед you.']]
+ ]};
+ // Non-simple forms and future. The modal column gives natural equivalents.
+ const otherRows={
+ 'Present Continuous':[
+ ['She *is reading* now.','Она сейчас читает.','Is согласуется с she, а reading показывает процесс.'],
+ ['They *aren’t listening*.','Они не слушают.','Отрицание присоединено к are в форме aren’t.'],
+ ['*Are* you waiting for me?','Ты меня ждёшь?','Перед you выходит are. У waiting остаётся -ing.'],
+ ['He says, “I *am cooking*.”','Он говорит: «Я готовлю».','В цитате am уже выражает настоящее время.'],
+ ['She asks what I *am cooking*.','Она спрашивает, что я готовлю.','Вложенная часть сохраняет порядок I am cooking.'],
+ ['She *may be sleeping*.','Возможно, она спит.','May выражает вероятность, а be sleeping передаёт процесс сейчас.']],
+ 'Present Perfect':[
+ ['I *have finished* the report.','Я закончил отчёт.','Have связывает результат с настоящим, finished — причастие.'],
+ ['He *hasn’t arrived* yet.','Он ещё не приехал.','Отрицание относится к has. У arrived сохраняется форма V3.'],
+ ['*Have* you seen my keys?','Ты видел мои ключи?','Вопрос образует have перед you. Seen остаётся причастием.'],
+ ['She says, “I *have lost* my keys.”','Она говорит: «Я потеряла ключи».','В цитате have lost обозначает актуальный результат.'],
+ ['He asks if we *have eaten*.','Он спрашивает, поели ли мы.','После if идёт we have eaten без перестановки.'],
+ ['We *have had to* cancel the trip.','Нам пришлось отменить поездку.','Первое have образует Perfect. Had to передаёт необходимость, для которой у must нет причастия.']],
+ 'Present Perfect Continuous':[
+ ['We *have been waiting* for an hour.','Мы ждём уже час.','Have been и waiting связывают начало ожидания с настоящим.'],
+ ['She *hasn’t been sleeping* well lately.','В последнее время она плохо спит.','Отрицание присоединяется к первому глаголу has.'],
+ ['How long *have* you been studying?','Как долго ты уже занимаешься?','Перед you перемещается только have. Been studying остаётся после него.'],
+ ['He says, “I *have been running*.”','Он говорит: «Я только что бегал».','В цитате have been running указывает на недавний процесс.'],
+ ['She asks how long we *have been waiting*.','Она спрашивает, как долго мы ждём.','Внутри сообщения have остаётся после we.'],
+ ['They *might have been waiting* for hours.','Возможно, они ждут уже несколько часов.','Might передаёт предположение. Have been waiting показывает длительность вплоть до настоящего момента.']],
+ 'Past Continuous':[
+ ['I *was driving* at noon.','В полдень я был за рулём.','Was задаёт прошлый момент, driving показывает действие в процессе.'],
+ ['We *weren’t arguing*.','Мы не спорили.','Отрицание выражено формой weren’t перед arguing.'],
+ ['*Was* she working at six?','Она работала в шесть?','Форма was ставится перед she.'],
+ ['He said, “I *was reading* at six.”','Он сказал: «В шесть я читал».','Внутри цитаты was обозначает прошлое время процесса.'],
+ ['He asked what we *were doing*.','Он спросил, чем мы занимались.','Were образует Continuous. Doing здесь означает «заниматься чем-либо» и служит смысловым глаголом.'],
+ ['I *was supposed to be working* at noon.','В полдень мне полагалось работать.','Was supposed to передаёт ожидание в прошлом, а be working описывает предполагаемый процесс.']],
+ 'Past Perfect':[
+ ['They *had left* before I arrived.','Они ушли до моего прихода.','Had с причастием left указывает на более раннее действие.'],
+ ['I *hadn’t met* her before that day.','До того дня я её не встречал.','Отрицание присоединено к had, а met остаётся причастием.'],
+ ['*Had* they eaten before the flight?','Они поели перед полётом?','Для вопроса had переходит в начало.'],
+ ['She said, “I *had seen* him before we met.”','Она сказала: «Я видела его ещё до нашего знакомства».','В цитате had seen относит событие к более раннему моменту.'],
+ ['He asked whether I *had locked* the door.','Он спросил, запер ли я дверь.','После whether сохраняется порядок I had locked.'],
+ ['We *had been able to* leave before dark.','Мы смогли уехать до темноты.','Для способности в Perfect используется be able to. Had been образует Past Perfect.']],
+ 'Past Perfect Continuous':[
+ ['She *had been driving* for hours when we stopped.','К моменту остановки она уже несколько часов вела машину.','Had been driving показывает длительность до остановки.'],
+ ['He *hadn’t been feeling* well before the trip.','Перед поездкой он какое-то время плохо себя чувствовал.','Отрицание стоит при had, перед been feeling.'],
+ ['How long *had* you been waiting when I arrived?','Сколько времени ты уже ждал к моему приходу?','Had выходит перед you, а been waiting остаётся после него.'],
+ ['He said, “I *had been working* all night before the exam.”','Он сказал: «Перед экзаменом я работал всю ночь».','В цитате had задаёт отсчёт до прошлого события.'],
+ ['She asked how long he *had been studying* before the test.','Она спросила, сколько времени он занимался перед тестом.','В косвенном вопросе he стоит перед had been studying.'],
+ ['She *must have been driving* for hours before the crash.','До аварии она наверняка провела за рулём несколько часов.','Вывод о процессе до события в прошлом выражен через must have been + V-ing. У must нет формы Past Perfect.']],
+ 'Future Simple':[
+ ['We *will call* tomorrow.','Мы позвоним завтра.','Будущее передаёт will, после него стоит call.'],
+ ['She *won’t come* tonight.','Она не придёт сегодня вечером.','Won’t — сокращение will not. Отрицание уже выражено.'],
+ ['*Will* you join us?','Ты к нам присоединишься?','Вопрос открывает will перед you.'],
+ ['He says, “I *will help*.”','Он говорит: «Я помогу».','В цитате говорящий выражает намерение через will.'],
+ ['She asks when we *will return*.','Она спрашивает, когда мы вернёмся.','Во вложенной части will остаётся после we.'],
+ ['They *will have to* leave early.','Им придётся уйти рано.','Будущую необходимость передаёт will have to. Время выражает will.']],
+ 'Future Continuous':[
+ ['I *will be working* at noon.','В полдень я буду работать.','Will задаёт будущее, be working — процесс.'],
+ ['We *won’t be staying* overnight.','Мы не будем оставаться на ночь.','В will not be staying отрицание сокращается вместе с will.'],
+ ['*Will* you be driving tonight?','Сегодня вечером ты будешь за рулём?','В начало выходит will, а be driving остаётся после you.'],
+ ['She says, “I *will be traveling* in June.”','Она говорит: «В июне я буду путешествовать».','В цитате will be traveling описывает будущий процесс.'],
+ ['He asks where we *will be staying*.','Он спрашивает, где мы остановимся.','После where подлежащее we предшествует will.'],
+ ['She *may be working* at noon tomorrow.','Возможно, завтра в полдень она будет работать.','May выражает вероятность вместо will. На будущее указывает tomorrow, на процесс — be working.']],
+ 'Future Perfect':[
+ ['We *will have finished* by Friday.','К пятнице мы закончим.','Will have + V3 указывает на результат к будущему сроку.'],
+ ['He *won’t have arrived* by noon.','К полудню он ещё не приедет.','Отрицание присоединено к will, а have arrived не меняется.'],
+ ['*Will* you have finished by then?','Ты к тому времени закончишь?','Перед you ставится первый вспомогательный глагол will.'],
+ ['She says, “I *will have left* by six.”','Она говорит: «К шести я уже уйду».','В цитате will have left обозначает результат к шести.'],
+ ['He asks if they *will have landed* by noon.','Он спрашивает, приземлятся ли они к полудню.','После if сохраняется порядок they will have landed.'],
+ ['They *should have arrived* by this time tomorrow.','К этому времени завтра они уже должны приехать.','Ожидаемый результат выражен через should have + V3. Срок tomorrow задаёт будущую точку отсчёта.']],
+ 'Future Perfect Continuous':[
+ ['By June, I *will have been teaching* for ten years.','В июне исполнится десять лет, как я преподаю.','Will задаёт будущую точку отсчёта, have been teaching — длительность до неё.'],
+ ['By May, we *won’t have been living* here for a year yet.','К маю ещё не пройдёт и года, как мы здесь живём.','Won’t отрицает достижение годового срока к маю.'],
+ ['How long *will* you have been working here by July?','Сколько времени ты уже проработаешь здесь к июлю?','После how long перед you выходит will. Остальная глагольная группа остаётся вместе.'],
+ ['She says, “By April, I *will have been training* for a year.”','Она говорит: «В апреле будет год, как я тренируюсь».','В цитате will have been training связывает длительность с апрелем.'],
+ ['He asks how long we *will have been traveling* by then.','Он спрашивает, сколько времени мы к тому моменту проведём в пути.','Внутри сообщения порядок we will сохраняется, несмотря на how long.'],
+ ['By noon, they *might have been waiting* for three hours.','К полудню они, возможно, будут ждать уже три часа.','Might заменяет will для предположения о будущем. Have been waiting передаёт длительность к полудню.']]
+ };
+ const signs={'●':'Нужен','◐':'Зависит от конструкции','—':'Не используется'};
+ const tones=['#B5EAC5','#A8C9F5','#C5B5ED'];
+ function mapCell(examples,symbol){
+  const cases=examples.map(([en,ru,reason],index)=>'<div class="aux-case">'+
+   (examples.length===2?'<small>'+(index?'Без do':'С формой do')+'</small>':'')+
+   bilingual(en,ru)+'<p class="aux-why">'+reason+'</p></div>');
+  return '<td><span class="aux-symbol" role="img" aria-label="'+signs[symbol]+'">'+symbol+'</span>'+cases.join('')+'</td>';
+ }
+ function mapView(){
+  const rows=periods.map((period,i)=>'<tbody style="--tone:'+tones[i]+'">'+aspects.map(aspect=>{
+   const name=period+' '+aspect;
+   const simple=aspect==='Simple'&&simpleRows[period];
+   const cells=simple||otherRows[name].map(example=>[example]);
+   return '<tr><th scope="row">'+period+'<br>'+aspect+'</th>'+cells.map((examples,k)=>mapCell(examples,simple?(k===1?'●':'◐'):'—')).join('')+'</tr>';
+  }).join('')+'</tbody>');
+  return '<div class="aux-guide"><div class="aux-legend">'+Object.entries(signs).map(([sign,meaning])=>'<span><b>'+sign+'</b> '+meaning+'</span>').join('')+
+   '</div><p>Карта показывает, нужны ли вспомогательные <b>do, does, did</b> и их отрицательные формы. Цельный кружок относится к обычному отрицанию со смысловым глаголом в Present и Past Simple. У be и модальных глаголов свои правила.</p>'+
+   '<p>В прямой и косвенной речи смотрите на передаваемую фразу. В последнем столбце показаны и близкие по смыслу конструкции, когда точной временной формы у модального глагола нет.</p></div>'+
+   '<div class="aux-tabs aux-periods" role="group" aria-label="Перейти к группе времён">'+periods.map((p,i)=>'<button type="button" style="--tone:'+tones[i]+'" data-aux-jump="'+i+'">'+p+'</button>').join('')+'</div>'+
+   '<label class="aux-column">Перейти к столбцу <select aria-label="Столбец карты">'+columns.map((c,i)=>'<option value="'+i+'">'+c+'</option>').join('')+'</select></label>'+
+   '<div class="aux-scroll" role="region" tabindex="0" aria-label="Карта времён с прокруткой по горизонтали и вертикали"><table aria-label="Вспомогательный do в 12 временах"><thead><tr><th scope="col">Время</th>'+columns.map(c=>'<th scope="col">'+c+'</th>').join('')+'</tr></thead>'+rows.join('')+'</table></div>';
+ }
+ root.addEventListener('change',event=>{
+  if(!event.target.matches('.aux-column select'))return;
+  const box=body.querySelector('.aux-scroll');
+  const headers=box.querySelectorAll('thead th');
+  box.scrollLeft=headers[1+Number(event.target.value)].offsetLeft-headers[0].offsetWidth;
+ });
+ function jumpMap(button){
+  const box=body.querySelector('.aux-scroll');
+  const group=box.querySelectorAll('tbody')[+button.dataset.auxJump];
+  box.scrollTop+=group.getBoundingClientRect().top-box.querySelector('thead').getBoundingClientRect().bottom;
+ }
+ const names=['Когда используются','Когда не используются','Карта времён'];
+ const groups=[lessons.map(g=>g.name),['Вопросы к подлежащему','Грамматические конструкции'],[]];
+ const slugs=['do-support','do-support/exceptions','do-support/map'];
+ const current=[0,0,0];
+ let page=0;
+ const buttons=(labels,key)=>labels.map((label,i)=>'<button type="button" data-aux-'+key+'="'+i+'">'+label+'</button>').join('');
  root.innerHTML='<header><h3 class="s-title">DO / DOES / DID — логика вспомогательных глаголов</h3><p lang="en">Do · Does · Did · Don’t · Doesn’t · Didn’t</p></header>'+
- '<div class="aux-tabs" role="group" aria-label="Разделы справки"><button type="button" aria-pressed="true">Когда используются</button><button type="button" disabled title="Второй этап">Когда не используются</button><button type="button" disabled title="Третий этап">Карта времён</button></div>'+
- '<div class="aux-tabs aux-inner" role="group" aria-label="Темы">'+lessons.map((group,i)=>'<button type="button" style="--start:'+group.items[0].color+';--end:'+group.items[2].color+'" data-aux-topic="'+i+'">'+group.name+'</button>').join('')+'</div><div class="aux-wheel" aria-live="polite"></div>';
- function show(i){
-  const cards=lessons[i].items.map((item,k)=>sector(item,i*3+k+1));
+ '<div class="aux-tabs" role="group" aria-label="Разделы справки">'+buttons(names,'page')+'</div><div class="aux-tabs aux-inner" role="group" aria-label="Темы"></div><div id="aux-body"></div>';
+ const body=root.querySelector('#aux-body');
+ function topic(i){
+  current[page]=i;
   root.querySelectorAll('[data-aux-topic]').forEach((el,k)=>el.setAttribute('aria-pressed',String(k===i)));
-  root.querySelector('.aux-wheel').innerHTML=cards[0]+cards[1]+'<div class="aux-hub" aria-hidden="true"><span></span></div>'+cards[2];
+  if(page===0)body.innerHTML=wheel(lessons[i].items.map((item,k)=>sector(item,i*3+k+1)));
+  else if(page===1)body.innerHTML=i?grammarView():subjectView();
+  else body.innerHTML=mapView();
+ }
+ function show(i){
+  page=i;
+  root.querySelectorAll('[data-aux-page]').forEach((el,k)=>el.setAttribute('aria-pressed',String(k===page)));
+  const inner=root.querySelector('.aux-inner');
+  inner.hidden=!groups[i].length;
+  inner.innerHTML=buttons(groups[i],'topic');
+  inner.querySelectorAll('button').forEach((el,k)=>{
+   const colors=i===0?lessons[k].items:k?exceptions:[{color:'#F3B9BE'}];
+   el.style.setProperty('--start',colors[0].color);
+   el.style.setProperty('--end',colors.at(-1).color);
+  });
+  topic(current[i]);
  }
  root.addEventListener('click',event=>{
-  const button=event.target.closest('[data-aux-topic]');
-  if(button)show(Number(button.dataset.auxTopic));
+  const button=event.target.closest('button');
+  if(!button)return;
+  if(button.hasAttribute('data-aux-topic'))topic(+button.dataset.auxTopic);
+  if(button.hasAttribute('data-aux-page')){
+   show(+button.dataset.auxPage);
+   history.replaceState(history.state,'','#'+slugs[page]);
+  }
+  if(button.hasAttribute('data-aux-jump'))jumpMap(button);
  });
+ function openAux(){
+  const target=slugs.indexOf(location.hash.slice(1));
+  if(target<0)return;
+  show(target);
+  document.querySelector('nav.tabs [data-tab="do-support"]').click();
+ }
  show(0);
- function openAux(){if(location.hash==='#do-support')document.querySelector('nav.tabs [data-tab="do-support"]').click()}
  window.addEventListener('hashchange',openAux);
  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',openAux);else openAux();
 })();
