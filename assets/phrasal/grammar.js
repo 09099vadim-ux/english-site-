@@ -5,10 +5,11 @@ const categories=['Речь','Залог','Каузатив'],choices=[['Пря�
 const roles=['Утверждение','Отрицание','Вопрос'];
 const irregular={draw:['draw','drew','drawn','drawing']};
 for(const line of [
-'blow blew blown blowing','catch caught caught catching','cut cut cut cutting','fit fit fit fitting','flip flipped flipped flipping','lay laid laid laying','lie lay lain lying','read read read reading','sell sold sold selling','send sent sent sending','shit shit shit shitting','split split split splitting','stick stuck stuck sticking','stop stopped stopped stopping','tell told told telling','wear wore worn wearing','bump bumped bumped bumping','butt butted butted butting','chip chipped chipped chipping','slip slipped slipped slipping','wrap wrapped wrapped wrapping',
+'drive drove driven driving','step stepped stepped stepping','hit hit hit hitting','tear tore torn tearing','blow blew blown blowing','catch caught caught catching','cut cut cut cutting','fit fit fit fitting','flip flipped flipped flipping','lay laid laid laying','lie lay lain lying','read read read reading','sell sold sold selling','send sent sent sending','shit shit shit shitting','split split split splitting','stick stuck stuck sticking','stop stopped stopped stopping','tell told told telling','wear wore worn wearing','bump bumped bumped bumping','butt butted butted butting','chip chipped chipped chipping','slip slipped slipped slipping','wrap wrapped wrapped wrapping',
 'zip zipped zipped zipping','get got gotten getting','make made made making','take took taken taking','put put put putting','run ran run running','go went gone going','set set set setting','fall fell fallen falling','hold held held holding','keep kept kept keeping','come came come coming','bring brought brought bringing','stand stood stood standing','eat ate eaten eating','give gave given giving','find found found finding','write wrote written writing','break broke broken breaking','think thought thought thinking','do did done doing','throw threw thrown throwing','deal dealt dealt dealing','drop dropped dropped dropping','sit sat sat sitting','hang hung hung hanging','hear heard heard hearing','see saw seen seeing','leave left left leaving','lag lagged lagged lagging','log logged logged logging','shut shut shut shutting','wake woke woken waking','show showed shown showing','pay paid paid paying','grow grew grown growing','lead led led leading','speak spoke spoken speaking','have had had having','let let let letting'
 ])irregular[line.split(' ')[0]]=line.split(' ');
-function forms(v){
+function forms(v,sense){
+ if(v==='tear'&&sense?.phrasal==='tear up'&&sense.mode==='i')return ['tear','teared','teared','tearing'];
  const past=/[^aeiou]y$/.test(v)?v.slice(0,-1)+'ied':v+(/e$/.test(v)?'d':'ed');
  return irregular[v]||[v,past,past,v.replace(/([^e])e$/,'$1')+'ing'];
 }
@@ -40,7 +41,7 @@ function generate(d,s){
  const plane=d.id===15;
  if(plane)subject='the plane';
  const singular=plane||(pass&&(!/(s|children)$/.test(subject)||/^(the news|the business|the address|the best in us|their crush|the class|the grass)$/.test(subject)));
- const [v,v2,v3,ing]=forms(causal?choices[2][c]:d.verb);
+ const [v,v2,v3,ing]=forms(causal?choices[2][c]:d.verb,d);
  const be=t===0?(singular?'was':'were'):(singular?'is':'are'),have=t===0?'had':singular?'has':'have';
  let aux='',verb='';
  if(a===0){

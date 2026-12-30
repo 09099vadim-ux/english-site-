@@ -21,7 +21,7 @@ function marked(text,d,english,link=false){
   const [v,...parts]=d.phrasal.split(' ');
   if(d.chunk)parts.splice(0,parts.length,...d.chunk.split(' '));
   const third=/[^aeiou]y$/.test(v)?v.slice(0,-1)+'ies':v+(/(s|x|z|ch|sh|o)$/.test(v)?'es':'s');
-  const forms=unique([...PVGrammar.forms(v),third,...(v==='slip'?['slipped']:v==='fit'?['fitted']:[])]).map(quoteRE);
+  const forms=unique([...PVGrammar.forms(v,d),third,...(v==='slip'?['slipped']:v==='fit'?['fitted']:[])]).map(quoteRE);
   if(!parts.length){
    return esc(text).replace(new RegExp('\\b('+forms.join('|')+')\\b','i'),render);
   }
@@ -636,15 +636,58 @@ function choiceReason(d,meaning){
   729:'В сочетании с a rebellion глагол put down означает подавление мятежа, а put сам по себе такого смысла не имеет.',
   87:'Говорящий отклонил предложение, тогда как turn без down указывало бы на поворот.'
  };
- if(specific[d.id])return specific[d.id];
- const note=noteFor(d);
- if(!baseUsage.has(d.id)){
-  const context=d.ex.split('}').pop().trim().replace(/[.!?]$/,'');
-  const cue=context&&context.length<46&&d.ex.includes('}')?' рядом с «'+context+'»':'';
-  return note+' В этом примере'+cue+' сочетание «'+d.phrasal+'» передаёт смысл «'+d.gloss+'», который по одному «'+d.verb+'» не всегда очевиден.';
- }
- if(meaning===d.gloss)return 'В этом примере «'+d.particle+'» уточняет действие. '+firstLine(note);
- return 'Здесь важно передать смысл «'+d.gloss+'». '+firstLine(note);
+ const custom={
+  'stick up':d.mode==='i'?'Здесь важна высота шестов относительно забора. Up показывает, что их верхушки видны над ним. О приклеивании речь не идёт.':'В сочетании с банком как объектом stick up описывает вооружённое ограбление. Это устойчивое выражение, и значение угрозы появляется только у сочетания целиком.',
+  'stick out':d.mode==='s'?'Сезон здесь понимается как испытание. Out подчёркивает, что человек выдержал его целиком, до самого конца.':d.subject==='the nails'?'Гвозди могут крепко держаться в стене. Здесь важнее, что часть каждого гвоздя выступает за поверхность стены. На это указывает out.':'Человек заметен даже среди многих людей. Out передаёт контраст с окружающими, поэтому речь о том, что он выделяется из толпы.',
+  'step on':'Само step описывает движение ноги. On указывает, куда пришёлся шаг. В примере важно, что нога коснулась травы.',
+  'jump over':'Можно подпрыгнуть на месте. Over показывает, что человек оказывается по другую сторону забора, преодолев его одним прыжком.',
+  'knock down':d.obj==='the price'?'С ценой удар понимается образно. Down показывает, что после вмешательства цена стала ниже.':'Сам по себе удар может ничего не изменить. Down подчёркивает результат удара — то, что стояло вертикально, падает.',
+  'kick off':d.obj==='their shoes'?'Можно ударить по обуви, лежащей на полу. Здесь она надета, и off показывает, что обувь слетает с ног.':'Вместе с off глагол отмечает момент старта. Так можно описать начало события, даже если никто буквально не бьёт по мячу.',
+  'blow out':d.mode==='s'?'Можно подуть на свечи, и они продолжат гореть. Out добавляет результат — пламя погасло.':'Здесь речь о шинах. Out передаёт резкий выход воздуха при разрыве, поэтому важен момент, когда шина лопнула.',
+  'burn down':'Огонь может повредить лишь часть постройки. Down подчёркивает масштаб разрушения — от сараев почти ничего не осталось.',
+  'sit through':'В примере важно, что слушатели остались до конца лекции. Through вводит событие, которое они высидели, и часто даёт понять, что это потребовало терпения.',
+  'sit out':'Человек может сидеть и при этом участвовать в игре. Здесь out означает, что он пропускает конкретный раунд. Его поза несущественна.',
+  'read out':'Имена можно прочесть про себя. В этом примере их должны услышать другие, поэтому out указывает на чтение вслух.',
+  'read over':'При обычном чтении цель может быть любой. Здесь черновик просматривают ещё раз, чтобы заметить недочёты, и over выделяет именно проверку.',
+  'write back':'В обоих случаях человек пишет. Back сообщает собеседнику, что письмо стало ответом на предыдущее сообщение.',
+  'write out':'Здесь адрес требуется написать целиком. Out подчёркивает полноту записи, тогда как write допускает и сокращённую запись.',
+  'send back':'Получатель здесь одновременно и первоначальный отправитель. Back показывает, что вещь возвращается туда, откуда пришла.',
+  'send for':'После send обычно называют того, кого отправляют. Здесь врача хотят вызвать к себе, и for показывает, за кем послали.',
+  'think of':d.chunk==='highly of'?'В сочетании с highly речь об оценке тренера. Of вводит человека, о котором сложилось мнение, а highly указывает, что оно высокое.':null,
+  'work with':'В примере важен партнёр по работе. With показывает, что художники участвуют в ней вместе с другими людьми.',
+  'break apart':'Предмет может сломаться и остаться целым с виду. Здесь под давлением он распадается на части. Именно apart указывает, что части больше не держатся вместе.',
+  'stick up for':'В прямом значении предмет держится на поверхности. Здесь речь о человеке, который открыто встаёт на защиту друзей. После for называют того, за кого он заступается.',
+  'stick on':'Оба варианта могут описывать приклеивание. Если поверхность уже понятна, on позволяет сосредоточиться на том, что этикетка закреплена на ней.',
+  'jump at':'Возможность воспринимается как цель, к которой человек сразу устремляется. Поэтому jump at выражает готовность немедленно согласиться. Самого прыжка здесь нет.',
+  'step down':'В примере речь о должности. Движение вниз здесь образное — человек добровольно оставляет свой пост. Без down предложение описывало бы шаг.',
+  'drive up':d.mode==='i'?'Можно вести машину и оставаться далеко от дома. Здесь машина приближается к нему, и up выделяет момент подъезда.':'Подлежащее здесь — перебои с поставками. Они вызывают изменение цен, а up задаёт направление этого изменения — цены растут.',
+  'tear up':d.mode==='i'?'Здесь у людей на глазах появляются слёзы. Это другое значение tear, которое произносится как «тир». В прошедшем времени в этом смысле говорят teared up.':'Письмо можно надорвать лишь с края. Здесь up подчёркивает завершённость действия — от письма остаются клочки.',
+  'roll out':d.obj==='the dough'?'Скалка вращается, но в этом примере важен результат для теста. Оно становится тоньше и шире, и этот эффект передаёт out.':'Обновление становится доступным пользователям. Образ движения наружу в out помогает понять переход от внутренней разработки к выпуску.',
+  'break up with':'Речь о завершении отношений. Up передаёт распад пары, а with вводит партнёра, с которым расстаются. Одно break не указывает, что заканчиваются именно отношения.',
+  'read through':'Можно читать отчёт и остановиться на первой странице. Through показывает, что читатель прошёл весь текст до конца.',
+  'read back':'Здесь адрес повторяют тому, кто его сообщил. Back указывает на возврат информации к источнику, чтобы собеседник мог проверить запись.',
+  'think ahead':'Для поездки важно заранее предусмотреть то, что может случиться. Ahead переносит фокус с самого размышления на подготовку к будущему.',
+  'knock on':'В примере важно, по какой поверхности стучат. On связывает действие с дверью. Без уточнения можно описать сам стук, если и так ясно, откуда он доносится.'
+ };
+ if(custom[d.phrasal])return custom[d.phrasal];
+ const curated=baseUsage.get(d.id);
+ if(curated||specific[d.id])return [curated,specific[d.id]].filter(Boolean).join(' ');
+ // The synonym note belongs only to the synonyms tab. Use the actual sense here.
+ const roles=PVParticleRoles.get(d.id);
+ const cue=d.particle.split(' ').map(part=>roles?.get(part)).filter(Boolean).join(', ').toLowerCase();
+ const note=d.id<=793?noteFor(d):'';
+ const detail=note&&!/[a-z]/i.test(note)?note:'';
+ const focus=cue||d.gloss;
+ const plain='«'+d.verb+'»';
+ const tail='«'+d.particle+'»';
+ const full='«'+d.phrasal+'»';
+ if(detail)return detail+' Здесь важен оттенок «'+focus+'». Его передаёт сочетание с '+tail+', а одно '+plain+' оставляет эту деталь открытой.';
+ if(d.particle.includes(' '))return 'В этом примере у каждой части своя роль. '+d.particle.split(' ').map(part=>'«'+part+'» — '+(roles?.get(part)||part)).join(', ')+'. Именно вместе они передают смысл «'+d.gloss+'», который нельзя выразить одним '+plain+'.';
+ const object=d.obj&&!d.chunk?'«'+d.obj+'»':'';
+ if(d.mode==='n'&&object)return 'В этом примере '+tail+' связывает действие с '+object+'. Для выбора '+full+' важен именно этот смысловой акцент — '+focus+'. Само '+plain+' такой связи не показывает.';
+ if(d.mode==='i')return 'В примере с '+full+' главное — '+focus+'. Эту деталь добавляет '+tail+'. По одному '+plain+' она не очевидна.';
+ if(d.chunk)return 'В этом примере '+tail+' показывает, как связаны части конструкции. Ключ к выбору '+full+' — '+focus+'. В значении «'+meaning+'» эта связь не выражена.';
+ return 'В сочетании с '+(object||'дополнением')+' важно передать, что происходит с объектом. Здесь '+tail+' меняет акцент — на первом плане '+focus+'. Из одного '+plain+' это не следует.';
 }
 function base(d){
  const v=baseInfo[d.verb],senses=v?.baseSenses||[];
@@ -653,15 +696,10 @@ function base(d){
  const simple=baseExamples[d.verb]||PVNewBases[d.verb]?.slice(1);
  const other=senses.filter(y=>y!==x).map(y=>'<section><b>'+esc(y.tr)+'</b>'+basePair(d.verb,y.en,y.ru)+'</section>');
  const more=other.length?'<details class="pv-base-more"><summary>Другие значения '+esc(d.verb)+'</summary>'+other.join('')+'</details>':'';
- const contrast=baseUsage.get(d.id)||usagePattern(d);
+
  const why=choiceReason(d,meaning);
- const text=ink(d.verb,0)+' — «'+esc(meaning)+'», '+ink(d.phrasal,1,d)+' — «'+esc(d.gloss)+'». '+esc(contrast)+' '+esc(why);
+ const text=ink(d.verb,0)+' — «'+esc(meaning)+'», '+ink(d.phrasal,1,d)+' — «'+esc(d.gloss)+'». '+esc(why);
  return '<div class="pv-compare count2"><section><strong>'+d.verb+'</strong><p>'+esc(meaning)+'</p>'+(x?basePair(d.verb,x.en,x.ru):basePair(d.verb,...simple))+'</section><section><strong>'+jump(d,d.phrasal)+'</strong><p>'+esc(d.gloss)+'</p>'+example(d,true)+'</section></div><p class="pv-conclusion">'+text+'</p>'+more;
-}
-function usagePattern(d){
- if(d.mode==='i')return 'В этом значении «'+d.phrasal+'» описывает действие или состояние самого подлежащего. Прямое дополнение не требуется.';
- if(d.mode==='s')return 'При замене дополнения коротким местоимением поставьте его между «'+d.verb+'» и «'+d.particle+'». Частица нужна и при таком порядке слов.';
- return 'В этом значении дополнение следует за «'+d.particle+'». Если убрать эту часть, связь с дополнением изменится или фраза станет неполной.';
 }
 const baseGloss={account:'считать, объяснять',adapt:'приспосабливать',comply:'подчиняться',draw:'рисовать',reach:'достигать',head:'направляться',try:'пробовать',dress:'одевать',button:'застёгивать',zip:'застёгивать молнию',fall:'падать',knock:'стучать',stand:'стоять',eat:'есть',calm:'успокаивать',switch:'переключать',deal:'раздавать',aim:'целиться',arrive:'прибывать',laugh:'смеяться',drop:'ронять',sit:'сидеть',stay:'оставаться',leave:'покидать',lag:'отставать',dispose:'располагать',consist:'состоять',remind:'напоминать',ask:'спрашивать',back:'поддерживать',log:'регистрировать',wake:'просыпаться',end:'заканчивать',depend:'зависеть',listen:'слушать',wait:'ждать',apply:'применять',agree:'соглашаться',believe:'верить',care:'заботиться',focus:'сосредоточиться',result:'проистекать',rely:'полагаться'};
 const chosen=new Map(), rank='get make go take come see give find think look work put keep call run ask turn leave bring hear set stand pay try meet feel show hold talk write sit believe lead live start stay play help move pick fall break reach happen agree listen eat wait pass grow speak check pull deal throw depend fill forget laugh wake apply hang drop beat hand shut care switch draw remind dress focus knock arrive aim rely result account adapt consist end zip calm comply dispose lag log button back head'.split(' ');
@@ -951,7 +989,7 @@ const sample=(d,time,aspect=0)=>PVGrammar.generate(d,{time,aspect,options:[-1,0,
 function four(d){
  if(d.phrasal==='cut out for')return '<p>Здесь cut — причастие в устойчивом обороте be cut out for. Меняется форма be.</p>'+example(d);
  const examples=[sample(d,1),sample(d,0),sample(d,1,2),sample(d,1,1)];
- return '<div class="pv-forms">'+PVGrammar.forms(d.verb).map((w,i)=>{
+ return '<div class="pv-forms">'+PVGrammar.forms(d.verb,d).map((w,i)=>{
   let x=examples[i];
   const word=w+' '+(d.phrasal==='remind of'?'someone of':d.particle);
   if(!i&&d.id===15)x={en:'The planes take off.',ru:'Самолёты взлетают.'};

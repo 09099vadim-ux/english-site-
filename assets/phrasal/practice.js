@@ -136,7 +136,7 @@ window.PVPractice=({bandOf,usageLabels,shade,btn,esc,pair,unique,noteFor,alterna
   sets.set(mode,{items,i:0,score:0,fallback});
  }
  const get=id=>DATA.find(d=>d.id===id);
- const phrase=(d,q)=>mode!==1?d.phrasal:[q.past?PVGrammar.forms(d.verb)[1]:d.id===15?'takes':d.verb,d.phrasal==='remind of'?'us':'',d.particle].filter(Boolean).join(' ');
+ const phrase=(d,q)=>mode!==1?d.phrasal:[q.past?PVGrammar.forms(d.verb,d)[1]:d.id===15?'takes':d.verb,d.phrasal==='remind of'?'us':'',d.particle].filter(Boolean).join(' ');
  const option=(d,q)=>mode===0?d.gloss:phrase(d,q);
  // Tense belongs to the example, not to the learner's input. Some forms
  // (put, set, cut) cannot be disambiguated from spelling alone.
@@ -176,7 +176,7 @@ window.PVPractice=({bandOf,usageLabels,shade,btn,esc,pair,unique,noteFor,alterna
  function verbForms(d){
   const v=d.verb;
   const third=/[^aeiou]y$/.test(v)?v.slice(0,-1)+'ies':v+(/(s|x|z|ch|sh|o)$/.test(v)?'es':'s');
-  return [...PVGrammar.forms(v),third];
+  return [...PVGrammar.forms(v,d),third];
  }
  function englishMatch(d,value,component){
   const forms=verbForms(d);
@@ -406,7 +406,7 @@ window.PVPractice=({bandOf,usageLabels,shade,btn,esc,pair,unique,noteFor,alterna
   const local=PVGrammar.generate(d,{time:q.past?0:1,aspect:0,options:[-1,0,-1]})[0];
   const full=local.en;
   const ru=local.ru;
-  const verb=q.past?PVGrammar.forms(d.verb)[1]:d.id===15?'takes':d.verb;
+  const verb=q.past?PVGrammar.forms(d.verb,d)[1]:d.id===15?'takes':d.verb;
   const middle=d.phrasal==='remind of'?' us ':' ';
   const surface=verb+middle+(d.chunk||d.particle);
   const blank=full.replace(surface,'___');
