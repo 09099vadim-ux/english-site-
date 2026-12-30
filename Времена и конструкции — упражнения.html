@@ -3315,6 +3315,7 @@ body :is(.clc-preview h5,.clc-preview .clc-translation,.clc-item span[lang],.adc
     <button role="tab" data-tab="speech" aria-current="false">Речь</button>
     <button role="tab" data-tab="time-markers" aria-current="false">Временные маркеры</button>
     <button role="tab" data-tab="tenses" aria-current="false">Времена</button>
+    <button role="tab" data-tab="do-support" aria-current="false">DO / DOES / DID</button>
     <button role="tab" data-tab="conditionals" aria-current="false">Условные предложения</button>
     <button role="tab" data-tab="connecting" aria-current="false">Связующие конструкции</button>
     <button role="tab" data-tab="evaluation" aria-current="false">Оценка и разговорная лексика</button>
@@ -3329,6 +3330,7 @@ body :is(.clc-preview h5,.clc-preview .clc-translation,.clc-item span[lang],.adc
 
 
 
+<section class="section" data-section="do-support" role="tabpanel" aria-label="DO / DOES / DID" id="aux-do"></section>
 <section class="section" data-section="conditionals" role="tabpanel" aria-label="Условные предложения"><div id="cns-root"></div></section>
 
 <section class="section" data-section="time-markers" data-tint="blue" role="tabpanel" aria-label="Временные маркеры"><h3 class="s-title">Временные маркеры</h3><p class="s-sub">Временные слова и выражения в американском английском: смысл, контекст и порядок слов.</p><div id="tm-root" data-tm-active="past"><p class="tm-note">Маркеры, предлоги, сравнения и грамматические контексты. Значения и ограничения сверены с Merriam-Webster и Cambridge English Grammar Today; примеры и русские объяснения составлены для этого сайта. Маркер помогает понять контекст, но сам по себе не определяет грамматическое время.</p><div id="mt-mode-tabs" class="tm-tabs" role="tablist" aria-label="Способ изучения временных маркеров"><button type="button" id="mt-mode-time" role="tab" data-mt-mode="time" aria-selected="true" aria-controls="tm-time-view" tabindex="0">Past / Present / Future</button><button type="button" id="mt-mode-guide" role="tab" data-mt-mode="guide" aria-selected="false" aria-controls="mt-guide" tabindex="-1">Маркеры времени</button></div><div id="tm-time-view" role="tabpanel" aria-labelledby="mt-mode-time"><label for="tm-search">Поиск по английскому маркеру и русскому переводу</label><br><input id="tm-search" type="search" placeholder="Например: already, до, каждый"><div class="tm-tabs" role="tablist" aria-label="Временная группа" id="tm-main-tabs"></div><div id="tm-content"></div></div><div id="mt-guide" role="tabpanel" aria-labelledby="mt-mode-guide" hidden></div></div></section>
@@ -15986,4 +15988,114 @@ function deepLink(){if(location.hash!=='#idioms-catalog')return;document.querySe
 <script defer src="assets/bookmarks/app.js?v=1"></script>
 <link rel="stylesheet" href="assets/card-tools.css?v=3">
 <script src="assets/card-tools.js?v=3" defer></script>
+<style>
+#aux-do {--aux-line:var(--color-border); color:var(--color-text); container-type:inline-size}
+#aux-do header{text-align:center}
+#aux-do h3.s-title{font:700 clamp(22px,3cqw,34px)/1.2 var(--font-display)}
+#aux-do header p[lang=en]{font:clamp(16px,4cqw,20px) Georgia,serif;color:var(--color-text-muted);margin:10px auto 22px}
+#aux-do .aux-tabs{display:flex;justify-content:center;flex-wrap:wrap;gap:7px;margin:12px auto}
+#aux-do button{border:1px solid var(--aux-line);border-radius:11px;padding:10px 18px;font:inherit;font-weight:600;line-height:1.35;color:inherit}
+#aux-do button[aria-pressed=true]{background:color-mix(in srgb,var(--color-primary) 82%,black);color:#fff;border-color:transparent}
+#aux-do button:disabled{opacity:.57;cursor:default}
+#aux-do button:enabled:hover{box-shadow:0 0 0 2px var(--aux-line)}
+#aux-do .aux-inner{margin:18px auto 23px;font-size:14px}
+#aux-do .aux-inner button{padding:8px 13px;border-radius:22px}
+#aux-do .aux-inner button[aria-pressed=true]{color:inherit;background:linear-gradient(115deg,color-mix(in srgb,var(--start) 40%,transparent),color-mix(in srgb,var(--end) 38%,transparent));border-color:var(--start)}
+#aux-do .aux-wheel{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));position:relative;isolation:isolate;border:1px solid var(--aux-line);border-radius:22px;overflow:hidden;background:var(--color-surface)}
+#aux-do article{min-width:0;padding:clamp(20px,3.2cqw,44px);font-size:16px;line-height:1.53;background:linear-gradient(165deg,color-mix(in srgb,var(--tone) 14%,transparent),transparent 52%)}
+#aux-do article:first-child{border-right:1px solid var(--aux-line)}
+@container(min-width:761px){#aux-do article:nth-child(-n+2){display:grid;grid-row:span 4;grid-template-rows:subgrid;align-items:start}}
+#aux-do .aux-hub{grid-column:1/-1;position:relative;height:min(12cqw,128px);pointer-events:none}
+#aux-do .aux-hub:before,#aux-do .aux-hub:after{content:"";position:absolute;left:50%;top:0;width:24cqw;height:1px;background:linear-gradient(90deg,var(--aux-line) 55%,transparent);transform-origin:left;transform:rotate(30deg)}
+#aux-do .aux-hub:after{transform:rotate(150deg)}
+#aux-do .aux-hub span{position:absolute;background:var(--color-text-muted);width:7px;height:7px;top:-3px;left:calc(50% - 3.5px);border-radius:50%}
+#aux-do article:last-child{grid-column:1/-1;width:100%;padding:0 15% 34px;background:linear-gradient(0deg,color-mix(in srgb,var(--tone) 12%,transparent),transparent)}
+#aux-do h4{display:flex;align-items:center;font-size:clamp(18px,2cqw,23px);line-height:1.25;gap:10px;margin:0 0 14px}
+#aux-do h4 span{background:var(--tone);color:#182639;border-radius:50%;width:34px;height:34px;display:grid;place-items:center;flex:none;font:700 17px Georgia,serif}
+#aux-do mark{background:color-mix(in srgb,var(--tone) 47%,transparent);color:inherit;border-radius:4px;padding:.03em .15em;font-weight:600;box-decoration-break:clone}
+#aux-do h4 mark{background:linear-gradient(transparent 62%,color-mix(in srgb,var(--tone) 67%,transparent) 62%)}
+#aux-do p{margin:0;max-width:none}
+#aux-do .aux-example{text-align:center;padding:15px 6px;margin:15px 0;border-block:1px solid color-mix(in srgb,var(--tone) 72%,transparent)}
+#aux-do [lang=en]{font:normal clamp(21px,2.4cqw,28px)/1.32 "Times New Roman",serif}
+#aux-do [lang=en] mark{background:var(--tone);color:#172331}
+#aux-do .aux-ru{margin-top:5px;color:var(--color-text-muted)}
+#aux-do .aux-extra{font-size:15px;margin-top:14px;padding-left:13px;border-left:3px solid var(--tone)}
+#aux-do .aux-extra p+p{margin-top:5px}
+#aux-do .aux-duo{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+@container(max-width:760px){
+ #aux-do .aux-wheel,#aux-do .aux-duo{display:block}
+ #aux-do .aux-hub{display:none}
+ #aux-do article,#aux-do article:last-child{padding:21px 17px}
+ #aux-do article:first-child{border-right:0}
+ #aux-do article+article,#aux-do article:last-child{border-top:1px solid var(--aux-line)}
+ #aux-do button,#aux-do .aux-inner button{flex:1 1 100%;font-size:14px;padding:8px 6px}
+ #aux-do .aux-inner{margin:16px auto}
+}
+</style>
+<script>
+(()=>{
+ const root=document.getElementById('aux-do');
+ const lessons=[
+ {name:'Вопросительные конструкции',items:[
+ {title:'Общие вопросы',color:'#A8C9F5',
+ rule:'Чтобы задать вопрос с ответом «да» или «нет» в *Present Simple* или *Past Simple*, поставьте *do, does* или *did* перед подлежащим. Это нужно, если сказуемое — обычный смысловой глагол без другого вспомогательного или модального глагола.',
+ examples:[['*Does* she work here?','Она здесь работает?','В утверждении She works here окончание -s связано с she. В вопросе *does* уже передаёт настоящее время и третье лицо единственного числа. Поэтому после she остаётся *work* без -s.']],
+ extra:['*Do* + I / you / we / they + V1?','*Does* + he / she / it + V1?','*Did* + подлежащее + V1?','V1 — начальная форма без to.']},
+ {title:'Вопросы к дополнению и обстоятельствам',color:'#C5B5ED',
+ rule:'Если спрашивают *о предмете действия, месте, времени, причине или способе*, после вопросительного слова в простых временах обычно нужны *do, does* или *did*. Сначала найдите того, кто выполняет действие.',
+ examples:[['What *did* you buy?','Что ты купил?','Подлежащее *you* указывает, кто совершил покупку. Слово *what* заменяет купленную вещь. Прошедшее время выражено в *did*, поэтому глагол сохраняет форму *buy*.']],
+ extra:['*Who, what, which, whose* могут входить и в вопрос к подлежащему. Эту разницу разбирает вкладка «Когда не используются».','*Where, when, why, how* помогают спросить о месте, времени, причине или способе действия.']},
+ {title:'Отрицательные вопросы',color:'#AFE1F0',
+ rule:'В вопросе с отрицанием перед подлежащим обычно ставят *don’t, doesn’t* или *didn’t*. Интонация и ситуация подсказывают, слышится ли в вопросе удивление, ожидание, уточнение или недовольство.',
+ examples:[['Why *didn’t* you call me?','Почему ты мне не позвонил?','Говорящий ожидал звонка. В *didn’t* соединены прошедшее время и отрицание, а положение перед *you* делает фразу вопросом. Поэтому достаточно *call* без -ed.']]}
+ ]},
+ {name:'Отрицание и усиление',items:[
+ {title:'Отрицательные предложения',color:'#B5EAC5',
+ rule:'В Present Simple и Past Simple с обычным смысловым глаголом без другого вспомогательного отрицание *not* присоединяется к *do, does* или *did*. Смысловой глагол остаётся в начальной форме.',
+ examples:[['She *doesn’t* understand me.','Она меня не понимает.','Форма *doesn’t* передаёт отрицание и согласуется с she. Третье лицо уже отмечено в does, поэтому у *understand* нет окончания -s.']],
+ extra:['Do not → *don’t* · Does not → *doesn’t*','Did not → *didn’t*','Сокращения привычны в разговорном американском английском и в неформальной переписке.']},
+ {title:'Усиление утверждения',color:'#A4DDD6',
+ rule:'В утвердительной фразе можно поставить под ударение *do, does* или *did*, чтобы подтвердить сказанное, возразить или развеять сомнение.',
+ examples:[['I *do* understand you.','Я действительно тебя понимаю.','Фраза I understand you грамматически полна. Если собеседник сомневается, ударное *do* подчёркивает уверенность говорящего. Порядок слов остаётся утвердительным.']],
+ extra:['She *does* understand. — Она и правда понимает.','I *did* call you. — Я точно тебе звонил.']},
+ {title:'Запреты и настойчивые приглашения',color:'#A0E9C9',
+ rule:'В повелительных предложениях *don’t* выражает запрет, а ударное *do* усиливает просьбу или приглашение.',
+ examples:[['*Don’t* touch it.','Не трогай это.','В начале фразы *don’t* превращает побуждение Touch it в запрет. Обращение к собеседнику понятно без you.'],['*Do* come in.','Обязательно заходи.','Ударное *do* показывает, что гостя действительно ждут. В США такое приглашение звучит несколько торжественно. В обычной беседе чаще говорят *Come in* или *Please come in*.']]}
+ ]},
+ {name:'Краткие конструкции и замещение',items:[
+ {title:'Краткие ответы',color:'#F5DFA1',
+ rule:'Когда действие уже названо в вопросе, для короткого ответа достаточно подлежащего и соответствующей формы *do*. Для отрицательного ответа добавьте *not*.',
+ examples:[['*Did* you finish the work?|Yes, I *did*.','Ты закончил работу?|Да, закончил.','Вопрос задан в прошедшем времени. В ответе *did* сохраняет его и позволяет опустить уже известное *finish the work*. Говорящий отвечает о себе, поэтому you сменяется на I.']],
+ extra:['No, I *didn’t*. — Нет, не закончил.']},
+ {title:'Разделительные вопросы',color:'#FFD6BD',
+ rule:'За основной фразой следует *короткий вопрос для проверки*. Если в основной части Present Simple или Past Simple с обычным смысловым глаголом, в конце используйте подходящую форму *do* и местоимение.',
+ examples:[['You know him, *don’t* you?','Ты ведь его знаешь, правда?','В первой части стоит утвердительное *you know*. Чтобы попросить подтверждения, говорящий добавляет *don’t you*. Настоящее время и подлежащее сохраняются.']],
+ extra:['Утверждение → отрицательный вопрос.','Отрицание → утвердительный вопрос.','При удивлении или вызове обе части иногда имеют один знак. Это зависит от интонации и намерения.']},
+ {title:'Замещение смыслового глагола',color:'#EFB9D2',
+ rule:'Если из первой части предложения уже ясно, о каком действии идёт речь, форму *do, does* или *did* можно использовать вместо повторения всей глагольной группы.',
+ examples:[['She works harder than I *do*.','Она работает усерднее, чем я.','После *than I* читатель восстанавливает действие work из первой части. В настоящем времени с I выбирают *do*. Здесь эта форма помогает сравнить усилия двух людей без повтора глагола.']]}
+ ]}];
+ const format=s=>s.replace(/\*([^*]+)\*/g,'<mark>$1</mark>').replaceAll('|','<br>');
+ function sector(item,number){
+  const example=([en,ru,why])=>'<div><div class="aux-example"><p lang="en">'+format(en)+'</p><p class="aux-ru">'+format(ru)+'</p></div><p>'+format(why)+'</p></div>';
+  return '<article style="--tone:'+item.color+'"><h4><span>'+number+'</span><mark>'+item.title+'</mark></h4><p>'+format(item.rule)+'</p><div class="'+(item.examples.length>1?'aux-duo':'')+'">'+item.examples.map(example).join('')+'</div>'+(item.extra?'<div class="aux-extra">'+item.extra.map(s=>'<p>'+format(s)+'</p>').join('')+'</div>':'')+'</article>';
+ }
+ root.innerHTML='<header><h3 class="s-title">DO / DOES / DID — логика вспомогательных глаголов</h3><p lang="en">Do · Does · Did · Don’t · Doesn’t · Didn’t</p></header>'+
+ '<div class="aux-tabs" role="group" aria-label="Разделы справки"><button type="button" aria-pressed="true">Когда используются</button><button type="button" disabled title="Второй этап">Когда не используются</button><button type="button" disabled title="Третий этап">Карта времён</button></div>'+
+ '<div class="aux-tabs aux-inner" role="group" aria-label="Темы">'+lessons.map((group,i)=>'<button type="button" style="--start:'+group.items[0].color+';--end:'+group.items[2].color+'" data-aux-topic="'+i+'">'+group.name+'</button>').join('')+'</div><div class="aux-wheel" aria-live="polite"></div>';
+ function show(i){
+  const cards=lessons[i].items.map((item,k)=>sector(item,i*3+k+1));
+  root.querySelectorAll('[data-aux-topic]').forEach((el,k)=>el.setAttribute('aria-pressed',String(k===i)));
+  root.querySelector('.aux-wheel').innerHTML=cards[0]+cards[1]+'<div class="aux-hub" aria-hidden="true"><span></span></div>'+cards[2];
+ }
+ root.addEventListener('click',event=>{
+  const button=event.target.closest('[data-aux-topic]');
+  if(button)show(Number(button.dataset.auxTopic));
+ });
+ show(0);
+ function openAux(){if(location.hash==='#do-support')document.querySelector('nav.tabs [data-tab="do-support"]').click()}
+ window.addEventListener('hashchange',openAux);
+ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',openAux);else openAux();
+})();
+</script>
 </body><link rel="stylesheet" asset="eduser.css" href="chrome-extension://mjdbhokoopacimoekfgkcoogikbfgngb/assets/eduser.css"><xt-control-center id="trancy-card"><div><template shadowrootmode="open"><link rel="stylesheet" href="chrome-extension://mjdbhokoopacimoekfgkcoogikbfgngb/assets/edreader.css"><div class="rd-theme rd-float-btn auto react-draggable" style="opacity: 1; transition: opacity 0.2s, padding 0.2s; transform: translate(0px, -130px);"><div class="rd-float-btn-hover"><div class="rd-quick-apps"><div class="btn-rd-app"><div class="t-icon icon-20"><svg xmlns="http://www.w3.org/2000/svg" height="24" viewBox="0 -960 960 960" width="24"><path d="M433-80q-27 0-46.5-18T363-142l-9-66q-13-5-24.5-12T307-235l-62 26q-25 11-50 2t-39-32l-47-82q-14-23-8-49t27-43l53-40q-1-7-1-13.5v-27q0-6.5 1-13.5l-53-40q-21-17-27-43t8-49l47-82q14-23 39-32t50 2l62 26q11-8 23-15t24-12l9-66q4-26 23.5-44t46.5-18h94q27 0 46.5 18t23.5 44l9 66q13 5 24.5 12t22.5 15l62-26q25-11 50-2t39 32l47 82q14 23 8 49t-27 43l-53 40q1 7 1 13.5v27q0 6.5-2 13.5l53 40q21 17 27 43t-8 49l-48 82q-14 23-39 32t-50-2l-60-26q-11 8-23 15t-24 12l-9 66q-4 26-23.5 44T527-80h-94Zm7-80h79l14-106q31-8 57.5-23.5T639-327l99 41 39-68-86-65q5-14 7-29.5t2-31.5q0-16-2-31.5t-7-29.5l86-65-39-68-99 42q-22-23-48.5-38.5T533-694l-13-106h-79l-14 106q-31 8-57.5 23.5T321-633l-99-41-39 68 86 64q-5 15-7 30t-2 32q0 16 2 31t7 30l-86 65 39 68 99-42q22 23 48.5 38.5T427-266l13 106Zm42-180q58 0 99-41t41-99q0-58-41-99t-99-41q-59 0-99.5 41T342-480q0 58 40.5 99t99.5 41Zm-2-140Z"></path></svg></div><div class="rd-tool-tips">Настройки</div></div><div class="btn-rd-app"><div class="t-icon icon-20"><svg xmlns="http://www.w3.org/2000/svg" height="24" viewBox="0 -960 960 960" width="24"><path d="M425-120q-23 0-39-18t-12-41q3-19 17.5-31t33.5-12h49l82-516H456l-22 136q-3 19-17.5 31.5T382-558q-24 0-39.5-18.5T331-619l27-171q4-22 20.5-36t38.5-14h398q28 0 46 21t13 48l-27 169q-3 19-17.5 31.5T795-558q-24 0-40-18t-12-42l19-120H662l-82 516h33q23 0 39 18t12 41q-3 19-17.5 31T613-120H425ZM197-680q-19 0-30.5-14t-8.5-32q2-14 13-24t26-10h116l-13 80H197Zm-25 160q-19 0-30.5-14t-8.5-32q2-14 13-24t26-10h116l-13 80H172Zm-51 320q-18 0-30-14t-9-32q2-15 13-24.5t26-9.5h216l-12 80H121Zm26-160q-19 0-30.5-14t-8.5-32q2-14 13-24t26-10h216l-13 80H147Z"></path></svg></div><div class="rd-tool-tips">Быстрый перевод</div></div></div><div class="rd-logo"><svg class="icon-trancy-brand" width="20" height="20" viewBox="0 0 20 20" fill="currentColor" xmlns="http://www.w3.org/2000/svg"><path class="icon-trancy-brand-icon" fill-rule="evenodd" clip-rule="evenodd" d="M2.26981 3.3543C2.49747 3.08644 2.80895 2.99474 3.0825 3.00023C4.04646 3.0195 6.89828 3.35796 10.113 4.63373C11.8224 4.03793 14.0853 3.55535 16.8303 3.526C17.4822 3.51903 18 4.05545 18 4.70159V10.8281C18 11.4858 17.4752 12.0003 16.8485 12.0121C15.9601 12.0288 14.9544 12.1145 14.1241 12.2113V14.9603C14.1241 15.0724 14.1102 15.1987 14.0706 15.3292C13.7792 16.2894 13.0493 16.9508 12.2382 17.3637C11.4256 17.7775 10.4644 17.9804 9.55306 17.9986C8.64761 18.0168 7.71703 17.8538 6.98212 17.4604C6.23348 17.0596 5.60439 16.3595 5.60439 15.3428V15.339L5.63937 11.7304C5.44415 11.6614 5.19389 11.5813 4.91526 11.4999C4.2171 11.2958 3.42754 11.1084 2.95856 11.0582C2.47548 11.0065 2.01845 10.6037 2.01088 10.0191C1.98858 8.29598 2.00645 5.08082 2.01277 4.09242C2.0141 3.88666 2.06169 3.59918 2.26981 3.3543ZM7.17098 11.2332L7.15542 12.8654C8.43327 11.8278 10.4426 11.1551 13.2565 10.7627C14.1141 10.6431 15.3426 10.5148 16.473 10.4747V5.0801C13.9265 5.14874 11.8658 5.63148 10.3578 6.18703C8.81528 6.75533 7.80923 7.48847 7.32084 8.00885C7.21419 8.12248 7.13535 8.33217 7.1396 8.67776L7.17098 11.2332ZM7.20812 15.2532C7.15751 15.3745 7.13846 15.5122 7.19502 15.6309C7.27198 15.7925 7.42598 15.9482 7.69541 16.0924C8.13611 16.3283 8.79056 16.4665 9.52289 16.4518C10.2493 16.4372 10.9787 16.2735 11.5525 15.9813C12.0295 15.7385 12.3534 15.4331 12.5245 15.0909C12.5803 14.9795 12.5972 14.854 12.5972 14.7294V12.4303C9.11285 13.0326 7.70422 14.0632 7.20812 15.2532ZM5.62999 10.101L5.61276 8.697C5.60612 8.15644 5.71821 7.4713 6.21428 6.94271C6.63293 6.49665 7.25541 6.0036 8.07195 5.54282C6.11249 4.91405 4.44095 4.65652 3.53687 4.57637C3.53018 5.76394 3.52035 8.05492 3.53329 9.5791C4.09274 9.6758 4.7712 9.84755 5.33843 10.0133C5.43781 10.0424 5.5354 10.0717 5.62999 10.101Z" fill="white"></path></svg></div></div><div class="btn-rd-app fix-rd-app"><div class="t-icon icon-19"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><path fill="none" d="M0 0h24v24H0z"></path><path d="M19.7134 8.12811L19.4668 8.69379C19.2864 9.10792 18.7136 9.10792 18.5331 8.69379L18.2866 8.12811C17.8471 7.11947 17.0555 6.31641 16.0677 5.87708L15.308 5.53922C14.8973 5.35653 14.8973 4.75881 15.308 4.57612L16.0252 4.25714C17.0384 3.80651 17.8442 2.97373 18.2761 1.93083L18.5293 1.31953C18.7058 0.893489 19.2942 0.893489 19.4706 1.31953L19.7238 1.93083C20.1558 2.97373 20.9616 3.80651 21.9748 4.25714L22.6919 4.57612C23.1027 4.75881 23.1027 5.35653 22.6919 5.53922L21.9323 5.87708C20.9445 6.31641 20.1529 7.11947 19.7134 8.12811ZM5 17V15H3V17C3 19.2091 4.79086 21 7 21H10V19H7L6.85074 18.9945C5.81588 18.9182 5 18.0544 5 17ZM22.4 21L18 10H16L11.601 21H13.755L14.954 18H19.044L20.245 21H22.4ZM15.753 16L17 12.8852L18.245 16H15.753ZM8 4V2H6V4H2V11H6V14H8V11H12V4H8ZM4 6H6V9H4V6ZM8 6H10V9H8V6Z"></path></svg></div><div class="rd-tool-tips">Погружающий перевод</div></div><div class="btn-float-close"><svg xmlns="http://www.w3.org/2000/svg" height="24" viewBox="0 -960 960 960" width="24"><path d="M480-424 284-228q-11 11-28 11t-28-11q-11-11-11-28t11-28l196-196-196-196q-11-11-11-28t11-28q11-11 28-11t28 11l196 196 196-196q11-11 28-11t28 11q11 11 11 28t-11 28L536-480l196 196q11 11 11 28t-11 28q-11 11-28 11t-28-11L480-424Z"></path></svg></div></div></template></div></xt-control-center></html>
