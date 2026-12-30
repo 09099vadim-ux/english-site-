@@ -1,4 +1,4 @@
-window.PVPractice=({bandOf,usageLabels,shade,btn,esc,pair,unique,noteFor,alternatives,baseMeaning,baseInfo,byTerm,root})=>{
+window.PVPractice=({logic,bandOf,usageLabels,shade,btn,esc,pair,unique,noteFor,alternatives,baseMeaning,baseInfo,byTerm,root})=>{
  const types=['EN → RU','Пропуск в предложении','RU → EN','Сопоставление','Четыре перевода','Пропущенный компонент','Карточки','Диалог'];
  const FLASH=6,DIALOG=7;
  const section=document.querySelector('[data-section="exercises"]');
@@ -212,34 +212,6 @@ window.PVPractice=({bandOf,usageLabels,shade,btn,esc,pair,unique,noteFor,alterna
  function directions(){
   const labels=mode===5?[['random','Случайно'],['verb','Пропущен глагол'],['particle','Пропущена частица'],['whole','Всё выражение']]:mode===FLASH?[['random','Случайно'],['en','Сначала английский'],['ru','Сначала русский']]:[['en','Сначала английский'],['ru','Сначала русский']];
   return '<div class="pv-row">'+labels.map(([lang,label])=>btn('direction',lang,label,starts[mode]===lang)).join('')+'</div>';
- }
- const particleHints={
-  'for:Адресат':'для кого', 'for:Объект поиска':'что ищут', 'for:Цена':'за сколько',
-  'off:Старт':'от исходной точки', 'off:Отделение':'прочь, с поверхности', 'off:Перерыв в работе':'вне работы',
-  'up:Подъём':'выше', 'up:Усиление':'сильнее', 'up:Завершение':'до конца',
-  'down:Снижение':'меньше, слабее', 'down:Направление':'вниз', 'down:Запись':'на бумаге или в файле',
-  'out:Выход':'наружу', 'out:Обнаружение':'становится явным', 'out:Исчерпание':'без остатка',
-  'on:Продолжение':'дальше', 'on:Опора':'на кого или на что', 'in:Вход':'внутрь',
-  'along:Взаимопонимание':'вместе, в согласии', 'along:Ход дела':'вперёд, по ходу дела',
-  'with:Совместность':'с кем, с чем', 'to:Адресат':'к кому', 'from:Источник':'откуда, от кого'
- };
- function logic(d){
-  const roles=PVParticleRoles.get(d.id);
-  const parts=d.particle.split(' ').map(part=>{
-   const guide=PVParticleGuide[part];
-   const role=roles?.get(part);
-   const detail=guide?.slice(1).find(x=>x.startsWith(role+'|'))?.split('|')[1];
-   const label=role||guide?.[0]||'';
-   const hint=d.id===250?'о ком заботятся':particleHints[part+':'+role];
-   return '<span class="pv-part"><b lang="en">'+esc(part)+'</b> — '+(hint?esc(hint)+' ':'')+
-    '<span class="pv-role"'+(detail?' title="'+esc(detail)+'"':'')+'>'+esc(label)+'</span></span>';
-  });
-  const bridge=d.id===63?'On подчёркивает, что человек продолжает говорить, хотя мог бы уже остановиться.':
-   d.id===250?'Здесь забота выражается в действии — человеку регулярно помогают в повседневных делах.':noteFor(d);
-  return '<div class="pv-reason pv-logic"><p><b lang="en">'+esc(d.verb)+'</b> — '+esc(baseMeaning(d))+'</p>'+
-   '<p class="pv-parts">'+parts.join(' + ')+'</p>'+
-   '<p><b lang="en">'+esc(d.phrasal)+'</b> — '+english(bridge)+'</p>'+
-   '<p class="pv-result">→ <strong>'+esc(d.gloss)+'</strong></p></div>';
  }
  function feedback(d,q,i,local){
   const answer=q.answers[i],ok=match(d,q,answer);

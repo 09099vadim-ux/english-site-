@@ -9,6 +9,8 @@
     stress: ['Ударение и часть речи', 'В этих парах существительное и глагол пишутся одинаково. Выделенный слог показывает, куда падает ударение в каждом варианте.'],
     silent: ['Немая первая буква', 'При чтении пропускайте выделенную первую букву. Knight и night звучат одинаково. В knight немая первая k, а в night начальная n произносится. Русская подсказка передаёт звучание приблизительно.'],
     ed: ['Произношение -ed', 'После глухого согласного окончание звучит как /t/, после звонкого звука — как /d/. После /t/ или /d/ появляется отдельный слог /ɪd/. Слушайте последний звук основы.'],
+    numbers:['Цифры, числа и даты',''],
+    sounds:['Буквы и звуки',''],
   };
   const labels = {
     kn:'kn → /n/', wr:'wr → /r/', h:'Немая h', gn:'gn → /n/', pn:'pn → /n/',
@@ -57,9 +59,72 @@
     return `<li class="pron-word"><div class="pron-wordline"><strong lang="en">${spelling}</strong></div><span class="pron-ipa" title="${escape(hint)}">/${escape(ipa)}/</span><span class="pron-meaning" lang="ru">${escape(ru)}</span><span class="pron-level">${band}</span>${audioButton(clip,word)}</li>`;
   }
 
+  const extra=window.PronunciationLessons;
+  const topics={
+    numbers:[['numbers','Числа'],['dates','Даты и годы']],
+    sounds:[['consonants','CH · SH · ZH · KH'],['compare','W · V · WH · TH · F · PH']]
+  };
+  const selected={numbers:'numbers',sounds:'consonants'};
+  const guides={
+    numbers:'При отдельном чтении 13–19 выделяйте последний слог и произносите конечный /n/. У десятков ударение падает на первый слог, а на конце слышно /i/. В связной речи ударение может сместиться. Слово twelve запоминайте целиком.',
+    dates:'Годы часто делят на две пары цифр. В 1905 ноль читается oh /oʊ/, а в 1900 два нуля передают словом hundred. В 2001–2009 обычно говорят two thousand и единицы. В 2010-х и 2020-х возможны оба способа. Саму цифру 0 называют zero. В американской дате сначала называют месяц, потом день порядковым числительным. Начальные нули в 07/04 не читают.',
+    consonants:'Слушайте звук в разных словах. В CH и SH две буквы обычно передают один согласный. ZH и KH встречаются преимущественно в именах и заимствованиях.',
+    compare:'Сравните, где проходит воздух и включается ли голос. Прослушайте пары west и vest, wine и vine, wet и vet. У TH есть глухой и звонкий варианты.'
+  };
+  function recording(text){
+    const slug=text.toLowerCase().replace(/[^a-z]+/g,'-').replace(/^-|-$/g,'');
+    return audioButton([0,0],text,'guide/'+slug+'.mp3');
+  }
+  function reading([num,word,ru,en,tr,tip],date=false){
+    const split=word.endsWith('teen')?word.length-4:word.endsWith('ty')?({seventy:3,twenty:4}[word]||word.length-2):word.length;
+    const spelling=date?escape(word):num<12?escape(word):word.endsWith('teen')?word.slice(0,split)+'<mark>teen</mark>':'<mark>'+word.slice(0,split)+'</mark>'+word.slice(split);
+    return '<section class="pron-reading"><p class="pron-index">'+escape(num)+'</p><div class="pron-wordline"><strong lang="en">'+spelling+'</strong>'+recording(word)+'</div><p class="pron-ipa">'+escape(date?tip:'/'+tip+'/')+'</p><p lang="ru">'+escape(ru)+'</p><div class="pron-sentence"><span lang="en">'+escape(en)+'</span>'+recording(en)+'</div><p class="pron-translated">'+escape(tr)+'</p></section>';
+  }
+  function renderExtra(text){
+    const key=selected[active], date=key==='dates';
+    const match=row=>!text||row.some(field=>normalize(String(field)).includes(text));
+    const header='<div class="pron-tabs pron-sub">'+topics[active].map(([id,name])=>'<button type="button" aria-pressed="'+(key===id)+'" data-pron-sub="'+id+'">'+name+'</button>').join('')+'</div><p class="pron-caption">'+guides[key]+'</p>';
+    let total=0,html='';
+    if(active==='numbers'){
+      if(date){
+        const list=extra.dates.filter(match);
+        total=list.length;
+        html='<div class="pron-dates">'+list.map(row=>reading(row,true)).join('')+'</div>';
+      }else{
+        const pairs=[];
+        for(let i=0;i<extra.numbers.length;i+=2){
+          const pair=extra.numbers.slice(i,i+2);
+          if(pair.some(match))pairs.push(pair);
+        }
+        const basics=extra.digits.filter(match);
+        total=pairs.length*2+basics.length;
+        if(pairs.length)html='<div class="pron-pairs"><h4>12 и числа на -teen</h4><h4>Десятки на -ty</h4>'+pairs.flat().map(row=>reading(row)).join('')+'</div>';
+        if(basics.length)html+='<h4 class="pron-heading">Цифры и числа от 0 до 11</h4><div class="pron-dates">'+basics.map(row=>reading(row)).join('')+'</div>';
+      }
+    }else{
+      function columns(rows){
+        return rows.map(([group,ipa,rule,words])=>{
+          const visible=match([group,ipa,rule])?words:words.filter(match);
+          if(!visible.length)return '';
+          total+=visible.length;
+          return '<section class="pron-letter"><h4>'+group+'</h4><b class="pron-ipa">'+ipa+'</b><p>'+escape(rule)+'</p><ul>'+visible.map(([word,ru,sound])=>'<li><div class="pron-wordline"><strong lang="en">'+escape(word)+'</strong>'+recording(word)+'</div><span class="pron-ipa">/'+sound+'/</span><p>'+escape(ru)+'</p></li>').join('')+'</ul></section>';
+        }).join('');
+      }
+      const main=columns(extra[key]);
+      if(main)html='<div class="pron-columns">'+main+'</div>';
+      if(key==='consonants'){
+        const vowels=columns(extra.vowels);
+        if(vowels)html+='<h4 class="pron-heading">Две гласные рядом</h4><div class="pron-columns">'+vowels+'</div>';
+      }
+    }
+    section.querySelector('.pron-count').textContent=text?'Показано с учётом пар: '+total:'';
+    content.innerHTML=header+(total?html:'<p class="pron-caption">Совпадений нет.</p>');
+  }
+
   function render() {
     stopAudio();
     const text=normalize(query.value.trim());
+    if(topics[active])return renderExtra(text);
     const rows=data[active].filter(row=>{
       const fields=active==='stress'?[row[0],row[4][1],row[5][1]]:row.slice(1,3);
       return (!text||fields.some(field=>normalize(field).includes(text)))&&(!level.value||row[active==='stress'?1:5]===level.value)&&(active==='stress'||!category.value||row[0]===category.value);
@@ -104,6 +169,7 @@
         }catch {
           if(token!==request)return;
           recordingPlayer=null;
+          if(button.dataset.pronRecording.startsWith('guide/'))throw new Error('Missing guide recording');
         }
       }
       const AudioContext = window.AudioContext || window.webkitAudioContext;
@@ -127,6 +193,7 @@
     }
   }
 
+  const route=()=> '#pronunciation/'+active+(topics[active]&&active!==selected[active]?'/'+selected[active]:'');
   function select(id, updateURL=false) {
     active=tabs[id]?id:'stress';
     section.querySelectorAll('[data-pron-tab]').forEach(button=>{
@@ -136,16 +203,25 @@
     });
     content.setAttribute('aria-labelledby','pron-tab-'+active);
     section.querySelector('.pron-guide').textContent=tabs[active][1];
-    category.parentElement.hidden=active==='stress';
-    const keys=active==='stress'?[]:[...new Set(data[active].map(row=>row[0]))];
+    level.parentElement.hidden=!!topics[active];
+    category.parentElement.hidden=!!topics[active]||active==='stress';
+    const keys=topics[active]||active==='stress'?[]:[...new Set(data[active].map(row=>row[0]))];
     category.innerHTML='<option value="">Все группы</option>'+keys.map(key=>'<option value="'+key+'">'+labels[key]+'</option>').join('');
     category.value=categoryChoice.get(active)||'';
-    if(updateURL)history.replaceState(null,'','#pronunciation/'+active);
+    if(updateURL)history.replaceState(null,'',route());
     render();
   }
   section.addEventListener('click',event=>{
     const button=event.target.closest('button');
-    if(button?.dataset.pronTab)select(button.dataset.pronTab,true);
+    if(button?.dataset.pronTab){query.value='';select(button.dataset.pronTab,true)}
+    if(button?.dataset.pronSub){
+      const id=button.dataset.pronSub;
+      selected[active]=id;
+      query.value='';
+      render();
+      content.querySelector('[data-pron-sub="'+id+'"]').focus({preventScroll:true});
+      history.replaceState(null,'','#pronunciation/'+active+'/'+id);
+    }
     if(button?.dataset.pronAudio)play(button);
   });
   const tablist=section.querySelector('[role=tablist]');
@@ -163,7 +239,7 @@
   level.addEventListener('change',render);
   category.addEventListener('change',()=>{categoryChoice.set(active,category.value);render();});
   const mainTab=document.querySelector('[data-tab="pronunciation"]');
-  mainTab.addEventListener('click',()=>history.replaceState(null,'','#pronunciation/'+active));
+  mainTab.addEventListener('click',()=>history.replaceState(null,'',route()));
   document.querySelector('nav.tabs').addEventListener('click',event=>{
     const button=event.target.closest('[data-tab]');
     if(!button||button===mainTab)return;
@@ -171,8 +247,10 @@
     if(location.hash.startsWith('#pronunciation'))history.replaceState(null,'',location.pathname+location.search);
   });
   function deepLink(){
-    const match=/^#pronunciation(?:\/(stress|silent|ed))?$/.exec(location.hash);
+    const match=/^#pronunciation(?:\/(stress|silent|ed|numbers|sounds)(?:\/([a-z]+))?)?$/.exec(location.hash);
     if(!match)return;
+    if(topics[match[1]])selected[match[1]]=topics[match[1]].find(([key])=>key===match[2])?.[0]||topics[match[1]][0][0];
+    query.value='';
     select(match[1]);
     mainTab.click();
   }

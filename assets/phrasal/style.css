@@ -507,7 +507,7 @@ dialog.pv .pv-extras button[data-pv-control][aria-pressed=true]{box-shadow:inset
 #pv-training .pv-guides .pv-reason{box-sizing:border-box;height:100%;margin:0}
 #pv-training .pv-logic p{margin:.65em 0;line-height:1.45}
 #pv-training .pv-parts{display:flex;align-items:center;gap:4px;flex-wrap:wrap}
-#pv-training .pv-role{display:inline-block;background:color-mix(in srgb,var(--pv-accent) 9%,transparent);border:1px solid color-mix(in srgb,var(--pv-accent) 36%,transparent);border-radius:8px;padding:1px 6px;font-size:.9em}
+:is(#pv-training,dialog.pv) .pv-role{display:inline-block;background:color-mix(in srgb,var(--pv-accent) 9%,transparent);border:1px solid color-mix(in srgb,var(--pv-accent) 36%,transparent);border-radius:8px;padding:1px 6px;font-size:.9em}
 #pv-training .pv-matched>.pv-result strong,#pv-training .pv-matched>.pv-pair .pv-hit{
  color:var(--row-tone)!important;background:var(--color-surface,Canvas)!important;
  border-radius:4px;padding:1px 4px!important;box-decoration-break:clone
@@ -537,3 +537,12 @@ dialog.pv .pv-extras button[data-pv-control][aria-pressed=true]{box-shadow:inset
 #pv-suggest>*{display:block;padding:7px 10px;cursor:pointer}
 #pv-suggest :is([aria-selected=true],[role=option]:hover){background:var(--pv-accent);color:white}
 @media(max-width:900px){#pv-training .pv-filters{grid-template-columns:repeat(2,minmax(0,1fr))}#pv-training .pv-filters>label:first-child{grid-column:1/-1}}
+
+dialog.pv .pv-meaning .pv-logic{margin:14px auto;padding:10px 16px;border-block:1px solid var(--color-border,#ccc)}
+dialog.pv .pv-logic p{margin:7px auto;line-height:1.55;max-width:none}
+dialog.pv .pv-logic [lang=en]{font-family:"Times New Roman",Times,serif}
+:is(#pv-training,dialog.pv) .pv-combined{display:block;white-space:normal;overflow-wrap:break-word;max-width:none}
+:is(#pv-training,dialog.pv) .pv-combined :is(strong,b,span){display:inline;white-space:normal}
+:is(#pv-training,dialog.pv) .pv-final{color:var(--pv-accent,var(--color-primary,#127a70));font-size:1.05em}
+dialog.pv .pv-logic .pv-combined{text-wrap:balance}
+#pv-training .pv-logic .pv-combined{text-wrap:pretty}
