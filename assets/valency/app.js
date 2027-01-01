@@ -8,18 +8,18 @@
   const histories = window.ValencyHistories || {};
   window.mountValencyStudy = host => {
     let group='all', view='cards', focusReturn, pointerOutside=false;
-    const history=[];
+
     host.innerHTML='<section class="val-study"><header class="vhub-intro"><h4>Переходность и предлоги</h4><p>Переходный глагол может принимать прямое дополнение. У непереходного его нет. Предлог может вводить самостоятельное обстоятельство или быть частью устойчивой модели. Один глагол может менять модель в зависимости от значения.</p></header>'+
       '<div class="val-groups" role="tablist" aria-label="Группы управления">'+labels.map(([key,title],i)=>
       '<button id="val-group-'+key+'" type="button" role="tab" aria-controls="val-results" aria-selected="'+(i===0)+'" tabindex="'+(i===0?0:-1)+'" data-val-group="'+key+'">'+esc(title)+'</button>').join('')+'</div>'+
       '<div class="val-tools"><div role="group" aria-label="Вид списка"><button type="button" data-val-view="cards" aria-pressed="true">Индивидуальные карточки</button><button type="button" data-val-view="table" aria-pressed="false">Общая таблица</button></div>'+
       '<label>Поиск <input type="search" placeholder="Глагол или перевод"></label></div><p class="val-count" role="status"></p><div id="val-results" role="tabpanel"></div><dialog class="val-modal" aria-labelledby="val-dialog-title"></dialog></section>';
     const root=host.querySelector('.val-study'), results=root.querySelector('#val-results'), dialog=root.querySelector('dialog'), search=root.querySelector('input');
-    const wordLink=word=>'<button class="val-word-link" type="button" data-val-word="'+esc(word)+'" lang="en" aria-haspopup="dialog">'+esc(word)+'</button>';
+    const wordLink=word=>'<button class="val-word-link" type="button" data-vdetail="'+esc(word)+'" lang="en" aria-haspopup="dialog">'+esc(word)+'</button>';
     function card(row,compact=false){
       const [key,word,meaning,type,pattern,en,ru,logic,variants]=row, info=byGroup.get(key);
       const selected=Math.max(0,variants?.findIndex(example=>example[1]===en)??0);
-      return '<article class="val-card" style="--val-accent:'+info.color+'" data-val-card="'+esc(word)+'"><h5>'+(compact?wordLink(word):'<span lang="en">'+esc(word)+'</span>')+'</h5>'+
+      return '<article class="val-card" style="--val-accent:'+info.color+'" data-val-card="'+esc(word)+'"><h5>'+(compact?wordLink(word):'<span lang="en">'+window.verbLink(word)+'</span>')+'</h5>'+
         '<p class="val-meaning" lang="ru">'+esc(meaning)+'</p><div class="val-badges"><span>'+esc(type)+'</span><span>'+esc(info.label)+'</span></div>'+
         '<p class="val-pattern">'+esc(pattern)+'</p>'+
         (!compact&&variants?.length?'<div role="group" class="val-preps" aria-label="Предлоги глагола '+esc(word)+'">'+variants.map(([prep],i)=>
@@ -46,13 +46,12 @@
       results.setAttribute('aria-labelledby','val-group-'+group);
       results.innerHTML=!rows.length?'<p>Совпадений нет.</p>':view==='table'?table(rows):'<div class="val-grid">'+rows.map(row=>card(row)).join('')+'</div>';
     }
-    function show(){
-      const {word,mode}=history.at(-1), record=byWord.get(word);
-      const back=history.length>1?'<button type="button" data-val-back aria-label="Назад">←</button>':'';
-      const title=mode==='compare'?'Справка и сравнение':mode==='history'?'История и логика':'Карточка';
+    function open(word,mode,button){
+      const record=byWord.get(word);
+      focusReturn=button;
+      const title=mode==='compare'?'Справка и сравнение':'История и логика';
       let body='';
-      if(mode==='word')body=card(record);
-      else if(mode==='history'){
+      if(mode==='history'){
         const variants=record[8];
         const source='https://en.wiktionary.org/wiki/'+encodeURIComponent(word)+'#English';
         body='<div class="val-history"><h5>Происхождение</h5>'+
@@ -69,14 +68,10 @@
           '<div class="val-compare" style="--val-cols:'+(peers.length===3?3:peers.length+1)+'">'+
           (peers.length===3?peers:[word,...peers]).map(item=>card(byWord.get(item),true)).join('')+'</div><p class="val-summary">'+esc(note)+'</p>';
       }
-      dialog.innerHTML='<header class="val-modal-head">'+back+'<h4 id="val-dialog-title">'+title+' · <span lang="en">'+esc(word)+'</span></h4>'+
+      dialog.innerHTML='<header class="val-modal-head"><h4 id="val-dialog-title">'+title+' · <span lang="en">'+esc(word)+'</span></h4>'+
         '<button type="button" data-val-close aria-label="Закрыть">×</button></header>'+body;
       if(!dialog.open)dialog.showModal();
       dialog.querySelector('[data-val-close]').focus();
-    }
-    function open(word,mode,button){
-      if(!dialog.open){focusReturn=button;history.length=0;}
-      history.push({word,mode});show();
     }
     root.addEventListener('click',event=>{
       const b=event.target.closest('button');
@@ -88,10 +83,9 @@
         const [,en,ru]=record[8][Number(b.dataset.valPrep)];
         card.querySelector('.val-live-example').innerHTML=pair(en,ru);
         for(const button of card.querySelectorAll('[data-val-prep]'))button.setAttribute('aria-pressed',String(button===b));
-      }else if(b.dataset.valWord)open(b.dataset.valWord,'word',b);
+      }
       else if(b.dataset.valCompare)open(b.dataset.valCompare,'compare',b);
       else if(b.dataset.valHistory)open(b.dataset.valHistory,'history',b);
-      else if(b.hasAttribute('data-val-back')){history.pop();show();}
       else if(b.hasAttribute('data-val-close'))dialog.close();
     });
     function backdrop(event){

@@ -10,18 +10,28 @@
     return `<span class="irr-form" lang="en">${escape(verb.forms[i])}</span><span class="irr-gloss" lang="ru">${escape(verb.glosses[i])}</span>`;
   }
   const card = verb => `<article class="irr-card" data-irr-id="${escape(verb.word)}" data-irr-group="${verb.group}">
-    <header><strong lang="en">${escape(verb.word)}</strong><span lang="ru">${escape(verb.meaning)}</span></header>
+    <header><strong lang="en">${window.verbLink(verb.word)}</strong><span lang="ru">${escape(verb.meaning)}</span></header>
     <div class="irr-badges"><span data-pattern="${verb.group}">${patterns[verb.group-1]}</span>${verb.level?`<span data-level="${verb.level}">${verb.level}</span>`:''}</div>
-    <div class="irr-forms" aria-label="Формы и переводы">${verb.forms.map((_,i)=>`<div class="irr-form-column">${formCell(verb,i)}</div>`).join('')}</div>
-    <div class="irr-examples">${verb.examples.map((example,i)=>`<div class="irr-example">
-      <b class="irr-form-label">V${i+1}</b><div><p lang="en">${escape(example.en)}</p><p lang="ru">${escape(example.ru)}</p></div>
-    </div>`).join('')}</div></article>`;
+    <div class="irr-forms" aria-label="Формы и переводы">${verb.forms.map((_,i)=>`<button type="button" class="irr-form-column" aria-pressed="${i===0}" data-irr-form="${i}">${formCell(verb,i)}</button>`).join('')}</div>
+    <div class="irr-examples">${sample(verb,0)}</div></article>`;
+  function sample(verb,i){
+    const {en,ru}=verb.examples[i];
+    return `<div class="irr-example"><b class="irr-form-label">V${i+1}</b><div><p lang="en">${escape(en)}</p><p lang="ru">${escape(ru)}</p></div></div>`;
+  }
+  document.addEventListener('click',event=>{
+    const button=event.target.closest('[data-irr-form]');
+    if(!button)return;
+    const face=button.closest('.irr-card');
+    const verb=verbs.find(v=>v.word===face.dataset.irrId);
+    face.querySelectorAll('[data-irr-form]').forEach(b=>b.setAttribute('aria-pressed',b===button));
+    face.querySelector('.irr-examples').innerHTML=sample(verb,+button.dataset.irrForm);
+  });
   function table(group, entries, hideTitle=false) {
     const title = group ? `Группа ${group} · ${patterns[group-1]}` : 'Общий список форм';
     return `<section class="irr-table-section" data-irr-group="${group||0}">${hideTitle?'':`<h4>${title}</h4>`}
       <div class="irr-table-wrap"><table aria-label="${title}"><thead><tr>
       <th scope="col">V1</th><th scope="col">V2</th><th scope="col">V3</th>${group?'':'<th scope="col">Тип</th>'}
-      </tr></thead><tbody>${(entries || irregular.filter(v => v.group === group)).map(v => `<tr>${v.forms.map((_,i)=>`<td>${formCell(v,i)}</td>`).join('')}${group?'':`<td lang="ru">${v.group===5?'Правильный':'Неправильный'}</td>`}</tr>`).join('')}</tbody></table></div></section>`;
+      </tr></thead><tbody>${(entries || irregular.filter(v => v.group === group)).map(v => `<tr>${v.forms.map((_,i)=>`<td><button type="button" class="verb-link" data-vdetail="${escape(v.word)}">${formCell(v,i)}</button></td>`).join('')}${group?'':`<td lang="ru">${v.group===5?'Правильный':'Неправильный'}</td>`}</tr>`).join('')}</tbody></table></div></section>`;
   }
   function chart() {
     const counts=patterns.slice(0,4).map((_,i)=>irregular.filter(verb=>verb.group===i+1).length);
@@ -35,7 +45,7 @@
   };
   window.mountIrregularVerbs = host => {
     const recentLink = location.hash === '#verbs/irregular/new';
-    let tab = recentLink ? 3 : 4;
+    let tab = 3;
     const groupViews=new Map();
     host.innerHTML = `<div class="irr-app"><h4>Неправильные глаголы и общий список форм</h4><p>Общий список и карточки включают все ${verbs.length} глаголов. Группы 1–4 показывают ${irregular.length} неправильных глаголов.</p><nav aria-label="Группы неправильных глаголов">${labels.map((label,i)=>`<button type="button" data-irr-tab="${i}">${label}</button>`).join('')}</nav><div class="irr-content"></div></div>`;
     const content = host.querySelector('.irr-content');

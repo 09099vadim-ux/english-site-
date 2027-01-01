@@ -51,7 +51,7 @@
       const current=entry.usages[index];
       const [,name]=choices().find(([id])=>id===entry.group);
       const labels=labelsFor(entry);
-      return '<h5 lang="en">'+escape(entry.word)+'</h5><p class="vvoice-meaning" lang="ru">'+escape(current[0])+'</p>'+
+      return '<h5 lang="en">'+window.verbLink(entry.word)+'</h5><p class="vvoice-meaning" lang="ru">'+escape(current[0])+'</p>'+
         '<span class="vvoice-badge">'+escape(name)+'</span>'+
         (labels.length===2?'<div class="vvoice-switch" role="group" aria-label="Употребление '+escape(entry.word)+'">'+
           labels.map((label,i)=>button('example',String(i),label,i===index)).join('')+'</div>':'')+
@@ -64,7 +64,7 @@
         headings.map(label=>'<th scope="col">'+label+'</th>').join('')+'</tr></thead><tbody>'+
         rows.map(entry=> {
           const labels=labelsFor(entry), info=choices().find(([id])=>id===entry.group);
-          return '<tr style="'+colors(info)+'"><th scope="row" lang="en">'+escape(entry.word)+'</th>'+
+          return '<tr style="'+colors(info)+'"><th scope="row" lang="en">'+window.verbLink(entry.word)+'</th>'+
             '<td><span class="vvoice-badge">'+escape(info[1])+'</span>'+entry.usages.map((usage,i)=>
             '<p><small>'+escape(labels[i])+'</small> '+escape(usage[0])+'</p>').join('')+'</td><td>'+
             entry.usages.map((usage,i)=>'<div class="vvoice-table-example"><small>'+escape(labels[i])+'</small>'+example(usage,entry.word)+'</div>').join('')+

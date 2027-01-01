@@ -1,0 +1,34 @@
+#vhub-section .vhub-face>header,.irr-card header{display:grid;grid-template-columns:100%;text-align:center;gap:3px}
+#vhub-section .vhub-face>header p{max-width:none;text-align:center;font-size:15px}
+.irr-app nav,.irr-badges{justify-content:center}
+.irr-app button.irr-form-column{padding:.3rem .1rem;background:transparent;color:inherit}
+.irr-app button.irr-form-column[aria-pressed=true]{background:color-mix(in srgb,#619be8 18%,transparent);border-color:#619be8}
+body button.verb-link,#vhub-section button.verb-link,dialog.vd button.verb-link{font:inherit;font-family:"Times New Roman",serif;color:inherit;border:0;background:transparent;padding:0;cursor:pointer}
+body button.verb-link:hover,#vhub-section button.verb-link:hover,dialog.vd button.verb-link:hover{text-decoration:underline;text-underline-offset:.18em}
+.vd-search,.vd-tabs,.vd-tags,.vd-buttons,.vd-options{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:7px;margin:12px auto}
+.vd-search input{border:1px solid #97a8be;padding:.6em 1em;border-radius:20px;max-width:70%}
+.vd-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(180px,100%),1fr));gap:10px;text-align:center}
+.vd-list>div{border:1px solid #98a8c066;border-radius:12px;padding:12px}
+#vhub-section .vd-list button.verb-link,dialog.vd .vd-columns button.verb-link,.vd-columns strong{font:600 24px "Times New Roman",serif;color:var(--color-primary,#335fa3)}
+body:has(dialog.vd[open]){overflow:hidden}
+dialog.vd{position:fixed;inset:0;margin:auto;padding:0;border:1px solid #8b9bb4;border-radius:20px;width:min(1140px,95vw);max-width:95vw;max-height:90dvh;overflow:auto;overscroll-behavior:contain;color:var(--color-text,#233044);background:var(--color-surface,white);text-align:center;box-shadow:0 20px 70px #11234133;font:16px/1.5 system-ui}
+dialog.vd::backdrop{background:#12223f77}
+.vd article{padding:18px clamp(12px,2vw,30px) 25px}
+.vd h2{margin:0 40px;font:600 40px "Times New Roman",serif}
+.vd button{cursor:pointer;color:inherit;font:inherit;background:transparent;border:1px solid #91a1bb99;padding:6px 12px;border-radius:12px}
+.vd button:hover:not(:disabled){border-color:#547ebe}
+.vd button[aria-pressed=true]{color:white;background:#345b94}
+.vd button:disabled{opacity:.42;cursor:default}
+.vd .vd-close{position:sticky;top:10px;float:right;font-size:24px;padding:0;width:36px;background:var(--color-surface,white);z-index:2}
+.vd-tabs{border-block:1px solid #91a1bb66;padding:13px 0;font-size:14px}
+.vd-tags span{font-size:13px;padding:3px 8px;background:#7692c51c;border-radius:6px}
+.vd-pair [lang=en],.vd-options button{font:22px/1.3 "Times New Roman",serif}
+.vd-pair [lang=ru]{font-size:15px;margin-top:3px;color:var(--color-text-muted,#53647b)}
+.vd-options{flex-wrap:nowrap;overflow-x:auto;justify-content:safe center;padding:3px}
+.vd-options button{white-space:nowrap}
+.vd-columns{display:grid;grid-template-columns:repeat(var(--count),minmax(min(210px,80%),1fr));overflow:auto;padding-block:12px}
+.vd-columns>div{padding:8px 12px}
+.vd-columns>div+div{border-inline-start:1px solid #91a1bb99}
+.vd p{margin:12px auto;max-width:85ch;text-wrap:pretty}
+.vd-result p{text-align:left}
+.vd-note+.vd-note{border-top:1px solid #91a1bb66;padding-top:12px}
