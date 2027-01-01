@@ -48,7 +48,7 @@
     play.title='Озвучить '+word;
     play.setAttribute('aria-label',play.title);
     play.innerHTML='<svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true"><path fill="currentColor" d="M3 9h4l6-5v16l-6-5H3z"/><path stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" d="M16 8q4 4 0 8M19 5q7 7 0 14"/></svg>';
-    if(old?.matches('.study-speak') && window.SemanticAudio?.[word]){
+    if(old?.matches('.study-speak') && (old.hasAttribute('data-recorded')||window.SemanticAudio?.[word])){
       head.append(old);
       old.classList.add('ct-play');
       return;

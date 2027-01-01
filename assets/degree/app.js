@@ -1,14 +1,32 @@
 (() => {
   const audioURL=new URL('american-english.mp3?v=1',document.currentScript.src);
+  const quantityWords=new Set([...window.QuantityStudy.entries.map(row=>row[1]),'a little time']);
   let narration,audioContext,audioBuffer,audioPlayer,audioButton,playRequest=0;
   async function playWord(button) {
     const turn=++playRequest,old=audioButton;
     if(narration){speechSynthesis.cancel();narration=null;}
-    if(audioPlayer){audioPlayer.onended=null;audioPlayer.stop();audioPlayer=null;}
+    if(audioPlayer){audioPlayer.onended=null;if(audioPlayer instanceof Audio)audioPlayer.pause();else audioPlayer.stop();audioPlayer=null;}
     old?.setAttribute('aria-pressed','false');
     audioButton=null;
     if(old===button)return;
-    const clip=window.SemanticAudio?.[button.dataset.studySpeak];
+    const word=button.dataset.studySpeak;
+    if(quantityWords.has(word)){
+      const filename=word.toLowerCase().replace(/[^a-z]+/g,'-');
+      const player=new Audio(new URL('quantity-audio/'+filename+'.mp3',audioURL));
+      audioPlayer=player;
+      audioButton=button;
+      button.setAttribute('aria-pressed','true');
+      player.onended=()=>{
+        if(turn!==playRequest)return;
+        button.setAttribute('aria-pressed','false');
+        audioButton=audioPlayer=null;
+      };
+      try{await player.play();return;}catch{
+        if(turn!==playRequest)return;
+        player.onended();
+      }
+    }
+    const clip=window.SemanticAudio?.[word];
     if(!clip){
       if(!window.speechSynthesis)return;
       narration=new SpeechSynthesisUtterance(button.dataset.studySpeak.replace('…',''));
@@ -50,7 +68,9 @@
     ['certainty','Вероятность и уверенность',window.CertaintyStudy],
     ['means','Способ и инструмент',window.MeansStudy],
     ['frequency','Частота',window.FrequencyStudy],
-    ['similarity','Сходство и различия',window.SimilarityStudy]
+    ['similarity','Сходство и различия',window.SimilarityStudy],
+    ['quantity','Количество',window.QuantityStudy],
+    ['scale','Общая шкала',window.ScaleStudy]
   ];
   const modules = new Map();
   const esc = value => String(value??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -119,7 +139,7 @@
     function card(record,showGroup, comparison=false) {
       const [key,word,ru,note,en,translation,level,usage,error]=record;
       const anyComparison=['near','contrast'].some(kind=>related(word,kind).words.length);
-      const audio='<button type="button" class="study-speak" data-study-speak="'+esc(word)+'" aria-label="Озвучить '+esc(word)+'" aria-pressed="false">🔊</button>';
+      const audio='<button type="button" class="study-speak"'+(quantityWords.has(word)?' data-recorded':'')+' data-study-speak="'+esc(word)+'" aria-label="Озвучить '+esc(word)+'" aria-pressed="false">🔊</button>';
       return '<article class="study-card"'+tint(key)+'><header class="study-card-heading"><h5 lang="en">'+(comparison?wordLink(word):esc(word))+'</h5>'+audio+'</header><p class="study-meaning" lang="ru">'+esc(ru)+'</p>'+
         (showGroup?'<div class="study-badges"><span>'+esc(groups.get(key).label)+'</span></div>':'')+
         '<p class="study-note">'+esc(note)+'</p>'+example(en,translation)+
@@ -363,7 +383,7 @@
     return module.panel;
   };
   function deepLink() {
-    const match=/^#(degree|means|certainty|frequency|similarity)(?:\/([a-z0-9-]+)(?:\/([^/]+))?)?$/.exec(location.hash);
+    const match=/^#(degree|means|certainty|frequency|similarity|quantity|scale)(?:\/([a-z0-9-]+)(?:\/([^/]+))?)?$/.exec(location.hash);
     const module=match&&modules.get(match[1]);
     if(!module)return;
     document.querySelector('nav.tabs [data-tab="meaning"]')?.click();

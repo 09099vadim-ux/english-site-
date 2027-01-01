@@ -62,7 +62,7 @@
   const extra=window.PronunciationLessons;
   const topics={
     numbers:[['numbers','Числа'],['dates','Даты и годы']],
-    sounds:[['consonants','CH · SH · ZH · KH'],['compare','W · V · WH · TH · F · PH'],['vowels','Две гласные рядом']]
+    sounds:[['consonants','CH · SH · ZH · S/SI · J · G · KH · CA'],['compare','W · V · WH · TH · F · PH'],['vowels','Две гласные рядом']]
   };
   const selected={numbers:'numbers',sounds:'consonants'};
   const guides={
@@ -80,6 +80,28 @@
     const split=word.endsWith('teen')?word.length-4:word.endsWith('ty')?({seventy:3,twenty:4}[word]||word.length-2):word.length;
     const spelling=date||!(num>=12&&num<=90&&typeof num==='number')?escape(word):num<12?escape(word):word.endsWith('teen')?word.slice(0,split)+'<mark>teen</mark>':'<mark>'+word.slice(0,split)+'</mark>'+word.slice(split);
     return '<section class="pron-reading"><p class="pron-index">'+escape(num)+'</p><div class="pron-wordline"><strong lang="en">'+spelling+'</strong>'+recording(word)+'</div><p class="pron-ipa">'+escape(date?tip:'/'+tip+'/')+'</p><p lang="ru">'+escape(ru)+'</p><div class="pron-sentence"><span lang="en">'+escape(en)+'</span>'+recording(en)+'</div><p class="pron-translated">'+escape(tr)+'</p></section>';
+  }
+  const palette=['#307bd3','#c44b81','#008975','#9361c5','#ba5a23','#287f9e','#718327','#ac4760','#5263c8','#138578','#a047a2','#95701a'];
+  const groupSelection={consonants:new Set(),compare:new Set(),vowels:new Set()};
+  const wordLine=word=>'<div class="pron-wordline"><strong lang="en">'+escape(word)+'</strong>'+recording(word)+'</div>';
+  const more=document.createElement('dialog');
+  more.className='pron-dialog';
+  more.setAttribute('aria-labelledby','pron-dialog-title');
+  section.append(more);
+  more.addEventListener('close',stopAudio);
+  more.addEventListener('click',e=>{if(e.target===more||e.target.closest('[data-dismiss]'))more.close()});
+  function showMore(button){
+    const [index,variant]=button.dataset.more.split(',').map(Number);
+    const [group,,readings]=extra[selected.sounds][index];
+    const ipa=readings[variant][0];
+    const items=extra.more[group][variant].split('|').map(pair=>{
+      const cut=pair.search(/ [А-Яа-яЁё«]/);
+      return '<li>'+wordLine(pair.slice(0,cut))+'<p>'+escape(pair.slice(cut+1))+'</p></li>';
+    });
+    stopAudio();
+    more.style.setProperty('--group',palette[index]);
+    more.innerHTML='<div><header><h4 id="pron-dialog-title">'+escape(group+' · '+ipa)+'</h4><button type="button" data-dismiss aria-label="Закрыть">×</button></header><ul>'+items.join('')+'</ul></div>';
+    more.showModal();
   }
   function renderExtra(text){
     const key=selected[active], date=key==='dates';
@@ -105,23 +127,31 @@
         if(values.length)html+='<h4 class="pron-heading">Составные числа, дроби и проценты</h4><div class="pron-dates">'+values.map(row=>reading(row)).join('')+'</div>';
       }
     }else{
-      const groups=extra[key].map(([group,rule,readings])=>{
-        const columns=readings.map(([ipa,tip,words])=>{
+      const chosen=groupSelection[key];
+      const groups=extra[key].map(([group,rule,readings],index)=>{
+        if(chosen.size&&!chosen.has(index))return '';
+        const columns=readings.map(([ipa,tip,words],variant)=>{
           const visible=match([group,rule,ipa,tip])?words:words.filter(match);
           if(!visible.length)return '';
           total+=visible.length;
           const items=visible.map(([word,ru,sound,hint])=>
-            '<li><div class="pron-wordline"><strong lang="en">'+escape(word)+'</strong>'+recording(word)+'</div><span class="pron-ipa">/'+escape(sound)+'/</span><div class="pron-rus">≈ '+escape(hint)+'</div><p>'+escape(ru)+'</p></li>');
-          return '<section class="pron-variant"><header><b>'+(ipa==='∅'?'Не читается':escape(ipa))+'</b><p>'+escape(tip)+'</p></header><ul>'+items.join('')+'</ul></section>';
+            '<li>'+wordLine(word)+'<div class="pron-transcription"><span class="pron-ipa">/'+escape(sound)+'/</span> <span class="pron-rus">≈ '+escape(hint)+'</span></div><p>'+escape(ru)+'</p></li>');
+          const silent=ipa==='∅';
+          const sound=ipa.replace(/[/.]/g,'').replace('r','ɹ');
+          const listen=silent?recording(words[0][0]):audioButton([0,0],'звук '+ipa,'sounds/'+sound+'.mp3');
+          return '<section class="pron-variant"><header><div class="pron-wordline"><b>'+(silent?'∅ · '+escape(words[0][0]):escape(ipa))+'</b>'+listen+'</div><p>'+escape(tip)+'</p></header>'+
+            '<ul>'+items.join('')+'</ul><button class="pron-more" type="button" aria-haspopup="dialog" data-more="'+index+','+variant+'">Ещё примеры</button></section>';
         }).filter(Boolean);
         if(!columns.length)return '';
-        return '<article class="pron-letter" data-size="'+columns.length+'"><h4>'+escape(group)+'</h4><p>'+escape(rule)+'</p><div class="pron-variants">'+columns.join('')+'</div></article>';
-      });
-      html='<div class="pron-columns pron-'+key+'">'+groups.join('')+'</div>';
+        return '<article class="pron-letter" style="--group:'+palette[index]+'"><h4>'+escape(group)+'</h4><p>'+escape(rule)+'</p><div class="pron-variants">'+columns.join('')+'</div></article>';
+      }).filter(Boolean);
+      html='<div class="pron-tabs pron-picker" role="group" aria-label="Показывать группы">'+
+        ['Все',...extra[key].map(row=>row[0])].map((name,i)=>'<button type="button" data-letter="'+(i-1)+'" style="--group:'+(palette[i-1]||'var(--pron-accent)')+'" aria-pressed="'+(i?chosen.has(i-1):!chosen.size)+'">'+escape(name)+'</button>').join('')+'</div>'+
+        (total?'<div class="pron-columns" data-count="'+groups.length+'">'+groups.join('')+'</div>':'<p class="pron-caption">Совпадений нет.</p>');
     }
     section.querySelector('.pron-count').textContent=text?'Показано — '+total:'';
     const note=active==='sounds'?'<p class="pron-key">≈ Приблизительно русскими буквами. Ударение отмечено знаком ´, удвоенная гласная подсказывает долготу. Точное звучание слушайте по кнопке рядом со словом.</p>':'';
-    content.innerHTML=header+note+(total?html:'<p class="pron-caption">Совпадений нет.</p>');
+    content.innerHTML=header+note+(html?html:'<p class="pron-caption">Совпадений нет.</p>');
   }
 
   function render() {
@@ -172,7 +202,7 @@
         }catch {
           if(token!==request)return;
           recordingPlayer=null;
-          if(button.dataset.pronRecording.startsWith('guide/'))throw new Error('Missing guide recording');
+          if(end===0)throw new Error('Missing guide recording');
         }
       }
       const AudioContext = window.AudioContext || window.webkitAudioContext;
@@ -216,6 +246,16 @@
   }
   section.addEventListener('click',event=>{
     const button=event.target.closest('button');
+    if(button?.hasAttribute('data-letter')){
+      const index=Number(button.dataset.letter),chosen=groupSelection[selected.sounds];
+      if(index===-1)chosen.clear();
+      else if(chosen.has(index))chosen.delete(index);
+      else chosen.add(index);
+      if(chosen.size===extra[selected.sounds].length)chosen.clear();
+      render();
+      content.querySelector('[data-letter="'+index+'"]').focus({preventScroll:true});
+    }
+    if(button?.dataset.more)showMore(button);
     if(button?.dataset.pronTab){query.value='';select(button.dataset.pronTab,true)}
     if(button?.dataset.pronSub){
       const id=button.dataset.pronSub;
