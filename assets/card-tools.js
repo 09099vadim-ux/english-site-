@@ -71,12 +71,13 @@
     bar.dataset.kind=kind;
     const frequencyKey='frequency-v1-'+kind+'-'+(grid.closest('[data-study-catalog]')?.dataset.studyCatalog||'');
     const originalOrder=new WeakMap();
-    const state=F.read(frequencyKey);
+    const frequencyEnabled=kind!=='tv-card'&&!grid.closest('[data-section="english-words"]');
+    const state=frequencyEnabled?F.read(frequencyKey):{enabled:false};
     const controls=document.createElement('div');
     const tally=document.createElement('output');
     tally.className='cf-total';
-    bar.append(controls,tally);
-    F.controls(controls,state,()=>{
+    if(frequencyEnabled)bar.append(controls,tally);
+    if(frequencyEnabled)F.controls(controls,state,()=>{
       try{localStorage.setItem(frequencyKey,JSON.stringify(state));}catch{}
       page=0;draw();
     });
@@ -118,8 +119,8 @@
       width.value=cols;
       const box=grid.getBoundingClientRect();
       const inset=box.width-grid.clientWidth+parseFloat(style.paddingLeft)+parseFloat(style.paddingRight);
-      if(cols!==count||count*normal+(count-1)*gap+inset>box.width+1){
-        const track=normal*(cols<count?1.06:1);
+      if(normal>0){
+        const track=normal*1.05*(cols<count?1.06:1);
         const extra=Math.max(0,cols*track+(cols-1)*gap+inset-box.width);
         let room=Math.min(box.left,document.documentElement.clientWidth-box.right)-8;
         for(let el=grid.parentElement;el&&el!==document.body;el=el.parentElement){
@@ -131,10 +132,10 @@
         const shift=style.transform==="none"?grow:0;
         const available=box.width+2*grow-inset;
         // Scale the card, its typography and the gaps together when space runs out.
-        const scale=Math.min(1,available/(cols*track+(cols-1)*gap));
+        const scale=cols<=count?1:Math.min(1,available/(cols*track+(cols-1)*gap));
         grid.style.setProperty('--ct-scale',scale);
         grid.style.setProperty('--ct-gap',gap*scale+'px');
-        grid.style.setProperty('--ct-tracks','repeat('+cols+', minmax(0,'+track*scale+'px))');
+        grid.style.setProperty('--ct-tracks','repeat('+cols+', minmax(0,'+Math.min(track*scale,(available-(cols-1)*gap*scale)/cols)+'px))');
         grid.style.setProperty('--ct-size',box.width+2*grow+'px');
         grid.style.setProperty('--ct-shift',parseFloat(style.marginLeft)-shift+'px');
         grid.style.setProperty('--ct-right',parseFloat(style.marginRight)-shift+'px');
@@ -147,13 +148,13 @@
       const cards=Array.from(grid.children).filter(el=>el.classList.contains(kind)&&!el.hidden&&el.style.display!=='none');
       const groups=new Map(),items=[];
       for(const card of cards){
-        const band=prepare(card);
+        const band=frequencyEnabled?prepare(card):0;
         const key=state.enabled&&state.sync?groupOf(card):'';
         if(!groups.has(key))groups.set(key,groups.size);
         if(!originalOrder.has(card))originalOrder.set(card,card.style.order);
         const order=state.enabled?groups.get(key)*4+F.rank(state,band)+1:originalOrder.get(card);
         if(card.style.order!==String(order))card.style.order=order;
-        if(F.visible(state,band)&&!card.classList.contains('personal-filtered'))items.push(card);
+        if((!frequencyEnabled||F.visible(state,band))&&!card.classList.contains('personal-filtered'))items.push(card);
         else card.setAttribute('data-ct-off','');
       }
       items.sort((a,b)=>a.style.order-b.style.order);

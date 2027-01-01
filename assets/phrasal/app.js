@@ -968,7 +968,7 @@ function fit(){
  const scale=Math.min(1+(4-n)*.09,(width-12*(n-1))/(n*288));
  cards.style.setProperty('--pv-n',n);
  cards.style.setProperty('--pv-scale',n===1?Math.max(1,scale):n===4?Math.min(1,scale):scale);
- cards.style.setProperty('--pv-limit',(n*(326+Math.max(0,4-n)*35)+(n-1)*12)+'px');
+ cards.style.setProperty('--pv-limit',(n*1.05*(326+Math.max(0,4-n)*35)+(n-1)*12)+'px');
 }
 // Measure once per expression. Only long titles need to shrink.
 const titleWidths=new Map();

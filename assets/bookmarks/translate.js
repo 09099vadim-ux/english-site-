@@ -1,6 +1,6 @@
 (() => {
   // Read only rendered text. Never send a selection, answer or note to a server.
-  const source=new URL('glossary.js?v=1',document.currentScript.src);
+  const source=new URL('glossary.js?v=2',document.currentScript.src);
   const scope='#pv-task,.pv-conversation,.dialogue-box,.cs-dialogue,[data-section=exercises],#lxTrainView,[class*="exercise"],[class*="practice"],[class*="quiz-"],[class*="dialogue"],[class*="-task"],[class*="-prompt"],[class*="-sentence"],[class*="ex-"],[lang=en]';
   const skip='input,textarea,select,script,style,[contenteditable=true],.personal-dialog,#tv-dictionary,.ct-heading,.personal-heading,.pron-dialog,.personal-tip,nav';
   const norm=s=>s.toLowerCase().replaceAll('’',"'").trim();
@@ -24,9 +24,38 @@
   let loading,translator,timer,last='',serial=0;
   const tip=document.createElement('aside');
   tip.className='personal-tip';tip.hidden=true;tip.setAttribute('role','tooltip');
-  const label=document.createElement('strong'),translation=document.createElement('div'),credit=document.createElement('small');
-  credit.textContent='Словарные значения · OpenRussian.org · CC BY-SA 4.0';
-  tip.append(label,translation,credit);
+  const label=document.createElement('strong'),translation=document.createElement('div');
+  tip.append(label,translation);
+  const classes={nouns:'Существительное',verbs:'Глагол',adjectives:'Прилагательное',others:'Другие употребления'};
+  const curated={
+    book:{nouns:'книга, книжка, журнал учёта',verbs:'бронировать, заказывать, регистрировать'},
+    work:{nouns:'работа, труд, произведение',verbs:'работать, действовать, добиваться'},
+    light:{nouns:'свет, источник света',verbs:'зажигать, освещать',adjectives:'светлый, лёгкий'},
+    right:{nouns:'право, правая сторона',adjectives:'правильный, правый',Наречие:'прямо, направо, сразу',verbs:'исправлять, выпрямлять'},
+    run:{verbs:'бежать, управлять, запускать, работать, баллотироваться',nouns:'пробежка, серия, тираж'},
+    back:{nouns:'спина, задняя часть',verbs:'поддерживать, сдавать назад',adjectives:'задний',Наречие:'назад, обратно'},
+    can:{verbs:'мочь, уметь, консервировать',nouns:'банка, бидон'},
+    like:{verbs:'любить, нравиться',Предлог:'как, подобно',nouns:'отметка «нравится»'},
+    fast:{adjectives:'быстрый, прочный',Наречие:'быстро, крепко',verbs:'поститься',nouns:'пост'},
+    play:{verbs:'играть, исполнять, воспроизводить',nouns:'игра, пьеса'},
+    a:{Артикль:common.a},an:{Артикль:common.an},the:{Артикль:common.the},
+    to:{Предлог:'к, до, в',Частица:'показатель инфинитива'},
+    up:{Наречие:'вверх, наверху',Предлог:'вверх по, вдоль',Частица:'в составе фразового глагола может указывать на завершение'}
+  };
+  const phrases=new Map(Object.entries({
+    'break the ice':'растопить лёд, разрядить обстановку','spill the beans':'выдать секрет',
+    'a piece of cake':'проще простого, пустяковое дело','under the weather':'неважно себя чувствовать',
+    'hit the road':'отправиться в путь','once in a blue moon':'крайне редко','the red book':'красная книга',
+    'look forward to':'с нетерпением ждать','get along with':'ладить с кем-либо','give up':'сдаться, отказаться',
+    'take care of':'позаботиться о','on the other hand':'с другой стороны','by the way':'кстати'
+  }));
+  for(const rows of Object.values(window.LexiconPhrases||{}))for(const [en,ru] of rows)phrases.set(norm(en),ru);
+  const popup=document.createElement('dialog');
+  popup.className='word-details';
+  popup.innerHTML='<header><strong lang="en"></strong><button type="button" aria-label="Закрыть">×</button></header><dl></dl>';
+  popup.querySelector('button').onclick=()=>popup.close();
+  popup.onclick=e=>{if(e.target===popup)popup.close()};
+  document.body.append(popup);
   function load(){
     return loading ||= new Promise(resolve=>{
       const script=document.createElement('script');
@@ -35,24 +64,98 @@
       document.head.append(script);
     });
   }
-  function lookup(text){
+  function lookup(text,full=false){
     const [word,...rest]=text.split(' ');
-    const forms=[word,irregular[word]];
+    const forms=[word,Object.hasOwn(irregular,word)?irregular[word]:null];
     if(/(ies|ied)$/.test(word))forms.push(word.slice(0,-3)+'y');
+    if(full&&Object.hasOwn(common,word)&&!Object.hasOwn(curated,word)&&!['work','time','will','have','do','out','up','be','like','right'].includes(word)){
+      const part=['i','we','he','it','they','she','me','him','them','you','us'].includes(word)?'Местоимение':
+        ['in','at','from','by','of','with','for','on'].includes(word)?'Предлог':
+        ['but','and','or'].includes(word)?'Союз':
+        ['am','is','are','was','were','been','does','did','has','had'].includes(word)?'Глагол':'Значение';
+      return {[part]:common[word]};
+    }
     const stem=word.replace(/(ing|ed|es|s|'s)$/,'');
     if(stem!==word)forms.push(word.replace(/s$/,''),stem,stem+'e',stem.replace(/(.)\1$/,'$1'));
     for(const form of forms.filter(Boolean)){
       const term=[form,...rest].join(' ');
-      if(local.has(term))return local.get(term);
-      if(Object.hasOwn(window.ExerciseGlossary||{},term))return window.ExerciseGlossary[term];
+      const entry=Object.hasOwn(curated,term)?curated[term]:Object.hasOwn(window.ExerciseGlossary||{},term)?window.ExerciseGlossary[term]:null;
+      if(full&&entry){
+        if(form===word&&Object.hasOwn(common,word)&&!Object.hasOwn(curated,word)){
+          return {Значение:common[word],...entry};
+        }
+        return entry;
+      }
+      if(!full&&local.has(term))return local.get(term);
+      if(entry)return Object.values(entry).join(' · ');
+      if(full&&local.has(term))return {Значение:local.get(term)};
     }
   }
   const hide=()=>{clearTimeout(timer);serial++;last='';tip.hidden=true};
-  async function show(text,rect,target){
-    const key=norm(text),ticket=++serial;
-    if(!local.has(key))await load();
-    let result=lookup(key);
-    if(!result&&window.Translator){
+  function aligned(target,key){
+    const base=target.closest('[lang=en],.pv-pair>b,.en,.dialogue-bubble')||target;
+    const clean=t=>norm(t).replace(/[.?!,]+$/,'').replace(/\s+/g,' ');
+    const pair=base.closest('.pv-pair,.md1-example,.study-example,.lv-example,.personal-example,.aux-example,.pv-conversation>div,[class$="-example"]');
+    const other=base.nextElementSibling;
+    if(clean(base.textContent)===key){
+      const ru=other?.matches('[lang=ru],.aux-ru,.ru,.translation,.pv-pair>div')?other:pair?.querySelector('[lang=ru]');
+      if(ru&&/[а-яё]/i.test(ru.textContent))return ru.textContent.trim();
+    }
+    const marked=target.closest('mark');
+    if(marked&&clean(marked.textContent)===key&&pair?.querySelectorAll('[lang=ru] mark').length===1)return pair.querySelector('[lang=ru] mark').textContent;
+    return phrases.get(key)||local.get(key);
+  }
+  // A Blob also works when the downloaded course is opened via file://.
+  function phraseWorker(){
+    // Download model weights once. Inference stays inside the browser.
+    let pipelinePromise;
+    async function setup(){
+      const {env,pipeline}=await import('https://cdn.jsdelivr.net/npm/@xenova/transformers@2.17.2/dist/transformers.min.js');
+      env.allowLocalModels=false;
+      env.backends.onnx.wasm.numThreads=1;
+      env.backends.onnx.wasm.wasmPaths='https://cdn.jsdelivr.net/npm/@xenova/transformers@2.17.2/dist/';
+      return pipeline('translation','Xenova/opus-mt-en-ru',{quantized:true});
+    }
+    let latest;
+    self.onmessage=async({data:{id,text}})=>{
+      latest=id;
+      try{
+        pipelinePromise ||= setup();
+        const translate=await pipelinePromise;
+        if(latest!==id)return;
+        const [result]=await translate(text,{max_new_tokens:220});
+        self.postMessage({id,translation:result.translation_text});
+      }catch{
+        pipelinePromise=null;
+        self.postMessage({id,translation:''});
+      }
+    };
+  }
+  function createWorker(){
+    const url=URL.createObjectURL(new Blob(['('+phraseWorker.toString()+')()'],{type:'text/javascript'}));
+    const instance=new Worker(url,{type:'module'});
+    URL.revokeObjectURL(url);
+    return instance;
+  }
+  let worker;
+  function paint(text,result,rect,target){
+    label.textContent=text;translation.textContent=result;
+    (target.closest('dialog[open]')||document.body).append(tip);
+    tip.hidden=false;
+    const x=Math.min(innerWidth-tip.offsetWidth-8,rect.left+(rect.width-tip.offsetWidth)/2);
+    tip.style.left=Math.max(8,x)+'px';
+    tip.style.top=Math.max(6,rect.top>tip.offsetHeight+12?rect.top-tip.offsetHeight-8:Math.min(innerHeight-tip.offsetHeight-6,rect.bottom+8))+'px';
+  }
+  async function show(text,rect,target,selection=false){
+    const key=norm(text).replace(/[.?!,]+$/,''),ticket=++serial;
+    const phrase=selection&&/\s/.test(key);
+    let result=phrase?aligned(target,key):local.get(key);
+    if(!result&&!phrase){await load();result=lookup(key)}
+    if(ticket!==serial||!target.isConnected)return;
+    if(result)return paint(text,result,rect,target);
+    if(!phrase)return paint(text,'Нет в локальном словаре',rect,target);
+    paint(text,'Перевожу фразу…',rect,target);
+    if(window.Translator){
       try{
         const opts={sourceLanguage:'en',targetLanguage:'ru'};
         if(await Translator.availability(opts)==='available'){
@@ -61,46 +164,71 @@
         }
       }catch{}
     }
-    if(ticket!==serial||!target.isConnected)return;
-    const words=key.match(/[a-z'-]+/g)||[];
-    if(!result&&words.length>1)result='По словам · '+words.map(w=>w+' — '+(lookup(w)||'нет в словаре')).join(' · ');
-    label.textContent=text;
-    translation.textContent=result||'Нет в локальном словаре';
-    credit.hidden=local.has(key);
-    (target.closest('dialog[open]')||document.body).append(tip);
-    tip.hidden=false;
-    const x=Math.min(innerWidth-tip.offsetWidth-8,rect.left+(rect.width-tip.offsetWidth)/2);
-    tip.style.left=Math.max(8,x)+'px';
-    tip.style.top=Math.max(6,rect.top>tip.offsetHeight+12?rect.top-tip.offsetHeight-8:Math.min(innerHeight-tip.offsetHeight-6,rect.bottom+8))+'px';
+    if(ticket!==serial)return;
+    const finish=value=>{
+      if(ticket!==serial||!target.isConnected)return;
+      if(value)phrases.set(key,value);
+      paint(text,value||'Не удалось загрузить переводчик. Проверьте подключение к интернету.',rect,target);
+    };
+    if(result)return finish(result);
+    try{
+      if(!worker)paint(text,'Загружаю модель перевода для браузера…',rect,target);
+      worker ||= createWorker();
+      worker.onmessage=({data})=>{if(data.id===ticket)finish(data.translation)};
+      worker.onerror=()=>{worker?.terminate();worker=null;finish('')};
+      worker.postMessage({id:ticket,text});
+    }catch{finish('')}
   }
   function eligible(target){return target?.closest(scope)&&!target.closest(skip)}
-  document.addEventListener('pointermove',event=>{
-    if(event.buttons||event.pointerType==='touch'||!getSelection().isCollapsed)return;
+  function hit(event){
     const {clientX:x,clientY:y,target}=event;
-    if(!eligible(target))return hide();
+    if(!eligible(target))return;
     const pos=document.caretPositionFromPoint?.(x,y),range=pos?null:document.caretRangeFromPoint?.(x,y);
     const node=pos?.offsetNode||range?.startContainer,offset=pos?.offset??range?.startOffset;
-    if(node?.nodeType!==3||!target.contains(node))return hide();
+    if(node?.nodeType!==3||!target.contains(node))return;
     for(const match of node.data.matchAll(/[A-Za-z]+(?:[’'-][A-Za-z]+)*/g)){
       const end=match.index+match[0].length;
       if(offset<match.index||offset>end)continue;
       const r=document.createRange();r.setStart(node,match.index);r.setEnd(node,end);
       const rect=r.getBoundingClientRect();
       if(x<rect.left||x>rect.right||y<rect.top||y>rect.bottom)break;
-      const id=match[0]+rect.left+','+rect.top;
-      if(last===id)return;
-      hide();last=id;
-      timer=setTimeout(()=>show(match[0],rect,target),180);return;
+      return {word:match[0],rect,target};
     }
-    hide();
+  }
+  document.addEventListener('pointermove',event=>{
+    if(event.buttons||event.pointerType==='touch'||!getSelection().isCollapsed||popup.open)return;
+    const entry=hit(event);
+    if(!entry)return hide();
+    const {word,rect,target}=entry;
+    const id=word+rect.left+','+rect.top;
+    if(last===id)return;
+    hide();last=id;
+    timer=setTimeout(()=>show(word,rect,target),180);
+  });
+  document.addEventListener('contextmenu',async event=>{
+    const entry=hit(event);
+    if(!entry)return;
+    event.preventDefault();hide();
+    popup.querySelector('strong').textContent=entry.word;
+    const list=popup.querySelector('dl');
+    list.textContent='Загрузка…';
+    popup.showModal();
+    await load();
+    const meanings=lookup(norm(entry.word),true)||{Значение:'Нет в локальном словаре'};
+    list.replaceChildren();
+    for(const [part,value] of Object.entries(meanings)){
+      const term=document.createElement('dt'),description=document.createElement('dd');
+      term.textContent=classes[part]||part;description.textContent=value;
+      list.append(term,description);
+    }
   });
   document.addEventListener('selectionchange',()=>{
     const s=getSelection();hide();
     if(!s.rangeCount||s.isCollapsed)return;
-    const target=s.anchorNode.parentElement,text=s.toString().trim().replace(/\s+/g,' ');
-    if(!eligible(target)||!/[a-z]/i.test(text)||/[а-яё]/i.test(text)||text.length>180)return;
+    const target=s.anchorNode.nodeType===1?s.anchorNode:s.anchorNode.parentElement,text=s.toString().trim().replace(/\s+/g,' ');
+    if(!eligible(target)||!/[a-z]/i.test(text)||/[а-яё]/i.test(text)||text.length>600)return;
     const rect=s.getRangeAt(0).getBoundingClientRect();
-    timer=setTimeout(()=>show(text.replace(/[.?!,]+$/,''),rect,target),160);
+    timer=setTimeout(()=>show(text,rect,target,true),160);
   });
   document.addEventListener('scroll',hide,true);
   document.addEventListener('pointerdown',hide);

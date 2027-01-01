@@ -15789,9 +15789,35 @@ function render(){panel.dataset.md5Wide=String(selected==='all');nav.innerHTML=D
 const list=all?D.groups.flatMap(group=>D.units.filter(u=>u.primary===group.id)):g.units.map(id=>units.get(id));
 const view=all?allView:'cards';
 const controls=all?'<div class="md1-reference-buttons md-view">'+['table','cards'].map((key,i)=>'<button type="button" data-md-view="'+key+'" aria-pressed="'+(view===key)+'">'+['Таблица','Индивидуальные карточки'][i]+'</button>').join('')+'</div>':'';
-panel.innerHTML=controls+(view==='table'?allTable():'<section class="md1-group"><h4>'+E(all?'Все модальные выражения':g.title)+'</h4><div class="md1-grid">'+list.map(u=>{return '<button type="button" class="md1-tile" style="'+unitStyle(u)+'" data-md1-unit="'+u.id+'" aria-haspopup="dialog"><strong>'+E(u.title)+'</strong><span class="md1-tile-meaning">'+E(md4Translations[u.id])+'</span><small>('+E(u.meanings.map(m=>m.label).join(' • '))+')</small><span class="md1-frequency">'+E(u.frequency)+'</span><span class="md1-open-hint">Открыть карточку <span aria-hidden="true">+</span></span></button>';   }).join('')+'</div></section><p class="md1-small">Частотность указана для современного американского английского.</p>');}
+panel.innerHTML=controls+(view==='table'?allTable():'<section class="md1-group"><h4>'+E(all?'Все модальные выражения':g.title)+'</h4><div class="md1-grid">'+list.map(modalFace).join('')+'</div></section><p class="md1-small">Частотность указана для современного американского английского.</p>');}
 function table(heads,rows){return '<div class="md1-table-scroll" tabindex="0" role="region" aria-label="Справочная таблица"><table class="md1-reference"><thead><tr>'+heads.map(h=>'<th scope="col">'+E(h)+'</th>').join('')+'</tr></thead><tbody>'+rows.map(row=>'<tr>'+row.map((cell,i)=>i?'<td>'+cell+'</td>':'<th scope="row">'+cell+'</th>').join('')+'</tr>').join('')+'</tbody></table></div>';}
 const md4Translations={cant:'не мочь • не может быть',unlikely:'вряд ли',mustnt:'нельзя',maynot:'возможно, не • нельзя',permitted:'разрешено',prefer:'предпочитать',going:'собираться',used:'раньше обычно',willing:'готов',about:'вот-вот',can:'мочь • уметь • можно',could:'мог(ла) • мог(ла) бы • не могли бы…',may:'возможно • можно',might:'возможно • мог(ла) бы',must:'должен • необходимо • должно быть',should:'стоит • следует • ожидается',will:'буду / будет • готовность • обещание',would:'бы • вежливая просьба • будущее из прошлого',better:'тебе лучше • лучше сделать',rather:'предпочёл(ла) бы',shall:'предложение действия • обязан по правилу',neednt:'не нужно • необязательно',have:'нужно • приходится • должен',need:'нужно • необходимо',ought:'следует • стоит • ожидается',able:'мочь • быть в состоянии',supposed:'положено • должен по договорённости',allowed:'разрешено • можно',required:'обязан • требуется',obliged:'обязан • должен',forced:'вынужден',likely:'вероятно • скорее всего',manage:'удаваться • суметь',wouldlike:'хотел(а) бы',want:'хотеть',beused:'привык • привычно',getused:'привыкать',feel:'хочется • есть желание',forward:'с нетерпением ждать',capable:'способен • в состоянии'};
+function modalFace(u){
+ const model=u.model.includes('V-ing')?'V-ing':u.model.includes('to + V1')?'to + V1':'V1 без to';
+ const advanced=['can','could','may','might','must','cant','should','will','would','shall','mustnt','neednt','maynot','ought'].includes(u.id);
+ return '<article class="md1-tile" style="'+unitStyle(u)+'" data-expression="'+u.id+'">'+
+  '<strong><button class="md1-name" type="button" data-md1-unit="'+u.id+'" aria-haspopup="dialog">'+E(u.title)+'</button></strong>'+
+  '<span class="md1-tile-meaning">'+E(md4Translations[u.id])+'</span>'+
+  '<div class="md1-models"><span>'+model+'</span>'+(advanced?'<span>Сложные формы</span>':'')+'</div>'+
+  '<button type="button" data-modal-toggle aria-expanded="false">Смыслы</button>'+
+  '<div class="md1-options" hidden>'+u.meanings.map((m,i)=>'<button type="button" data-modal-choice="'+i+'" aria-pressed="'+(i===0)+'">'+E(m.label)+'</button>').join('')+'</div>'+
+  '<div class="md1-active" aria-live="polite">'+example(u.meanings[0])+'</div>'+
+  '<span class="md1-frequency">'+E(u.frequency)+'</span></article>';
+}
+panel.addEventListener('click',event=>{
+ const choice=event.target.closest('[data-modal-choice],[data-modal-toggle]');
+ if(!choice)return;
+ const tile=choice.closest('.md1-tile'),options=tile.querySelector('.md1-options');
+ if(choice.hasAttribute('data-modal-toggle')){
+  options.hidden=!options.hidden;
+  choice.setAttribute('aria-expanded',String(!options.hidden));
+  return;
+ }
+ const current=units.get(tile.dataset.expression).meanings[Number(choice.dataset.modalChoice)];
+ for(const b of options.children)b.setAttribute('aria-pressed',String(b===choice));
+ tile.querySelector('.personal-example')?.remove();
+ tile.querySelector('.md1-active').innerHTML=example(current);
+});
 function refContent(id){if(id==='complex')return '<header><h4 id="md1-dialog-title">Сложные формы</h4></header>'+table(['Модель','Пример и перевод','Значение'],D.complex.map(([model,en,ru,n])=>['<code>'+E(model)+'</code>',example({en,ru}),E(n)]))+'<p>Perfect связывает действие с предшествующей точкой, Continuous показывает процесс, Passive — действие над подлежащим. Эти значения могут сочетаться.</p><p>Модальный глагол задаёт смысл всей формы. Не любая цепочка естественна с любым модальным глаголом: must have done обычно выражает вывод, а не прошлую обязанность.</p>';const r=D.refs.find(r=>r.id===id);return '<header><h4 id="md1-dialog-title">'+E(r.title)+'</h4></header><p>'+E(r.note)+'</p>'+table(['Глагол / конструкция','Модель','Пример и перевод'],r.units.map(id=>{const u=units.get(id);let m=u.meanings[0];if(id==='could')m={en:'She could help.',ru:'Она могла бы помочь.'};if(id==='may')m=u.meanings[1];if(id==='would')m={en:'I would agree.',ru:'Я бы согласился.'};if(id==='able')m=u.meanings[0];return [unitButton(u,'md5-reference-link')+'<span class="md4-unit-translation" lang="ru">'+E(md4Translations[u.id]||u.meanings.map(m=>m.label).join(' • '))+'</span>','<code>'+E(u.model)+'</code>',example(m)];}))+(id==='ing'?'<section class="md1-model-contrast"><h5>Три разные модели с used to</h5>'+table(['Модель','Пример и перевод'],['used','beused','getused'].map(id=>{const u=units.get(id);return [unitButton(u,'md5-reference-link')+'<br><code>'+E(u.model)+'</code>',example(u.meanings[0])];}))+'<p>USED TO + V1 — прошлый повтор или состояние. BE USED TO + V-ing — уже привычно. GET USED TO + V-ing — становиться привычным.</p></section>':'');}
 function cardContent(u){md2State={unit:u.id,tab:'meanings',time:'present',pronoun:'i'};return '<header class="md1-card-header"><h4 id="md1-dialog-title">'+E(u.title)+'</h4><p>'+E(md4Translations[u.id])+'</p><small>('+E(u.meanings.map(m=>m.label).join(' • '))+')</small><span class="md1-frequency">'+E(u.frequency)+'</span></header><div id="md2-card-shell">'+md2CardPanel(u)+'</div>';}
 const md2Pronouns=[
@@ -15989,10 +16015,10 @@ function deepLink(){if(location.hash!=='#idioms-catalog')return;document.querySe
 <script defer src="assets/adverbs/app.js?v=2"></script>
 <script defer src="assets/bookmarks/app.js?v=1"></script>
 <link rel="stylesheet" href="assets/card-tools.css?v=4">
-<link rel="stylesheet" href="assets/bookmarks/personal.css?v=1">
-<script src="assets/bookmarks/personal.js?v=1" defer></script>
-<script src="assets/card-tools.js?v=6" defer></script>
-<script src="assets/bookmarks/translate.js?v=1" defer></script>
+<link rel="stylesheet" href="assets/bookmarks/personal.css?v=2">
+<script src="assets/bookmarks/personal.js?v=2" defer></script>
+<script src="assets/card-tools.js?v=7" defer></script>
+<script src="assets/bookmarks/translate.js?v=2" defer></script>
 <style>
 #aux-do {--aux-line:color-mix(in srgb,var(--color-text) 24%,var(--color-surface));--ink-lightness:.43; color:var(--color-text); container-type:inline-size}
 #aux-do header{text-align:center}

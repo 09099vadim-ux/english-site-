@@ -24,8 +24,8 @@
      <label>Английское предложение<textarea name="english" lang="en" maxlength="800"></textarea></label>
      <label>Перевод<textarea name="russian" maxlength="800"></textarea></label>
     </fieldset>
-    <label>Значок рядом со словом · 20 × 20<input type="file" accept="image/png,image/jpeg,image/webp,image/gif" name="picture"></label>
-    <div><img width="20" height="20" hidden alt="Ваш значок"><button type="button" data-clear>Убрать значок</button></div>
+    <label>Значок рядом со словом · 40 × 40<input type="file" accept="image/png,image/jpeg,image/webp,image/gif" name="picture"></label>
+    <div><img width="40" height="40" hidden alt="Ваш значок"><button type="button" data-clear>Убрать значок</button></div>
     <small>Изменения сохраняются в этом браузере. При выборе группы карточка добавится в закладки.</small>
     <p role="alert"></p><footer><button type="button" data-reset>Исходный пример</button><button type="submit">Сохранить</button></footer>
   </form>`;
@@ -109,9 +109,9 @@
     const label=saved.group||'✎';
     if(control.textContent!==label)control.textContent=label;
     control.classList.toggle('personal-assigned',!!saved.group);
-    let icon=head.querySelector('.personal-icon');
+    let icon=card.querySelector('.personal-icon');
     if(saved.icon){
-      if(!icon){icon=el('img','personal-icon');icon.alt='';head.prepend(icon)}
+      if(!icon){icon=el('img','personal-icon');icon.alt='';card.append(icon)}
       if(icon.getAttribute('src')!==saved.icon)icon.src=saved.icon;
     }else icon?.remove();
     const pair=saved.examples?.[sense];
@@ -158,7 +158,7 @@
       .filter(x=>!x.matches('.personal-example')&&!x.closest('dialog,.pv-layer,[hidden],details,[class*="-overlay"]')&&x.querySelector('[lang=en]'));
     let control=card.querySelector('.personal-edit');
     const previous=refs.get(control);
-    const sense=card.querySelector('.pv-strip [aria-pressed=true],.vvoice-switch [aria-pressed=true],.personal-switch [aria-pressed=true],.val-variants [aria-pressed=true]')?.textContent.trim()||'default';
+    const sense=card.querySelector('.md1-options [aria-pressed=true],.pv-strip [aria-pressed=true],.vvoice-switch [aria-pressed=true],.personal-switch [aria-pressed=true],.val-variants [aria-pressed=true]')?.textContent.trim()||'default';
     if(previous&&previous.head===head&&previous.sense===sense&&previous.example?.isConnected!==false&&previous.key===key)return;
     if(!control){
       control=card.matches('button')?el('span','personal-edit'):button('personal-edit','✎');

@@ -194,7 +194,7 @@
     try{
       if(button.dataset.pronRecording){
         try {
-          const player=new Audio(new URL(button.dataset.pronRecording,recordingBase));
+          const player=new Audio(new URL(button.dataset.pronRecording+'?v=us2',recordingBase));
           recordingPlayer=player;
           player.addEventListener('ended',()=>{if(token===request)stopAudio();},{once:true});
           await player.play();

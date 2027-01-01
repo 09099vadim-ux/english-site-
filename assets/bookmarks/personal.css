@@ -26,3 +26,26 @@ body [data-personal-card] .personal-inactive,body [data-personal-card] .personal
 .personal-tip strong{font:700 19px "Times New Roman",serif;color:#b1eee4}
 .personal-tip small{color:#c1d9df;font-size:10px}
 .personal-tip[hidden],.personal-tip [hidden]{display:none}
+body [data-personal-card]:has(.personal-edit){position:relative;padding-bottom:46px!important}
+body [data-personal-card] .personal-edit{position:absolute;inset:auto 9px 9px auto;margin:0;max-width:calc(100% - 65px);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;line-height:1.35;min-height:29px;font-size:15px;z-index:2}
+body [data-personal-card]:has(.bookmark-pin,.study-pin,.pv-save[style*="bottom"]) .personal-edit{right:52px}
+body [data-personal-card]:has(>.personal-icon){padding-top:55px!important}
+body [data-personal-card]>.personal-icon{position:absolute;inset:8px auto auto 8px;width:40px!important;height:40px!important;object-fit:cover;border-radius:7px;pointer-events:none}
+body [data-personal-card]:has(>.personal-icon) :is(.cf-dot,.pv-band){left:54px!important}
+body #md1-root .md1-tile{cursor:default;min-height:270px;gap:9px}
+#md1-root .md1-tile button.md1-name{font:700 1.32rem "Times New Roman",serif;color:inherit;cursor:pointer;background:none;border:0;padding:0}
+#md1-root .md1-name:hover{text-decoration:underline}
+#md1-root :is(.md1-models,.md1-options){display:flex;flex-wrap:wrap;justify-content:center;gap:5px}
+#md1-root .md1-options[hidden]{display:none}
+#md1-root .md1-models span{font-size:.77rem;padding:3px 8px;border-radius:12px;background:var(--md1-soft)}
+#md1-root :is([data-modal-choice],[data-modal-toggle]){font:inherit;font-size:.88rem;color:inherit;background:var(--color-surface);border:1px solid var(--md1-accent);padding:5px 10px;border-radius:12px;cursor:pointer}
+#md1-root [data-modal-choice][aria-pressed=true],#md1-root [data-modal-toggle][aria-expanded=true]{background:var(--md1-soft);box-shadow:inset 0 -2px var(--md1-accent)}
+#md1-root .md1-active p{margin:5px auto;line-height:1.45}
+#md1-root .md1-active [lang=en]{font-weight:600}
+.word-details{margin:auto;box-sizing:border-box;width:min(410px,94vw);max-height:80vh;border:1px solid var(--color-border,#bacbd0);border-radius:16px;padding:20px;background:var(--color-surface,#fff);color:var(--color-text,#233)}
+.word-details::backdrop{background:#122c3666}
+.word-details header{position:static;background:none;display:flex;align-items:center;justify-content:space-between;padding:0;box-shadow:none}
+.word-details strong{font:700 26px "Times New Roman",serif}
+.word-details button{font-size:23px;background:transparent;color:inherit;cursor:pointer;border:none}
+.word-details dt{margin:12px 0 3px;padding-top:10px;border-top:1px solid var(--color-border,#bacbd0);font-weight:bold}
+.word-details dd{margin:0;line-height:1.55}

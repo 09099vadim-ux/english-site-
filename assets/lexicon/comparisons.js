@@ -1493,6 +1493,7 @@ function phraseHelp(w){
  const rows=[...(LexiconPhrases[key]||[])];
  const other=usage[key];
  if(other&&!rows.some(([en])=>norm(en)===norm(other[0])))rows.push(other);
+ if(rows.length<3&&w.en&&w.ru&&!rows.some(([en])=>norm(en)===norm(w.en)))rows.push([w.en,w.ru]);
  if(!rows.length)return '';
  const phrases=rows.slice(0,10).map(([en,ru])=>'<li><b lang="en">'+esc(en)+'</b><div lang="ru">'+esc(ru)+'</div></li>').join('');
  return '<button type="button" class="lxc-phrase-open" aria-expanded="false" aria-label="Сочетания с '+esc(w.word)+'">Сочетания</button>'+
