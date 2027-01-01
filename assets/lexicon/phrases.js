@@ -644,3 +644,10 @@ window.LexiconPhrases = {
   "freak-out": [["a total freak-out", "полный срыв"], ["have a freak-out", "запаниковать"]],
   "mistaken": [["mistaken identity", "ошибка в установлении личности"], ["a mistaken assumption", "ошибочное предположение"]],
 };
+
+Object.assign(window.LexiconPhrases,{
+ everybody:[['everybody else','все остальные'],['everybody knows','всем известно'],['everybody at once','все одновременно'],['just about everybody','практически все']],
+ everyone:[['everyone involved','все причастные'],['everyone present','все присутствующие'],['everyone but me','все, кроме меня'],['almost everyone','почти все']],
+ 'each one':[['each one of us','каждый из нас'],['each one separately','каждый по отдельности'],['each one in turn','каждый по очереди']],
+ all:[['all of us','мы все'],['all day long','весь день напролёт'],['all at once','все сразу'],['all over the world','по всему миру'],['all kinds of','всевозможные']]
+});

@@ -2,7 +2,7 @@
 (() => {
 const data = window.LexiconComparisonData;
 const themes = window.LexiconComparisonThemes;
-const parts = {v:'глагол', n:'существительное', a:'прилагательное', p:'предлог', d:'наречие'};
+const parts = {pron:'местоимение',det:'определитель',v:'глагол', n:'существительное', a:'прилагательное', p:'предлог', d:'наречие'};
 function parse(line) {
   const [type,word,meaning,feature,context,english,russian] = line.split('|');
   const row = {word,meaning,feature:feature+'.',context,pos:parts[type],tags:[parts[type]]};
@@ -33,6 +33,13 @@ function add(block) {
   data.push(group);
   themes.find(t=>t.id===theme).ids.push(id);
 }
+add(`
+grammar|everyone-each-all|Все вместе или каждый по отдельности|Все люди/Все присутствующие/Каждый в отдельности/Вся группа|Everybody и everyone охватывают всех людей. Each one выделяет каждого участника, а all позволяет назвать группу целиком, в том числе предметы.|Everybody is here и everyone is here одинаковы по смыслу. В разговоре часто слышно everybody. Можно сказать all of us are here, если речь о нас, но тогда меняется согласование.|Everyone и everybody требуют глагола в единственном числе. Для отдельных предметов подойдёт each one of the bags. Перед существительным во множественном числе используйте all the bags.
+pron|everybody|все, каждый|В разговоре так часто обращаются ко всем людям сразу. Несмотря на множественное число в переводе, по-английски говорят everybody is|обращаетесь ко всей компании|Is [everybody] ready for the trip?|[Все] готовы к поездке?
+pron|everyone|все, каждый|Нейтральное слово для людей, уместное и в переписке. Слитное everyone отличается от every one of them, где выделяют каждого|сообщаете обо всех участниках|[Everyone] has a ticket.|У [всех] есть билет.
+pron|each one|каждый в отдельности|Выделяет членов уже известной группы по одному. Так можно говорить и о людях, и о предметах|проверяете каждый билет отдельно|I checked [each one] before we boarded.|Перед посадкой я проверил [каждый] по отдельности.
+det|all|все, весь|Охватывает группу или весь объём вещества. Согласование зависит от существительного, например all the bags are и all the luggage is|говорите обо всей группе вещей|[All] the bags are on the bus.|[Все] сумки уже в автобусе.
+`);
 add(`
 actions|light-illuminate|Освещение|Источник/Пространство/Видимость/Акцент/Блеск|Выбор зависит от того, зажигают ли источник, освещают пространство или выделяют деталь.|Light up и illuminate подходят для освещённого здания.|Зажечь свечу — light a candle. Illuminate a candle значит направить на неё свет.
 v|light|зажечь, осветить|У огня речь часто о самом зажигании|зажигаете свечу|We stopped to [light] a lantern.|Мы остановились, чтобы [зажечь] фонарь.

@@ -1,0 +1,28 @@
+.personal-heading,.personal-heading .ct-label,.personal-heading [lang=en],.pv .pv-face strong,.pv .pv-term,.pv .pv-result strong,.pv .pv-story [lang=en],.lxc-columns strong[lang=en],#pv-task .pv-question b,.pv [data-pv-synonym]{font-family:"Times New Roman",Times,serif!important}
+.pv .pv-meaning .pv-story{margin:12px auto;max-width:76ch;text-align:start;line-height:1.55}
+.pv .pv-story .pv-final{color:var(--tone,var(--color-primary))}
+.personal-icon{display:inline-block;width:20px!important;height:20px!important;vertical-align:middle;border-radius:4px;margin-right:5px}
+body .personal-edit,body .personal-switch button,body .personal-filter{border:1px solid var(--color-border,#bacbd0);border-radius:16px;background:var(--color-surface,#fff);color:var(--color-text,#233);cursor:pointer;padding:4px 10px;font:500 13px/1.35 system-ui;max-width:100%;overflow-wrap:anywhere;align-self:center;justify-self:center}
+body .personal-edit{display:block;width:fit-content;margin:6px auto 0;min-height:26px}
+body .personal-assigned,body .personal-switch button[aria-pressed=true],body .personal-edit:hover{color:white;background:#236662}
+.personal-switch{display:flex;gap:4px;flex-wrap:wrap;justify-content:center;margin-block:8px}
+.personal-example{margin:10px auto;text-align:center;overflow-wrap:anywhere}
+.personal-example p{margin:4px auto}
+.personal-example p[lang=en]{font-size:1.1em;font-weight:600}
+body [data-personal-card] .personal-inactive,body [data-personal-card] .personal-replaced,body [data-personal-card].personal-filtered{display:none!important}
+.personal-dialog{width:min(450px,94vw);margin:auto;max-height:90dvh;border:1px solid var(--color-border,#bbb);background:var(--color-surface,#fff);color:var(--color-text,#233);border-radius:18px;padding:20px;overscroll-behavior:contain}
+.personal-dialog::backdrop{background:#10232f70}
+.personal-dialog form,.personal-dialog label{display:grid;gap:8px;min-width:0;font:500 14px/1.4 system-ui}
+.personal-dialog header,.personal-dialog footer{position:static;display:flex;justify-content:space-between;align-items:center;gap:10px;background:none;padding:0;box-shadow:none}
+.personal-dialog h3{margin:0;font:700 24px "Times New Roman",serif}
+.personal-dialog fieldset{margin:5px 0;min-width:0;border:1px solid #90aba9;border-radius:12px;padding:10px}
+.personal-dialog :is(input,textarea,select,button){border:1px solid #90aba9;border-radius:9px;padding:8px;font:inherit;color:inherit;background:transparent;box-sizing:border-box;min-width:0}
+.personal-dialog :is(input,textarea,select){width:100%}
+.personal-dialog button{cursor:pointer}
+.personal-dialog button[type=submit]{background:#236662;color:white}
+.personal-dialog [role=alert]{color:#cc5555;margin:0}
+.personal-dialog [hidden]{display:none}
+.personal-tip{position:fixed;z-index:2147483647;pointer-events:none;box-sizing:border-box;width:max-content;max-width:min(360px,94vw);padding:10px 14px;background:#183847;color:#fff;border-radius:12px;box-shadow:0 6px 24px #17262b38;overflow-wrap:anywhere;font:14px/1.45 system-ui;text-align:left}
+.personal-tip strong{font:700 19px "Times New Roman",serif;color:#b1eee4}
+.personal-tip small{color:#c1d9df;font-size:10px}
+.personal-tip[hidden],.personal-tip [hidden]{display:none}

@@ -776,7 +776,7 @@ const senseBridge={
  857:'целое ломается, и apart уточняет, что части больше не держатся вместе',
  1216:'друзья восполняют пробелы в новостях друг о друге, а with называет собеседника'
 };
-function logic(d){
+function logic(d,paragraph=false){
  const roles=PVParticleRoles.get(d.id);
  const base=baseMeaning(d);
  const parts=d.particle.split(' ').map(part=>{
@@ -801,6 +801,13 @@ function logic(d){
   rest.forEach(({part},i)=>{reason+=', а '+part+' уточняет роль следующей части («'+nuance[i+1]+'»)'});
  }
  const explanation=esc(reason).replace(/[a-zA-Z]+(?:[’'-][a-zA-Z]+)*/g,word=>'<span lang="en">'+word+'</span>');
+ if(paragraph){
+  const meanings=parts.map(({part,gloss,role})=>term(part)+' — «'+esc(role||gloss)+'»');
+  return '<p class="pv-story">'+term(d.verb)+' означает «'+esc(base)+'». '+
+   (parts.length===1?'В этом сочетании ':'Здесь ')+meanings.join(', а ')+'. '+
+   'Вместе они образуют '+term(d.phrasal)+'. '+explanation.replace(/^[а-яё]/,c=>c.toUpperCase())+
+   '. Отсюда значение в примере — <strong class="pv-final">'+esc(d.gloss)+'</strong>.</p>';
+ }
  return '<div class="pv-reason pv-logic"><p>'+term(d.verb)+' — '+esc(base)+'</p>'+
   '<p class="pv-parts">'+components.join(' + ')+'</p>'+
   '<p class="pv-combined">'+[d.verb,...parts.map(p=>p.part)].map(term).join(' + ')+' = '+term(d.phrasal)+' — '+explanation+' <strong class="pv-final">→&nbsp;'+esc(d.gloss)+'</strong>.</p></div>';
@@ -1460,7 +1467,7 @@ function drawPanel(){
   return;
  }
  const extra=PVExtraExamples.get(d.id);
- target.innerHTML='<div class="pv-meaning"><h3>'+esc(d.gloss)+'<span class="freq'+d.freq+'" style="color:var(--tone)">'+frequency[d.freq]+'</span></h3>'+logic(d)+example(d)+'<p>'+esc(d.pattern)+'</p>'+(d.detail?.register?'<p>'+esc(d.detail.register)+'</p>':'')+'</div>'+(extra?pair(extra.en,extra.ru,{...d,ruTarget:extra.ruTarget}):'')+(d.detail?.extra||[]).map(x=>pair(x.en,x.ru,d)).join('');
+ target.innerHTML='<div class="pv-meaning"><h3>'+esc(d.gloss)+'<span class="freq'+d.freq+'" style="color:var(--tone)">'+frequency[d.freq]+'</span></h3>'+example(d)+logic(d,true)+(d.detail?.register?'<p>'+esc(d.detail.register)+'</p>':'')+'</div>'+(extra?pair(extra.en,extra.ru,{...d,ruTarget:extra.ruTarget}):'')+(d.detail?.extra||[]).map(x=>pair(x.en,x.ru,d)).join('');
  dynamic(target,d,s,'meaning');
 }
 function dynamic(target,d,s,kind){

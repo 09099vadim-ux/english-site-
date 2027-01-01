@@ -153,7 +153,7 @@
         if(!originalOrder.has(card))originalOrder.set(card,card.style.order);
         const order=state.enabled?groups.get(key)*4+F.rank(state,band)+1:originalOrder.get(card);
         if(card.style.order!==String(order))card.style.order=order;
-        if(F.visible(state,band))items.push(card);
+        if(F.visible(state,band)&&!card.classList.contains('personal-filtered'))items.push(card);
         else card.setAttribute('data-ct-off','');
       }
       items.sort((a,b)=>a.style.order-b.style.order);
@@ -198,17 +198,28 @@
     sizing.observe(bar);
     // The toolbar follows the available width without observing the resized grid.
     grid.classList.add('ct-grid');
+    bar.addEventListener('personal-refresh',()=>{page=0;draw()});
     managed.set(grid,bar);
     draw();
   }
   function scan(root){
     const grids=new Map();
+    const personal=window.PersonalCards;
+    if(personal){
+      const pv='.pv-deck > article';
+      const items=[...root.querySelectorAll(pv)];
+      if(root.matches(pv))items.push(root);
+      for(const card of items)personal.attach(card,card.querySelector('.pv-term,[lang=en],h4,strong'),'pv');
+      const host=root.closest('.bookmark-tools,.study-toolbar,#pv-tabs,.ct-tools');
+      personal.filters(host||root);
+    }
     const list=Array.from(root.querySelectorAll(selector));
     if(root.matches(selector))list.unshift(root);
     for(const card of list){
       const kind=Array.from(card.classList).find(k=>Object.hasOwn(layouts,k));
       if(card.matches('.px-guide-result'))continue;
       if(!['pron-card','pe-card','om-card','mt-card','tn-card','art1-info-card'].includes(kind))audio(card,card.querySelector(layouts[kind]));
+      window.PersonalCards?.attach(card,card.querySelector(layouts[kind]),kind);
       const grid=card.parentElement;
       if(!grid||managed.has(grid)||card.closest('.study-compare-grid,.study-primary,.study-usage-grid,.val-compare,.lx-comparison'))continue;
       if(kind==='study-card'&&!grid.matches('.study-grid'))continue;
@@ -225,7 +236,7 @@
     for(const record of records){
       for(const node of record.removedNodes)managed.get(node)?.remove();
       for(const node of record.addedNodes){
-        if(node.nodeType!==1||node.matches('.ct-play,.ct-tools,.cf-dot'))continue;
+        if(node.nodeType!==1||node.matches('.ct-play,.cf-dot,.personal-filter,.personal-edit,.personal-icon,.personal-switch,.personal-example,option'))continue;
         changed.add(node.closest(selector)||node);
       }
     }
