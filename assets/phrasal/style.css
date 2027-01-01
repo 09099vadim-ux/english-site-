@@ -527,7 +527,7 @@ dialog.pv .pv-extras button[data-pv-control][aria-pressed=true]{box-shadow:inset
 .pv .band0,.pv [data-pv-usage="0"]{--band:#558ae2}
 .pv .band1,.pv [data-pv-usage="1"]{--band:#975fce}
 .pv .band2,.pv [data-pv-usage="2"]{--band:#dc538d}
-.pv .pv-band{color:var(--band)}
+.pv .pv-band{color:var(--band);font-size:18px}
 .pv #pv-usage [data-pv-usage]{border-color:var(--band,var(--pv-line))}
 .pv #pv-usage :is([data-pv-usage="0"],[data-pv-usage="1"],[data-pv-usage="2"])[aria-pressed=true]{background:color-mix(in srgb,var(--band) 16%,var(--color-surface,Canvas));color:inherit}
 #pv-training .pv-filters{grid-template-columns:1.4fr 1fr 1fr 1fr 1.15fr}

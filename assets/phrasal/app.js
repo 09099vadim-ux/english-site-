@@ -913,26 +913,16 @@ function themeColor(k){
 }
 
 // Editorial bands apply to the expression as a whole, independently of sense frequency.
-const usageLabels=['Самые частые','Распространённые','Редкие'];
-const usage={enabled:true,sync:false,band:'all'};
+const cf=window.CardFrequency,usageLabels=cf.labels,usage=cf.read('pv-usage');
 const bandOf=d=>PVUsage.get(d.phrasal)??1;
 function usageOrder(a,b,sort,byParticle,direction){
  if(!usage.enabled)return sort(a,b);
- if(usage.sync){
-  const key=d=>byParticle?particleKey(d)[0]:d.verb[0];
-  const primary=order==='popular'?priority(a.verb)-priority(b.verb)||a.verb.localeCompare(b.verb):direction*key(a).localeCompare(key(b));
+ if(usage.sync&&view<2){
+  const key=d=>view===1&&filter==='all'?groupKeys(d)[0]:byParticle?particleKey(d):d.verb;
+  const primary=(order==='popular'?priority(a.verb)-priority(b.verb):0)||direction*key(a).localeCompare(key(b));
   if(primary)return primary;
  }
- return bandOf(a)-bandOf(b)||sort(a,b);
-}
-function drawUsage(){
- const box=$('#pv-usage');
- box.hidden=view===1&&particleMode===1&&!savedOnly;
- box.innerHTML='<span>Частота</span>'+btn('usage','power',usage.enabled?'Вкл':'Выкл',usage.enabled)+
-  btn('usage','sync','Синхронизация',usage.sync)+btn('usage','all','Все',usage.band==='all')+
-  usageLabels.map((s,i)=>btn('usage',String(i),s,usage.band===String(i))).join('');
- box.querySelector('[data-pv-usage="sync"]').title='Сначала первая буква или базовый глагол, затем частота выражения';
- box.querySelectorAll('button:not([data-pv-usage="power"])').forEach(b=>b.disabled=!usage.enabled);
+ return cf.rank(usage,bandOf(a))-cf.rank(usage,bandOf(b))||sort(a,b);
 }
 const storageKey='pv-bookmarks-v1';
 let favorites=new Map(),savedOnly=false,priorSearch='',columns=4;
@@ -941,8 +931,7 @@ function savePreferences(){
 }
 function loadPreferences(){
  try{
-  const prefs=JSON.parse(localStorage.getItem('pv-usage'));
-  if(prefs&&['all','0','1','2'].includes(prefs.band))Object.assign(usage,prefs);
+
   columns=[1,2,3,4,5].includes(+localStorage.getItem('pv-columns'))?+localStorage.getItem('pv-columns'):4;
   const stored=localStorage.getItem(storageKey);
   favorites=new Map(stored?JSON.parse(stored):DATA.filter(d=>learned.has(d.id)).map(d=>[d.phrasal,d.id]));
@@ -988,7 +977,7 @@ function entry(d){
  const accent=view===0?stemTones.get(d.verb):view===1?partTones.get(filter==='all'?particleKey(d):filter)||'#7284a0':view===2?themeColor(filter==='all'?d.topics[0]:filter):modeColors[filter==='all'?d.keys[0]:filter];
  const term=view===0?'<em>'+d.verb+'</em> '+d.particle:view===1?d.verb+' '+d.particle.split(' ').map(x=>partTones.has(x)?'<em style="color:'+partTones.get(x)+'">'+x+'</em>':x).join(' '):view===2?'<em>'+d.phrasal+'</em>':d.phrasal;
  return `<article class="card" ${accent?'style="--tone-card:'+accent+'"':''} data-id="${d.id}">
- <i class="pv-crown" aria-hidden="true"></i><span class="pv-band band${bandOf(d)}" title="Частота выражения · ${usageLabels[bandOf(d)]}" aria-label="Частота выражения · ${usageLabels[bandOf(d)]}">${['◆◆◆','◆◆','◆'][bandOf(d)]}</span><header><button class="pv-term" style="--term-em:${titleWidth(d.phrasal)}" data-pv-open="${d.id}">${term}</button><span class="pv-actions"><button class="speak-btn" data-speak="${d.phrasal}" aria-label="Озвучить">🔊</button></span>
+ <i class="pv-crown" aria-hidden="true"></i><span class="pv-band band${bandOf(d)}" title="Частота выражения · ${usageLabels[bandOf(d)]}" aria-label="Частота выражения · ${usageLabels[bandOf(d)]}">●</span><header><button class="pv-term" style="--term-em:${titleWidth(d.phrasal)}" data-pv-open="${d.id}">${term}</button><span class="pv-actions"><button class="speak-btn" data-speak="${d.phrasal}" aria-label="Озвучить">🔊</button></span>
  <button class="pv-info" data-pv-open="${d.id}" aria-label="Подробнее">ⓘ</button>
  ${star(d.phrasal)}</header>
  ${strip(d)}${badges(d)}${example(d)}
@@ -1000,10 +989,10 @@ const priority=v=>rank.includes(v)?rank.indexOf(v):999;
 const groupKeys=d=>[[d.verb],components(d).length?components(d):[d.particle],d.topics,d.keys][view];
 const name=k=>view===2?THEME_LABEL[k]:view===3?types[k]:view===1&&k==='true'?'true (прилагательное)':k;
 function render(){
- drawUsage();
+ $('#sortSelect').disabled=usage.enabled&&!usage.sync;
  const q=normalize(state.search);
  const scores=new Map(DATA.map(d=>[d.id,score(d,q)]));
- const list=DATA.filter(d=>(!usage.enabled||usage.band==="all"||bandOf(d)===+usage.band)&&(!savedOnly||favorites.has(d.phrasal))&&(state.theme==='all'||d.topics.includes(state.theme))&&(state.verb==='all'||d.verb===state.verb)&&(state.particle==='all'||d.particle===state.particle)&&Number.isFinite(scores.get(d.id)));
+ const list=DATA.filter(d=>cf.visible(usage,bandOf(d))&&(!savedOnly||favorites.has(d.phrasal))&&(state.theme==='all'||d.topics.includes(state.theme))&&(state.verb==='all'||d.verb===state.verb)&&(state.particle==='all'||d.particle===state.particle)&&Number.isFinite(scores.get(d.id)));
  const direction=order.endsWith('desc')?-1:1;
  const byParticle=order.startsWith('part-');
  const sort=(a,b)=>(byParticle?direction*particleKey(a).localeCompare(particleKey(b)):0)||(order==='popular'?priority(a.verb)-priority(b.verb):0)||direction*a.phrasal.localeCompare(b.phrasal);
@@ -1017,8 +1006,8 @@ function render(){
  particleTabs.innerHTML=['Фразовые глаголы','Частицы и предлоги'].map((t,i)=>btn('part',i,t,i===particleMode)).join('');
  $('#pv-guide').hidden=true;
  const guide=view===1&&particleMode&&!savedOnly;
- const items=guide||savedOnly?Object.entries(PVParticleGuide).filter(([k,info])=>(!savedOnly||favorites.has(k))&&normalize([k,...info].join(' ')).includes(q)).sort(([a],[b])=>direction*a.localeCompare(b)):[];
- const particleDeck=items.length?'<section style="--h:207"><div class="pv-grid pv-deck pv-particles">'+items.map(([k,[meaning,...tags]])=>'<article style="--tone-card:'+partTones.get(k)+'"><i class="pv-crown" aria-hidden="true"></i>'+star(k)+'<h3 lang="en">'+k+' <button class="speak-btn" data-speak="'+k+'" aria-label="Озвучить '+k+'">🔊</button> <small lang="ru">('+esc(meaning)+')</small></h3><ol>'+tags.map(tag=>tag.split('|')).map(([name,note])=>'<li><b>'+esc(name)+'</b> <span>('+esc(note)+')</span></li>').join('')+'</ol></article>').join('')+'</div></section>':'';
+ const items=guide||savedOnly?Object.entries(PVParticleGuide).filter(([k,info])=>cf.visible(usage,cf.band(k))&&(!savedOnly||favorites.has(k))&&normalize([k,...info].join(' ')).includes(q)).sort(([a],[b])=>cf.rank(usage,cf.band(a))-cf.rank(usage,cf.band(b))||direction*a.localeCompare(b)):[];
+ const particleDeck=items.length?'<section style="--h:207"><div class="pv-grid pv-deck pv-particles">'+items.map(([k,[meaning,...tags]])=>'<article style="--tone-card:'+partTones.get(k)+'"><i class="pv-crown" aria-hidden="true"></i>'+ '<span class="pv-band band'+cf.band(k)+'" title="'+usageLabels[cf.band(k)]+'">●</span>'+star(k)+'<h3 lang="en">'+k+' <button class="speak-btn" data-speak="'+k+'" aria-label="Озвучить '+k+'">🔊</button> <small lang="ru">('+esc(meaning)+')</small></h3><ol>'+tags.map(tag=>tag.split('|')).map(([name,note])=>'<li><b>'+esc(name)+'</b> <span>('+esc(note)+')</span></li>').join('')+'</ol></article>').join('')+'</div></section>':'';
  const counter=$('#pv-total');
  if(guide){
   $('#pv-options').innerHTML='';
@@ -1038,7 +1027,7 @@ function render(){
   return rs.find(r=>r.id===id&&scores.get(r.id)===scores.get(first.id))||first;
  });
  counter.textContent='Глаголы · '+rows.length+' из '+byTerm.size+(savedOnly?' · Частицы · '+items.length:'');
- if(view<2||q||savedOnly){
+ if(view<2||q||savedOnly||(usage.enabled&&!usage.sync)){
   const deck=rows.length?'<section style="--h:207"><div class="pv-grid pv-deck">'+rows.map(entry).join('')+'</div></section>':'';
   cards.innerHTML=(deck+particleDeck)||(savedOnly&&!favorites.size?'<p>Нажмите ☆ на карточке глагола или частицы, чтобы сохранить её здесь.</p>':'<p>Совпадений нет.</p>');
   return;
@@ -1104,6 +1093,7 @@ function init(){
  loadPreferences();
  const chooser=$('#sortSelect');
  chooser.insertAdjacentHTML('afterend','<div id="pv-usage" role="group" aria-label="Частота выражений"></div><output id="pv-total"  aria-live="polite"></output><label class="pv-count">В ряд <select id="pv-columns" class="sort-select">'+[1,2,3,4,5].map(i=>'<option>'+i+'</option>').join('')+'</select></label>');
+ cf.controls($('#pv-usage'),usage,()=>{savePreferences();render()});
  $('#pv-columns').value=columns;
  $('#pv-columns').onchange=e=>{columns=+e.target.value;savePreferences();fit()};
  new ResizeObserver(fit).observe(cards);
@@ -1119,12 +1109,6 @@ function init(){
   const b=e.target.closest('button');if(!b)return;
   const a=b.dataset;
   if(a.jump)return follow(+a.jump);
-  if(a.pvUsage){
-   if(a.pvUsage==='power')usage.enabled=!usage.enabled;
-   else if(a.pvUsage==='sync')usage.sync=!usage.sync;
-   else usage.band=a.pvUsage;
-   savePreferences();render();return;
-  }
   if(a.pvSaved){toggleSaved();return}
   if(a.save){
    const key=a.save;
