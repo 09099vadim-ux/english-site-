@@ -497,7 +497,7 @@ for(const [term,gloss,topic,tag,obj,forms,syn,alt,chunk,subject='they',rsub='о�
  ["look away", "отводить взгляд", "daily", "i0", "quickly", "отводят отводили отводить взгляд сразу", "avert", "avert their eyes quickly", ""],
  ["look on", "наблюдать", "daily", "i1", "in silence", "наблюдают наблюдали наблюдать молча", "watch", "watch in silence", ""],
  ["look upon", "рассматривать в определённом качестве", "daily", "n1", "it as a challenge", "рассматривают рассматривали рассматривать это как вызов", "regard", "regard it as a challenge", ""],
- ["give over", "передавать", "daily", "s2", "to guests", "предоставляют предоставляли предоставлять комнату гостям", "reserve", "reserve the room for guests", "the room over"],
+ ["give over", "передавать", "daily", "s2", "to guests", "предоставляют предоставляли предоставлять комнату гостям", "hand over", "hand over the room to guests", "the room over"],
  ["give in to", "поддаваться чему-либо", "daily", "n0", "pressure", "поддаются поддавались поддаваться давлению", "yield to", "yield to pressure", ""],
  ["give over to", "полностью посвящать себя чему-либо", "daily", "n2", "music", "посвящают посвящали посвящать себя музыке", "devote", "devote themselves to music", "themselves over to"],
  ["set apart", "выделять, отличать", "daily", "s1", "", "выделяют выделяли выделять их продукцию", "distinguish", "distinguish their products", "their products apart", "these details", "эти детали"],

@@ -1,4 +1,4 @@
-window.PVPractice=({logic,bandOf,usageLabels,shade,btn,esc,pair,unique,noteFor,alternatives,baseMeaning,baseInfo,byTerm,root})=>{
+window.PVPractice=({ruleFor,componentGloss,logic,bandOf,usageLabels,shade,btn,esc,pair,unique,noteFor,alternatives,baseMeaning,baseInfo,byTerm,root})=>{
  const types=['EN → RU','Пропуск в предложении','RU → EN','Сопоставление','Четыре перевода','Пропущенный компонент','Карточки','Диалог'];
  const FLASH=6,DIALOG=7;
  const section=document.querySelector('[data-section="exercises"]');
@@ -225,7 +225,7 @@ window.PVPractice=({logic,bandOf,usageLabels,shade,btn,esc,pair,unique,noteFor,a
    ex.en=lines.en[at].replace(/[{}]/g,'');ex.ru=lines.ru[at].replace(/[{}]/g,'');
   }
   const tone=mode===3?' style="--row-tone:'+colors[i]+'"':'';
-  return '<div class="pv-feedback '+(ok?'good':'bad')+(mode===3?' pv-matched':'')+'"'+tone+' role="status"><b>'+(ok?'✓ Верно':'✕ Неверно')+'</b>'+
+  return '<div class="pv-feedback '+(ok?'good':'bad')+(mode===3?' pv-matched':'')+'"'+tone+' role="status"><b data-index="'+(i+1)+'">'+(ok?'✓ Верно':'✕ Неверно')+'</b>'+
    (!ok?'<div>Ваш ответ — '+esc(answer)+other+'</div>':'')+'<p class="pv-result"><strong lang="en">'+esc(title)+'</strong> — '+esc(d.gloss)+'</p>'+
    '<div class="pv-guides"><details data-reason="'+i+'" '+(q.open?.[i]?'open':'')+'><summary>Логика выражения</summary>'+logic(d)+'</details><details data-reason="form-'+i+'" '+(q.open?.['form-'+i]?'open':'')+'><summary>Формы</summary>'+formHelp(d,q)+'</details></div>'+pair(ex.en,ex.ru,d)+'</div>';
  }
@@ -236,57 +236,73 @@ window.PVPractice=({logic,bandOf,usageLabels,shade,btn,esc,pair,unique,noteFor,a
    synonymMeanings.get(term).set(gloss,[en,ru]);
   }
  }
- // Compare the actual example frames. Matching frames show a grammatical
- // substitution, not equivalence across all senses.
- function exampleFrame([term,,example]){
-  const [v,...rest]=term.toLowerCase().split(' ');
-  const words=new Set(verbForms({verb:v}));
-  const tokens=example.toLowerCase().match(/[a-z]+(?:['’][a-z]+)?/g)||[];
-  const at=tokens.findIndex((w,i)=>words.has(w)&&rest.every((r,j)=>tokens[i+j+1]===r));
-  if(at<0)return null;
-  tokens.splice(at,rest.length+1,'___');
-  return tokens.join(' ');
- }
+ // Contrast meanings, not the incidental wording of the sample sentences.
+ const contrasts={
+  'push down:lower':'называет результат — снижение уровня или положения. У push down важен и способ, давление сверху',
+  'work into:incorporate':'подчёркивает включение в состав целого. У work into заметнее процесс постепенной интеграции',
+  'give over:hand over':'выделяет сам момент передачи, тогда как give over может означать предоставление в пользование',
+  'give up:quit':'часто означает окончательный отказ от занятия. У give up сильнее ощущается отказ от попыток или привычки',
+  'give up:stop':'указывает на прекращение действия, тогда как give up часто подразумевает сознательный отказ от него',
+  'find out:discover':'выделяет открытие нового факта. Find out также подходит для обычного получения сведений',
+  'look for:seek':'формальнее и чаще употребляется с абстрактными целями, а look for естественно звучит и в бытовой речи',
+  'look after:care for':'подчёркивает постоянную заботу. Look after может обозначать и краткий присмотр',
+  'get along:manage':'прямо называет способность справиться с задачей, тогда как get along описывает, как идут дела',
+  'turn down:refuse':'может выражать отказ сделать что-либо. Turn down обычно требует назвать то, от чего отказываются',
+  'turn down:reject':'звучит категоричнее и подходит для официального отказа, turn down привычнее в разговоре',
+  'bring up:mention':'допускает краткое упоминание, тогда как bring up часто вводит тему для обсуждения',
+  'break down:fail':'обозначает любой сбой. Break down подчёркивает, что работающий механизм или процесс перестал функционировать',
+  'come across:find':'описывает результат поиска или случайную находку. Для come across случайность существенна',
+  'call off:cancel':'нейтрален и подходит для отмены брони или заказа. Call off особенно естественно для отмены намеченного события',
+  'run out of:exhaust':'подчёркивает полное расходование запаса. Run out of описывает положение человека, у которого ничего не осталось',
+  'pick up:collect':'делает акцент на получении или сборе, а pick up часто подразумевает, что за кем-то или чем-то заезжают',
+  'set up:establish':'часто означает официальное учреждение организации. Set up охватывает и практическую подготовку к работе',
+  'point out:indicate':'нейтрально указывает на признак, тогда как point out намеренно привлекает внимание собеседника',
+  'keep going':'подчёркивает, что человек не сдаётся или движется дальше, даже если трудно',
+  'keep on':'показывает продолжение или повторение действия, иногда с оттенком раздражения',
+  'carry on':'означает продолжить начатое дело, в том числе после перерыва',
+  'carry on with':'называет дело, к которому возвращаются или которое продолжают',
+  'go on with':'выделяет продолжение уже начатого занятия',
+  'get on with':'часто звучит как призыв заняться делом или вернуться к работе',
+  continue:'нейтрально обозначает продолжение без оценки усилий',
+  persist:'подчёркивает настойчивость вопреки трудностям или возражениям',
+  postpone:'обозначает намеренный перенос на более поздний срок и чаще встречается в официальной речи',
+  delay:'допускает и непредвиденную задержку, когда никто не менял план',
+  defer:'подчёркивает сознательное решение отложить действие, часто в деловом контексте',
+  depart:'указывает на отправление, при этом способ передвижения не важен',
+  'lift off':'выделяет сам момент отрыва от поверхности',
+  remove:'нейтрально описывает удаление или снятие предмета, часто в инструкциях',
+  'slip off':'подразумевает, что вещь легко соскальзывает',
+  'peel off':'передаёт усилие, с которым отделяют плотно прилегающую вещь',
+  '1:click':'подчёркивает мгновенную симпатию при знакомстве, а не длительные отношения',
+  '2:recover':'выделяет возвращение к нормальному состоянию после болезни или потрясения',
+  '63:go on':'с формой на -ing продолжает то же действие, а с инфинитивом вводит следующее'
+ };
  function synopsis(d,rows){
   if(rows.length===1)return '';
-  const focus=rows[0],frame=exampleFrame(focus);
-  const nuances={
-   'get on with':'После get on with называют дело, к которому пора приступить или вернуться. Вместо He kept on talking можно сказать He got on with his speech, если он вернулся к своей речи.',
-   'go on with':'После go on with называют занятие, например go on with the discussion. С глаголом достаточно go on talking.',
-   'carry on with':'После carry on with обычно называют дело, например carry on with the work. Перед talking предлог with не нужен.',
-   'keep going':'Можно сказать He kept going, когда из контекста уже ясно, что он делал. В He kept on talking замена на kept going talking не подходит.',
-   continue:'He continued talking передаёт тот же факт нейтрально. He kept on talking может намекать на раздражение слушателя.',
-   persist:'He persisted in talking подчёркивает упорство. Перед действием на -ing здесь нужен предлог in.',
-   'carry on':'В He carried on talking действие тоже продолжается. Этот вариант уместен и после короткой паузы.',
-   'go on':'He went on talking также значит, что он продолжил говорить. С инфинитивом went on to talk речь уже о следующем действии.'
-  };
-  const cues={
-   '1:click':'We clicked подчёркивает мгновенную симпатию. Для устойчиво хороших отношений точнее get along well.',
-   '2:recover':'Событие можно назвать в обоих случаях. Сравните got over the breakup и recovered from the breakup — после recover нужен from.',
-   '15:depart':'Depart описывает отправление по маршруту. Для момента отрыва колёс от полосы точнее take off.',
-   '184:remove':'Можно сказать She removed her jacket. Для бытового разговора took off звучит естественнее, remove чаще встречается в инструкциях.',
-   '20:postpone':'Встречу можно перенести и с put off, и с postpone. Второй вариант звучит официальнее.',
-   '20:delay':'Delay допускает задержку начала без переноса на другую дату. Put off чаще предполагает решение отложить событие.'
-  };
-  const details=rows.slice(1).map(row=>{
-   const [term,gloss]=row;
-   const note=(d.id===63&&nuances[term])||cues[d.id+':'+term];
+  const text=['У '+d.phrasal+' основной смысл в этом сравнении — «'+d.gloss+'».'];
+  const roles=Array.from(PVParticleRoles.get(d.id)?.values()||[]).filter(Boolean);
+  if(roles.length&&roles.every(x=>!/[a-z]/i.test(x)))text.push('В сочетании важен оттенок «'+roles.join('», «').toLowerCase()+'».');
+  const used=new Set();
+  for(const [term,gloss] of rows.slice(1)){
    const related=byTerm.get(term)?.find(x=>x.gloss===gloss);
-   const alt=exampleFrame(row);
-   const tail=alt?.split('___')[1].trim();
-   const original=frame?.split('___')[1].trim();
-   const comparison=frame&&frame===alt
-    ?'В примере можно сохранить конструкцию «'+frame+'» и заменить только выражение в нужной форме.'
-    :related&&related.mode!==d.mode?'Для замены измените конструкцию. '+(related.mode==='i'?'Здесь действие обходится без прямого дополнения.':related.mode==='s'?'Местоимение ставится между глаголом и частицей.':'Дополнение следует за «'+related.particle+'».')
-    :tail&&original&&tail===original?'В обоих примерах можно сохранить «'+tail+'» после глагола. При замене учитывайте оттенок «'+gloss+'».'
-    :tail&&original?'В первом примере после '+d.phrasal+' стоит «'+original+'», а после '+term+' — «'+tail+'». Значения близки, но примеры не подтверждают дословную замену.'
-    :tail?'В этом примере смысл уточняют слова «'+tail+'». При замене сохраните этот контекст.'
-    :original&&alt?'В примере с '+term+' действие понятно без продолжения «'+original+'». При замене проверьте, ясен ли этот смысл из контекста.'
-    :'Для значения «'+d.gloss+'» это близкий вариант. В другом контексте ориентируйтесь на смысл «'+gloss+'».';
-   const nuance=related&&noteFor(related)!==noteFor(d)?noteFor(related)+' ':'';
-   return '<p><b lang="en">'+esc(term)+'</b> — '+esc(gloss)+'. '+english(note||nuance+comparison)+'</p>';
-  });
-  return '<section class="pv-syn-summary"><h4>Как выбрать и когда можно заменить</h4><p><b lang="en">'+esc(d.phrasal)+'</b> — '+esc(d.gloss)+'. '+english(noteFor(d))+'</p>'+details.join('')+'</section>';
+   const rule=related&&ruleFor(d.id,related.id);
+   const cue=contrasts[d.id+':'+term]||contrasts[d.phrasal+':'+term]||(!related&&contrasts[term])||
+     (d.id===63&&contrasts[term])||([15,184].includes(d.id)&&contrasts[term]);
+   if(cue){text.push('Вариант '+term+' '+cue+'.');continue}
+   const tip=rule?.tips[rule.ids.indexOf(related.id)];
+   const note=related&&noteFor(related);
+   const detail=tip||(note&&/^[А-ЯЁ]/.test(note)&&!/примере|в этом контексте/i.test(note)?note:'');
+   if(gloss===d.gloss)text.push('Близкий смысл передаёт и '+term+'.');
+   else text.push('У '+term+' акцент на значении «'+gloss+'».');
+   if(detail&&!used.has(detail)){text.push(detail);used.add(detail)}
+   if(rule&&!used.has(rule.note)&&(!rule.tips.length||rule.ids.length===2)){
+    text.push(rule.note);used.add(rule.note);
+   }
+  }
+  if(d.id===63)text.push('Для нейтрального рассказа о продолжении действия эти варианты сближаются. Когда важны упорство, повтор или возвращение к делу, замена меняет акцент.');
+  else if(d.id===20)text.push('Варианты сближаются при переносе планов. Если речь только об опоздании, put off меняет смысл.');
+  else if(!used.size&&rows.slice(1).some(([t])=>!t.includes(' ')))text.push(d.mode==='s'?'У '+d.phrasal+' местоимение ставится между глаголом и частицей. При замене одним глаголом оно следует за ним.':d.mode==='i'?'У '+d.phrasal+' действие относится к самому подлежащему. Прямая замена возможна, если не приходится вводить объект действия.':'У '+d.phrasal+' дополнение следует после «'+d.particle+'». При замене важно сохранить эту связь с объектом.');
+  return '<section class="pv-syn-summary"><h4>Как выбрать и когда можно заменить</h4><p>'+english(text.join(' '))+'</p></section>';
  }
  function synonyms(d,q){
   const main=[d.phrasal,d.gloss,d.ex.replace(/[{}]/g,''),d.exRu];
@@ -317,8 +333,9 @@ window.PVPractice=({logic,bandOf,usageLabels,shade,btn,esc,pair,unique,noteFor,a
    for(const x of byTerm.get(t)||[])add(x.gloss,x.ex.replace(/[{}]/g,''),x.exRu);
    for(const x of baseInfo[t]?.baseSenses||[])add(x.tr,x.en,x.ru);
    for(const [gloss,example] of synonymMeanings.get(t)||[])add(gloss,...example);
-   const extra=[...senses.values()].map(([gloss,en,ru])=>
-    '<div class="pv-other-sense"><b>'+esc(gloss)+'</b>'+pair(en,ru)+'</div>').join('');
+   const list=[...senses.values()];
+   const extra=list.length?'<div class="pv-other-tabs">'+list.map(([gloss],i)=>btn('other',i,gloss)).join('')+
+    '</div><div aria-live="polite">'+list.map(([,en,ru])=>'<div class="pv-other-sense" hidden>'+pair(en,ru)+'</div>').join('')+'</div>':'';
    return '<section><strong lang="en">'+esc(t)+'</strong><p>'+esc(g)+'</p>'+pair(en,ru)+
     (extra?'<details><summary>Другие значения</summary>'+extra+'</details>':'')+'</section>';
   }).join('');
@@ -333,7 +350,7 @@ window.PVPractice=({logic,bandOf,usageLabels,shade,btn,esc,pair,unique,noteFor,a
   const buttons=q.flipped?'<div class="pv-row">'+btn('panel','logic','Логика выражения',q.panel==='logic')+btn('panel','syn','Синонимы',q.panel==='syn')+'</div>':'';
   const panel=q.panel?'<section class="pv-card-panel"><button type="button" data-pv-panel="close" aria-label="Закрыть справку">✕</button>'+'<h4><span lang="en">'+esc(d.phrasal)+'</span> — '+esc(d.gloss)+'</h4>'+
    (q.panel==='logic'?logic(d):synonyms(d,q))+'</section>':face;
-  return '<div class="pv-flash">'+panel+buttons+'</div>'+btn('next',1,'Далее →');
+  return '<div class="pv-flash">'+panel+buttons+'</div>';
  }
  function conversation(d,q){
   const data=PVDialogues.get(d.id),lang=starts[DIALOG],other=lang==='en'?'ru':'en';
@@ -343,6 +360,18 @@ window.PVPractice=({logic,bandOf,usageLabels,shade,btn,esc,pair,unique,noteFor,a
    return '<div><b>'+(i%2?'B':'A')+'</b><span lang="'+lang+'">'+line(text,!q.checked)+'</span>'+
     (translate?'<span lang="'+other+'">'+line(data[other][i],!q.checked&&q.hint===1)+'</span>':'')+'</div>';
   }).join('')+'</div>';
+ }
+ function hintParts(d){
+  const parts=d.particle.split(' ');
+  const clues=['Глагол — '+baseMeaning(d)];
+  parts.forEach((part,i)=>{
+   const extra=Object.hasOwn(componentGloss,part);
+   const prep=['with','to','at','for','from','of','into','onto','against','about','as','toward','upon','without','after'].includes(part)
+     ||(i===parts.length-1&&(parts.length>1||d.mode==='n'));
+   const role=PVParticleRoles.get(d.id)?.get(part)||componentGloss[part]||PVParticleGuide[part]?.[0]||shade(d);
+   clues.push((extra?'Компонент':prep?'Предлог':'Частица')+' — '+role);
+  });
+  return '<small>('+clues.length+' части · '+clues.map(x=>x.split(' — ')[0].toLowerCase()).join(' + ')+')</small><br>'+clues.map(esc).join('<br>');
  }
  function render(animate=false){
   clearTimeout(timer);
@@ -364,16 +393,19 @@ window.PVPractice=({logic,bandOf,usageLabels,shade,btn,esc,pair,unique,noteFor,a
     item.checked||item.done?.[i]?[match(get(id),item,item.answers[i])]:[]));
    score=' · Верно '+completed.filter(Boolean).length+' из '+completed.length;
   }
+  const back='<button type="button" data-pv-back="1" '+(!set.i?'disabled':'')+'>← Назад</button>';
+  const move='<div class="pv-step">'+back+btn('next',1,'Далее →')+'</div>';
+  const grouped=mode===3||mode===4;
   const header='<div class="pv-head"><strong>'+types[mode]+'</strong>'+
-   btn('new',1,'⟳ Новые '+(mode===3||mode===4?'5 заданий':mode===FLASH?'10 карточек':'10 вопросов'))+
+   (q?btn('new',1,'⟳ Новые '+(grouped?'5 заданий':mode===FLASH?'10 карточек':'10 вопросов')):'')+
    '<span>'+Math.min(set.i+1,set.items.length)+' / '+set.items.length+score+'</span></div>';
-  if(!q){task.innerHTML=header+(set.items.length?'Набор завершён.':mode===DIALOG?'В этой подборке нет диалогов. Выберите другую тему или все базовые глаголы.':'Недостаточно разных вариантов. Расширьте фильтр.');return}
+  if(!q){task.innerHTML=header+(set.items.length?'<div class="pv-ended"><p>Набор завершён.</p>'+btn('new',1,'Новый вопрос')+back+'</div>':mode===DIALOG?'В этой подборке нет диалогов. Выберите другую тему или все базовые глаголы.':'Недостаточно разных вариантов. Расширьте фильтр.');return}
   const rows=q.ids.map(get),d=rows[0];
   const intro=header+'<p>'+(mode===5&&q.missing===2?'Восстановите всё английское выражение по переводу.':descriptions[mode])+'</p>'+(set.fallback?'<p class="pv-fallback">Для выбранного фильтра нет диалогов. Показаны диалоги по всем темам.</p>':'');
-  if(mode===FLASH){task.innerHTML=intro+directions()+flash(d,q);return}
+  if(mode===FLASH){task.innerHTML=intro+directions()+flash(d,q)+move;return}
   if(mode===4){
    q.done??=rows.map(()=>q.checked);
-   if(q.done[activeField])activeField=q.done.indexOf(false);
+   if(activeField<0||q.done[activeField])activeField=q.done.indexOf(false);
   }
   const local=PVGrammar.generate(d,{time:q.past?0:1,aspect:0,options:[-1,0,-1]})[0];
   const full=local.en;
@@ -384,24 +416,12 @@ window.PVPractice=({logic,bandOf,usageLabels,shade,btn,esc,pair,unique,noteFor,a
   const blank=full.replace(surface,'___');
   const partial=d.chunk?full.replace(surface,q.missing?verb+' ___':'___ '+d.chunk):full.replace(surface,(q.missing?verb:'___')+middle+(q.missing?'___':d.particle));
   const gapRu=ru.replace(d.id===13?(q.past?'были похожи':'похожи'):d.id===15?(q.past?'взлетел':'взлетает'):d.forms.split(' ')[+q.past],'___');
-  const prompts=[d.phrasal,blank+' · '+(q.past?'Past Simple':'Present Simple'),d.gloss,'','',(q.missing===2?'___':q.missing?d.verb+' ___':'___ '+d.particle)+' · '+d.gloss];
-  let h=intro+(mode===5?directions():'')+(mode===DIALOG?directions()+conversation(d,q):prompts[mode]?'<p class="pv-question"><b>'+esc(prompts[mode])+'</b></p>':'');
+  const prompts=[d.phrasal,blank,d.gloss,'','',(q.missing===2?'___':q.missing?d.verb+' ___':'___ '+d.particle)+' · '+d.gloss];
+  let h=intro+(mode===5?directions():'')+(mode===DIALOG?directions()+conversation(d,q):prompts[mode]?'<p class="pv-question"><b>'+esc(prompts[mode])+'</b>'+(mode===1?'<small class="pv-tense">'+(q.past?'Past Simple':'Present Simple')+'</small>':'')+'</p>':'');
   const hints=mode===0?[full,gapRu]:mode===1?[ru,partial]:[mode===5&&q.missing!==2?partial:blank,ru];
-  const hintsByPart=[];
-  if(mode!==5||q.missing!==1)hintsByPart.push('Глагол · '+esc(baseMeaning(d)));
-  if(mode!==5||q.missing!==0){
-   const parts=d.particle.split(' ');
-   parts.forEach((part,i)=>{
-    const role=PVParticleRoles.get(d.id)?.get(part)||PVParticleGuide[part]?.[0]||shade(d);
-    const extra=['do','go','there','all','top','true','care','loose','forward','ahead'].includes(part);
-    const prep=['with','to','at','for','from','of','into','onto','against','about','as','toward','upon','without','after'].includes(part)
-     ||(i===parts.length-1&&(parts.length>1||d.mode==='n'));
-    const kind=extra?'Компонент':prep?'Предлог':'Частица';
-    hintsByPart.push(kind+' · '+esc(role));
-   });
-  }
-  const clue=hintsByPart.join('<br>');
+  const clue=q.explain?hintParts(d):'';
   const field=(r,i)=>'<div class="pv-answer-cell"><label>'+esc(mode===4?r.gloss:'Ответ')+' <input autocomplete="off" data-pv-field="'+i+'" value="'+esc(q.answers[i])+'" '+((q.checked||q.done?.[i])?'disabled':'')+'></label>'+(!q.checked&&!q.done?.[i]&&(window.SpeechRecognition||window.webkitSpeechRecognition)?btn('mic',i,'🎙'):'')+(mode===4?(q.done[i]?feedback(r,q,i):'<button type="button" data-pv-one="'+i+'" '+(q.answers[i].trim()?'':'disabled')+'>Проверить</button>'):'')+'</div>';
+  if(mode===4)h+='<div class="pv-step-head">'+move+'</div>';
   if(mode===3){
    h+='<div class="pv-match"><div>'+rows.map((r,i)=>btn('left',i,(i+1)+'. '+r.phrasal,activeField===i)).join('')+'</div><div>'+
     q.options.map(get).map(r=>{
@@ -414,12 +434,13 @@ window.PVPractice=({logic,bandOf,usageLabels,shade,btn,esc,pair,unique,noteFor,a
    h+=btn('submit',1,mode===4?'Проверить заполненные':'Проверить →');
    const variants=btn('variants',1,'Варианты ответа',q.variants)+(q.variants?'<div class="pv-row">'+opts.map(x=>btn('answer',x,x)).join('')+'</div>':'');
    if(mode===4)h+='<div class="pv-row">'+variants+'</div>';
-   else if(mode===DIALOG)h+='<div class="pv-hints"><div>'+btn('hint',1,'Перевод '+q.hint+'/2',q.hint>0)+'<p>'+(q.hint===0?'Реплика с пропуском':q.hint===1?'Показать весь перевод':'Скрыть перевод')+'</p></div><div>'+btn('explain',1,'Намёк',q.explain)+(q.explain?'<p>'+esc(PVDialogues.get(d.id).clue)+'</p>':'')+'</div><div>'+variants+'</div></div>';
+   else if(mode===DIALOG)h+='<div class="pv-hints"><div>'+btn('hint',1,'Перевод '+q.hint+'/2',q.hint>0)+'<p>'+(q.hint===0?'Реплика с пропуском':q.hint===1?'Показать весь перевод':'Скрыть перевод')+'</p></div><div>'+btn('explain',1,'Намёк',q.explain)+(q.explain?'<p>'+clue+'</p>':'')+'</div><div>'+variants+'</div></div>';
    else if(mode!==3)h+='<div class="pv-hints"><div>'+btn('hint',1,'Подсказка '+q.hint+'/2')+hints.slice(0,q.hint).map(s=>'<p>'+esc(s)+'</p>').join('')+'</div><div>'+btn('explain',1,'Уточнить значение',q.explain)+(q.explain?'<p>'+clue+'</p>':'')+'</div><div>'+variants+'</div></div>';
   }else{
-   if(mode!==4)h+='<div role="status">'+rows.map((r,i)=>feedback(r,q,i,[0,1,2,5].includes(mode)?local:null)).join('')+'</div>';
-   h+=btn('next',1,'Далее →');
+   if(mode===3)h+='<div class="pv-step-head">'+move+'</div>';
+   if(mode!==4)h+='<div role="status" class="'+(mode===3?'pv-match-results':'')+'">'+rows.map((r,i)=>feedback(r,q,i,[0,1,2,5].includes(mode)?local:null)).join('')+'</div>';
   }
+  if(!grouped||mode===3&&!q.checked)h+=move;
   task.innerHTML=h;
   if(mode===3){
    if(q.checked)task.querySelectorAll('[data-pv-left]').forEach(b=>b.disabled=true);
@@ -526,12 +547,23 @@ window.PVPractice=({logic,bandOf,usageLabels,shade,btn,esc,pair,unique,noteFor,a
   if(a.pvDictionary){document.querySelector('[data-tab="tracker"]').click();return}
   if(a.pvMode){
    mode=+a.pvMode;
-   if(mode===DIALOG&&sets.has(mode)&&sets.get(mode).i>=sets.get(mode).items.length)create();
+
    activeField=0;render();return;
   }
   if(a.pvNew){create();activeField=0;render();return}
+  if(a.pvBack||a.pvNext){
+   s.i=Math.max(0,Math.min(s.items.length,s.i+(a.pvBack?-1:1)));
+   activeField=0;render();
+   task.scrollIntoView({block:'nearest'});
+   return;
+  }
   if(!q)return;
-  if(a.pvNext){s.i++;activeField=0;render();return}
+  if(a.pvOther!==undefined){
+   const box=b.closest('details');
+   box.querySelectorAll('[data-pv-other]').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));
+   box.querySelectorAll('.pv-other-sense').forEach((x,i)=>x.hidden=i!==+a.pvOther);
+   return;
+  }
   if(a.pvDirection){
    if(starts[mode]===a.pvDirection)return;
    starts[mode]=a.pvDirection;
@@ -591,7 +623,7 @@ window.PVPractice=({logic,bandOf,usageLabels,shade,btn,esc,pair,unique,noteFor,a
     activeField=next<0?(activeField+1)%4:next;render();
     if(mode===3)task.querySelector(next<0?'[data-pv-submit]':'[data-pv-left="'+activeField+'"]').focus({preventScroll:true});
     else{
-     if(q.done[activeField])activeField=q.done.indexOf(false);
+     if(activeField<0||q.done[activeField])activeField=q.done.indexOf(false);
      task.querySelectorAll('input')[activeField].focus({preventScroll:true});
     }
    }
@@ -615,6 +647,9 @@ window.PVPractice=({logic,bandOf,usageLabels,shade,btn,esc,pair,unique,noteFor,a
    render();
   }else if(location.hash===hash)history.replaceState(null,'','#phrasal');
  }
+ tabs.addEventListener('click',e=>{
+  if(e.target.closest('.personal-filter')&&root.classList.contains('pv-training-open'))training(false);
+ },true);
  tabs.addEventListener('click',e=>{
   if(e.target.closest('[data-pv-train]'))training(true);
   else if(e.target.closest('[data-pv-view],[data-pv-saved]'))training(false);

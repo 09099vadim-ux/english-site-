@@ -5830,18 +5830,18 @@ h4.pw-blk-h.pw-blk-h-tg { display: flex; align-items: center; justify-content: s
   <p>Прогресс сохраняется локально в вашем браузере.</p>
 </footer>
 
-<link rel="stylesheet" href="assets/phrasal/style.css?v=24">
+<link rel="stylesheet" href="assets/phrasal/style.css?v=groups30">
 <script src="assets/phrasal/bank.js?v=4"></script>
 <script src="assets/phrasal/alternatives.js?v=6"></script>
 <script src="assets/phrasal/more.js?v=7"></script>
 <script src="assets/phrasal/particles.js?v=19"></script>
 <script src="assets/phrasal/sense-notes.js?v=1"></script>
 <script src="assets/phrasal/contrasts.js?v=18"></script>
-<script src="assets/phrasal/vocabulary.js?v=21"></script>
+<script src="assets/phrasal/vocabulary.js?v=groups30"></script>
 <script src="assets/phrasal/substitutions.js?v=23"></script>
-<script src="assets/phrasal/app.js?v=26"></script>
+<script src="assets/phrasal/app.js?v=groups30"></script>
 <script src="assets/phrasal/dialogues.js?v=20"></script>
-<script src="assets/phrasal/practice.js?v=22"></script>
+<script src="assets/phrasal/practice.js?v=groups30"></script>
 <script src="assets/phrasal/grammar.js?v=21"></script>
 <script>
 /* ================= DATA: 141 phrasal verbs ================= */
@@ -25251,7 +25251,7 @@ PW_CMP.push.apply(PW_CMP, [
     const titles={syn:'Синонимы',nuances:'Нюансы',pron:'Произношение'};
     return '<article class="pw-card" id="pw-card-'+esc(id)+'" data-id="'+esc(id)+'" data-series="'+esc(w.series||'')+'" style="'+pwWordStyle(id)+'">'+
       '<div class="pwr-face"><header class="pwr-word-head">'+pwWordHeading(w)+'</header>'+
-      (w.pos?'<p class="pwr-word-form">('+esc(w.pos)+')</p>':'')+meanings+
+      meanings+(w.pos?'<p class="pwr-word-form">('+esc(w.pos)+')</p>':'')+
       '<div class="pw-actions">'+Object.keys(panels).map(name=>'<button type="button" class="pw-btn" data-panel="'+name+'" aria-expanded="false" aria-controls="pw-'+esc(id)+'-'+name+'">'+titles[name]+'</button>').join('')+'</div></div>'+
       Object.entries(panels).map(([name,body])=>'<section class="pw-panel pwr-inner" hidden id="pw-'+esc(id)+'-'+name+'"><button class="pwr-close" type="button" data-pwr-close aria-label="Закрыть">×</button><h5>'+titles[name]+' · '+esc(w.word)+'</h5>'+body+'</section>').join('')+'</article>';
   }
@@ -25261,9 +25261,9 @@ PW_CMP.push.apply(PW_CMP, [
   }
   function pwMeaningTabs(word,view) {
     const senses=pwTableSenses(word), key='pw-senses-'+view+'-'+word.id;
-    const tabs=senses.length>1?'<div class="pwr-sense-tabs" role="tablist" aria-label="Значения '+esc(word.word)+'">'+senses.map((sense,i)=>
+    const tabs=senses.length?'<div class="pwr-sense-tabs face-senses" role="tablist" aria-label="Значения '+esc(word.word)+'">'+senses.map((sense,i)=>
       '<button type="button" role="tab" data-pwr-sense="'+i+'" id="'+esc(key)+'-tab-'+i+'" aria-controls="'+esc(key)+'-'+i+
-      '" aria-label="'+esc(sense.title)+'" aria-selected="'+(i===0)+'" tabindex="'+(i===0?0:-1)+'">'+(i+1)+'</button>').join('')+'</div>':'';
+      '" aria-label="'+esc(sense.title)+'" aria-selected="'+(i===0)+'" tabindex="'+(i===0?0:-1)+'">'+esc(sense.title)+'</button>').join('')+'</div>':'';
     return '<div class="pwr-senses">'+tabs+senses.map((sense,i)=>{
       const sample=sense.examples[0];
       return '<section class="pwr-sense" id="'+esc(key)+'-'+i+'"'+(senses.length>1?' role="tabpanel" aria-labelledby="'+esc(key)+'-tab-'+i+'"':'')+
@@ -26191,8 +26191,8 @@ host.addEventListener('keydown',e=>{if(e.key!=='Escape')return;const card=e.targ
 <script src="assets/pronunciation/sound-bank.js?v=1"></script>
 <script src="assets/pronunciation/app.js?v=25"></script>
 <link rel="stylesheet" href="assets/card-tools.css?v=4">
-<link rel="stylesheet" href="assets/bookmarks/personal.css?v=2">
-<script src="assets/bookmarks/personal.js?v=2" defer></script>
-<script src="assets/card-tools.js?v=7" defer></script>
-<script src="assets/bookmarks/translate.js?v=2" defer></script>
+<link rel="stylesheet" href="assets/bookmarks/personal.css?v=groups30">
+<script src="assets/bookmarks/personal.js?v=groups30" defer></script>
+<script src="assets/card-tools.js?v=groups30" defer></script>
+<script src="assets/bookmarks/translate.js?v=groups30" defer></script>
 </body><link rel="stylesheet" asset="eduser.css" href="chrome-extension://mjdbhokoopacimoekfgkcoogikbfgngb/assets/eduser.css"></html>

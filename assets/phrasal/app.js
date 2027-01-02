@@ -87,7 +87,11 @@ function lessonRows(html){
  flush();return out;
 }
 
-const labels=d=>d.keys.map(k=>btn('help',k,types[k])).join('');
+const labels=d=>{
+ const type=d.keys.includes('t')?'t':d.mode;
+ const label={s:'Переходный · разделяемый',n:'Переходный · неразделяемый',t:'Трёхчастный · неразделяемый',i:'Непереходный'};
+ return btn('help',type,label[type]);
+};
 const example=(d,link=false)=>pair(d.ex.replace(/[{}]/g,''),d.exRu,d,link);
 const fold=(title,body,open=false)=>`<details ${open?'open':''}><summary>${esc(title)}</summary>${body}</details>`;
 const root=$('[data-section="tracker"]'),cards=$('#cards');
@@ -900,7 +904,7 @@ const chosen=new Map(), rank='get make go take come see give find think look wor
 const shades={along:'совместность, движение рядом',over:'переход через границу, пересмотр',together:'объединение',back:'возврат к исходному состоянию или ответ',away:'удаление, исчезновение',through:'прохождение до конца',up:'подъём, усиление или завершение',out:'выход наружу, обнаружение или исчерпание',for:'цель или объект поиска',off:'отделение, прекращение или старт',after:'следование или забота',care:'забота о ком-либо',on:'контакт или продолжение',down:'движение вниз, ослабление или фиксация',forward:'движение вперёд или ожидание',into:'переход внутрь или изменение состояния',ahead:'продвижение или разрешение продолжить',aside:'отведение в сторону',apart:'разъединение',behind:'отставание',onto:'переход на поверхность',to:'направление или адресат',at:'точка приложения действия',by:'близость, опора или способ',in:'движение внутрь, включение',across:'пересечение пути или случайная встреча',true:'осуществление',about:'тема или предмет действия',without:'отсутствие',with:'участие или взаимодействие',of:'связь с объектом, источником или составом',from:'источник или отделение'};
 const shade=d=>shades[d.particle.split(' ')[0]]||'связь с объектом';
 const strip=d=>'<div class="pv-strip">'+byTerm.get(d.phrasal).map(r=>'<button class="freq'+r.freq+'" data-pv-sense="'+r.id+'" aria-pressed="'+(r===d)+'">'+esc(r.gloss)+'</button>').join('')+'</div>';
-const badges=d=>'<div class="pv-tags">'+(d.mode==='i'?'':btn('help',d.mode,'Переходный'))+labels(d)+(d.explicit?'<span class="pv-explicit">Нецензурная лексика</span>':'')+'</div>';
+const badges=d=>'<div class="pv-tags">'+labels(d)+(d.explicit?'<span class="pv-explicit">Нецензурная лексика</span>':'')+'</div>';
 // Build the palette once from the complete inventory, independent of filters.
 const hues=[211,333,171,264,195,350,230,156,311,185,249,217,340,166,286,201,356,238,178,320,192,270,151,223,300,189,344,203,255,162,326,180,216];
 const stems=unique(bank.rows.map(([term])=>term.split(' ')[0])).sort();
@@ -968,7 +972,7 @@ function fit(){
  const scale=Math.min(1+(4-n)*.09,(width-12*(n-1))/(n*288));
  cards.style.setProperty('--pv-n',n);
  cards.style.setProperty('--pv-scale',n===1?Math.max(1,scale):n===4?Math.min(1,scale):scale);
- cards.style.setProperty('--pv-limit',(n*1.05*(326+Math.max(0,4-n)*35)+(n-1)*12)+'px');
+ cards.style.setProperty('--pv-limit',(n*1.05*1.05*(326+Math.max(0,4-n)*35)+(n-1)*12)+'px');
 }
 // Measure once per expression. Only long titles need to shrink.
 const titleWidths=new Map();
@@ -984,7 +988,7 @@ function entry(d){
  const accent=view===0?stemTones.get(d.verb):view===1?partTones.get(filter==='all'?particleKey(d):filter)||'#7284a0':view===2?themeColor(filter==='all'?d.topics[0]:filter):modeColors[filter==='all'?d.keys[0]:filter];
  const term=view===0?'<em>'+d.verb+'</em> '+d.particle:view===1?d.verb+' '+d.particle.split(' ').map(x=>partTones.has(x)?'<em style="color:'+partTones.get(x)+'">'+x+'</em>':x).join(' '):view===2?'<em>'+d.phrasal+'</em>':d.phrasal;
  return `<article class="card" ${accent?'style="--tone-card:'+accent+'"':''} data-id="${d.id}">
- <i class="pv-crown" aria-hidden="true"></i><span class="pv-band band${bandOf(d)}" title="Частота выражения · ${usageLabels[bandOf(d)]}" aria-label="Частота выражения · ${usageLabels[bandOf(d)]}">●</span><header><button class="pv-term" style="--term-em:${titleWidth(d.phrasal)}" data-pv-open="${d.id}">${term}</button><span class="pv-actions"><button class="speak-btn" data-speak="${d.phrasal}" aria-label="Озвучить">🔊</button></span>
+ <i class="pv-crown" aria-hidden="true"></i><span class="pv-band band${bandOf(d)}" title="Частота выражения · ${usageLabels[bandOf(d)]}" aria-label="Частота выражения · ${usageLabels[bandOf(d)]}">${"●".repeat(3-bandOf(d))}</span><header><button class="pv-term" style="--term-em:${titleWidth(d.phrasal)}" data-pv-open="${d.id}">${term}</button><span class="pv-actions"><button class="speak-btn" data-speak="${d.phrasal}" aria-label="Озвучить">🔊</button></span>
  <button class="pv-info" data-pv-open="${d.id}" aria-label="Подробнее">ⓘ</button>
  ${star(d.phrasal)}</header>
  ${strip(d)}${badges(d)}${example(d)}
@@ -1014,7 +1018,7 @@ function render(){
  $('#pv-guide').hidden=true;
  const guide=view===1&&particleMode&&!savedOnly;
  const items=guide||savedOnly?Object.entries(PVParticleGuide).filter(([k,info])=>cf.visible(usage,cf.band(k))&&(!savedOnly||favorites.has(k))&&normalize([k,...info].join(' ')).includes(q)).sort(([a],[b])=>cf.rank(usage,cf.band(a))-cf.rank(usage,cf.band(b))||direction*a.localeCompare(b)):[];
- const particleDeck=items.length?'<section style="--h:207"><div class="pv-grid pv-deck pv-particles">'+items.map(([k,[meaning,...tags]])=>'<article style="--tone-card:'+partTones.get(k)+'"><i class="pv-crown" aria-hidden="true"></i>'+ '<span class="pv-band band'+cf.band(k)+'" title="'+usageLabels[cf.band(k)]+'">●</span>'+star(k)+'<h3 lang="en">'+k+' <button class="speak-btn" data-speak="'+k+'" aria-label="Озвучить '+k+'">🔊</button> <small lang="ru">('+esc(meaning)+')</small></h3><ol>'+tags.map(tag=>tag.split('|')).map(([name,note])=>'<li><b>'+esc(name)+'</b> <span>('+esc(note)+')</span></li>').join('')+'</ol></article>').join('')+'</div></section>':'';
+ const particleDeck=items.length?'<section style="--h:207"><div class="pv-grid pv-deck pv-particles">'+items.map(([k,[meaning,...tags]])=>'<article style="--tone-card:'+partTones.get(k)+'"><i class="pv-crown" aria-hidden="true"></i>'+ '<span class="pv-band band'+cf.band(k)+'" title="'+usageLabels[cf.band(k)]+'">'+'●'.repeat(3-cf.band(k))+'</span>'+star(k)+'<h3 lang="en">'+k+' <button class="speak-btn" data-speak="'+k+'" aria-label="Озвучить '+k+'">🔊</button> <small lang="ru">('+esc(meaning)+')</small></h3><ol>'+tags.map(tag=>tag.split('|')).map(([name,note])=>'<li><b>'+esc(name)+'</b> <span>('+esc(note)+')</span></li>').join('')+'</ol></article>').join('')+'</div></section>':'';
  const counter=$('#pv-total');
  if(guide){
   $('#pv-options').innerHTML='';
@@ -1138,7 +1142,7 @@ function init(){
   if(a.pvSense){chosen.set(d.phrasal,+a.pvSense);if(savedOnly){favorites.set(d.phrasal,+a.pvSense);savePreferences()}const holder=card.parentElement;card.outerHTML=entry(DATA[+a.pvSense-1]);holder.querySelector('[data-id="'+a.pvSense+'"] [aria-pressed=true]')?.scrollIntoView({block:'nearest',inline:'nearest'})}
   if(a.pvQuick||a.quit||a.pvCmp||a.candidate)quick(card,b,d);
  });
- window.PVPractice({logic,bandOf,usageLabels,shade,btn,esc,pair,unique,noteFor,alternatives,baseMeaning,baseInfo,byTerm,root});
+ window.PVPractice({ruleFor:(a,b)=>verdicts.get(pairKey(a,b)),componentGloss,logic,bandOf,usageLabels,shade,btn,esc,pair,unique,noteFor,alternatives,baseMeaning,baseInfo,byTerm,root});
  window.addEventListener('hashchange',()=>{if(location.hash==='#particles')particles();else if(location.hash==='#phrasal')$('[data-tab="tracker"]').click()});
  if(['#particles','#phrasal','#tracker'].includes(location.hash))setTimeout(()=>location.hash==='#particles'?particles():$('[data-tab="tracker"]').click());
 }

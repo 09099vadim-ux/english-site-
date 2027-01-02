@@ -120,7 +120,7 @@
       const box=grid.getBoundingClientRect();
       const inset=box.width-grid.clientWidth+parseFloat(style.paddingLeft)+parseFloat(style.paddingRight);
       if(normal>0){
-        const track=normal*1.05*(cols<count?1.06:1);
+        const track=normal*1.05*1.05*(cols<count?1.06:1);
         const extra=Math.max(0,cols*track+(cols-1)*gap+inset-box.width);
         let room=Math.min(box.left,document.documentElement.clientWidth-box.right)-8;
         for(let el=grid.parentElement;el&&el!==document.body;el=el.parentElement){
@@ -154,7 +154,7 @@
         if(!originalOrder.has(card))originalOrder.set(card,card.style.order);
         const order=state.enabled?groups.get(key)*4+F.rank(state,band)+1:originalOrder.get(card);
         if(card.style.order!==String(order))card.style.order=order;
-        if((!frequencyEnabled||F.visible(state,band))&&!card.classList.contains('personal-filtered'))items.push(card);
+        if(!frequencyEnabled||F.visible(state,band))items.push(card);
         else card.setAttribute('data-ct-off','');
       }
       items.sort((a,b)=>a.style.order-b.style.order);
@@ -199,7 +199,6 @@
     sizing.observe(bar);
     // The toolbar follows the available width without observing the resized grid.
     grid.classList.add('ct-grid');
-    bar.addEventListener('personal-refresh',()=>{page=0;draw()});
     managed.set(grid,bar);
     draw();
   }

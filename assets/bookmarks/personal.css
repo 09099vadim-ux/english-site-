@@ -9,7 +9,7 @@ body .personal-assigned,body .personal-switch button[aria-pressed=true],body .pe
 .personal-example{margin:10px auto;text-align:center;overflow-wrap:anywhere}
 .personal-example p{margin:4px auto}
 .personal-example p[lang=en]{font-size:1.1em;font-weight:600}
-body [data-personal-card] .personal-inactive,body [data-personal-card] .personal-replaced,body [data-personal-card].personal-filtered{display:none!important}
+body [data-personal-card] .personal-inactive,body [data-personal-card] .personal-replaced{display:none!important}
 .personal-dialog{width:min(450px,94vw);margin:auto;max-height:90dvh;border:1px solid var(--color-border,#bbb);background:var(--color-surface,#fff);color:var(--color-text,#233);border-radius:18px;padding:20px;overscroll-behavior:contain}
 .personal-dialog::backdrop{background:#10232f70}
 .personal-dialog form,.personal-dialog label{display:grid;gap:8px;min-width:0;font:500 14px/1.4 system-ui}
@@ -49,3 +49,92 @@ body #md1-root .md1-tile{cursor:default;min-height:270px;gap:9px}
 .word-details button{font-size:23px;background:transparent;color:inherit;cursor:pointer;border:none}
 .word-details dt{margin:12px 0 3px;padding-top:10px;border-top:1px solid var(--color-border,#bacbd0);font-weight:bold}
 .word-details dd{margin:0;line-height:1.55}
+
+/* Independent word groups */
+body .mg-active>:not(.my-groups,.personal-filter,#pv-tabs,.study-toolbar,script,style,dialog){display:none!important}
+body .my-groups[hidden]{display:none!important}
+body .personal-filter[aria-expanded=true]{background:#236662;color:white}
+body .mg-active>.my-groups{display:block!important;grid-column:1/-1;position:relative;margin:12px auto;padding:0 clamp(10px,2vw,25px) 25px;box-sizing:border-box;width:min(1140px,100%);min-width:0;border:1px solid #809baf;border-radius:20px;background:var(--color-surface,white);color:var(--color-text,#233846);font:16px/1.45 system-ui}
+.my-groups .mg-senses{display:flex;justify-content:safe center;overflow-x:auto;scrollbar-width:thin}
+.my-groups .mg-senses button{flex:none}
+.my-groups .mg-grid strong{position:relative;display:inline-block;max-width:calc(100% - 65px)}
+.my-groups .mg-grid button.mg-speak{position:absolute;left:100%;top:0;padding:0;margin:3px;border:0}
+.my-groups header,.my-groups form,.my-groups nav,.mg-row,.mg-result{display:flex;align-items:center;gap:8px;margin:9px 0;flex-wrap:wrap}
+.my-groups header{position:sticky;top:0;background:inherit;justify-content:space-between;margin:0;padding:12px 0;z-index:2}
+.my-groups h2,.my-groups h3{margin:0;font:650 21px system-ui}
+.my-groups h3{margin-block:18px 10px}
+.my-groups nav{border-block:1px solid #93aabf88;padding:12px 0;position:static}
+.my-groups button,.my-groups input{font:inherit;color:inherit;background:transparent;border:1px solid #93aabf;border-radius:10px;padding:7px 12px;min-width:0;max-width:100%;overflow-wrap:anywhere;cursor:pointer}
+.my-groups input{flex:1;cursor:text;min-width:min(210px,100%);box-sizing:border-box}
+.my-groups input[type=search]{width:100%}
+.my-groups button[aria-pressed=true],.my-groups form button:not(:disabled){background:#236662;color:white;border-color:#236662}
+.my-groups button:hover{border-color:#308886}
+.my-groups button:disabled{opacity:.45;cursor:default}
+.my-groups [role=alert]{color:#ce4d56}
+.mg-row{cursor:grab;background:#819ab012;border:1px solid transparent;padding:6px;border-radius:12px}
+.mg-row button:first-of-type,.mg-result span{flex:1;text-align:left;border:0}
+.mg-row.mg-target{border-color:#259994}
+.my-groups .mg-delete{font-size:14px;color:#c34a59;margin-top:8px}
+.mg-results,.mg-checks{max-height:210px;overflow:auto;overscroll-behavior:contain}
+.personal-dialog .mg-checks label{display:flex;align-items:center;gap:8px;overflow-wrap:anywhere}
+.personal-dialog .mg-checks input{width:auto;margin:0}
+.mg-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(250px,100%),1fr));gap:12px}
+.mg-grid article{border:1px solid #93aabf80;border-radius:14px;text-align:center;padding:15px;overflow-wrap:anywhere}
+.mg-grid strong{font:600 24px "Times New Roman",serif;color:var(--color-primary,#236662)}
+.mg-grid button{font-size:13px;margin:6px 3px}
+.mg-grid p{margin:8px 0}
+.mg-grid [lang=en]{font-family:"Times New Roman",serif;font-size:21px}
+
+body [data-personal-card] :is(.face-senses,.personal-switch){
+ display:flex!important;flex-wrap:nowrap!important;align-items:center;justify-content:safe center!important;gap:6px;max-width:100%;width:100%;min-width:0;box-sizing:border-box;margin:6px auto;overflow-x:auto;overflow-y:hidden;scrollbar-width:thin;scrollbar-color:transparent transparent;overscroll-behavior-x:contain;grid-column:1/-1
+}
+body [data-personal-card] :is(.face-senses,.personal-switch):hover{scrollbar-color:#8ba3bc transparent}
+body [data-personal-card] :is(.face-senses,.personal-switch) button{
+ flex:0 0 auto!important;width:auto!important;min-width:0!important;max-width:none!important;height:auto!important;white-space:nowrap!important;padding:5px 10px!important;border-radius:14px!important;font:500 14px/1.4 system-ui!important;color:inherit;background:transparent;border:1px solid #91a5b88a;cursor:pointer
+}
+body [data-personal-card] :is(.face-senses,.personal-switch) button:is([aria-selected=true],[aria-pressed=true]){color:white!important;background:#236662!important}
+body [data-personal-card] :is(.lw-card-heading,.im-face header,.qn-face header,.pwr-word-head,.adc-face header){display:block!important;text-align:center;min-width:0}
+body :is(.ix-short,.clc-item,.clc-preview,.qa-fcard,.lw-card,.im-card,.qn-card,.pw-card,.adc-card,.tv-card) .ct-heading{width:100%!important;max-width:100%!important;justify-content:center!important;text-align:center!important;box-sizing:border-box}
+body .pw-card .pwr-face .pwr-meaning,body .lw-card .lw-example-number{display:none!important}
+body .pw-card .pwr-face .pwr-senses,body .pw-card .pwr-face .pwr-word-label{display:block;min-width:0;width:100%}
+body .lw-card .lw-example{display:block!important;text-align:center}
+body .lw-card .lw-example.personal-inactive,body .lw-card .lw-example.personal-replaced{display:none!important}
+body .ct-grid .clc-item{display:block;text-align:center}
+body .clc-item .clc-word{font:inherit;border:0;background:none;color:inherit;cursor:pointer}
+body .ct-grid .clc-item .clc-example [lang=en],body .ix-short .ix-example [lang=en]{font:20px/1.3 "Times New Roman",serif}
+body .tv-card .tv-card-top{display:flex!important;flex-direction:column;align-items:center;text-align:center}
+body .tv-card .tv-card-top>div:last-child{order:-1;width:100%;min-width:0}
+body .ct-grid [data-personal-card] .personal-inactive{display:none!important}
+
+/* Three, two or one marks, also distinguishable without color. */
+body .ct-grid>[data-frequency="0"]>.cf-dot,body .cf-controls [data-cf-band="0"]::before{box-shadow:12px 0 var(--cf-color),24px 0 var(--cf-color);margin-right:30px}
+body .ct-grid>[data-frequency="1"]>.cf-dot,body .cf-controls [data-cf-band="1"]::before{box-shadow:12px 0 var(--cf-color);margin-right:18px}
+body .pv .pv-band{white-space:nowrap;font-size:16px;letter-spacing:1px}
+body [data-section]>.personal-filter,body [data-study-catalog]>.personal-filter{display:block!important;grid-column:1/-1;margin:8px auto 12px;padding:7px 18px;font-size:15px}
+body .my-groups header{position:static;inset:auto;top:0;width:auto;transform:none}
+body [data-personal-card] .ct-heading>.ct-play.ct-play{padding:0!important;border-radius:50%!important;color:#30678a!important;background:#f1f8fe!important;border:1px solid #bad1e2!important}
+body [data-personal-card] .ct-heading>.ct-play svg{flex:none;width:17px;height:17px}
+#clc-root .clc-item .clc-word{padding:0!important;background:none!important;border:0!important;font:inherit}
+#clc-root .clc-item .clc-word:hover{text-decoration:underline}
+#clc-root .clc-item{border:1px solid hsl(var(--clc-hue) 25% 80%);border-radius:12px}
+body [data-personal-card] button.personal-edit{padding:3px 8px!important;min-height:26px!important;height:28px!important;border-radius:14px!important}
+body .my-groups .mg-grid .mg-speak{font:15px/1.3 system-ui}
+body [data-personal-card] .face-senses:has(>button:only-child:not([data-pwr-sense])) button{cursor:default}
+#pwRoot .pw-card .pwr-face .pwr-word-head{min-height:0;margin-bottom:0}
+body .my-groups [role=alert]:empty{display:none}
+body .mg-active>#pv-tabs .personal-filter[aria-expanded=true]{background:#236662;color:#fff}
+body .mg-active>#pv-tabs [data-pv-view],body .mg-active>#pv-tabs [data-pv-saved]{background:var(--color-surface,white);color:inherit}
+body .personal-dialog .mg-checks input[type=checkbox]{width:17px;height:17px;flex:none;appearance:auto}
+body [data-personal-card] .face-senses button[aria-expanded]{cursor:pointer!important}
+body [data-personal-card] .face-folded{display:none!important}
+body .mg-active>.my-groups:not([hidden]){display:block!important}
+body .group-badges{display:flex;gap:4px;justify-content:safe center;flex-wrap:nowrap;overflow-x:auto;min-width:0;max-width:100%;margin-block:5px;grid-column:1/-1;scrollbar-width:thin}
+body .group-badges span{font:600 12px/1.4 system-ui;padding:3px 10px;border:1px solid #479789;border-radius:20px;white-space:nowrap;color:var(--color-text,#25645c);background:#47978915}
+body [data-personal-card] :is(.face-senses,.personal-switch,.md1-options,.vvoice-switch) button[data-cf-band],
+body .mg-senses button[data-cf-band]{background:transparent!important;color:inherit!important;border:1px solid var(--cf-color)!important}
+body [data-personal-card] :is(.face-senses,.personal-switch,.md1-options,.vvoice-switch) button[data-cf-band]:is([aria-selected=true],[aria-pressed=true]),body .mg-senses button[data-cf-band][aria-pressed=true]{box-shadow:inset 0 0 0 1px var(--cf-color);font-weight:650!important}
+body [data-personal-card],body [data-personal-card] :is(.pwr-face,.pwr-inner,.im-face,.vhub-face,.vhub-overlay,.qn-face,.pw-panel,.pv-layer,.study-face,.study-overlay,.adc-face,.md1-face){scrollbar-width:none;scrollbar-gutter:auto}
+body [data-personal-card]::-webkit-scrollbar,body [data-personal-card] :is(.pwr-face,.pwr-inner,.im-face,.vhub-face,.vhub-overlay,.qn-face,.pw-panel,.pv-layer,.study-face,.study-overlay,.adc-face,.md1-face)::-webkit-scrollbar{width:0}
+#pwRoot .pw-card .pwr-face,#pwRoot .pw-card .pwr-inner{overflow-y:auto;scrollbar-width:none;scrollbar-gutter:auto}
+body .pv .pv-strip button[class*="freq"]{background:transparent!important;color:inherit!important;border-color:var(--tone)!important}
+body .pv .pv-strip button[class*="freq"][aria-pressed=true]{box-shadow:inset 0 0 0 1px var(--tone)}

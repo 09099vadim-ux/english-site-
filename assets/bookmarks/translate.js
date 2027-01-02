@@ -2,7 +2,7 @@
   // Read only rendered text. Never send a selection, answer or note to a server.
   const source=new URL('glossary.js?v=2',document.currentScript.src);
   const scope='#pv-task,.pv-conversation,.dialogue-box,.cs-dialogue,[data-section=exercises],#lxTrainView,[class*="exercise"],[class*="practice"],[class*="quiz-"],[class*="dialogue"],[class*="-task"],[class*="-prompt"],[class*="-sentence"],[class*="ex-"],[lang=en]';
-  const skip='input,textarea,select,script,style,[contenteditable=true],.personal-dialog,#tv-dictionary,.ct-heading,.personal-heading,.pron-dialog,.personal-tip,nav';
+  const skip='input,textarea,select,script,style,[contenteditable=true],.personal-dialog,.ct-heading,.personal-heading,.pron-dialog,.personal-tip,nav';
   const norm=s=>s.toLowerCase().replaceAll('’',"'").trim();
   const common={
     the:'определённый артикль · известный предмет',a:'неопределённый артикль · один из многих',an:'неопределённый артикль перед гласным звуком',
@@ -97,6 +97,7 @@
     const clean=t=>norm(t).replace(/[.?!,]+$/,'').replace(/\s+/g,' ');
     const pair=base.closest('.pv-pair,.md1-example,.study-example,.lv-example,.personal-example,.aux-example,.pv-conversation>div,[class$="-example"]');
     const other=base.nextElementSibling;
+    if(base.parentElement?.matches('.mg-grid article')&&clean(base.textContent)===key&&other?.lang==='ru')return other.textContent;
     if(clean(base.textContent)===key){
       const ru=other?.matches('[lang=ru],.aux-ru,.ru,.translation,.pv-pair>div')?other:pair?.querySelector('[lang=ru]');
       if(ru&&/[а-яё]/i.test(ru.textContent))return ru.textContent.trim();
@@ -114,9 +115,20 @@
       env.allowLocalModels=false;
       env.backends.onnx.wasm.numThreads=1;
       env.backends.onnx.wasm.wasmPaths='https://cdn.jsdelivr.net/npm/@xenova/transformers@2.17.2/dist/';
-      return pipeline('translation','Xenova/opus-mt-en-ru',{quantized:true});
+      env.useBrowserCache=typeof caches!=='undefined';
+      const progress_callback=event=>{
+        if(event.status!=='progress'||!event.total||!event.file.endsWith('.onnx'))return;
+        const percent=Math.floor(event.loaded/event.total*100);
+        const part=event.file.includes('encoder')?1:2;
+        if(percent!==progress[part]){
+          progress[part]=percent;
+          self.postMessage({id:latest,percent,part});
+        }
+      };
+      return pipeline('translation','Xenova/opus-mt-en-ru',{quantized:true,progress_callback});
     }
     let latest;
+    const progress={};
     self.onmessage=async({data:{id,text}})=>{
       latest=id;
       try{
@@ -174,7 +186,12 @@
     try{
       if(!worker)paint(text,'Загружаю модель перевода для браузера…',rect,target);
       worker ||= createWorker();
-      worker.onmessage=({data})=>{if(data.id===ticket)finish(data.translation)};
+      worker.onmessage=({data})=>{
+        if(data.id!==ticket||ticket!==serial)return;
+        if(data.part){
+          paint(text,'Загрузка модели · файл '+data.part+' из 2 · '+data.percent+'%',rect,target);
+        }else finish(data.translation);
+      };
       worker.onerror=()=>{worker?.terminate();worker=null;finish('')};
       worker.postMessage({id:ticket,text});
     }catch{finish('')}
